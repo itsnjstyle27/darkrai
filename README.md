@@ -1,38 +1,77 @@
-# Darkrai — ML Agent Runtime
+# Darkrai
 
-Darkrai is a local agent prototype for structured goal parsing, dependency-aware task execution, tool selection, evaluation, memory, and failure recovery. The current demo deliberately supports a small tool set so its behavior can be inspected.
+**A plan-and-execute agent runtime that verifies every answer and learns which tool to use from experience.**
 
-## What runs today
+Darkrai turns a natural-language goal into a dependency graph of tasks, chooses a
+tool for each task with a contextual-bandit policy, executes it inside safety
+boundaries, has an independent evaluator verify the result, replans on failure,
+and composes a final answer that cites the verified results. Every decision is
+logged with its probability, so the policy's learning can be measured and new
+policies can be evaluated offline.
 
-- A FastAPI service accepts goals, streams events over WebSocket, and stores checkpoints, ordered events, and normalized task/action/observation/evaluation/reward/strategy records. Local runs use SQLite; Compose connects the runtime to PostgreSQL.
-- A React dashboard shows a live task trace, tool-selection metadata, reward history, memory search, reliability data, and measured benchmark reports.
-- The selector combines sentence-embedding similarity with historical reward and retrieved semantic memories.
-- Tool inputs come from a deterministic argument builder: a natural-language arithmetic compiler for the calculator ("72 times 6, then add 35" → `(72 * 6) + 35`) and vetted program templates for list statistics, filtering, sorting, primes, Fibonacci, and factorials. When no input can be derived, the attempt fails with an explicit reason instead of running a guessed input, so unsupported goals (for example web research) end as honest failures.
-- Without fine-tuned checkpoints, goal parsing, planning, and evaluation use rule-based components (`ml/*/rule_based.py`). Base flan-t5 cannot emit JSON braces, so loading it by default only added latency before every call fell back. Set `DARKRAI_GOAL_MODEL_PATH`, `DARKRAI_PLANNER_MODEL_PATH`, or `DARKRAI_EVALUATOR_MODEL_PATH` to use a trained checkpoint; every event records which component (`model`, `model_fallback`, `rule_based`) produced it.
-- The planner splits goals at explicit step boundaries and links a step that refers back ("then double it") to its predecessor; the dependent step receives the upstream result.
-- Failure-injection attempts are excluded from replay, memory, and reliability profiles so the demo switch cannot bias later decisions. Each completed run is stored as an episodic memory entry.
-- Tool arguments and outputs are checked against their declared JSON schemas, and tool results are normalized into typed observations with validation evidence.
-- Goal parsing has a real Hugging Face seq2seq fine-tuning path, separate 50–100 example holdout support, strict/raw versus normalized schema metrics, and source-grounded field recovery. The latest candidate, `v1.5.0`, produced raw valid schema output for 0 of 9 held-out prompts and reached 8.33% exact field accuracy. It remains experimental and is loaded only when `DARKRAI_GOAL_MODEL_PATH` is set.
-- Planner and evaluator fine-tuning now share a deterministic train/validation/holdout pipeline and can load registered checkpoints through `DARKRAI_PLANNER_MODEL_PATH` and `DARKRAI_EVALUATOR_MODEL_PATH`. They still need reviewed labeled datasets and measured candidate runs before promotion.
-- The Python tool uses an import allowlist, output cap, wall-clock timeout, and CPU/memory limits (POSIX resource limits and Windows Job Objects). It remains a local-demo boundary without filesystem/network namespace isolation; do not treat it as a hardened hostile-code sandbox.
-- Pause, resume, and cancellation requests reach the active runtime. Checkpoints and ordered events survive API restarts; unresolved tool intents are reconciled from the action ledger. If an action may have run but has no saved result, recovery records an unknown outcome and suppresses replay to avoid silently repeating a side effect.
-- PostgreSQL stores normalized action history and the model registry in the Compose deployment; pgvector stores semantic and strategy embeddings. Local runs retain SQLite and JSON-file defaults unless connection URLs are configured.
-- Learning dashboard metrics now come from durable reward records and include daily reward and experience-volume trends.
+It runs fully offline with deterministic components, and can optionally use an
+LLM (Claude through the Anthropic SDK, or a local model through Ollama) for
+planning, tool arguments, code generation with self-repair, and answers.
 
-## Run locally
+![Learning curves](docs/assets/learning_curve.svg)
 
-All runtime state (SQLite database, memory, replay, reliability profiles, snapshots) lives under `data/`, or under `DARKRAI_DATA_DIR` when set. Tests set it to a temporary directory automatically.
+## Results
 
-Backend, from the repository root:
+All numbers below are measured by scripts in `experiments/` and stored in
+`experiments/reports/`. Success is judged by ground-truth checkers, never by
+the agent itself.
+
+**Tool policy learning** (`experiments/learning_curve.py`, 5 seeds, 55 training
+and 39 disjoint test tasks per seed, first-attempt accuracy on test tasks):
+
+| Policy | Before training | After training (95% CI) |
+|---|---|---|
+| Random | 11.3% | 20.5% (14.1–26.9%) |
+| Semantic similarity (zero-shot) | 46.2% | 46.2% |
+| Legacy heuristic + memory | 33.9% | 65.6% (37.1–94.2%) |
+| Contextual bandit, embeddings only (ablation) | 46.2% | 86.2% (82.5–89.8%) |
+| **Contextual bandit (default)** | **89.7%** | **100.0%** (100–100%) |
+
+**End-to-end agent** (`experiments/e2e_harness.py`, 36 generated goals across
+arithmetic, list statistics, sequences, CSV-dataset questions, document
+questions, and multi-step goals): **100% task success** both with a fresh
+policy and after 30 training goals; 97.2% first-attempt success; median
+latency about 0.35 s per goal on a laptop CPU.
+
+**Off-policy evaluation:** from uniformly random logs, doubly-robust and
+self-normalized IPS estimate the trained policy's value within 0.04–0.05 of
+its true value (0.986); plain IPS is off by 0.29. With only about 4 effective
+samples per seed these estimates illustrate the method rather than measure it
+precisely.
+
+The evaluation harness also found two reward-hacking behaviours (answering
+follow-up steps by saving reports; accepting irrelevant retrieved passages)
+and a train/test leakage bug in the first version of the experiment; all three
+are fixed and covered by regression tests.
+
+## What it can do
+
+* **Plan** goals into a task DAG; dependent steps receive upstream results ("calculate 100 + 200; then double it").
+* **Use six tools:** calculator (plain-English arithmetic), sandboxed Python (with uploaded CSV datasets), document search over uploaded `.txt/.md/.pdf` files with cited passages, web search (Wikipedia or Tavily), SSRF-protected page fetching, and a report writer that requires human approval.
+* **Verify** every attempt with an evidence-based evaluator; replan with a different tool on task-specific failures and retry the same tool on transient ones.
+* **Learn** tool choice with a LinUCB contextual bandit whose posterior updates from verified outcomes; log propensities for off-policy evaluation.
+* **Recover** from crashes using durable checkpoints and an action ledger that never replays an action whose outcome is unknown.
+* **Pause, resume, cancel, approve, and rate** runs from the dashboard or API; stream live events over WebSocket.
+* **Serve MCP** so Claude Desktop, Cursor, or any MCP client can run goals and tools.
+
+## Quick start (local)
+
+Requires Python 3.11+ and Node 20+.
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-dev.txt
 uvicorn backend.api.main:app --reload
 ```
 
-Frontend, in a second terminal:
+In a second terminal:
 
 ```powershell
 cd frontend
@@ -40,55 +79,97 @@ npm install
 npm run dev
 ```
 
-By default, the frontend expects the API at `http://localhost:8000/api/v1`. Set `VITE_API_BASE_URL` before starting Vite to use a different API address.
-
-## Fine-tune the goal parser
-
-The trainer validates the dataset, makes deterministic train/validation/test splits, performs actual teacher-forced optimization, keeps the checkpoint with the lowest validation loss, measures exact and per-field accuracy on the held-out split, and records the run in the lightweight model registry.
-
-```powershell
-python -m ml.training.pipeline --epochs 40 --seed 42 --version v1.5.0
-```
-
-The default model is `google/flan-t5-small`; Transformers downloads it if it is not already cached. Point the runtime at the resulting checkpoint in the same PowerShell session before starting the API:
-
-```powershell
-$env:DARKRAI_GOAL_MODEL_PATH = 'ml/models/checkpoints/goal_model_v1.5.0'
-uvicorn backend.api.main:app --reload
-```
-
-Inspect held-out metrics in `ml/models/registry.json` before loading any candidate. The latest `v1.5.0` run trained for 40 epochs on 42 examples, selected its best checkpoint at epoch 40 (validation loss 1.4328), and reduced unknown target tokens to zero. On the fixed 9-example test split, it still produced no raw valid JSON and no schema-valid outputs. Guarded recovery grounded 26 of 36 fields and exact field accuracy rose to 8.33%, but there were no exact four-field matches. For promotion evaluation, pass a separate independent corpus of 50–100 examples with `--heldout`; the trainer rejects overlaps with training/validation prompts. The fallback preserves the original user request when a generated field cannot be grounded in that request. Leave `DARKRAI_GOAL_MODEL_PATH` unset unless explicitly experimenting with a checkpoint.
-
-Planner and evaluator training use `ml.training.structured_pipeline`. Prepare a labeled JSON dataset for the requested stage and run, for example:
-
-```powershell
-python -m ml.training.structured_pipeline --stage planner --dataset ml/datasets/planner_examples.json --version v1.0.0
-python -m ml.training.structured_pipeline --stage evaluator --dataset ml/datasets/evaluator_examples.json --version v1.0.0
-```
-
-Planner rows contain `goal_objective` and a `tasks` array. Evaluator rows contain task/action/observation inputs and labeled success, quality, completion, and failure fields. Each run hashes its dataset, uses deterministic splits and training, selects the best validation-loss checkpoint, and records held-out JSON/schema and exact-match metrics. There are no reviewed planner/evaluator training datasets in the repository yet, so no model candidates are claimed.
-
-## Run the baseline-vs-learned experiment
-
-```powershell
-python experiments/benchmark.py
-```
-
-The experiment executes the labeled training examples with the real registered tools, records the resulting observations and rewards, then evaluates zero-shot and experience-backed policies on a separate frozen task set. Evaluation tasks are not added to replay or memory. Success requires the expected tool, a successful observation, and a matching expected output. The report includes the config hash, probability distributions, measured outputs, summary statistics, and per-task changes; the dashboard reads `experiments/benchmark_report.json` from the API.
-
-The checked-in report records a completed run with seed 42, three deterministic trials, six executed training examples, and seven frozen evaluation tasks across the calculator and Python tools. In that run, top-tool accuracy and end-to-end task success rose from 57.14% to 100%; average decision-plus-execution time rose from about 44 ms to 104 ms. All three trials used the same small task set, so the zero accuracy variance is not evidence of generalization. Selector retrieval settings were tuned against `experiments/development_config.json`; the report uses different task IDs and input values, and `experiments/development_report.json` preserves the development run. Treat the result as a reproducible demonstration of experience-backed selection, not an independent or statistically broad benchmark. The JSON report contains the task-level outputs, probabilities, and protocol details.
-
-## Current limits
-
-- Runtime tools are the calculator and restricted Python executor. Natural-language web research is not connected to a browser or search tool.
-- Python inputs come only from the template library or a fenced code block in the goal; there is no code-generation model yet. See `docs/AUDIT_AND_ROADMAP.md` for the planned LLM argument generator.
-- The historical-reward term in the selector is a global per-tool average, not a contextual estimate. A learned contextual bandit is the next learning upgrade in the roadmap.
-- Local runs use JSON vector memory and SQLite. In Compose, `VECTOR_DATABASE_URL` selects pgvector semantic/strategy memory and `DATABASE_URL` selects PostgreSQL task/session persistence.
-- Recovery now suppresses replay when a persisted tool intent has no durable result, records the outcome as unknown, and fails that attempt for manual reconciliation. This favors avoiding duplicate side effects and may leave an action unresolved even if it had not actually started. External mutating tools still need tool-level idempotency/transaction support for stronger guarantees.
-- Recovery requires the API to restart against the same database. Sessions created before durable checkpoints were added cannot be resumed safely because their execution boundary is unknown.
-- Goal-parser training is implemented, but the current small dataset has not produced a usable model candidate. Planner/evaluator pipelines exist but await labeled data and measured runs. Authentication, hardened OS-level filesystem/network isolation, and a broad independent benchmark remain incomplete.
-- The model registry records measured training/evaluation runs, including the poor held-out results for current goal-parser candidates; placeholder metrics were removed.
+Open http://localhost:5173, upload the sample files from `examples/` on the
+**Documents & data** page, and try the example goals on the **Run** page.
+Interactive API docs are at http://localhost:8000/docs.
 
 ## Docker
 
-Docker Compose connects the frontend and FastAPI backend to PostgreSQL and pgvector; these are the runtime persistence/vector backends in that deployment. Local runtime defaults remain SQLite and JSON memory for development.
+```bash
+docker compose up --build
+```
+
+This starts PostgreSQL with pgvector, the API (migrations run on start), and
+the dashboard behind nginx at http://localhost:8080. Add `--profile llm` to
+also start Ollama.
+
+Locally, the app creates its SQLite tables on first start. For a PostgreSQL
+deployment, apply the schema with Alembic before starting the API
+(`DATABASE_URL=... alembic upgrade head`); schema changes ship as new revisions
+and a test fails if the models drift from the migrations.
+
+## Configuration
+
+Everything is optional; see `.env.example` for the full list.
+
+| Variable | Effect |
+|---|---|
+| `DARKRAI_LLM_PROVIDER` | `none` (default), `ollama`, or `anthropic` |
+| `DARKRAI_LLM_MODEL` | e.g. `qwen2.5:7b-instruct`; Anthropic default is `claude-opus-5-5` |
+| `DARKRAI_TOOL_PERMISSIONS` | grants: `network`, `documents:read`, `workspace:write` (default all) |
+| `DARKRAI_APPROVAL_POLICY` | `manual` (default), `auto`, or `deny` for side-effecting tools |
+| `DARKRAI_POLICY` | `bandit` (default) or `heuristic` |
+| `DARKRAI_API_KEY` | require `X-API-Key` on every API request |
+| `DATABASE_URL`, `VECTOR_DATABASE_URL` | PostgreSQL / pgvector instead of SQLite and local JSON |
+| `DARKRAI_HTTP_USER_AGENT`, `TAVILY_API_KEY` | web search settings (Wikimedia requires contact details in the User-Agent) |
+
+## Use it from Claude Desktop (MCP)
+
+```json
+{
+  "mcpServers": {
+    "darkrai": {
+      "command": "C:/path/to/DarkrAI/venv/Scripts/python.exe",
+      "args": ["-m", "backend.mcp_server"],
+      "cwd": "C:/path/to/DarkrAI"
+    }
+  }
+}
+```
+
+Tools: `run_goal`, `calculate`, `run_python`, `search_documents`,
+`list_datasets`. Side-effecting tools are denied over MCP unless
+`DARKRAI_MCP_APPROVAL_POLICY=auto`.
+
+## Reproduce the results
+
+```powershell
+pytest -m "not slow"                       # 120 fast tests (6 more load flan-t5)
+python experiments/learning_curve.py       # ~7 min on a laptop CPU
+python experiments/e2e_harness.py          # ~1 min; add --online for web tasks
+```
+
+CI runs linting (ruff), type checking (mypy), the tests with coverage, a
+smoke run of the end-to-end harness as a regression gate, and the frontend
+lint and build.
+
+## Project layout
+
+```
+backend/
+  agent/        runtime, planner, replanner, executor, argument builder, state
+  api/          FastAPI routers, schemas, auth and rate limiting
+  database/     SQLAlchemy models, repository, Alembic migrations
+  documents/    document and dataset store (chunking, embeddings)
+  llm/          providers, structured generation, planner, codegen, guardrails
+  tools/        calculator, Python sandbox, web, documents, report writer
+  mcp_server.py MCP server
+ml/
+  policy/       contextual bandit and off-policy evaluation
+  evaluator/    evidence-based evaluator (+ optional seq2seq checkpoint)
+  goal_model/, planner_model/, training/   fine-tuning pipeline and registry
+experiments/    task suite, learning curves, end-to-end harness, reports
+frontend/       React + TypeScript dashboard
+docs/           architecture, audit and roadmap, portfolio notes
+```
+
+## Honest limitations
+
+* Without an LLM, Python inputs come from vetted templates; open-ended requests outside them fail explicitly rather than guessing.
+* The LLM integrations are exercised by tests with fake providers; they have not been benchmarked against a live model in this repository.
+* Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily.
+* The Python sandbox is process-level isolation, suitable for a local demo, not for hostile multi-tenant code.
+* Results come from generated tasks and two sample documents. They show the mechanisms work and that learning helps; they are not a broad benchmark.
+* The fine-tuned flan-t5 goal parser never produced valid JSON on held-out data and is not used by default; its failed runs remain in the model registry.
+
+More detail: [architecture](docs/ARCHITECTURE.md) · [audit and roadmap](docs/AUDIT_AND_ROADMAP.md) · [portfolio notes](docs/PORTFOLIO.md)
