@@ -14,7 +14,11 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from backend.agent.text_rules import (
-    NUMBER_PATTERN, REFERENCE_PATTERN, as_number_literal, longest_number_list, normalize,
+    NUMBER_PATTERN,
+    REFERENCE_PATTERN,
+    as_number_literal,
+    longest_number_list,
+    normalize,
 )
 
 NUM = r"\d+(?:\.\d+)?"
@@ -61,7 +65,7 @@ def _rewrite_phrases(clause: str) -> str:
     s = re.sub(rf"\bmultiply\s+({NUM})\s+(?:by|and|with)\s+({NUM})", r" (\1 * \2) ", s)
     s = re.sub(rf"\bdivide\s+({NUM})\s+by\s+({NUM})", r" (\1 / \2) ", s)
     # Infix words.
-    s = re.sub(rf"(?<=\d)\s*x\s*(?=\d)", " * ", s)
+    s = re.sub(r"(?<=\d)\s*x\s*(?=\d)", " * ", s)
     s = re.sub(r"\bmultiplied\s+by\b|\btimes\b", " * ", s)
     s = re.sub(r"\bdivided\s+by\b|\bover\b", " / ", s)
     s = re.sub(r"\bplus\b", " + ", s)
@@ -136,13 +140,13 @@ def build_calculator_expression(text: str, upstream_numbers: Optional[List[float
     if not clauses:
         return None
 
-    first_continuation = None
+    expression: Optional[str] = None
     if upstream_numbers and REFERENCE_PATTERN.search(text):
         # A dependent task such as "then add 35 to it" continues an upstream result.
         first_continuation = _continuation(clauses[0])
-    if first_continuation:
-        expression = f"{as_number_literal(upstream_numbers[-1])} {first_continuation}"
-    else:
+        if first_continuation:
+            expression = f"{as_number_literal(upstream_numbers[-1])} {first_continuation}"
+    if expression is None:
         expression = _tokens_to_expression(_rewrite_phrases(clauses[0]))
     if expression is None:
         return None
@@ -199,9 +203,10 @@ def _list_program(s: str, values: List[float]) -> Optional[str]:
     if threshold:
         op = "<" if threshold.group(1) in ("below", "under", "less than") or threshold.group(1).startswith("less") else ">"
         expressions.append((threshold.start(), f"[v for v in values if v {op} {threshold.group(2)}]"))
-    if re.search(r"\bsort|\border\b|\brank", s) and not k_match:
+    sort_match = re.search(r"\bsort|\border\b|\brank", s)
+    if sort_match and not k_match:
         descending = bool(re.search(r"descend|decreas|high(?:est)?\s+to\s+low|largest\s+first|reverse", s))
-        expressions.append((re.search(r"\bsort|\border\b|\brank", s).start(), f"sorted(values, reverse={descending})"))
+        expressions.append((sort_match.start(), f"sorted(values, reverse={descending})"))
     for _, pattern, template in _LIST_OPERATIONS:
         match = re.search(pattern, s)
         if match:

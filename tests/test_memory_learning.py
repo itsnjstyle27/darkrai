@@ -1,9 +1,9 @@
-import pytest
-from backend.memory.memory import MemorySystem
 from backend.agent.planner.replanner import Replanner
-from backend.agent.state.models import Task, TaskStatus, Observation
-from backend.learning.reward import calculate_reward
+from backend.agent.state.models import Observation, Task, TaskStatus
 from backend.learning.experience import ExperienceReplay
+from backend.learning.reward import calculate_reward
+from backend.memory.memory import MemorySystem
+
 
 def test_memory_system():
     mem = MemorySystem()
@@ -28,7 +28,7 @@ def test_reward_system():
     eval_success = {"complete": True, "quality_score": 1.0}
     reward = calculate_reward(eval_success, attempts=1, execution_time=1.0)
     assert reward > 0.8
-    
+
     eval_fail = {"complete": False}
     fail_reward = calculate_reward(eval_fail, attempts=1, execution_time=1.0)
     assert fail_reward == -1.0
@@ -38,7 +38,7 @@ def test_experience_replay(tmp_path):
     replay = ExperienceReplay(filepath=str(fp))
     replay.record({"task": "math"}, "calculator", {"status": "success"}, 0.9)
     replay.record({"task": "math"}, "python", {"status": "error"}, -1.0)
-    
+
     rates = replay.get_tool_success_rates()
     assert rates["calculator"] == 0.9
     assert rates["python"] == -1.0

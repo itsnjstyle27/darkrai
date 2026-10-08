@@ -14,16 +14,16 @@ import asyncio
 import logging
 import uuid
 from statistics import mean
-from typing import Callable, Dict, Any, Optional, List
+from typing import Any, Callable, Dict, List, Optional
 
-from backend.agent.state.models import Task, TaskStatus, Goal, AgentState, Observation
-from backend.agent.planner.graph_engine import TaskGraphEngine
-from backend.agent.planner.replanner import Replanner
 from backend.agent.executor.argument_builder import ToolArgumentBuilder
 from backend.agent.executor.executor import TaskExecutor
+from backend.agent.planner.graph_engine import TaskGraphEngine
+from backend.agent.planner.replanner import Replanner
 from backend.agent.runtime.services import AgentServices
-from backend.learning.reward import calculate_reward
+from backend.agent.state.models import AgentState, Goal, Observation, Task, TaskStatus
 from backend.agent.state.state_encoder import StateEncoder
+from backend.learning.reward import calculate_reward
 
 logger = logging.getLogger(__name__)
 
@@ -199,7 +199,7 @@ class AgentRuntime:
             planning_state = AgentState(
                 session_id=session_id or str(uuid.uuid4()),
                 goal=goal,
-                available_tools=list(self.registry._tools.keys()),
+                available_tools=self.registry.tool_ids(),
             )
             task_list: List[Task] = await asyncio.to_thread(
                 self.planner_model.decompose, goal, self.state_encoder.encode_text(planning_state),
@@ -211,7 +211,7 @@ class AgentRuntime:
                 session_id=planning_state.session_id,
                 goal=goal,
                 tasks=graph.tasks,
-                available_tools=[tid for tid in self.registry._tools.keys()],
+                available_tools=self.registry.tool_ids(),
                 current_plan=[task.description for task in task_list],
                 is_paused=self.pause_requested,
                 is_cancelled=self.cancel_requested,

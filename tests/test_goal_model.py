@@ -1,6 +1,9 @@
 import pytest
-from backend.agent.state.models import Goal
+
 from ml.goal_model.model import GoalUnderstandingModel
+
+pytestmark = pytest.mark.slow  # downloads and runs flan-t5 weights
+
 
 @pytest.fixture(scope="module")
 def goal_model():

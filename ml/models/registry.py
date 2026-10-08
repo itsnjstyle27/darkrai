@@ -1,11 +1,11 @@
 """
 ModelRegistry: Lightweight model registry tracking model versions, checkpoints, hyperparameters, and evaluation metrics (Section 3.5).
 """
-import os
 import json
 import logging
-from typing import Dict, Any, List, Optional
+import os
 from datetime import datetime
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ class ModelRegistry:
     def _load(self):
         if os.path.exists(self.filepath):
             try:
-                with open(self.filepath, "r", encoding="utf-8") as f:
+                with open(self.filepath, encoding="utf-8") as f:
                     self.registry = json.load(f)
             except Exception as e:
                 logger.warning(f"Could not load model registry: {e}")

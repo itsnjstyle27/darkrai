@@ -11,11 +11,10 @@ import argparse
 import hashlib
 import json
 import logging
+import math
 import os
 import random
 import re
-import math
-from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
 import torch
@@ -219,7 +218,7 @@ class StructuredTrainingPipeline:
             for row in heldout_rows:
                 encoded = tokenizer(_record_prompt(self.stage, row), return_tensors="pt", truncation=True, max_length=384).to(self.device)
                 output = model.generate(**encoded, max_new_tokens=256, do_sample=False)
-                decoded = tokenizer.decode(output[0], skip_special_tokens=True)
+                decoded = str(tokenizer.decode(output[0], skip_special_tokens=True))
                 valid += int(self._valid_target(self.stage, decoded))
                 try:
                     predicted = json.loads(decoded)
@@ -237,13 +236,14 @@ class StructuredTrainingPipeline:
             "exact_match": round(exact / len(heldout_rows), 4),
             "field_accuracy": round(field_matches / field_total, 4) if field_total else None,
         }
+        hyperparameters = {"epochs": epochs, "batch_size": self.batch_size, "learning_rate": self.learning_rate, "seed": seed}
         metadata = {
             "stage": self.stage, "version": version,
             "dataset_sha256": dataset_hash,
             "train_samples": len(train_rows), "validation_samples": len(val_rows),
             "heldout_samples": len(heldout_rows), "best_epoch": best_epoch,
             "best_validation_loss": best_loss,
-            "hyperparameters": {"epochs": epochs, "batch_size": self.batch_size, "learning_rate": self.learning_rate, "seed": seed},
+            "hyperparameters": hyperparameters,
             "history": history, "metrics": metrics,
         }
         with open(os.path.join(checkpoint, "darkrai_training_metadata.json"), "w", encoding="utf-8") as stream:
@@ -251,7 +251,7 @@ class StructuredTrainingPipeline:
         self.registry.register_model(
             model_name=self.model_name, version=version, stage=self.stage,
             dataset_version=f"sha256:{dataset_hash[:12]}",
-            hyperparameters=metadata["hyperparameters"], metrics=metrics,
+            hyperparameters=hyperparameters, metrics=metrics,
             checkpoint_path=checkpoint,
         )
         return {"checkpoint_path": checkpoint, "metrics": metrics, "best_epoch": best_epoch, "dataset_sha256": dataset_hash}

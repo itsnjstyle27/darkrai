@@ -1,4 +1,3 @@
-import time
 import ast
 import ctypes
 import json
@@ -6,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any, Dict, Set
 
@@ -194,7 +194,7 @@ class PythonExecutorTool(BaseTool):
         try:
             tree = ast.parse(code)
         except SyntaxError as e:
-            raise SyntaxError(f"Syntax error in code: {e}")
+            raise SyntaxError(f"Syntax error in code: {e}") from e
         validator = SafeASTValidator()
         validator.visit(tree)
 

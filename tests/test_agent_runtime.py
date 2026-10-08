@@ -2,9 +2,10 @@
 Integration tests for the full AgentRuntime loop.
 """
 import asyncio
+
 import pytest
+
 from backend.agent.runtime.agent_runtime import AgentRuntime
-from backend.agent.state.models import TaskStatus
 from backend.learning.experience import ExperienceReplay
 
 

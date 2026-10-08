@@ -1,4 +1,3 @@
-import pytest
 from experiments.benchmark import run_benchmark
 
 

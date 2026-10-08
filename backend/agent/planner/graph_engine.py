@@ -1,5 +1,7 @@
-from typing import List, Dict, Optional
+from typing import Dict, List, Optional
+
 from backend.agent.state.models import Task, TaskStatus
+
 
 class TaskGraphEngine:
     """
@@ -29,17 +31,17 @@ class TaskGraphEngine:
             if task.status in [TaskStatus.PENDING, TaskStatus.BLOCKED]:
                 all_deps_success = True
                 any_dep_failed = False
-                
+
                 for dep_id in task.dependencies:
                     dep_task = self.tasks.get(dep_id)
                     if not dep_task:
                         continue # Missing dependencies could be handled as errors in a real system
-                        
+
                     if dep_task.status in [TaskStatus.FAILED, TaskStatus.CANCELLED]:
                         any_dep_failed = True
                     elif dep_task.status != TaskStatus.SUCCESS:
                         all_deps_success = False
-                        
+
                 if any_dep_failed:
                     task.status = TaskStatus.BLOCKED
                 elif all_deps_success:
@@ -53,10 +55,10 @@ class TaskGraphEngine:
     def has_pending_tasks(self) -> bool:
         """Checks if there's any active task remaining in the graph."""
         return any(
-            task.status in [TaskStatus.PENDING, TaskStatus.READY, TaskStatus.RUNNING, TaskStatus.RETRYING] 
+            task.status in [TaskStatus.PENDING, TaskStatus.READY, TaskStatus.RUNNING, TaskStatus.RETRYING]
             for task in self.tasks.values()
         )
-        
+
     def build_from_dict(self, tasks_data: List[dict]):
         for t_data in tasks_data:
             task = Task(**t_data)

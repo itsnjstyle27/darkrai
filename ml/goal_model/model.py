@@ -1,14 +1,17 @@
+import ast
 import json
 import logging
 import os
-import ast
 import re
 from decimal import Decimal, InvalidOperation
 from json import JSONDecodeError
-from typing import Dict, Any
+from typing import Any, Dict, List, Optional
+
 import torch
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
 from ml.goal_model.prompt import add_goal_json_tokens, build_goal_prompt
+
 logger = logging.getLogger(__name__)
 
 class GoalUnderstandingModel:
@@ -17,8 +20,8 @@ class GoalUnderstandingModel:
     representations. Utilizes a Seq2Seq transformer (e.g., FLAN-T5) as a base,
     designed to be fine-tuned on the Darkrai goal-understanding dataset.
     """
-    def __init__(self, model_name: str = None, device: str = None):
-        model_name = model_name or os.getenv("DARKRAI_GOAL_MODEL_PATH", "google/flan-t5-small")
+    def __init__(self, model_name: Optional[str] = None, device: Optional[str] = None):
+        model_name = model_name or os.getenv("DARKRAI_GOAL_MODEL_PATH") or "google/flan-t5-small"
         self.model_name = model_name
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         logger.info(f"Loading GoalUnderstandingModel ({model_name}) on {self.device}...")
@@ -29,9 +32,9 @@ class GoalUnderstandingModel:
         self.last_output_schema_valid = False
         self.last_output_repaired = False
         self.last_output_postprocessed = False
-        self.last_recovered_fields = []
+        self.last_recovered_fields: List[str] = []
         self.last_raw_output = ""
-        
+
     def generate_prompt(self, text: str) -> str:
         return build_goal_prompt(text)
 
@@ -60,7 +63,7 @@ class GoalUnderstandingModel:
                 repetition_penalty=1.1,
             )
 
-        decoded = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+        decoded = str(self.tokenizer.decode(outputs[0], skip_special_tokens=True))
         self.last_raw_output = decoded.strip()
         self.last_output_valid = self._is_strict_json_object(decoded)
 

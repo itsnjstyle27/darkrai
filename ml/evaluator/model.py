@@ -1,9 +1,11 @@
 import json
 import logging
 import os
-from typing import Dict, Any
+from typing import Any, Dict, Optional
+
 import torch
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
 from backend.agent.state.models import Task
 from ml.evaluator.rule_based import RuleBasedEvaluator
 
@@ -15,8 +17,8 @@ class EvaluatorModel:
     Responsible for judging the execution result, independent from the actor.
     Outputs a structured JSON evaluation including success probability and failure reasons.
     """
-    def __init__(self, model_name: str = None, device: str = None):
-        model_name = model_name or os.getenv("DARKRAI_EVALUATOR_MODEL_PATH", "google/flan-t5-small")
+    def __init__(self, model_name: Optional[str] = None, device: Optional[str] = None):
+        model_name = model_name or os.getenv("DARKRAI_EVALUATOR_MODEL_PATH") or "google/flan-t5-small"
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         logger.info(f"Loading EvaluatorModel ({model_name}) on {self.device}...")
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
@@ -24,7 +26,7 @@ class EvaluatorModel:
 
     def generate_prompt(self, task: Task, action: str, observation: Dict[str, Any], state_context: str = "") -> str:
         # Prevent massive observation dumps from breaking context length
-        obs_str = json.dumps(observation)[:500] 
+        obs_str = json.dumps(observation)[:500]
         prompt = (
             "Evaluate the result of the following task execution. "
             "Output a JSON object with keys: 'success_probability' (float 0-1), "
@@ -43,16 +45,16 @@ class EvaluatorModel:
         """
         prompt = self.generate_prompt(task, action, observation, state_context)
         inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
-        
+
         with torch.no_grad():
             outputs = self.model.generate(
                 **inputs,
                 max_new_tokens=128,
                 do_sample=False,
             )
-            
-        decoded = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-        
+
+        decoded = str(self.tokenizer.decode(outputs[0], skip_special_tokens=True))
+
         try:
             parsed = json.loads(decoded)
             if not isinstance(parsed, dict):

@@ -1,8 +1,10 @@
 import logging
 import threading
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+
 import torch
-from backend.agent.state.models import Task, AgentState
+
+from backend.agent.state.models import AgentState, Task
 from backend.memory.memory import _get_sentence_encoder
 from backend.tools.registry import ToolRegistry
 
@@ -110,7 +112,7 @@ class ToolSelectionModel:
         scaled = combined_logits / temperature
         probabilities = torch.nn.functional.softmax(scaled, dim=0).cpu().numpy()
 
-        distribution = {tool_id: float(prob) for tool_id, prob in zip(tool_ids, probabilities)}
+        distribution = {tool_id: float(prob) for tool_id, prob in zip(tool_ids, probabilities, strict=True)}
         sorted_dist = dict(sorted(distribution.items(), key=lambda item: item[1], reverse=True))
 
         top_tool = next(iter(sorted_dist))

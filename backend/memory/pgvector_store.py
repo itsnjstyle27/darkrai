@@ -5,8 +5,22 @@ from datetime import datetime
 from typing import Any, Dict, List
 
 import numpy as np
-from sqlalchemy import Column, DateTime, Integer, JSON, MetaData, String, Table, Text, UniqueConstraint, create_engine, insert, select, text
 from pgvector.sqlalchemy import Vector
+from sqlalchemy import (
+    JSON,
+    Column,
+    DateTime,
+    Integer,
+    MetaData,
+    String,
+    Table,
+    Text,
+    UniqueConstraint,
+    create_engine,
+    insert,
+    select,
+    text,
+)
 
 from backend.memory.memory import _get_sentence_encoder
 
@@ -72,6 +86,16 @@ class PostgresVectorStore:
                 runtime_key=runtime_key,
                 embedding=embedding.tolist(),
             ))
+
+    def delete_where(self, key: str, value: Any) -> int:
+        with self.engine.begin() as connection:
+            result = connection.execute(
+                self.table.delete().where(
+                    self.table.c.namespace == self.namespace,
+                    self.table.c.document_metadata[key].as_string() == str(value),
+                )
+            )
+        return int(result.rowcount or 0)
 
     def search(self, query: str, top_k: int = 3) -> List[Dict[str, Any]]:
         if top_k <= 0:

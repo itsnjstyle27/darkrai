@@ -6,8 +6,8 @@ runtime behavior.
 """
 from __future__ import annotations
 
-import re
 import math
+import re
 from typing import Any, Dict, List
 
 try:
@@ -26,10 +26,10 @@ def validate_json_schema(value: Any, schema: Dict[str, Any], path: str = "$") ->
         try:
             Draft202012Validator.check_schema(schema)
             validator = Draft202012Validator(schema)
-            errors = sorted(validator.iter_errors(value), key=lambda error: list(error.absolute_path))
+            schema_errors = sorted(validator.iter_errors(value), key=lambda error: list(error.absolute_path))
             return [
                 f"{path}{''.join(f'[{part}]' if isinstance(part, int) else f'.{part}' for part in error.absolute_path)}: {error.message}"
-                for error in errors
+                for error in schema_errors
             ]
         except SchemaError as exc:
             return [f"{path}: invalid tool schema: {exc.message}"]

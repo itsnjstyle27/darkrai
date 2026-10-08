@@ -7,21 +7,20 @@ Trace:
   -> evaluator -> reward -> memory store -> policy update
   -> Task 2 (similar task) -> new tool probabilities with measurable shift!
 """
-import sys
-import json
 import logging
-from backend.agent.state.models import Task, AgentState, Goal, TaskStatus
-from backend.agent.state.state_encoder import StateEncoder
-from backend.tools.registry import ToolRegistry
-from backend.tools.calculator import CalculatorTool
-from backend.tools.python_executor import PythonExecutorTool
-from backend.tools.reliability import ToolReliabilityTracker
+
 from backend.agent.executor.executor import TaskExecutor
+from backend.agent.state.models import AgentState, Goal, Task, TaskStatus
+from backend.agent.state.state_encoder import StateEncoder
 from backend.learning.experience import ExperienceReplay
 from backend.learning.reward import calculate_reward
 from backend.memory.memory import MemorySystem
-from ml.tool_selector.model import ToolSelectionModel
+from backend.tools.calculator import CalculatorTool
+from backend.tools.python_executor import PythonExecutorTool
+from backend.tools.registry import ToolRegistry
+from backend.tools.reliability import ToolReliabilityTracker
 from ml.evaluator.model import EvaluatorModel
+from ml.tool_selector.model import ToolSelectionModel
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
@@ -53,7 +52,7 @@ def run_learning_demo():
     task1_prompt = "Calculate average price of 3 laptops: (65000 + 72000 + 58000) / 3"
     task1 = Task(description=task1_prompt, status=TaskStatus.READY)
     state1 = AgentState(goal=Goal(original_prompt=task1_prompt, objective="Compute laptop average price", required_output="number"))
-    
+
     print("[1] Initial Task Presented (Fresh Policy):")
     print(f"    Task Description: '{task1.description}'")
     state_text1 = encoder.encode_text(state1)

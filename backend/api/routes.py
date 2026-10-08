@@ -1,17 +1,18 @@
 import asyncio
 import json
-import uuid
 import logging
+import uuid
 from pathlib import Path
-from typing import Dict, Any, Optional
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Body, Query
+from typing import Any, Dict, Optional
+
+from fastapi import APIRouter, Body, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 
 from backend.agent.runtime.agent_runtime import AgentRuntime
-from backend.agent.runtime.services import build_registry, get_services
-from backend.database.db import DatabaseRepository
-from backend.agent.state.state_encoder import StateEncoder
 from backend.agent.runtime.recovery import reconcile_latest_action
+from backend.agent.runtime.services import build_registry, get_services
+from backend.agent.state.state_encoder import StateEncoder
+from backend.database.db import DatabaseRepository
 from ml.models.registry import ModelRegistry
 
 logger = logging.getLogger(__name__)
@@ -309,8 +310,8 @@ def submit_feedback(payload: dict = Body(...)):
     task_desc = payload.get("task_desc", "General Goal")
     tool_used = payload.get("tool_used", "unknown")
     try:
-        feedback = int(payload.get("feedback"))
-    except (TypeError, ValueError):
+        feedback = int(payload["feedback"])
+    except (KeyError, TypeError, ValueError):
         return JSONResponse(status_code=422, content={"error": "feedback must be +1 or -1"})
     if feedback not in (-1, 1):
         return JSONResponse(status_code=422, content={"error": "feedback must be +1 or -1"})

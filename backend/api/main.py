@@ -1,9 +1,11 @@
 import logging
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.config.settings import settings
+
 from backend.api.routes import router
+from backend.config.settings import settings
 from backend.database.db import DatabaseRepository
 
 logger = logging.getLogger(__name__)

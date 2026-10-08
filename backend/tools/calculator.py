@@ -2,7 +2,8 @@ import ast
 import math
 import operator
 import time
-from typing import Any, Dict
+from typing import Any, Callable, Dict
+
 from backend.tools.base import BaseTool, ToolResult
 
 
@@ -10,7 +11,7 @@ class CalculatorError(ValueError):
     pass
 
 
-_BINARY_OPS = {
+_BINARY_OPS: Dict[type, Callable[[Any, Any], Any]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
     ast.Mult: operator.mul,
@@ -18,7 +19,7 @@ _BINARY_OPS = {
     ast.FloorDiv: operator.floordiv,
     ast.Pow: operator.pow,
 }
-_UNARY_OPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+_UNARY_OPS: Dict[type, Callable[[Any], Any]] = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 MAX_EXPONENT = 1_000
 MAX_MAGNITUDE = 1e100
 
@@ -43,9 +44,10 @@ def safe_arithmetic_eval(expression: str) -> float:
             return _UNARY_OPS[type(node.op)](visit(node.operand))
         if isinstance(node, ast.BinOp) and type(node.op) in _BINARY_OPS:
             left, right = visit(node.left), visit(node.right)
-            if isinstance(node.op, ast.Pow):
-                if abs(right) > MAX_EXPONENT or (abs(left) > 1 and abs(right) * math.log10(abs(left)) > 100):
-                    raise CalculatorError("exponent is too large")
+            if isinstance(node.op, ast.Pow) and (
+                abs(right) > MAX_EXPONENT or (abs(left) > 1 and abs(right) * math.log10(abs(left)) > 100)
+            ):
+                raise CalculatorError("exponent is too large")
             if isinstance(node.op, (ast.Div, ast.FloorDiv)) and right == 0:
                 raise CalculatorError("division by zero")
             value = _BINARY_OPS[type(node.op)](left, right)

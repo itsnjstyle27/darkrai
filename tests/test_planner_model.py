@@ -1,6 +1,10 @@
 import pytest
+
 from backend.agent.state.models import Goal
 from ml.planner_model.model import TaskDecompositionModel
+
+pytestmark = pytest.mark.slow  # downloads and runs flan-t5 weights
+
 
 @pytest.fixture(scope="module")
 def planner_model():
@@ -19,10 +23,10 @@ def test_planner_generation(planner_model):
         required_output="receipt"
     )
     tasks = planner_model.generate_plan(goal)
-    
+
     assert isinstance(tasks, list)
     assert len(tasks) > 0
-    
+
     # Verify that the returned list contains valid Task objects ready for the Graph Engine
     for task in tasks:
         assert hasattr(task, "task_id")

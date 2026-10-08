@@ -1,9 +1,10 @@
 """
 Inference script to test model inference from versioned checkpoints (Section 2.5).
 """
-import sys
 import json
 import logging
+import sys
+
 from ml.goal_model.model import GoalUnderstandingModel
 from ml.models.registry import ModelRegistry
 
@@ -15,7 +16,7 @@ def run_inference(prompt: str, version: str = "latest"):
     registry = ModelRegistry()
     latest_meta = registry.get_latest_version("goal_understanding")
     logger.info(f"Loaded Goal Understanding Model: {latest_meta.get('version', 'base') if latest_meta else 'base'}")
-    
+
     model = GoalUnderstandingModel()
     logger.info(f"Input Prompt: '{prompt}'")
     parsed = model.parse_goal(prompt)

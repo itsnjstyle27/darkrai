@@ -2,12 +2,12 @@
 ToolReliabilityTracker: Maintains empirical performance and reliability profiles for tools (Section 3.7).
 Tracks success rates, average latency, recent errors, and execution counts.
 """
-import os
 import json
 import logging
+import os
 import threading
-from typing import Dict, Any, List, Optional
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from typing import Any, Dict, Optional
 
 from backend.config.paths import data_path
 
@@ -24,7 +24,7 @@ class ToolReliabilityTracker:
     def _load(self):
         if os.path.exists(self.filepath):
             try:
-                with open(self.filepath, "r", encoding="utf-8") as f:
+                with open(self.filepath, encoding="utf-8") as f:
                     self.profiles = json.load(f)
             except Exception as e:
                 logger.warning(f"Could not load tool reliability profiles: {e}")
@@ -60,7 +60,7 @@ class ToolReliabilityTracker:
                 "avg_latency_ms": 0.0,
                 "recent_errors": [],
                 "task_performance": {},
-                "last_updated": datetime.now(timezone.utc).isoformat(),
+                "last_updated": datetime.now(UTC).isoformat(),
             }
 
         prof = self.profiles[tool_id]
@@ -72,7 +72,7 @@ class ToolReliabilityTracker:
             if error:
                 prof["recent_errors"].append({
                     "error": error[:200],
-                    "timestamp": datetime.now(timezone.utc).isoformat()
+                    "timestamp": datetime.now(UTC).isoformat()
                 })
                 # Keep only last 5 errors
                 prof["recent_errors"] = prof["recent_errors"][-5:]
@@ -92,7 +92,7 @@ class ToolReliabilityTracker:
         if success:
             prof["task_performance"][task_type]["successes"] += 1
 
-        prof["last_updated"] = datetime.now(timezone.utc).isoformat()
+        prof["last_updated"] = datetime.now(UTC).isoformat()
         self._save()
 
     def get_profiles(self) -> Dict[str, Dict[str, Any]]:

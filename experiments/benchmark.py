@@ -19,7 +19,7 @@ import sys
 import tempfile
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -29,14 +29,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.agent.state.models import Task, TaskStatus
 from backend.agent.executor.executor import TaskExecutor
-from backend.tools.registry import ToolRegistry
-from backend.tools.calculator import CalculatorTool
-from backend.tools.python_executor import PythonExecutorTool
-from backend.tools.reliability import ToolReliabilityTracker
+from backend.agent.state.models import Task, TaskStatus
 from backend.learning.experience import ExperienceReplay
 from backend.memory.memory import MemorySystem
+from backend.tools.calculator import CalculatorTool
+from backend.tools.python_executor import PythonExecutorTool
+from backend.tools.registry import ToolRegistry
+from backend.tools.reliability import ToolReliabilityTracker
 from ml.tool_selector.model import ToolSelectionModel
 
 logger = logging.getLogger(__name__)
@@ -53,7 +53,7 @@ def _matches(actual: Any, expected: Any) -> bool:
         )
     if isinstance(expected, list):
         return isinstance(actual, list) and len(actual) == len(expected) and all(
-            _matches(left, right) for left, right in zip(actual, expected)
+            _matches(left, right) for left, right in zip(actual, expected, strict=True)
         )
     if isinstance(expected, (int, float)) and not isinstance(expected, bool):
         return isinstance(actual, (int, float)) and math.isclose(float(actual), float(expected), rel_tol=1e-7, abs_tol=1e-7)
@@ -307,6 +307,7 @@ def run_benchmark(
             for trial_base, trial_learned in zip(
                 [trial["rows"][task_index] for trial in baseline_trials],
                 [trial["rows"][task_index] for trial in learned_trials],
+                strict=True,
             )
         )
         per_task.append({
@@ -322,7 +323,7 @@ def run_benchmark(
     report = {
         "status": "completed",
         "experiment": config.get("experiment_name", "baseline_vs_learned"),
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "seed": seed,
         "trials": trials,
         "tasks_evaluated": len(tasks),

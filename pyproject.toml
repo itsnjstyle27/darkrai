@@ -1,0 +1,52 @@
+[project]
+name = "darkrai"
+version = "0.2.0"
+description = "Plan-and-execute agent runtime with verified tool use, crash-safe recovery, and a contextual-bandit tool policy that learns from experience."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["venv", "frontend", "data", "tmp", "output", "backend/database/migrations/versions"]
+
+[tool.ruff.lint]
+# Correctness-focused set: pyflakes, pycodestyle errors, bugbear, imports, pyupgrade-safe, simplify.
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "C4", "RUF100"]
+ignore = [
+    "E501",    # line length is handled by the formatter's judgement, not hard failures
+    "B008",    # FastAPI's Body()/Query() defaults are idiomatic
+    "UP006", "UP007", "UP035", "UP045",  # keep typing.List/Optional style used across the codebase
+    "SIM108",  # ternaries are not always clearer
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Entry-point scripts put the project root on sys.path before importing it.
+"experiments/*.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "ml", "experiments", "scripts"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = true
+no_implicit_optional = false
+exclude = ["venv/", "frontend/", "data/", "backend/database/migrations/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+    "slow: loads transformer weights or runs multi-second experiments",
+    "network: requires internet access (skipped unless DARKRAI_ONLINE_TESTS=1)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["backend", "ml"]
+omit = ["*/migrations/*", "ml/training/*"]

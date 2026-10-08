@@ -2,19 +2,30 @@
 Database connection, session management, and persistence layer (Section 2.9).
 Uses SQLite by default for seamless local operation, or PostgreSQL if configured.
 """
-import os
 import logging
-from typing import Generator, Optional, List, Dict, Any
-from sqlalchemy import create_engine, func, inspect, text, case
-from datetime import datetime, timedelta
-from sqlalchemy.orm import sessionmaker, Session
+import os
+from datetime import timedelta
+from typing import Any, Dict, Generator, List, Optional
 
-from backend.database.models import (
-    Base, DBSessionState, DBSessionCheckpoint, DBSessionEvent, DBTask, DBAction,
-    DBObservation, DBEvaluation, DBExperience, DBStrategy, DBModelVersion,
-)
-from backend.config.settings import settings
+from sqlalchemy import case, create_engine, func, inspect, text
+from sqlalchemy.orm import Session, sessionmaker
+
 from backend.config.paths import data_path
+from backend.config.settings import settings
+from backend.database.models import (
+    utcnow,
+    Base,
+    DBAction,
+    DBEvaluation,
+    DBExperience,
+    DBModelVersion,
+    DBObservation,
+    DBSessionCheckpoint,
+    DBSessionEvent,
+    DBSessionState,
+    DBStrategy,
+    DBTask,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -420,7 +431,7 @@ class DatabaseRepository:
 
     @staticmethod
     def learning_history(days: int = 30) -> List[Dict[str, Any]]:
-        cutoff = datetime.utcnow() - timedelta(days=days - 1)
+        cutoff = utcnow() - timedelta(days=days - 1)
         with SessionLocal() as db:
             rows = (db.query(DBExperience.created_at, DBExperience.reward)
                     .filter(DBExperience.created_at >= cutoff)
@@ -433,7 +444,7 @@ class DatabaseRepository:
             daily.setdefault(key, []).append(float(reward or 0.0))
         result = []
         for offset in range(days - 1, -1, -1):
-            date_key = (datetime.utcnow() - timedelta(days=offset)).date().isoformat()
+            date_key = (utcnow() - timedelta(days=offset)).date().isoformat()
             rewards = daily.get(date_key, [])
             result.append({
                 "date": date_key,

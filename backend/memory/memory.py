@@ -1,11 +1,12 @@
-import os
 import json
 import logging
+import os
 import threading
-import numpy as np
-from typing import List, Dict, Any, Optional
-from sentence_transformers import SentenceTransformer
 import uuid
+from typing import Any, Dict, List, Optional, Protocol
+
+import numpy as np
+from sentence_transformers import SentenceTransformer
 
 from backend.config.paths import data_path
 
@@ -22,17 +23,30 @@ def _get_sentence_encoder(model_name: str, device: str = "cpu") -> SentenceTrans
         return _ENCODER_CACHE[key]
 
 
+class VectorBackend(Protocol):
+    """Interface shared by the JSON-file and pgvector stores."""
+
+    @property
+    def documents(self) -> List[Dict[str, Any]]: ...
+
+    def add(self, text: str, metadata: Dict[str, Any], runtime_key: Optional[str] = None) -> None: ...
+
+    def search(self, query: str, top_k: int = 3) -> List[Dict[str, Any]]: ...
+
+    def delete_where(self, key: str, value: Any) -> int: ...
+
+
 class EpisodicMemory:
     def __init__(self, filepath: Optional[str] = None):
         self.filepath = filepath or data_path("memory", "episodic.json")
-        self.experiences = []
+        self.experiences: List[Dict[str, Any]] = []
         self._lock = threading.RLock()
         self._load()
 
     def _load(self):
         if os.path.exists(self.filepath):
             try:
-                with open(self.filepath, "r", encoding="utf-8") as f:
+                with open(self.filepath, encoding="utf-8") as f:
                     self.experiences = json.load(f)
             except Exception as e:
                 logger.warning(f"Could not load episodic memory: {e}")
@@ -74,7 +88,7 @@ class VectorStore:
     def _load(self):
         if os.path.exists(self.filepath):
             try:
-                with open(self.filepath, "r", encoding="utf-8") as f:
+                with open(self.filepath, encoding="utf-8") as f:
                     data = json.load(f)
                     self.documents = data.get("documents", [])
                     if self.documents:
@@ -103,6 +117,17 @@ class VectorStore:
             self.documents.append({"text": text, "metadata": metadata})
             self.embeddings.append(emb)
             self._save()
+
+    def delete_where(self, key: str, value: Any) -> int:
+        """Remove documents whose metadata[key] == value; returns the count removed."""
+        with self._lock:
+            keep = [index for index, doc in enumerate(self.documents) if doc.get("metadata", {}).get(key) != value]
+            removed = len(self.documents) - len(keep)
+            if removed:
+                self.documents = [self.documents[index] for index in keep]
+                self.embeddings = [self.embeddings[index] for index in keep]
+                self._save()
+            return removed
 
     def search(self, query: str, top_k: int = 3) -> List[Dict[str, Any]]:
         with self._lock:
@@ -140,6 +165,8 @@ class MemorySystem:
         self.episodic = EpisodicMemory(os.path.join(self.base_dir, "episodic.json"))
         from backend.config.settings import settings
         vector_url = os.getenv("VECTOR_DATABASE_URL") or settings.VECTOR_DATABASE_URL
+        self.semantic: VectorBackend
+        self.strategy: VectorBackend
         if vector_url:
             # Import lazily so local SQLite/file-backed development does not
             # require pgvector or a running PostgreSQL server.

@@ -1,6 +1,6 @@
 import logging
-from datetime import datetime, timezone
-from typing import Optional, List, Dict, Any
+from datetime import UTC, datetime
+
 from backend.agent.state.models import Task, TaskStatus
 
 logger = logging.getLogger(__name__)
@@ -33,7 +33,7 @@ class Replanner:
             "attempt": failed_task.attempts,
             "tool": failed_task.selected_tool,
             "error": obs_error,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
         })
 
         # 3. Strategy Diversity Rule: Exclude the failed tool so the selector routes to an alternative

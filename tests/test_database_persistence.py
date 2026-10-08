@@ -1,6 +1,5 @@
-import pytest
 from backend.database.db import DatabaseRepository, SessionLocal
-from backend.database.models import DBSessionState, DBExperience
+from backend.database.models import DBExperience
 
 
 def test_database_persistence_and_session_controls():

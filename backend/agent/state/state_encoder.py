@@ -6,14 +6,15 @@ Produces:
 2. Structured textual encoding for LLM / Seq2Seq prompts.
 3. Dense vector embeddings for similarity matching across historical states.
 """
-import os
 import json
 import logging
+import os
 import re
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, Optional
+
 import numpy as np
 
-from backend.agent.state.models import AgentState, Task, Goal, TaskStatus
+from backend.agent.state.models import AgentState, Goal, Task
 from backend.config.paths import data_path
 
 logger = logging.getLogger(__name__)
@@ -59,7 +60,7 @@ class StateEncoder:
         snap = state.snapshot(step_name=step_name)
         session_dir = os.path.join(self.snapshot_dir, state.session_id)
         os.makedirs(session_dir, exist_ok=True)
-        
+
         existing_indices = [
             int(match.group(1))
             for name in os.listdir(session_dir)
@@ -68,10 +69,10 @@ class StateEncoder:
         index = max(existing_indices, default=0) + 1
         filename = f"snapshot_{index:03d}_{step_name or 'step'}.json"
         filepath = os.path.join(session_dir, filename)
-        
+
         with open(filepath, "w", encoding="utf-8") as f:
             json.dump(snap, f, indent=2, default=str)
-            
+
         logger.debug(f"Saved state snapshot to {filepath}")
         return filepath
 
@@ -85,7 +86,7 @@ class StateEncoder:
         tasks = {}
         for tid, t_dict in snapshot_data.get("tasks", {}).items():
             tasks[tid] = Task(**t_dict)
-            
+
         state = AgentState(
             session_id=snapshot_data.get("session_id", ""),
             goal=goal,

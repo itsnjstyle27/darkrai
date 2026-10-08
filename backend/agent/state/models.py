@@ -1,10 +1,12 @@
-from enum import Enum
 import json
-from typing import List, Dict, Any, Optional
-from pydantic import BaseModel, Field, field_validator
 import uuid
+from enum import StrEnum
+from typing import Any, Dict, List, Optional
 
-class TaskStatus(str, Enum):
+from pydantic import BaseModel, Field, field_validator
+
+
+class TaskStatus(StrEnum):
     PENDING = "pending"
     READY = "ready"
     RUNNING = "running"

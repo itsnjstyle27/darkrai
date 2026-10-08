@@ -1,7 +1,9 @@
 import pytest
 
 from backend.agent.executor.argument_builder import (
-    ToolArgumentBuilder, build_calculator_expression, build_python_code,
+    ToolArgumentBuilder,
+    build_calculator_expression,
+    build_python_code,
 )
 from backend.agent.text_rules import words_to_numbers
 from backend.tools.calculator import CalculatorTool, safe_arithmetic_eval

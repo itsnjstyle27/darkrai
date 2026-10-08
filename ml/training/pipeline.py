@@ -9,17 +9,17 @@ import logging
 import os
 import random
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Dict, List, Tuple
 
 import torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, DataCollatorForSeq2Seq
 
-from ml.models.registry import ModelRegistry
-from ml.preprocessing.dataset import GoalExample
 from ml.goal_model.model import GoalUnderstandingModel
 from ml.goal_model.prompt import add_goal_json_tokens, build_goal_prompt
+from ml.models.registry import ModelRegistry
+from ml.preprocessing.dataset import GoalExample
 
 logger = logging.getLogger(__name__)
 
@@ -213,11 +213,11 @@ class TrainingPipeline:
         metadata = {
             "version": version_id,
             "model_name": self.model_name,
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_at": datetime.now(UTC).isoformat(),
             "dataset_path": self.dataset_path,
             "dataset_sha256": self.dataset_sha256 or self._hash_dataset(),
             "prompt_template_version": "goal-json-v2-brace-tokens",
-            "added_json_tokens": list(("{", "}")),
+            "added_json_tokens": ["{", "}"],
             "added_json_tokens_count": added_json_tokens,
             "unknown_target_tokens": train_data.unknown_target_tokens + val_data.unknown_target_tokens,
             "train_samples": len(train_set),
@@ -265,8 +265,8 @@ class TrainingPipeline:
 
         goal_model = GoalUnderstandingModel(model_name=checkpoint_path, device=self.device)
         fields = ("objective", "entities", "constraints", "required_output")
-        field_matches = {field: 0 for field in fields}
-        field_recovered = {field: 0 for field in fields}
+        field_matches = dict.fromkeys(fields, 0)
+        field_recovered = dict.fromkeys(fields, 0)
         exact_matches = 0
         valid_json_count = 0
         schema_valid_count = 0
@@ -319,7 +319,7 @@ class TrainingPipeline:
         metadata_path = os.path.join(checkpoint_path, "darkrai_training_metadata.json")
         hyperparameters: Dict[str, Any] = {}
         if os.path.exists(metadata_path):
-            with open(metadata_path, "r", encoding="utf-8") as stream:
+            with open(metadata_path, encoding="utf-8") as stream:
                 training_metadata = json.load(stream)
                 hyperparameters = dict(training_metadata.get("hyperparameters", {}))
                 for key in (
@@ -364,7 +364,7 @@ def run_pipeline(args: argparse.Namespace | None = None) -> Dict[str, Any]:
     )
     heldout = test_set
     if args.heldout:
-        with open(args.heldout, "r", encoding="utf-8") as stream:
+        with open(args.heldout, encoding="utf-8") as stream:
             heldout = [GoalExample.model_validate(row).model_dump() for row in json.load(stream)]
         if not 50 <= len(heldout) <= 100:
             raise ValueError("A separate held-out goal set must contain 50 to 100 examples")

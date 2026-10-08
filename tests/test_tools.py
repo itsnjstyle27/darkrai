@@ -1,13 +1,13 @@
-import pytest
-from backend.tools.calculator import CalculatorTool
-from backend.tools.registry import ToolRegistry
 from backend.agent.executor.executor import TaskExecutor
 from backend.agent.state.models import Task, TaskStatus
+from backend.tools.calculator import CalculatorTool
+from backend.tools.registry import ToolRegistry
+
 
 def test_calculator_tool_success():
     calc = CalculatorTool()
     assert calc.validate_input(expression="2 + 2 * 3") is True
-    
+
     result = calc.execute(expression="2 + 2 * 3")
     assert result.status == "success"
     assert result.output["result"] == 8
@@ -16,7 +16,7 @@ def test_calculator_tool_invalid_input():
     calc = CalculatorTool()
     # Attempting to run python code should be blocked by validation
     assert calc.validate_input(expression="__import__('os').system('echo hello')") is False
-    
+
     result = calc.execute(expression="__import__('os').system('echo hello')")
     assert result.status == "error"
     assert "invalid_input" in result.error
@@ -25,11 +25,11 @@ def test_tool_registry():
     registry = ToolRegistry()
     calc = CalculatorTool()
     registry.register(calc)
-    
+
     retrieved = registry.get_tool("calculator")
     assert retrieved is not None
     assert retrieved.name == "Basic Calculator"
-    
+
     tools = registry.list_tools()
     assert len(tools) == 1
     assert tools[0]["tool_id"] == "calculator"
