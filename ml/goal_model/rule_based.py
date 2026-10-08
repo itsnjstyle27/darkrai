@@ -1,4 +1,5 @@
 """Deterministic goal parser used when no fine-tuned goal checkpoint is configured."""
+
 import re
 from typing import Any, Dict, List
 
@@ -40,9 +41,14 @@ class RuleBasedGoalParser:
             required_output = "numeric result"
         else:
             required_output = "text summary"
-        self.last_recovered_fields = sorted(key for key, value in {
-            "constraints": constraints, "entities": entities,
-        }.items() if value)
+        self.last_recovered_fields = sorted(
+            key
+            for key, value in {
+                "constraints": constraints,
+                "entities": entities,
+            }.items()
+            if value
+        )
         return {
             "objective": text.strip(),
             "entities": entities,

@@ -49,6 +49,7 @@ class ToolSelectionModel:
         tool_embs = self.model.encode(tool_descriptions, convert_to_tensor=True, device=self.device)
 
         from sentence_transformers.util import cos_sim
+
         similarities = cos_sim(task_emb, tool_embs)[0]
 
         # 1. Historical Bandit Boost (Experience Replay)
@@ -147,4 +148,3 @@ class ToolSelectionModel:
         }
 
         return sorted_dist
-

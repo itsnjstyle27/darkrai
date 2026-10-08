@@ -5,6 +5,7 @@ Planner input records use ``goal_objective``, ``entities``, ``constraints``,
 ``EvaluatorExample``. Evaluation prompts are deterministically separated from
 training data and never used for gradient updates.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -76,8 +77,12 @@ def _validate_row(stage: str, row: Dict[str, Any]) -> None:
         if any(key not in row for key in required):
             raise ValueError(f"evaluator rows require {', '.join(required)}")
         for key in ("success_probability", "quality_score"):
-            if (not isinstance(row[key], (int, float)) or isinstance(row[key], bool)
-                    or not math.isfinite(row[key]) or not 0 <= row[key] <= 1):
+            if (
+                not isinstance(row[key], (int, float))
+                or isinstance(row[key], bool)
+                or not math.isfinite(row[key])
+                or not 0 <= row[key] <= 1
+            ):
                 raise ValueError(f"{key} must be between zero and one")
         if not isinstance(row["complete"], bool) or not isinstance(row["observation"], dict):
             raise ValueError("complete must be boolean and observation must be an object")
@@ -89,11 +94,15 @@ class _StructuredDataset(Dataset):
     def __init__(self, tokenizer, stage: str, rows: List[Dict[str, Any]], max_input: int, max_target: int):
         self.inputs = tokenizer(
             [_record_prompt(stage, row) for row in rows],
-            max_length=max_input, truncation=True, padding=False,
+            max_length=max_input,
+            truncation=True,
+            padding=False,
         )
         self.targets = tokenizer(
             text_target=[json.dumps(_target(stage, row), ensure_ascii=False) for row in rows],
-            max_length=max_target, truncation=True, padding=False,
+            max_length=max_target,
+            truncation=True,
+            padding=False,
         )
 
     def __len__(self):
@@ -109,8 +118,12 @@ class _StructuredDataset(Dataset):
 
 class StructuredTrainingPipeline:
     def __init__(
-        self, stage: str, dataset_path: str, model_name: str = "google/flan-t5-small",
-        output_dir: str = "ml/models/checkpoints", batch_size: int = 4,
+        self,
+        stage: str,
+        dataset_path: str,
+        model_name: str = "google/flan-t5-small",
+        output_dir: str = "ml/models/checkpoints",
+        batch_size: int = 4,
         learning_rate: float = 3e-5,
     ):
         if stage not in {"planner", "evaluator"}:
@@ -146,15 +159,18 @@ class StructuredTrainingPipeline:
             return False
         if stage == "planner":
             return isinstance(parsed, list) and all(
-                isinstance(item, dict) and isinstance(item.get("description"), str)
+                isinstance(item, dict)
+                and isinstance(item.get("description"), str)
                 and isinstance(item.get("dependencies", []), list)
                 for item in parsed
             )
         return (
             isinstance(parsed, dict)
             and isinstance(parsed.get("complete"), bool)
-            and all(isinstance(parsed.get(key), (int, float)) and 0 <= parsed[key] <= 1
-                    for key in ("success_probability", "quality_score"))
+            and all(
+                isinstance(parsed.get(key), (int, float)) and 0 <= parsed[key] <= 1
+                for key in ("success_probability", "quality_score")
+            )
             and (parsed.get("failure_reason") is None or isinstance(parsed.get("failure_reason"), str))
         )
 
@@ -176,7 +192,9 @@ class StructuredTrainingPipeline:
         val_set = _StructuredDataset(tokenizer, self.stage, val_rows, 384, 256)
         collator = DataCollatorForSeq2Seq(tokenizer, model=model, label_pad_token_id=-100, return_tensors="pt")
         generator = torch.Generator().manual_seed(seed)
-        train_loader = DataLoader(train_set, batch_size=self.batch_size, shuffle=True, generator=generator, collate_fn=collator)
+        train_loader = DataLoader(
+            train_set, batch_size=self.batch_size, shuffle=True, generator=generator, collate_fn=collator
+        )
         val_loader = DataLoader(val_set, batch_size=self.batch_size, shuffle=False, collate_fn=collator)
         optimizer = torch.optim.AdamW(model.parameters(), lr=self.learning_rate, weight_decay=0.01)
         checkpoint = os.path.join(self.output_dir, f"{self.stage}_model_{version}")
@@ -204,7 +222,13 @@ class StructuredTrainingPipeline:
             val_loss = sum(val_losses) / max(1, len(val_losses))
             if not math.isfinite(val_loss):
                 raise RuntimeError(f"Non-finite validation loss in epoch {epoch + 1}")
-            history.append({"epoch": epoch + 1, "train_loss": sum(train_losses) / max(1, len(train_losses)), "validation_loss": val_loss})
+            history.append(
+                {
+                    "epoch": epoch + 1,
+                    "train_loss": sum(train_losses) / max(1, len(train_losses)),
+                    "validation_loss": val_loss,
+                }
+            )
             if val_loss < best_loss:
                 best_loss, best_epoch = val_loss, epoch + 1
                 model.save_pretrained(checkpoint)
@@ -216,7 +240,9 @@ class StructuredTrainingPipeline:
         valid = exact = field_matches = field_total = 0
         with torch.no_grad():
             for row in heldout_rows:
-                encoded = tokenizer(_record_prompt(self.stage, row), return_tensors="pt", truncation=True, max_length=384).to(self.device)
+                encoded = tokenizer(
+                    _record_prompt(self.stage, row), return_tensors="pt", truncation=True, max_length=384
+                ).to(self.device)
                 output = model.generate(**encoded, max_new_tokens=256, do_sample=False)
                 decoded = str(tokenizer.decode(output[0], skip_special_tokens=True))
                 valid += int(self._valid_target(self.stage, decoded))
@@ -236,25 +262,42 @@ class StructuredTrainingPipeline:
             "exact_match": round(exact / len(heldout_rows), 4),
             "field_accuracy": round(field_matches / field_total, 4) if field_total else None,
         }
-        hyperparameters = {"epochs": epochs, "batch_size": self.batch_size, "learning_rate": self.learning_rate, "seed": seed}
+        hyperparameters = {
+            "epochs": epochs,
+            "batch_size": self.batch_size,
+            "learning_rate": self.learning_rate,
+            "seed": seed,
+        }
         metadata = {
-            "stage": self.stage, "version": version,
+            "stage": self.stage,
+            "version": version,
             "dataset_sha256": dataset_hash,
-            "train_samples": len(train_rows), "validation_samples": len(val_rows),
-            "heldout_samples": len(heldout_rows), "best_epoch": best_epoch,
+            "train_samples": len(train_rows),
+            "validation_samples": len(val_rows),
+            "heldout_samples": len(heldout_rows),
+            "best_epoch": best_epoch,
             "best_validation_loss": best_loss,
             "hyperparameters": hyperparameters,
-            "history": history, "metrics": metrics,
+            "history": history,
+            "metrics": metrics,
         }
         with open(os.path.join(checkpoint, "darkrai_training_metadata.json"), "w", encoding="utf-8") as stream:
             json.dump(metadata, stream, indent=2)
         self.registry.register_model(
-            model_name=self.model_name, version=version, stage=self.stage,
+            model_name=self.model_name,
+            version=version,
+            stage=self.stage,
             dataset_version=f"sha256:{dataset_hash[:12]}",
-            hyperparameters=hyperparameters, metrics=metrics,
+            hyperparameters=hyperparameters,
+            metrics=metrics,
             checkpoint_path=checkpoint,
         )
-        return {"checkpoint_path": checkpoint, "metrics": metrics, "best_epoch": best_epoch, "dataset_sha256": dataset_hash}
+        return {
+            "checkpoint_path": checkpoint,
+            "metrics": metrics,
+            "best_epoch": best_epoch,
+            "dataset_sha256": dataset_hash,
+        }
 
 
 def main() -> None:
@@ -269,8 +312,11 @@ def main() -> None:
     parser.add_argument("--learning-rate", type=float, default=3e-5)
     args = parser.parse_args()
     pipeline = StructuredTrainingPipeline(
-        args.stage, args.dataset, args.model_name,
-        batch_size=args.batch_size, learning_rate=args.learning_rate,
+        args.stage,
+        args.dataset,
+        args.model_name,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
     )
     result = pipeline.run(args.epochs, args.seed, args.version)
     print(json.dumps(result, indent=2))

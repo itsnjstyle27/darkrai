@@ -16,6 +16,7 @@ def _apply_posix_limits() -> None:
         return  # Windows limits are assigned by the parent through a Job Object.
     try:
         import resource
+
         resource.setrlimit(resource.RLIMIT_CPU, (2, 3))
         memory = 512 * 1024 * 1024
         resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
@@ -27,11 +28,21 @@ def _apply_posix_limits() -> None:
         # The parent still enforces the wall-clock timeout and output cap.
         pass
 
+
 MAX_CODE_CHARS = 20_000
 MAX_OUTPUT_CHARS = 32_768
 ALLOWED_MODULES = {
-    "math", "json", "random", "re", "datetime", "collections",
-    "itertools", "functools", "statistics", "string", "decimal",
+    "math",
+    "json",
+    "random",
+    "re",
+    "datetime",
+    "collections",
+    "itertools",
+    "functools",
+    "statistics",
+    "string",
+    "decimal",
 }
 
 

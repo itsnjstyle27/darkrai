@@ -6,6 +6,7 @@ Produces:
 2. Structured textual encoding for LLM / Seq2Seq prompts.
 3. Dense vector embeddings for similarity matching across historical states.
 """
+
 import json
 import logging
 import os
@@ -34,6 +35,7 @@ class StateEncoder:
     def _get_encoder(self):
         if self._encoder_model is None:
             from sentence_transformers import SentenceTransformer
+
             self._encoder_model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
         return self._encoder_model
 
@@ -62,9 +64,7 @@ class StateEncoder:
         os.makedirs(session_dir, exist_ok=True)
 
         existing_indices = [
-            int(match.group(1))
-            for name in os.listdir(session_dir)
-            if (match := re.match(r"snapshot_(\d+)_", name))
+            int(match.group(1)) for name in os.listdir(session_dir) if (match := re.match(r"snapshot_(\d+)_", name))
         ]
         index = max(existing_indices, default=0) + 1
         filename = f"snapshot_{index:03d}_{step_name or 'step'}.json"

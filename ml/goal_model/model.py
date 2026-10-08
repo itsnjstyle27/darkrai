@@ -14,12 +14,14 @@ from ml.goal_model.prompt import add_goal_json_tokens, build_goal_prompt
 
 logger = logging.getLogger(__name__)
 
+
 class GoalUnderstandingModel:
     """
     NLP Model responsible for converting natural language goals into structured
     representations. Utilizes a Seq2Seq transformer (e.g., FLAN-T5) as a base,
     designed to be fine-tuned on the Darkrai goal-understanding dataset.
     """
+
     def __init__(self, model_name: Optional[str] = None, device: Optional[str] = None):
         model_name = model_name or os.getenv("DARKRAI_GOAL_MODEL_PATH") or "google/flan-t5-small"
         self.model_name = model_name
@@ -154,10 +156,48 @@ class GoalUnderstandingModel:
     def _ground_fields(fields: Dict[str, Any], source_text: str):
         """Keep model fields anchored to the user request; fall back per field otherwise."""
         stop_words = {
-            "a", "an", "the", "of", "to", "from", "for", "in", "on", "and", "with", "by", "as",
-            "can", "could", "please", "help", "me", "my", "i", "want", "need", "you", "user",
-            "calculate", "compute", "find", "identify", "list", "extract", "parse", "analyze", "score",
-            "monitor", "generate", "group", "return", "show", "provide", "determine", "what", "which",
+            "a",
+            "an",
+            "the",
+            "of",
+            "to",
+            "from",
+            "for",
+            "in",
+            "on",
+            "and",
+            "with",
+            "by",
+            "as",
+            "can",
+            "could",
+            "please",
+            "help",
+            "me",
+            "my",
+            "i",
+            "want",
+            "need",
+            "you",
+            "user",
+            "calculate",
+            "compute",
+            "find",
+            "identify",
+            "list",
+            "extract",
+            "parse",
+            "analyze",
+            "score",
+            "monitor",
+            "generate",
+            "group",
+            "return",
+            "show",
+            "provide",
+            "determine",
+            "what",
+            "which",
         }
 
         def tokens(value: Any):
@@ -202,11 +242,13 @@ class GoalUnderstandingModel:
 
         entities = fields.get("entities")
         if isinstance(entities, list):
-            grounded_entities = list(dict.fromkeys(
-                entity.strip()
-                for entity in entities
-                if isinstance(entity, str) and entity.strip() and grounded(entity, 0.5)
-            ))
+            grounded_entities = list(
+                dict.fromkeys(
+                    entity.strip()
+                    for entity in entities
+                    if isinstance(entity, str) and entity.strip() and grounded(entity, 0.5)
+                )
+            )
             if grounded_entities:
                 result["entities"] = grounded_entities
                 accepted["entities"] = grounded_entities

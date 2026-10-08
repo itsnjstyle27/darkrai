@@ -3,6 +3,7 @@
 It judges an attempt only from the normalized observation, never from the
 actor's own claim of success, and reports which checks drove the verdict.
 """
+
 import math
 from typing import Any, Dict
 
@@ -47,9 +48,9 @@ class RuleBasedEvaluator:
             "success_probability": 0.95 if complete else 0.2,
             "quality_score": round(max(0.0, quality), 3) if complete else 0.1,
             "complete": complete,
-            "failure_reason": None if complete else "Output failed checks: " + ", ".join(
-                key for key, value in checks.items() if not value
-            ),
+            "failure_reason": None
+            if complete
+            else "Output failed checks: " + ", ".join(key for key, value in checks.items() if not value),
             "evaluator": self.source,
             "checks": checks,
         }

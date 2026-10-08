@@ -1,4 +1,5 @@
 """PostgreSQL/pgvector backend implementing the local VectorStore interface."""
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -48,10 +49,12 @@ class PostgresVectorStore:
         with self.engine.begin() as connection:
             connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
             self.metadata.create_all(connection)
-            connection.execute(text(
-                "CREATE INDEX IF NOT EXISTS ix_darkrai_memory_vectors_embedding "
-                "ON darkrai_memory_vectors USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)"
-            ))
+            connection.execute(
+                text(
+                    "CREATE INDEX IF NOT EXISTS ix_darkrai_memory_vectors_embedding "
+                    "ON darkrai_memory_vectors USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)"
+                )
+            )
 
     @property
     def documents(self) -> List[Dict[str, Any]]:
@@ -67,10 +70,12 @@ class PostgresVectorStore:
         if runtime_key:
             with self.engine.connect() as connection:
                 existing = connection.execute(
-                    select(self.table.c.id).where(
+                    select(self.table.c.id)
+                    .where(
                         self.table.c.namespace == self.namespace,
                         self.table.c.runtime_key == runtime_key,
-                    ).limit(1)
+                    )
+                    .limit(1)
                 ).first()
             if existing:
                 return
@@ -79,13 +84,15 @@ class PostgresVectorStore:
         if embedding.size != self.DIMENSIONS:
             raise ValueError(f"Expected {self.DIMENSIONS}-dimension embedding, got {embedding.size}")
         with self.engine.begin() as connection:
-            connection.execute(insert(self.table).values(
-                namespace=self.namespace,
-                document_text=text_value,
-                document_metadata=metadata,
-                runtime_key=runtime_key,
-                embedding=embedding.tolist(),
-            ))
+            connection.execute(
+                insert(self.table).values(
+                    namespace=self.namespace,
+                    document_text=text_value,
+                    document_metadata=metadata,
+                    runtime_key=runtime_key,
+                    embedding=embedding.tolist(),
+                )
+            )
 
     def delete_where(self, key: str, value: Any) -> int:
         with self.engine.begin() as connection:

@@ -10,6 +10,7 @@ the deterministic rule-based components run. Base (un-tuned) flan-t5 never
 produces valid JSON for these prompts, so loading it by default only adds
 latency while every call falls back anyway.
 """
+
 import logging
 import os
 import threading
@@ -29,10 +30,12 @@ def build_goal_parser():
     path = os.getenv("DARKRAI_GOAL_MODEL_PATH")
     if path:
         from ml.goal_model.model import GoalUnderstandingModel
+
         parser = GoalUnderstandingModel(model_name=path, device="cpu")
         parser.source = "model"
         return parser
     from ml.goal_model.rule_based import RuleBasedGoalParser
+
     return RuleBasedGoalParser()
 
 
@@ -40,8 +43,10 @@ def build_planner():
     path = os.getenv("DARKRAI_PLANNER_MODEL_PATH")
     if path:
         from ml.planner_model.model import TaskDecompositionModel
+
         return TaskDecompositionModel(model_name=path, device="cpu")
     from ml.planner_model.rule_based import RuleBasedPlanner
+
     return RuleBasedPlanner()
 
 
@@ -49,10 +54,12 @@ def build_evaluator():
     path = os.getenv("DARKRAI_EVALUATOR_MODEL_PATH")
     if path:
         from ml.evaluator.model import EvaluatorModel
+
         evaluator = EvaluatorModel(model_name=path, device="cpu")
         evaluator.source = "model"
         return evaluator
     from ml.evaluator.rule_based import RuleBasedEvaluator
+
     return RuleBasedEvaluator()
 
 

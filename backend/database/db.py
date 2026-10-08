@@ -2,6 +2,7 @@
 Database connection, session management, and persistence layer (Section 2.9).
 Uses SQLite by default for seamless local operation, or PostgreSQL if configured.
 """
+
 import logging
 import os
 from datetime import timedelta
@@ -13,7 +14,6 @@ from sqlalchemy.orm import Session, sessionmaker
 from backend.config.paths import data_path
 from backend.config.settings import settings
 from backend.database.models import (
-    utcnow,
     Base,
     DBAction,
     DBEvaluation,
@@ -25,6 +25,7 @@ from backend.database.models import (
     DBSessionState,
     DBStrategy,
     DBTask,
+    utcnow,
 )
 
 logger = logging.getLogger(__name__)
@@ -57,14 +58,12 @@ def init_db():
             with engine.begin() as connection:
                 connection.execute(text("ALTER TABLE strategies ADD COLUMN runtime_key VARCHAR"))
         with engine.begin() as connection:
-            connection.execute(text(
-                "CREATE UNIQUE INDEX IF NOT EXISTS uq_experiences_runtime_key "
-                "ON experiences (runtime_key)"
-            ))
-            connection.execute(text(
-                "CREATE UNIQUE INDEX IF NOT EXISTS uq_strategies_runtime_key "
-                "ON strategies (runtime_key)"
-            ))
+            connection.execute(
+                text("CREATE UNIQUE INDEX IF NOT EXISTS uq_experiences_runtime_key ON experiences (runtime_key)")
+            )
+            connection.execute(
+                text("CREATE UNIQUE INDEX IF NOT EXISTS uq_strategies_runtime_key ON strategies (runtime_key)")
+            )
         logger.info(f"Database initialized successfully at {DATABASE_URL}")
     except Exception as e:
         logger.exception(f"Failed to initialize database at {DATABASE_URL}: {e}")
@@ -84,16 +83,13 @@ class DatabaseRepository:
     """Helper repository for managing agent persistence."""
 
     @staticmethod
-    def create_or_update_session(session_id: str, goal_prompt: str, status: str = "running", final_state: dict = None) -> DBSessionState:
+    def create_or_update_session(
+        session_id: str, goal_prompt: str, status: str = "running", final_state: dict = None
+    ) -> DBSessionState:
         with SessionLocal() as db:
             session = db.query(DBSessionState).filter(DBSessionState.id == session_id).first()
             if not session:
-                session = DBSessionState(
-                    id=session_id,
-                    goal_prompt=goal_prompt,
-                    status=status,
-                    final_state=final_state
-                )
+                session = DBSessionState(id=session_id, goal_prompt=goal_prompt, status=status, final_state=final_state)
                 db.add(session)
             else:
                 session.status = status
@@ -109,9 +105,7 @@ class DatabaseRepository:
             session = db.query(DBSessionState).filter(DBSessionState.id == session_id).first()
             if not session:
                 return None
-            checkpoint = db.query(DBSessionCheckpoint).filter(
-                DBSessionCheckpoint.session_id == session_id
-            ).first()
+            checkpoint = db.query(DBSessionCheckpoint).filter(DBSessionCheckpoint.session_id == session_id).first()
             return {
                 "id": session.id,
                 "goal_prompt": session.goal_prompt,
@@ -124,7 +118,9 @@ class DatabaseRepository:
                     "failure_injection": checkpoint.failure_injection,
                     "version": checkpoint.version,
                     "updated_at": checkpoint.updated_at.isoformat() if checkpoint.updated_at else None,
-                } if checkpoint else None,
+                }
+                if checkpoint
+                else None,
                 "created_at": session.created_at.isoformat() if session.created_at else None,
                 "updated_at": session.updated_at.isoformat() if session.updated_at else None,
             }
@@ -132,10 +128,13 @@ class DatabaseRepository:
     @staticmethod
     def list_sessions(limit: int = 50) -> List[Dict[str, Any]]:
         with SessionLocal() as db:
-            rows = (db.query(DBSessionState, DBSessionCheckpoint.session_id)
-                    .outerjoin(DBSessionCheckpoint, DBSessionCheckpoint.session_id == DBSessionState.id)
-                    .order_by(DBSessionState.updated_at.desc())
-                    .limit(limit).all())
+            rows = (
+                db.query(DBSessionState, DBSessionCheckpoint.session_id)
+                .outerjoin(DBSessionCheckpoint, DBSessionCheckpoint.session_id == DBSessionState.id)
+                .order_by(DBSessionState.updated_at.desc())
+                .limit(limit)
+                .all()
+            )
             return [
                 {
                     "id": session.id,
@@ -175,9 +174,7 @@ class DatabaseRepository:
             session = db.query(DBSessionState).filter(DBSessionState.id == session_id).with_for_update().first()
             if not session:
                 return False
-            checkpoint = db.query(DBSessionCheckpoint).filter(
-                DBSessionCheckpoint.session_id == session_id
-            ).first()
+            checkpoint = db.query(DBSessionCheckpoint).filter(DBSessionCheckpoint.session_id == session_id).first()
             if checkpoint is None:
                 checkpoint = DBSessionCheckpoint(
                     session_id=session_id,
@@ -202,9 +199,7 @@ class DatabaseRepository:
     @staticmethod
     def get_session_checkpoint(session_id: str) -> Optional[Dict[str, Any]]:
         with SessionLocal() as db:
-            checkpoint = db.query(DBSessionCheckpoint).filter(
-                DBSessionCheckpoint.session_id == session_id
-            ).first()
+            checkpoint = db.query(DBSessionCheckpoint).filter(DBSessionCheckpoint.session_id == session_id).first()
             if checkpoint is None:
                 return None
             return {
@@ -228,8 +223,10 @@ class DatabaseRepository:
     def append_session_event(session_id: str, payload: Dict[str, Any]) -> int:
         """Persist an event and return its per-session sequence number."""
         with SessionLocal() as db:
-            sequence = (db.query(func.max(DBSessionEvent.sequence))
-                        .filter(DBSessionEvent.session_id == session_id).scalar() or 0) + 1
+            sequence = (
+                db.query(func.max(DBSessionEvent.sequence)).filter(DBSessionEvent.session_id == session_id).scalar()
+                or 0
+            ) + 1
             db.add(DBSessionEvent(session_id=session_id, sequence=sequence, payload=payload))
             DatabaseRepository._persist_runtime_event(db, session_id, payload)
             db.commit()
@@ -270,12 +267,14 @@ class DatabaseRepository:
                 row.selected_tool = event.get("tool")
                 row.status = "running"
                 row.attempts = int(event.get("attempt", row.attempts + 1))
-                db.add(DBAction(
-                    task_id=row.id,
-                    tool=event.get("tool", "unknown"),
-                    attempt=int(event.get("attempt", row.attempts or 1)),
-                    input_args=event.get("input_args"),
-                ))
+                db.add(
+                    DBAction(
+                        task_id=row.id,
+                        tool=event.get("tool", "unknown"),
+                        attempt=int(event.get("attempt", row.attempts or 1)),
+                        input_args=event.get("input_args"),
+                    )
+                )
                 db.flush()
             return
 
@@ -283,21 +282,22 @@ class DatabaseRepository:
             row = task_row()
             if not row:
                 return
-            action = (db.query(DBAction).filter(DBAction.task_id == row.id)
-                      .order_by(DBAction.id.desc()).first())
+            action = db.query(DBAction).filter(DBAction.task_id == row.id).order_by(DBAction.id.desc()).first()
             observation = event.get("observation") or {}
             if action:
                 normalized_status = observation.get("status", event.get("status", "error"))
                 existing = db.query(DBObservation).filter(DBObservation.action_id == action.id).first()
                 if existing is None:
-                    db.add(DBObservation(
-                        action_id=action.id,
-                        status=normalized_status,
-                        output=observation.get("output"),
-                        error=observation.get("error"),
-                        execution_time=float(observation.get("execution_time") or 0.0),
-                        evidence=observation.get("evidence"),
-                    ))
+                    db.add(
+                        DBObservation(
+                            action_id=action.id,
+                            status=normalized_status,
+                            output=observation.get("output"),
+                            error=observation.get("error"),
+                            execution_time=float(observation.get("execution_time") or 0.0),
+                            evidence=observation.get("evidence"),
+                        )
+                    )
                 row.status = "running"  # Evaluation has not resolved the attempt yet.
                 row.attempts = max(row.attempts or 0, int(event.get("attempt", 0)))
             return
@@ -306,8 +306,7 @@ class DatabaseRepository:
             row = task_row()
             if not row:
                 return
-            action = (db.query(DBAction).filter(DBAction.task_id == row.id)
-                      .order_by(DBAction.id.desc()).first())
+            action = db.query(DBAction).filter(DBAction.task_id == row.id).order_by(DBAction.id.desc()).first()
             evaluation = event.get("evaluation") or {}
             if action:
                 judgment = db.query(DBEvaluation).filter(DBEvaluation.action_id == action.id).first()
@@ -324,13 +323,15 @@ class DatabaseRepository:
             runtime_key = event.get("runtime_key")
             if runtime_key and db.query(DBExperience.id).filter(DBExperience.runtime_key == runtime_key).first():
                 return
-            db.add(DBExperience(
-                task_desc=event.get("task_desc", ""),
-                tool_used=event.get("tool_used", "unknown"),
-                reward=float(event.get("reward", 0.0)),
-                observation_snapshot=event.get("observation"),
-                runtime_key=runtime_key,
-            ))
+            db.add(
+                DBExperience(
+                    task_desc=event.get("task_desc", ""),
+                    tool_used=event.get("tool_used", "unknown"),
+                    reward=float(event.get("reward", 0.0)),
+                    observation_snapshot=event.get("observation"),
+                    runtime_key=runtime_key,
+                )
+            )
             return
 
         if kind in {"task_resolved", "task_status_sync"}:
@@ -339,11 +340,14 @@ class DatabaseRepository:
                 return
             row.status = event.get("status", row.status)
             row.attempts = int(event.get("attempts", row.attempts or 0))
-            action = (db.query(DBAction).filter(DBAction.task_id == row.id)
-                      .order_by(DBAction.id.desc()).first())
+            action = db.query(DBAction).filter(DBAction.task_id == row.id).order_by(DBAction.id.desc()).first()
             if action:
-                evaluation = (db.query(DBEvaluation).filter(DBEvaluation.action_id == action.id)
-                              .order_by(DBEvaluation.id.desc()).first())
+                evaluation = (
+                    db.query(DBEvaluation)
+                    .filter(DBEvaluation.action_id == action.id)
+                    .order_by(DBEvaluation.id.desc())
+                    .first()
+                )
                 if evaluation:
                     evaluation.reward = float(event.get("reward", 0.0))
             return
@@ -352,22 +356,27 @@ class DatabaseRepository:
             runtime_key = event.get("runtime_key")
             if runtime_key and db.query(DBStrategy.id).filter(DBStrategy.runtime_key == runtime_key).first():
                 return
-            db.add(DBStrategy(
-                task_type=event.get("task_type", "unknown"),
-                strategy=event.get("strategy", []),
-                success_rate=float(event.get("success_rate", 1.0)),
-                runtime_key=runtime_key,
-            ))
+            db.add(
+                DBStrategy(
+                    task_type=event.get("task_type", "unknown"),
+                    strategy=event.get("strategy", []),
+                    success_rate=float(event.get("success_rate", 1.0)),
+                    runtime_key=runtime_key,
+                )
+            )
 
     @staticmethod
     def get_latest_action_for_session(session_id: str) -> Optional[Dict[str, Any]]:
         """Return the newest persisted action and its observation for recovery."""
         with SessionLocal() as db:
-            row = (db.query(DBAction, DBTask, DBObservation)
-                   .join(DBTask, DBTask.id == DBAction.task_id)
-                   .outerjoin(DBObservation, DBObservation.action_id == DBAction.id)
-                   .filter(DBTask.session_id == session_id)
-                   .order_by(DBAction.id.desc()).first())
+            row = (
+                db.query(DBAction, DBTask, DBObservation)
+                .join(DBTask, DBTask.id == DBAction.task_id)
+                .outerjoin(DBObservation, DBObservation.action_id == DBAction.id)
+                .filter(DBTask.session_id == session_id)
+                .order_by(DBAction.id.desc())
+                .first()
+            )
             if not row:
                 return None
             action, task, observation = row
@@ -383,7 +392,9 @@ class DatabaseRepository:
                     "error": observation.error,
                     "execution_time": observation.execution_time,
                     "evidence": observation.evidence,
-                } if observation else None,
+                }
+                if observation
+                else None,
             }
 
     @staticmethod
@@ -397,14 +408,16 @@ class DatabaseRepository:
         with SessionLocal() as db:
             existing = db.query(DBObservation).filter(DBObservation.action_id == action_id).first()
             if existing is None:
-                db.add(DBObservation(
-                    action_id=action_id,
-                    status=observation_data.get("status", "error"),
-                    output=observation_data.get("output"),
-                    error=observation_data.get("error"),
-                    execution_time=float(observation_data.get("execution_time") or 0.0),
-                    evidence=observation_data.get("evidence"),
-                ))
+                db.add(
+                    DBObservation(
+                        action_id=action_id,
+                        status=observation_data.get("status", "error"),
+                        output=observation_data.get("output"),
+                        error=observation_data.get("error"),
+                        execution_time=float(observation_data.get("execution_time") or 0.0),
+                        evidence=observation_data.get("evidence"),
+                    )
+                )
                 db.commit()
 
     @staticmethod
@@ -413,15 +426,16 @@ class DatabaseRepository:
             total = db.query(func.count(DBExperience.id)).scalar() or 0
             average = db.query(func.avg(DBExperience.reward)).scalar()
             successes = db.query(func.sum(case((DBExperience.reward > 0, 1), else_=0))).scalar() or 0
-            grouped = db.query(
-                DBExperience.tool_used,
-                func.count(DBExperience.id),
-                func.sum(case((DBExperience.reward > 0, 1), else_=0)),
-            ).group_by(DBExperience.tool_used).all()
-            rates = {
-                tool: round((positive or 0) / count, 3)
-                for tool, count, positive in grouped if count
-            }
+            grouped = (
+                db.query(
+                    DBExperience.tool_used,
+                    func.count(DBExperience.id),
+                    func.sum(case((DBExperience.reward > 0, 1), else_=0)),
+                )
+                .group_by(DBExperience.tool_used)
+                .all()
+            )
+            rates = {tool: round((positive or 0) / count, 3) for tool, count, positive in grouped if count}
             return {
                 "success_rate": round(float(successes) / total, 3) if total else 0.0,
                 "average_reward": round(float(average or 0.0), 3),
@@ -433,9 +447,12 @@ class DatabaseRepository:
     def learning_history(days: int = 30) -> List[Dict[str, Any]]:
         cutoff = utcnow() - timedelta(days=days - 1)
         with SessionLocal() as db:
-            rows = (db.query(DBExperience.created_at, DBExperience.reward)
-                    .filter(DBExperience.created_at >= cutoff)
-                    .order_by(DBExperience.created_at.asc()).all())
+            rows = (
+                db.query(DBExperience.created_at, DBExperience.reward)
+                .filter(DBExperience.created_at >= cutoff)
+                .order_by(DBExperience.created_at.asc())
+                .all()
+            )
         daily: Dict[str, List[float]] = {}
         for created_at, reward in rows:
             if created_at is None:
@@ -446,12 +463,14 @@ class DatabaseRepository:
         for offset in range(days - 1, -1, -1):
             date_key = (utcnow() - timedelta(days=offset)).date().isoformat()
             rewards = daily.get(date_key, [])
-            result.append({
-                "date": date_key,
-                "experiences": len(rewards),
-                "average_reward": round(sum(rewards) / len(rewards), 3) if rewards else 0.0,
-                "success_rate": round(sum(reward > 0 for reward in rewards) / len(rewards), 3) if rewards else 0.0,
-            })
+            result.append(
+                {
+                    "date": date_key,
+                    "experiences": len(rewards),
+                    "average_reward": round(sum(rewards) / len(rewards), 3) if rewards else 0.0,
+                    "success_rate": round(sum(reward > 0 for reward in rewards) / len(rewards), 3) if rewards else 0.0,
+                }
+            )
         return result
 
     @staticmethod
@@ -475,10 +494,15 @@ class DatabaseRepository:
                 for entry in versions:
                     model_name = entry.get("model_name", "unknown")
                     version = entry.get("version", "unknown")
-                    row = (db.query(DBModelVersion)
-                           .filter(DBModelVersion.model_name == model_name,
-                                   DBModelVersion.version == version,
-                                   DBModelVersion.stage == stage).first())
+                    row = (
+                        db.query(DBModelVersion)
+                        .filter(
+                            DBModelVersion.model_name == model_name,
+                            DBModelVersion.version == version,
+                            DBModelVersion.stage == stage,
+                        )
+                        .first()
+                    )
                     if row is None:
                         row = DBModelVersion(model_name=model_name, version=version, stage=stage)
                         db.add(row)
@@ -491,26 +515,20 @@ class DatabaseRepository:
     @staticmethod
     def list_session_events(session_id: str, after_sequence: int = 0, limit: int = 1000) -> List[Dict[str, Any]]:
         with SessionLocal() as db:
-            records = (db.query(DBSessionEvent)
-                       .filter(DBSessionEvent.session_id == session_id,
-                               DBSessionEvent.sequence > after_sequence)
-                       .order_by(DBSessionEvent.sequence.asc())
-                       .limit(limit).all())
-            return [
-                {"sequence": record.sequence, "payload": record.payload}
-                for record in records
-            ]
+            records = (
+                db.query(DBSessionEvent)
+                .filter(DBSessionEvent.session_id == session_id, DBSessionEvent.sequence > after_sequence)
+                .order_by(DBSessionEvent.sequence.asc())
+                .limit(limit)
+                .all()
+            )
+            return [{"sequence": record.sequence, "payload": record.payload} for record in records]
 
     @staticmethod
     def record_user_feedback(task_desc: str, tool_used: str, feedback: int, reward: float):
         """3.9 Human Feedback Hook: Store user thumbs up/down (+1/-1) and update experience."""
         with SessionLocal() as db:
-            exp = DBExperience(
-                task_desc=task_desc,
-                tool_used=tool_used,
-                reward=reward,
-                user_feedback=feedback
-            )
+            exp = DBExperience(task_desc=task_desc, tool_used=tool_used, reward=reward, user_feedback=feedback)
             db.add(exp)
             db.commit()
 

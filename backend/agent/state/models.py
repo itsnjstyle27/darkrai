@@ -16,6 +16,7 @@ class TaskStatus(StrEnum):
     RETRYING = "retrying"
     CANCELLED = "cancelled"
 
+
 class Goal(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     original_prompt: str
@@ -23,6 +24,7 @@ class Goal(BaseModel):
     entities: List[str] = Field(default_factory=list)
     constraints: Dict[str, Any] = Field(default_factory=dict)
     required_output: str
+
 
 class Observation(BaseModel):
     status: str
@@ -37,6 +39,7 @@ class Observation(BaseModel):
         if not v and info.data.get("status") == "success":
             raise ValueError("Output cannot be empty on success")
         return v
+
 
 class Task(BaseModel):
     task_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -54,6 +57,7 @@ class Task(BaseModel):
     # Why the latest retry differs from the failed attempt. Kept separate from the
     # description so tool arguments and memory keys stay tied to the user's task.
     recovery_note: Optional[str] = None
+
 
 class AgentState(BaseModel):
     session_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -73,7 +77,8 @@ class AgentState(BaseModel):
         """2.2 Explicit State Encoder: State-to-text representation for ML models."""
         goal_details = (
             json.dumps(self.goal.model_dump(mode="json", exclude={"id"}), ensure_ascii=False, sort_keys=True)
-            if self.goal else "None"
+            if self.goal
+            else "None"
         )
 
         def task_line(task: Task) -> str:
@@ -95,24 +100,27 @@ class AgentState(BaseModel):
         observation_lines = [
             f"{task.task_id}: {task.observation.status}; error={task.observation.error or 'none'}; "
             f"output={str(task.observation.output)[:300]}"
-            for task in self.tasks.values() if task.observation is not None
+            for task in self.tasks.values()
+            if task.observation is not None
         ]
         action_lines = [
             f"{action.get('task_id')}:{action.get('tool')}:{action.get('status')}"
             for action in self.previous_actions[-5:]
         ]
-        return "\n".join([
-            f"GOAL: {self.goal.objective if self.goal else 'None'}",
-            f"GOAL DETAILS: {goal_details}",
-            f"PLAN: {'; '.join(self.current_plan) or 'none'}",
-            *task_sections,
-            f"OBSERVATIONS: {' | '.join(observation_lines) or 'none'}",
-            f"MEMORY CONTEXT: {str(self.memory_context[-5:])[:1500]}",
-            f"PREVIOUS ACTIONS: {', '.join(action_lines) or 'none'}",
-            f"AVAILABLE TOOLS: {', '.join(self.available_tools)}",
-            f"RESOURCE CONSTRAINTS: {self.resource_constraints}",
-            f"SESSION CONTROL: paused={self.is_paused}; cancelled={self.is_cancelled}",
-        ])
+        return "\n".join(
+            [
+                f"GOAL: {self.goal.objective if self.goal else 'None'}",
+                f"GOAL DETAILS: {goal_details}",
+                f"PLAN: {'; '.join(self.current_plan) or 'none'}",
+                *task_sections,
+                f"OBSERVATIONS: {' | '.join(observation_lines) or 'none'}",
+                f"MEMORY CONTEXT: {str(self.memory_context[-5:])[:1500]}",
+                f"PREVIOUS ACTIONS: {', '.join(action_lines) or 'none'}",
+                f"AVAILABLE TOOLS: {', '.join(self.available_tools)}",
+                f"RESOURCE CONSTRAINTS: {self.resource_constraints}",
+                f"SESSION CONTROL: paused={self.is_paused}; cancelled={self.is_cancelled}",
+            ]
+        )
 
     def snapshot(self, step_name: str = "") -> Dict[str, Any]:
         """Creates an explicit serializable snapshot of the entire agent state."""

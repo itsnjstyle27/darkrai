@@ -28,7 +28,7 @@ class ToolRegistry:
                 "name": t.name,
                 "description": t.description,
                 "input_schema": t.input_schema,
-                "output_schema": t.output_schema
+                "output_schema": t.output_schema,
             }
             for t in self._tools.values()
         ]

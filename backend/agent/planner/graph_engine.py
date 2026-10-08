@@ -8,6 +8,7 @@ class TaskGraphEngine:
     Engine to manage a Directed Acyclic Graph (DAG) of tasks.
     It evaluates dependencies and transitions task statuses.
     """
+
     def __init__(self):
         self.tasks: Dict[str, Task] = {}
 
@@ -35,7 +36,7 @@ class TaskGraphEngine:
                 for dep_id in task.dependencies:
                     dep_task = self.tasks.get(dep_id)
                     if not dep_task:
-                        continue # Missing dependencies could be handled as errors in a real system
+                        continue  # Missing dependencies could be handled as errors in a real system
 
                     if dep_task.status in [TaskStatus.FAILED, TaskStatus.CANCELLED]:
                         any_dep_failed = True

@@ -11,12 +11,14 @@ from ml.evaluator.rule_based import RuleBasedEvaluator
 
 logger = logging.getLogger(__name__)
 
+
 class EvaluatorModel:
     """
     ML Evaluator (Section 11).
     Responsible for judging the execution result, independent from the actor.
     Outputs a structured JSON evaluation including success probability and failure reasons.
     """
+
     def __init__(self, model_name: Optional[str] = None, device: Optional[str] = None):
         model_name = model_name or os.getenv("DARKRAI_EVALUATOR_MODEL_PATH") or "google/flan-t5-small"
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")

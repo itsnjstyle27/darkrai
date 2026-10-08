@@ -10,6 +10,7 @@ pytestmark = pytest.mark.slow  # downloads and runs flan-t5 weights
 def evaluator():
     return EvaluatorModel(model_name="google/flan-t5-small", device="cpu")
 
+
 def test_evaluator_success(evaluator):
     task = Task(description="Calculate 2 + 2")
     action = "Used calculator tool with expression '2 + 2'"
@@ -22,6 +23,7 @@ def test_evaluator_success(evaluator):
     assert "complete" in evaluation
     assert "failure_reason" in evaluation
     assert isinstance(evaluation["complete"], bool)
+
 
 def test_evaluator_failure(evaluator):
     task = Task(description="Fetch latest news")

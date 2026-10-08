@@ -13,7 +13,7 @@ def add_goal_json_tokens(tokenizer, model=None) -> int:
 
 def build_goal_prompt(goal_text: str) -> str:
     return (
-        'Extract a goal into exactly one valid JSON object with keys: '
+        "Extract a goal into exactly one valid JSON object with keys: "
         '"objective" (string), "entities" (list of strings), '
         '"constraints" (object), and "required_output" (string). '
         "Return only JSON without explanation.\n"

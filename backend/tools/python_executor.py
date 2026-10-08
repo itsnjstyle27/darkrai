@@ -34,6 +34,7 @@ def _worker_interpreter() -> str:
 
 class _WindowsJobLimits:
     """Apply per-process CPU/memory caps and kill descendants on close."""
+
     def __init__(self, process, memory_bytes: int, cpu_seconds: int):
         from ctypes import wintypes
 
@@ -51,10 +52,17 @@ class _WindowsJobLimits:
             ]
 
         class IoCounters(ctypes.Structure):
-            _fields_ = [(name, ctypes.c_ulonglong) for name in (
-                "ReadOperationCount", "WriteOperationCount", "OtherOperationCount",
-                "ReadTransferCount", "WriteTransferCount", "OtherTransferCount",
-            )]
+            _fields_ = [
+                (name, ctypes.c_ulonglong)
+                for name in (
+                    "ReadOperationCount",
+                    "WriteOperationCount",
+                    "OtherOperationCount",
+                    "ReadTransferCount",
+                    "WriteTransferCount",
+                    "OtherTransferCount",
+                )
+            ]
 
         class ExtendedLimitInformation(ctypes.Structure):
             _fields_ = [
@@ -70,7 +78,10 @@ class _WindowsJobLimits:
         self.kernel32.CreateJobObjectW.restype = wintypes.HANDLE
         self.kernel32.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
         self.kernel32.SetInformationJobObject.argtypes = [
-            wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD,
+            wintypes.HANDLE,
+            ctypes.c_int,
+            ctypes.c_void_p,
+            wintypes.DWORD,
         ]
         self.kernel32.SetInformationJobObject.restype = wintypes.BOOL
         self.kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
@@ -88,9 +99,7 @@ class _WindowsJobLimits:
         limit.BasicLimitInformation.ActiveProcessLimit = 1
         limit.BasicLimitInformation.LimitFlags = 0x00000002 | 0x00000008 | 0x00000100 | 0x00002000
         limit.ProcessMemoryLimit = memory_bytes
-        ok = self.kernel32.SetInformationJobObject(
-            self.handle, 9, ctypes.byref(limit), ctypes.sizeof(limit)
-        )
+        ok = self.kernel32.SetInformationJobObject(self.handle, 9, ctypes.byref(limit), ctypes.sizeof(limit))
         if not ok:
             self.close()
             raise ctypes.WinError(ctypes.get_last_error())
@@ -106,12 +115,31 @@ class _WindowsJobLimits:
 
 class SafeASTValidator(ast.NodeVisitor):
     ALLOWED_MODULES: Set[str] = {
-        "math", "json", "random", "re", "datetime", "collections",
-        "itertools", "functools", "statistics", "string", "decimal"
+        "math",
+        "json",
+        "random",
+        "re",
+        "datetime",
+        "collections",
+        "itertools",
+        "functools",
+        "statistics",
+        "string",
+        "decimal",
     }
     FORBIDDEN_CALLS: Set[str] = {
-        "eval", "exec", "compile", "open", "__import__", "breakpoint",
-        "globals", "locals", "vars", "input", "exit", "quit"
+        "eval",
+        "exec",
+        "compile",
+        "open",
+        "__import__",
+        "breakpoint",
+        "globals",
+        "locals",
+        "vars",
+        "input",
+        "exit",
+        "quit",
     }
 
     def visit_Import(self, node: ast.Import):
@@ -161,15 +189,21 @@ class PythonExecutorTool(BaseTool):
 
     @property
     def description(self) -> str:
-        return "Runs short Python snippets with restricted imports, CPU/memory limits, capped output, and a hard timeout."
+        return (
+            "Runs short Python snippets with restricted imports, CPU/memory limits, capped output, and a hard timeout."
+        )
 
     @property
     def input_schema(self) -> Dict[str, Any]:
         return {
             "type": "object",
             "properties": {
-                "code": {"type": "string", "minLength": 1, "maxLength": self.MAX_CODE_CHARS,
-                         "description": "Python code to execute"}
+                "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": self.MAX_CODE_CHARS,
+                    "description": "Python code to execute",
+                }
             },
             "required": ["code"],
             "additionalProperties": False,
@@ -179,10 +213,7 @@ class PythonExecutorTool(BaseTool):
     def output_schema(self) -> Dict[str, Any]:
         return {
             "type": "object",
-            "properties": {
-                "stdout": {"type": "string"},
-                "stderr": {"type": "string"}
-            },
+            "properties": {"stdout": {"type": "string"}, "stderr": {"type": "string"}},
             "required": ["stdout", "stderr"],
             "additionalProperties": False,
         }
@@ -207,7 +238,7 @@ class PythonExecutorTool(BaseTool):
                 status="error",
                 output=None,
                 error="Empty code provided for execution.",
-                execution_time=time.time() - start_time
+                execution_time=time.time() - start_time,
             )
 
         # 2.8 Runtime Safety: AST static analysis check
@@ -218,7 +249,7 @@ class PythonExecutorTool(BaseTool):
                 status="error",
                 output=None,
                 error=f"Security violation / Syntax error: {e}",
-                execution_time=time.time() - start_time
+                execution_time=time.time() - start_time,
             )
 
         worker_path = Path(__file__).with_name("python_worker.py")
@@ -312,4 +343,3 @@ class PythonExecutorTool(BaseTool):
             if job_limits:
                 job_limits.close()
             work_dir.cleanup()
-

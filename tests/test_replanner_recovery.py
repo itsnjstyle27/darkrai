@@ -13,7 +13,7 @@ def test_replanner_strategy_diversity_and_tool_exclusion(tmp_path):
         selected_tool="python",
         attempts=1,
         max_attempts=3,
-        observation=Observation(status="error", output=None, error="SyntaxError: invalid syntax")
+        observation=Observation(status="error", output=None, error="SyntaxError: invalid syntax"),
     )
 
     # First replan after Python failure

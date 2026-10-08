@@ -12,11 +12,13 @@ from ml.planner_model.rule_based import RuleBasedPlanner
 
 logger = logging.getLogger(__name__)
 
+
 class TaskDecompositionModel:
     """
     NLP Model responsible for breaking down a high-level Goal into a sequence of
     executable subtasks, maintaining a DAG of dependencies.
     """
+
     def __init__(self, model_name: Optional[str] = None, device: Optional[str] = None):
         model_name = model_name or os.getenv("DARKRAI_PLANNER_MODEL_PATH") or "google/flan-t5-small"
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -78,11 +80,13 @@ class TaskDecompositionModel:
                     raise ValueError("Task dependencies must be a string array")
                 if any(dep not in known_ids or dep == raw_id for dep in dependencies):
                     raise ValueError("Task dependencies must reference other task ids")
-                tasks.append(Task(
-                    task_id=task_id,
-                    description=description.strip(),
-                    dependencies=[id_map[dep] for dep in dependencies],
-                ))
+                tasks.append(
+                    Task(
+                        task_id=task_id,
+                        description=description.strip(),
+                        dependencies=[id_map[dep] for dep in dependencies],
+                    )
+                )
             self._validate_acyclic(tasks)
             self.last_source = "model"
             return tasks

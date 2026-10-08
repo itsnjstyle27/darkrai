@@ -10,6 +10,7 @@ from backend.database.db import DatabaseRepository
 
 logger = logging.getLogger(__name__)
 
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """Make sessions left running by a stopped server visible and resumable."""

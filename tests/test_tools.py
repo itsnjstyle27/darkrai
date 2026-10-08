@@ -12,6 +12,7 @@ def test_calculator_tool_success():
     assert result.status == "success"
     assert result.output["result"] == 8
 
+
 def test_calculator_tool_invalid_input():
     calc = CalculatorTool()
     # Attempting to run python code should be blocked by validation
@@ -20,6 +21,7 @@ def test_calculator_tool_invalid_input():
     result = calc.execute(expression="__import__('os').system('echo hello')")
     assert result.status == "error"
     assert "invalid_input" in result.error
+
 
 def test_tool_registry():
     registry = ToolRegistry()
@@ -35,16 +37,13 @@ def test_tool_registry():
     assert tools[0]["tool_id"] == "calculator"
     assert "expression" in tools[0]["input_schema"]["properties"]
 
+
 def test_executor_with_tool():
     registry = ToolRegistry()
     registry.register(CalculatorTool())
     executor = TaskExecutor(registry)
 
-    task = Task(
-        description="Calculate 10 / 2",
-        status=TaskStatus.READY,
-        selected_tool="calculator"
-    )
+    task = Task(description="Calculate 10 / 2", status=TaskStatus.READY, selected_tool="calculator")
 
     updated_task = executor.execute_task(task, {"expression": "10 / 2"})
 
@@ -53,8 +52,10 @@ def test_executor_with_tool():
     assert updated_task.observation.status == "success"
     assert updated_task.observation.output["result"] == 5.0
 
+
 def test_python_executor_ast_sandbox_security():
     from backend.tools.python_executor import PythonExecutorTool
+
     py_tool = PythonExecutorTool()
 
     # 1. Allowed safe execution
@@ -86,4 +87,3 @@ def test_python_executor_ast_sandbox_security():
     blocked_format = py_tool.execute(code="print('{0.__class__}'.format(1))")
     assert blocked_format.status == "error"
     assert "format" in blocked_format.error
-

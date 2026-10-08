@@ -10,6 +10,7 @@ This is NOT a LangChain/AutoGen wrapper — it is a custom agentic loop.
 Blocking work (model inference, tool execution) runs in worker threads so the
 API keeps serving pause/cancel requests and WebSocket streams during a run.
 """
+
 import asyncio
 import logging
 import uuid
@@ -143,23 +144,27 @@ class AgentRuntime:
                             evidence={"recovered_after_restart": True},
                         )
                     else:
-                        task.attempt_history.append({
-                            "attempt": task.attempts,
-                            "tool": task.selected_tool,
-                            "status": "interrupted",
-                            "reason": "The process stopped before the task result was checkpointed.",
-                        })
+                        task.attempt_history.append(
+                            {
+                                "attempt": task.attempts,
+                                "tool": task.selected_tool,
+                                "status": "interrupted",
+                                "reason": "The process stopped before the task result was checkpointed.",
+                            }
+                        )
                         task.status = TaskStatus.READY
                         task.selected_tool = None
                 graph.add_task(task)
             state.tasks = graph.tasks
             self.current_state = state
             self._persist_checkpoint(state, "resume_initialized")
-            await self._emit({
-                "event": "resumed",
-                "session_id": state.session_id,
-                "pending_evaluation_task_id": state.pending_evaluation_task_id,
-            })
+            await self._emit(
+                {
+                    "event": "resumed",
+                    "session_id": state.session_id,
+                    "pending_evaluation_task_id": state.pending_evaluation_task_id,
+                }
+            )
             pending_id = state.pending_evaluation_task_id
             pending_task = graph.get_task(pending_id) if pending_id else None
             if pending_task and pending_task.observation:
@@ -188,11 +193,13 @@ class AgentRuntime:
                 constraints=goal_dict.get("constraints", {}),
                 required_output=goal_dict.get("required_output", "text summary"),
             )
-            await self._emit({
-                "event": "goal_parsed",
-                "goal": goal.model_dump(),
-                "parser_diagnostics": self._parser_diagnostics(),
-            })
+            await self._emit(
+                {
+                    "event": "goal_parsed",
+                    "goal": goal.model_dump(),
+                    "parser_diagnostics": self._parser_diagnostics(),
+                }
+            )
 
             # ── Phase 2: Decompose into Tasks (DAG) ──────────────────────────
             logger.info("Phase 2: Decomposing goal into task DAG...")
@@ -202,7 +209,9 @@ class AgentRuntime:
                 available_tools=self.registry.tool_ids(),
             )
             task_list: List[Task] = await asyncio.to_thread(
-                self.planner_model.decompose, goal, self.state_encoder.encode_text(planning_state),
+                self.planner_model.decompose,
+                goal,
+                self.state_encoder.encode_text(planning_state),
             )
             for task in task_list:
                 graph.add_task(task)
@@ -218,20 +227,26 @@ class AgentRuntime:
             )
             self.current_state = state
             for task in task_list:
-                await self._emit({
-                    "event": "task_created",
-                    "task_id": task.task_id,
-                    "description": task.description,
-                    "status": task.status.value,
-                    "max_attempts": task.max_attempts,
-                    "dependencies": task.dependencies,
-                })
+                await self._emit(
+                    {
+                        "event": "task_created",
+                        "task_id": task.task_id,
+                        "description": task.description,
+                        "status": task.status.value,
+                        "max_attempts": task.max_attempts,
+                        "dependencies": task.dependencies,
+                    }
+                )
             self._persist_checkpoint(state, "plan_initialized")
-            await self._emit({
-                "event": "dag_built",
-                "task_count": len(task_list),
-                "planner_source": getattr(self.planner_model, "last_source", getattr(self.planner_model, "source", "model")),
-            })
+            await self._emit(
+                {
+                    "event": "dag_built",
+                    "task_count": len(task_list),
+                    "planner_source": getattr(
+                        self.planner_model, "last_source", getattr(self.planner_model, "source", "model")
+                    ),
+                }
+            )
 
         # ── Phase 3: Main Execution Loop ─────────────────────────────────────
         logger.info("Phase 3: Entering main execution loop...")
@@ -267,31 +282,33 @@ class AgentRuntime:
                     break
                 await self._run_task(task, graph, state)
 
-        final_success = sum(
-            1 for t in graph.tasks.values() if t.status == TaskStatus.SUCCESS
-        )
+        final_success = sum(1 for t in graph.tasks.values() if t.status == TaskStatus.SUCCESS)
         total = len(graph.tasks)
         self._persist_checkpoint(state, "run_completed")
         for task in graph.tasks.values():
-            await self._emit({
-                "event": "task_status_sync",
-                "task_id": task.task_id,
-                "description": task.description,
-                "status": task.status.value,
-                "attempts": task.attempts,
-                "reward": task.reward or 0.0,
-            })
+            await self._emit(
+                {
+                    "event": "task_status_sync",
+                    "task_id": task.task_id,
+                    "description": task.description,
+                    "status": task.status.value,
+                    "attempts": task.attempts,
+                    "reward": task.reward or 0.0,
+                }
+            )
         await asyncio.to_thread(self._record_episode, state, final_success, total)
-        await self._emit({
-            "event": "complete",
-            "tasks_succeeded": final_success,
-            "tasks_total": total,
-            "final_outputs": {
-                task.task_id: task.observation.output
-                for task in graph.tasks.values()
-                if task.status == TaskStatus.SUCCESS and task.observation is not None
-            },
-        })
+        await self._emit(
+            {
+                "event": "complete",
+                "tasks_succeeded": final_success,
+                "tasks_total": total,
+                "final_outputs": {
+                    task.task_id: task.observation.output
+                    for task in graph.tasks.values()
+                    if task.status == TaskStatus.SUCCESS and task.observation is not None
+                },
+            }
+        )
         logger.info(f"Agent loop complete: {final_success}/{total} tasks succeeded.")
         return state
 
@@ -349,18 +366,20 @@ class AgentRuntime:
         proposal = self.argument_builder.build(chosen_tool, task.description, self._upstream_outputs(task, graph))
         input_args = proposal.args
 
-        await self._emit({
-            "event": "tool_selected",
-            "task_id": task.task_id,
-            "description": task.description,
-            "tool": chosen_tool,
-            "attempt": task.attempts + 1,
-            "input_args": input_args,
-            "argument_source": proposal.source,
-            "argument_note": proposal.note,
-            "distribution": distribution,
-            "metadata": decision_meta,  # Section 3.4 Decision Metadata Panel
-        })
+        await self._emit(
+            {
+                "event": "tool_selected",
+                "task_id": task.task_id,
+                "description": task.description,
+                "tool": chosen_tool,
+                "attempt": task.attempts + 1,
+                "input_args": input_args,
+                "argument_source": proposal.source,
+                "argument_note": proposal.note,
+                "distribution": distribution,
+                "metadata": decision_meta,  # Section 3.4 Decision Metadata Panel
+            }
+        )
 
         # ── Step 3: Execution & Normalized Observation (Section 2.3 & 3.3) ───────
         task.status = TaskStatus.RUNNING
@@ -370,7 +389,10 @@ class AgentRuntime:
             executed_task = self.executor.record_unbuildable_input(task, proposal.note, proposal.source)
         else:
             executed_task = await asyncio.to_thread(
-                self.executor.execute_task, task, input_args, attempt_already_counted=True,
+                self.executor.execute_task,
+                task,
+                input_args,
+                attempt_already_counted=True,
             )
 
         raw_obs = executed_task.observation
@@ -384,23 +406,27 @@ class AgentRuntime:
             obs_dict = {"status": str(raw_obs), "output": None, "error": None, "execution_time": 0.0}
 
         execution_status = executed_task.status.value
-        state.previous_actions.append({
-            "task_id": task.task_id,
-            "tool": chosen_tool,
-            "status": execution_status,
-            "error": obs_dict.get("error"),
-        })
+        state.previous_actions.append(
+            {
+                "task_id": task.task_id,
+                "tool": chosen_tool,
+                "status": execution_status,
+                "error": obs_dict.get("error"),
+            }
+        )
         task.status = TaskStatus.RUNNING
         state.pending_evaluation_task_id = task.task_id
         self._persist_checkpoint(state, f"task_{task.task_id}_result_pending_evaluation")
 
-        await self._emit({
-            "event": "task_executed",
-            "task_id": task.task_id,
-            "status": execution_status,
-            "attempt": task.attempts,
-            "observation": obs_dict,
-        })
+        await self._emit(
+            {
+                "event": "task_executed",
+                "task_id": task.task_id,
+                "status": execution_status,
+                "attempt": task.attempts,
+                "observation": obs_dict,
+            }
+        )
 
         await self._evaluate_and_resolve(task, graph, state, chosen_tool, obs_dict)
 
@@ -429,14 +455,19 @@ class AgentRuntime:
         else:
             evaluation = await asyncio.to_thread(
                 self.evaluator.evaluate,
-                task, chosen_tool, obs_dict, self.state_encoder.encode_text(state),
+                task,
+                chosen_tool,
+                obs_dict,
+                self.state_encoder.encode_text(state),
             )
         task.evaluation = evaluation
-        await self._emit({
-            "event": "task_evaluated",
-            "task_id": task.task_id,
-            "evaluation": evaluation,
-        })
+        await self._emit(
+            {
+                "event": "task_evaluated",
+                "task_id": task.task_id,
+                "evaluation": evaluation,
+            }
+        )
 
         # ── Step 5: Reward, Experience Logging & Semantic Memory Store ─────────
         reward = calculate_reward(evaluation, task.attempts, obs_dict.get("execution_time", 0.0))
@@ -446,12 +477,14 @@ class AgentRuntime:
         if injected_failure:
             # A simulated failure says nothing about the tool or task, so it must not
             # train the policy; recording it would bias every later decision.
-            await self._emit({
-                "event": "experience_skipped",
-                "task_id": task.task_id,
-                "reason": "failure_injection",
-                "runtime_key": runtime_key,
-            })
+            await self._emit(
+                {
+                    "event": "experience_skipped",
+                    "task_id": task.task_id,
+                    "reason": "failure_injection",
+                    "runtime_key": runtime_key,
+                }
+            )
         else:
             self.experience.record(
                 state={"task_desc": task.description, "tool": chosen_tool},
@@ -467,15 +500,17 @@ class AgentRuntime:
                 observation=obs_dict,
                 runtime_key=runtime_key,
             )
-            await self._emit({
-                "event": "experience_recorded",
-                "runtime_key": runtime_key,
-                "task_id": task.task_id,
-                "task_desc": task.description,
-                "tool_used": chosen_tool,
-                "reward": reward,
-                "observation": obs_dict,
-            })
+            await self._emit(
+                {
+                    "event": "experience_recorded",
+                    "runtime_key": runtime_key,
+                    "task_id": task.task_id,
+                    "task_desc": task.description,
+                    "tool_used": chosen_tool,
+                    "reward": reward,
+                    "observation": obs_dict,
+                }
+            )
 
         # ── Step 6: Status Resolution with Retry / Replanning (Section 2.4) ────
         if evaluation.get("complete", False):
@@ -491,14 +526,16 @@ class AgentRuntime:
                 success_rate=reward,
                 runtime_key=runtime_key,
             )
-            await self._emit({
-                "event": "strategy_stored",
-                "task_id": task.task_id,
-                "task_type": task.description[:50],
-                "strategy": [chosen_tool],
-                "success_rate": reward,
-                "runtime_key": runtime_key,
-            })
+            await self._emit(
+                {
+                    "event": "strategy_stored",
+                    "task_id": task.task_id,
+                    "task_type": task.description[:50],
+                    "strategy": [chosen_tool],
+                    "success_rate": reward,
+                    "runtime_key": runtime_key,
+                }
+            )
         elif task.attempts < task.max_attempts and not uncertain_side_effect:
             # Replan and retry using Section 2.4 rules
             logger.info(f"Task failed. Replanning... (attempt {task.attempts}/{task.max_attempts})")
@@ -506,24 +543,30 @@ class AgentRuntime:
             graph.tasks[task.task_id] = replanned
             state.tasks = graph.tasks
             graph.update_task_status(task.task_id, TaskStatus.READY)
-            await self._emit({
-                "event": "replanned",
-                "task_id": task.task_id,
-                "new_description": replanned.description,
-                "recovery_note": replanned.recovery_note,
-                "excluded_tools": replanned.excluded_tools,
-            })
+            await self._emit(
+                {
+                    "event": "replanned",
+                    "task_id": task.task_id,
+                    "new_description": replanned.description,
+                    "recovery_note": replanned.recovery_note,
+                    "excluded_tools": replanned.excluded_tools,
+                }
+            )
             task = replanned
         else:
             logger.error(f"Task exhausted max attempts: {task.task_id}")
             graph.update_task_status(task.task_id, TaskStatus.FAILED)
         state.pending_evaluation_task_id = None
-        await self._emit({
-            "event": "task_resolved",
-            "task_id": task.task_id,
-            "description": task.description,
-            "status": task.status.value,
-            "attempts": task.attempts,
-            "reward": reward,
-        })
-        self._persist_checkpoint(state, f"task_{task.task_id}_{'success' if evaluation.get('complete') else 'resolved'}")
+        await self._emit(
+            {
+                "event": "task_resolved",
+                "task_id": task.task_id,
+                "description": task.description,
+                "status": task.status.value,
+                "attempts": task.attempts,
+                "reward": reward,
+            }
+        )
+        self._persist_checkpoint(
+            state, f"task_{task.task_id}_{'success' if evaluation.get('complete') else 'resolved'}"
+        )

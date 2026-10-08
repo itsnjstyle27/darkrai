@@ -29,12 +29,14 @@ class Replanner:
             obs_error = str(obs)
 
         # 2. Track attempt history
-        failed_task.attempt_history.append({
-            "attempt": failed_task.attempts,
-            "tool": failed_task.selected_tool,
-            "error": obs_error,
-            "timestamp": datetime.now(UTC).isoformat(),
-        })
+        failed_task.attempt_history.append(
+            {
+                "attempt": failed_task.attempts,
+                "tool": failed_task.selected_tool,
+                "error": obs_error,
+                "timestamp": datetime.now(UTC).isoformat(),
+            }
+        )
 
         # 3. Strategy Diversity Rule: Exclude the failed tool so the selector routes to an alternative
         excluded = list(failed_task.excluded_tools)
@@ -84,4 +86,3 @@ class Replanner:
             strategy=[recovery_tool],
             success_rate=task.reward or 1.0,
         )
-

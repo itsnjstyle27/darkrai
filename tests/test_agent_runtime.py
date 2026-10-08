@@ -1,6 +1,7 @@
 """
 Integration tests for the full AgentRuntime loop.
 """
+
 import asyncio
 
 import pytest

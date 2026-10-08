@@ -41,6 +41,7 @@ def _spawn(coroutine) -> None:
 def _event_collector(session_id: str):
     def collect(event: dict):
         DatabaseRepository.append_session_event(session_id, event)
+
     return collect
 
 
@@ -53,6 +54,7 @@ def _checkpoint_callback(session_id: str, failure_injection: bool):
             failure_injection=failure_injection,
         ):
             raise RuntimeError(f"Session {session_id} disappeared while saving a checkpoint")
+
     return persist
 
 
@@ -78,11 +80,7 @@ async def run_agent(payload: dict = Body(...)):
     session_id = str(uuid.uuid4())
 
     # Persist session to Database (Section 2.9)
-    DatabaseRepository.create_or_update_session(
-        session_id=session_id,
-        goal_prompt=goal_prompt,
-        status="running"
-    )
+    DatabaseRepository.create_or_update_session(session_id=session_id, goal_prompt=goal_prompt, status="running")
     # Record the accepted request before model initialization. If the process stops
     # before planning finishes, resume can safely restart from the original prompt.
     if not DatabaseRepository.save_session_checkpoint(
@@ -116,7 +114,7 @@ async def run_agent(payload: dict = Body(...)):
                 session_id=session_id,
                 goal_prompt=goal_prompt,
                 status="cancelled" if final_state.is_cancelled else "completed",
-                final_state=final_state.model_dump(mode="json", exclude={"snapshots"})
+                final_state=final_state.model_dump(mode="json", exclude={"snapshots"}),
             )
         except Exception as e:
             logger.error(f"Error during agent execution: {e}")
@@ -132,12 +130,7 @@ async def run_agent(payload: dict = Body(...)):
                 _scheduled_runs.discard(session_id)
 
     _spawn(background_run())
-    return {
-        "session_id": session_id,
-        "status": "started",
-        "goal": goal_prompt,
-        "failure_injection": failure_injection
-    }
+    return {"session_id": session_id, "status": "started", "goal": goal_prompt, "failure_injection": failure_injection}
 
 
 @router.get("/agent/sessions/{session_id}")
@@ -330,7 +323,7 @@ def submit_feedback(payload: dict = Body(...)):
         state={"task_desc": task_desc, "feedback_comment": comment},
         action=tool_used,
         observation={"user_feedback": feedback, "comment": comment},
-        reward=reward
+        reward=reward,
     )
     services.memory.store_experience(
         task_desc=task_desc,
@@ -445,4 +438,3 @@ def get_latest_benchmark():
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         logger.exception("Could not read benchmark report")
         return JSONResponse(status_code=500, content={"status": "unavailable", "error": str(exc)})
-

@@ -10,6 +10,7 @@ class ToolResult(BaseModel):
     error: Optional[str] = None
     execution_time: float = 0.0
 
+
 class BaseTool(ABC):
     @property
     @abstractmethod

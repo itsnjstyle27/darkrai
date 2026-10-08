@@ -7,13 +7,22 @@ def test_recovery_uses_durable_observation_without_replaying():
     state = AgentState(session_id="session-1", tasks={task.task_id: task})
     recorded = []
 
-    result = reconcile_latest_action(state, {
-        "action_id": 8, "task_id": task.task_id, "tool": "calculator", "attempt": 1,
-        "observation": {
-            "status": "success", "output": {"result": 4}, "execution_time": 0.01,
-            "evidence": {"attempt": 1},
+    result = reconcile_latest_action(
+        state,
+        {
+            "action_id": 8,
+            "task_id": task.task_id,
+            "tool": "calculator",
+            "attempt": 1,
+            "observation": {
+                "status": "success",
+                "output": {"result": 4},
+                "execution_time": 0.01,
+                "evidence": {"attempt": 1},
+            },
         },
-    }, lambda action_id, observation: recorded.append((action_id, observation)))
+        lambda action_id, observation: recorded.append((action_id, observation)),
+    )
 
     assert result == {"recovered": True, "uncertain": False}
     assert state.pending_evaluation_task_id == task.task_id
@@ -26,10 +35,17 @@ def test_recovery_suppresses_replay_when_action_result_is_unknown():
     state = AgentState(session_id="session-2", tasks={task.task_id: task})
     recorded = []
 
-    result = reconcile_latest_action(state, {
-        "action_id": 11, "task_id": task.task_id, "tool": "python", "attempt": 1,
-        "observation": None,
-    }, lambda action_id, observation: recorded.append((action_id, observation)))
+    result = reconcile_latest_action(
+        state,
+        {
+            "action_id": 11,
+            "task_id": task.task_id,
+            "tool": "python",
+            "attempt": 1,
+            "observation": None,
+        },
+        lambda action_id, observation: recorded.append((action_id, observation)),
+    )
 
     assert result == {"recovered": True, "uncertain": True}
     assert task.observation.evidence["retry_suppressed"] is True
@@ -59,15 +75,27 @@ def test_database_reopen_recovers_unfinished_action_without_adding_another_actio
     state = AgentState(session_id=session_id, tasks={task.task_id: task})
     database.DatabaseRepository.create_or_update_session(session_id, "run action")
     database.DatabaseRepository.save_session_checkpoint(session_id, state.snapshot("before_action"))
-    database.DatabaseRepository.append_session_event(session_id, {
-        "event": "task_created", "task_id": task.task_id,
-        "description": task.description, "status": "ready", "max_attempts": 3,
-    })
-    database.DatabaseRepository.append_session_event(session_id, {
-        "event": "tool_selected", "task_id": task.task_id,
-        "description": task.description, "tool": "python", "attempt": 1,
-        "input_args": {"code": "print('mutation')"},
-    })
+    database.DatabaseRepository.append_session_event(
+        session_id,
+        {
+            "event": "task_created",
+            "task_id": task.task_id,
+            "description": task.description,
+            "status": "ready",
+            "max_attempts": 3,
+        },
+    )
+    database.DatabaseRepository.append_session_event(
+        session_id,
+        {
+            "event": "tool_selected",
+            "task_id": task.task_id,
+            "description": task.description,
+            "tool": "python",
+            "attempt": 1,
+            "input_args": {"code": "print('mutation')"},
+        },
+    )
     first_engine.dispose()
 
     restarted_engine = create_engine(
@@ -79,7 +107,9 @@ def test_database_reopen_recovers_unfinished_action_without_adding_another_actio
     restored = AgentState(**saved["state"])
     latest = database.DatabaseRepository.get_latest_action_for_session(session_id)
     result = reconcile_latest_action(
-        restored, latest, database.DatabaseRepository.record_recovered_uncertain_action,
+        restored,
+        latest,
+        database.DatabaseRepository.record_recovered_uncertain_action,
     )
 
     assert result == {"recovered": True, "uncertain": True}

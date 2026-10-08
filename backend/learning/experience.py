@@ -8,11 +8,13 @@ from backend.config.paths import data_path
 
 logger = logging.getLogger(__name__)
 
+
 class ExperienceReplay:
     """
     Stores historical execution tuples and calculates success rates.
     Used for Contextual Bandits tool ranking over time.
     """
+
     def __init__(self, filepath: Optional[str] = None):
         self.filepath = filepath or data_path("experiences.json")
         self.experiences: List[Dict[str, Any]] = []
@@ -34,12 +36,7 @@ class ExperienceReplay:
 
     def record(self, state: Dict[str, Any], action: str, observation: Dict[str, Any], reward: float):
         with self._lock:
-            self.experiences.append({
-                "state": state,
-                "action": action,
-                "observation": observation,
-                "reward": reward
-            })
+            self.experiences.append({"state": state, "action": action, "observation": observation, "reward": reward})
             self._save()
 
     def get_tool_success_rates(self) -> Dict[str, float]:
@@ -53,4 +50,4 @@ class ExperienceReplay:
                 stats[tool] = []
             stats[tool].append(exp["reward"])
 
-        return {k: sum(v)/len(v) for k, v in stats.items()}
+        return {k: sum(v) / len(v) for k, v in stats.items()}

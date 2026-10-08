@@ -5,13 +5,16 @@ steps, or "and <verb> ..." clauses that carry their own numbers). Chained
 arithmetic such as "multiply 72 by 6, then add 35" stays one task, and a step
 that refers back to an earlier result ("then double it") depends on it.
 """
+
 import re
 from typing import List
 
 from backend.agent.state.models import Goal, Task
 from backend.agent.text_rules import REFERENCE_PATTERN, normalize
 
-_STEP_VERBS = r"(?:compute|calculate|find|determine|evaluate|get|return|list|print|sort|count|show|work\s+out|what\s+is)"
+_STEP_VERBS = (
+    r"(?:compute|calculate|find|determine|evaluate|get|return|list|print|sort|count|show|work\s+out|what\s+is)"
+)
 _OPERATION_VERBS = r"\b(?:add|subtract|multiply|divide|double|halve|square|cube|raise|increase|decrease)\b"
 
 
@@ -26,7 +29,11 @@ class RuleBasedPlanner:
         for piece in (p.strip(" .") for p in pieces):
             if not piece:
                 continue
-            if steps and not re.search(r"\d", normalize(piece)) and not re.search(_OPERATION_VERBS, piece, re.IGNORECASE):
+            if (
+                steps
+                and not re.search(r"\d", normalize(piece))
+                and not re.search(_OPERATION_VERBS, piece, re.IGNORECASE)
+            ):
                 # Steps without data or an operation ("and report it") describe presentation, not new work.
                 steps[-1] = f"{steps[-1]} and {piece}"
             else:

@@ -12,6 +12,7 @@ def test_memory_system():
     assert len(results) > 0
     assert results[0]["metadata"]["success_rate"] == 0.95
 
+
 def test_replanner():
     replanner = Replanner()
     obs = Observation(status="error", output=None, error="connection failed")
@@ -24,6 +25,7 @@ def test_replanner():
     assert new_task.selected_tool is None
     assert new_task.attempts == 1
 
+
 def test_reward_system():
     eval_success = {"complete": True, "quality_score": 1.0}
     reward = calculate_reward(eval_success, attempts=1, execution_time=1.0)
@@ -32,6 +34,7 @@ def test_reward_system():
     eval_fail = {"complete": False}
     fail_reward = calculate_reward(eval_fail, attempts=1, execution_time=1.0)
     assert fail_reward == -1.0
+
 
 def test_experience_replay(tmp_path):
     fp = tmp_path / "exp.json"

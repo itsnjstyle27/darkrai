@@ -1,6 +1,7 @@
 """
 Dataset schema and preprocessing pipeline for fine-tuning training data.
 """
+
 import json
 import os
 from typing import Any, Dict, List
@@ -10,6 +11,7 @@ from pydantic import BaseModel
 
 class GoalExample(BaseModel):
     """Schema for a single Goal Understanding training sample."""
+
     prompt: str
     objective: str
     entities: List[str]
@@ -19,12 +21,14 @@ class GoalExample(BaseModel):
 
 class TaskExample(BaseModel):
     """Schema for a single Task Decomposition training sample."""
+
     goal_objective: str
     tasks: List[Dict[str, Any]]  # List of {description, dependencies}
 
 
 class EvaluatorExample(BaseModel):
     """Schema for a single Evaluator training sample."""
+
     task_description: str
     action: str
     observation: Dict[str, Any]
@@ -63,12 +67,16 @@ def tokenize_goal_examples(examples: List[GoalExample], tokenizer, max_length=51
     inputs, targets = [], []
     for ex in examples:
         inputs.append(f"Parse this goal into JSON: {ex.prompt}")
-        targets.append(json.dumps({
-            "objective": ex.objective,
-            "entities": ex.entities,
-            "constraints": ex.constraints,
-            "required_output": ex.required_output,
-        }))
+        targets.append(
+            json.dumps(
+                {
+                    "objective": ex.objective,
+                    "entities": ex.entities,
+                    "constraints": ex.constraints,
+                    "required_output": ex.required_output,
+                }
+            )
+        )
 
     tokenized_inputs = tokenizer(inputs, max_length=max_length, truncation=True, padding=True, return_tensors="pt")
     tokenized_targets = tokenizer(targets, max_length=max_length, truncation=True, padding=True, return_tensors="pt")

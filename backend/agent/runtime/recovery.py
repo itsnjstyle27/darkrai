@@ -1,4 +1,5 @@
 """Reconcile a saved agent checkpoint with the durable tool action ledger."""
+
 from typing import Any, Callable, Dict, Optional
 
 from backend.agent.state.models import AgentState, Observation, TaskStatus
@@ -25,22 +26,17 @@ def reconcile_latest_action(
 
     saved_observation = task.observation
     saved_attempt = (
-        saved_observation.evidence.get("attempt")
-        if saved_observation and saved_observation.evidence else None
+        saved_observation.evidence.get("attempt") if saved_observation and saved_observation.evidence else None
     )
     attempt = int(latest_action.get("attempt", 0))
     action_is_uncheckpointed = (
-        attempt > task.attempts
-        or task.status == TaskStatus.RUNNING
-        or state.pending_evaluation_task_id == task.task_id
+        attempt > task.attempts or task.status == TaskStatus.RUNNING or state.pending_evaluation_task_id == task.task_id
     )
     if not action_is_uncheckpointed:
         return result
 
     observation = latest_action.get("observation")
-    observation_attempt = (
-        (observation.get("evidence") or {}).get("attempt") if observation else None
-    )
+    observation_attempt = (observation.get("evidence") or {}).get("attempt") if observation else None
     if observation and observation_attempt in (None, attempt):
         recovered = observation
     elif saved_observation and saved_attempt == attempt:

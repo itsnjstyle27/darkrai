@@ -10,10 +10,12 @@ def goal_model():
     # Use google/flan-t5-small for testing as it is extremely lightweight
     return GoalUnderstandingModel(model_name="google/flan-t5-small", device="cpu")
 
+
 def test_goal_understanding_initialization(goal_model):
     assert goal_model.model is not None
     assert goal_model.tokenizer is not None
     assert goal_model.device == "cpu"
+
 
 def test_goal_understanding_parsing(goal_model):
     prompt = "Research five laptops under 70000 suitable for machine learning and create a report."

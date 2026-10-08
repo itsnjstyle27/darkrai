@@ -11,6 +11,7 @@ def test_task_graph_no_dependencies():
     assert len(ready_tasks) == 1
     assert ready_tasks[0].task_id == "1"
 
+
 def test_task_graph_with_dependencies():
     engine = TaskGraphEngine()
     t1 = Task(task_id="1", description="Collect Data")
@@ -33,6 +34,7 @@ def test_task_graph_with_dependencies():
     ready = engine.get_ready_tasks()
     assert len(ready) == 1
     assert ready[0].task_id == "2"
+
 
 def test_task_graph_blocked_by_failure():
     engine = TaskGraphEngine()

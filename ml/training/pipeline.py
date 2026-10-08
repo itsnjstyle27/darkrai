@@ -48,9 +48,7 @@ class _TokenizedGoals(Dataset):
             padding=False,
         )
         self.unknown_target_tokens = sum(
-            token_id == tokenizer.unk_token_id
-            for sequence in self.targets["input_ids"]
-            for token_id in sequence
+            token_id == tokenizer.unk_token_id for sequence in self.targets["input_ids"] for token_id in sequence
         )
 
     def __len__(self) -> int:
@@ -89,9 +87,7 @@ class TrainingPipeline:
         self.dataset_sha256 = ""
         self.history: List[Dict[str, float]] = []
 
-    def load_data(
-        self, seed: int = 42
-    ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    def load_data(self, seed: int = 42) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
         """Validate examples and create deterministic 70/15/15 splits."""
         if not os.path.exists(self.dataset_path):
             raise FileNotFoundError(f"Dataset not found at {self.dataset_path}")
@@ -115,7 +111,10 @@ class TrainingPipeline:
 
         logger.info(
             "Loaded %s validated examples (train=%s, validation=%s, test=%s)",
-            len(examples), len(train_set), len(val_set), len(test_set),
+            len(examples),
+            len(train_set),
+            len(val_set),
+            len(test_set),
         )
         return train_set, val_set, test_set
 
@@ -285,7 +284,8 @@ class TrainingPipeline:
             expected = {field: item[field] for field in fields}
             normalized = {field: prediction.get(field) for field in fields}
             normalized_schema_valid_count += int(
-                isinstance(normalized["objective"], str) and bool(normalized["objective"].strip())
+                isinstance(normalized["objective"], str)
+                and bool(normalized["objective"].strip())
                 and isinstance(normalized["entities"], list)
                 and all(isinstance(entity, str) for entity in normalized["entities"])
                 and isinstance(normalized["constraints"], dict)
@@ -373,7 +373,9 @@ def run_pipeline(args: argparse.Namespace | None = None) -> Dict[str, Any]:
         if overlap:
             raise ValueError(f"Held-out prompts overlap training/validation data: {len(overlap)} duplicate(s)")
     metrics = pipeline.evaluate(
-        heldout, version_id=args.version, checkpoint_path=checkpoint,
+        heldout,
+        version_id=args.version,
+        checkpoint_path=checkpoint,
         heldout_dataset_path=args.heldout,
     )
     result = {"checkpoint_path": checkpoint, "metrics": metrics}

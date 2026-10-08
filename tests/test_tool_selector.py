@@ -11,12 +11,14 @@ from ml.tool_selector.model import ToolSelectionModel
 def tool_selector():
     return ToolSelectionModel(model_name="all-MiniLM-L6-v2", device="cpu")
 
+
 @pytest.fixture(scope="module")
 def registry():
     reg = ToolRegistry()
     reg.register(CalculatorTool())
     reg.register(PythonExecutorTool())
     return reg
+
 
 def test_tool_selection_distribution(tool_selector, registry):
     # A task that clearly needs calculation
@@ -34,6 +36,7 @@ def test_tool_selection_distribution(tool_selector, registry):
     # Both tools should have some non-zero probability due to Softmax
     assert distribution["calculator"] > 0.0
     assert distribution["python"] > 0.0
+
 
 def test_tool_selection_python(tool_selector, registry):
     # A task that clearly needs a script

@@ -33,14 +33,9 @@ def test_memory_retrieval_and_policy_shift(tmp_path):
         task_desc="Calculate arithmetic formula",
         tool_used="calculator",
         reward=1.0,
-        observation={"status": "success", "output": {"result": 75}}
+        observation={"status": "success", "output": {"result": 75}},
     )
-    experience.record(
-        state={"task": "arithmetic"},
-        action="calculator",
-        observation={"status": "success"},
-        reward=1.0
-    )
+    experience.record(state={"task": "arithmetic"}, action="calculator", observation={"status": "success"}, reward=1.0)
 
     # Similar task tested with updated memory
     task2 = Task(description="Calculate arithmetic formula 60 + 20 * 3")

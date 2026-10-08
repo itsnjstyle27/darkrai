@@ -5,6 +5,7 @@ snapshots) lives under ``DARKRAI_DATA_DIR``. Paths are absolute so the API
 behaves the same no matter which directory uvicorn is started from, and tests
 can point the whole runtime at a temporary directory with one variable.
 """
+
 import os
 from pathlib import Path
 

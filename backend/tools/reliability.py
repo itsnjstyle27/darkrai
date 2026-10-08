@@ -2,6 +2,7 @@
 ToolReliabilityTracker: Maintains empirical performance and reliability profiles for tools (Section 3.7).
 Tracks success rates, average latency, recent errors, and execution counts.
 """
+
 import json
 import logging
 import os
@@ -70,10 +71,7 @@ class ToolReliabilityTracker:
         else:
             prof["failure_count"] += 1
             if error:
-                prof["recent_errors"].append({
-                    "error": error[:200],
-                    "timestamp": datetime.now(UTC).isoformat()
-                })
+                prof["recent_errors"].append({"error": error[:200], "timestamp": datetime.now(UTC).isoformat()})
                 # Keep only last 5 errors
                 prof["recent_errors"] = prof["recent_errors"][-5:]
 
@@ -100,10 +98,7 @@ class ToolReliabilityTracker:
             return json.loads(json.dumps(self.profiles))
 
     def get_tool_profile(self, tool_id: str) -> Dict[str, Any]:
-        return self.profiles.get(tool_id, {
-            "tool_id": tool_id,
-            "total_calls": 0,
-            "success_rate": 1.0,
-            "avg_latency_ms": 0.0,
-            "recent_errors": []
-        })
+        return self.profiles.get(
+            tool_id,
+            {"tool_id": tool_id, "total_calls": 0, "success_rate": 1.0, "avg_latency_ms": 0.0, "recent_errors": []},
+        )

@@ -4,7 +4,8 @@ The event log (`session_events`) is the source of truth for a run; the
 normalized tables below are projections of it that make history, learning
 metrics, and offline policy evaluation queryable.
 """
-from datetime import datetime, timezone
+
+from datetime import UTC, datetime
 from typing import Any, List, Optional
 
 from sqlalchemy import JSON, ForeignKey, String, Text, UniqueConstraint
@@ -13,7 +14,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 def utcnow() -> datetime:
     """Naive UTC timestamp (SQLite has no timezone type; all stored times are UTC)."""
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 class Base(DeclarativeBase):
@@ -22,6 +23,7 @@ class Base(DeclarativeBase):
 
 class DBSessionState(Base):
     """Stores full agent sessions with state snapshots and lifecycle status."""
+
     __tablename__ = "sessions"
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
@@ -39,6 +41,7 @@ class DBSessionState(Base):
 
 class DBSessionCheckpoint(Base):
     """Latest resumable runtime state for an agent session."""
+
     __tablename__ = "session_checkpoints"
 
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id", ondelete="CASCADE"), primary_key=True)
@@ -50,6 +53,7 @@ class DBSessionCheckpoint(Base):
 
 class DBSessionEvent(Base):
     """Durable ordered event stream used to restore the dashboard after restarts."""
+
     __tablename__ = "session_events"
     __table_args__ = (UniqueConstraint("session_id", "sequence", name="uq_session_event_sequence"),)
 
@@ -62,6 +66,7 @@ class DBSessionEvent(Base):
 
 class DBTask(Base):
     """2.9 API + Persistent Database Schema for tasks."""
+
     __tablename__ = "tasks"
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
@@ -80,6 +85,7 @@ class DBTask(Base):
 
 class DBAction(Base):
     """Action execution history per task."""
+
     __tablename__ = "actions"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -96,6 +102,7 @@ class DBAction(Base):
 
 class DBObservation(Base):
     """Normalized observation recorded per action."""
+
     __tablename__ = "observations"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -112,6 +119,7 @@ class DBObservation(Base):
 
 class DBEvaluation(Base):
     """Independent evaluator judgments."""
+
     __tablename__ = "evaluations"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -128,6 +136,7 @@ class DBEvaluation(Base):
 
 class DBExperience(Base):
     """Reward-labelled experiences used for learning metrics."""
+
     __tablename__ = "experiences"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -142,6 +151,7 @@ class DBExperience(Base):
 
 class DBStrategy(Base):
     """Persisted successful recovery strategies and task patterns."""
+
     __tablename__ = "strategies"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -158,6 +168,7 @@ class DBPolicyDecision(Base):
     Logging the probability the policy assigned to its chosen action is what
     makes off-policy evaluation (IPS / doubly-robust) possible later.
     """
+
     __tablename__ = "policy_decisions"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -175,6 +186,7 @@ class DBPolicyDecision(Base):
 
 class DBDocument(Base):
     """Uploaded document metadata; chunk embeddings live in the vector store."""
+
     __tablename__ = "documents"
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
@@ -189,6 +201,7 @@ class DBDocument(Base):
 
 class DBModelVersion(Base):
     """3.5 Model Registry schema."""
+
     __tablename__ = "model_versions"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)

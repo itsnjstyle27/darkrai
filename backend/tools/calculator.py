@@ -83,7 +83,9 @@ class CalculatorTool(BaseTool):
             "type": "object",
             "properties": {
                 "expression": {
-                    "type": "string", "minLength": 1, "maxLength": 400,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400,
                     "description": "Mathematical expression (e.g., '10 + 2 * 5')",
                 }
             },
@@ -95,9 +97,7 @@ class CalculatorTool(BaseTool):
     def output_schema(self) -> Dict[str, Any]:
         return {
             "type": "object",
-            "properties": {
-                "result": {"type": "number"}
-            },
+            "properties": {"result": {"type": "number"}},
             "required": ["result"],
             "additionalProperties": False,
         }
@@ -118,20 +118,11 @@ class CalculatorTool(BaseTool):
                 status="error",
                 output=None,
                 error="invalid_input: expression contains invalid or unsafe characters",
-                execution_time=time.time() - start_time
+                execution_time=time.time() - start_time,
             )
 
         try:
             result = safe_arithmetic_eval(kwargs["expression"])
-            return ToolResult(
-                status="success",
-                output={"result": result},
-                execution_time=time.time() - start_time
-            )
+            return ToolResult(status="success", output={"result": result}, execution_time=time.time() - start_time)
         except Exception as e:
-            return ToolResult(
-                status="error",
-                output=None,
-                error=str(e),
-                execution_time=time.time() - start_time
-            )
+            return ToolResult(status="error", output=None, error=str(e), execution_time=time.time() - start_time)

@@ -48,15 +48,21 @@ def _canonical(value: Any) -> str:
 
 def _matches(actual: Any, expected: Any) -> bool:
     if isinstance(expected, dict):
-        return isinstance(actual, dict) and set(actual) >= set(expected) and all(
-            _matches(actual[key], value) for key, value in expected.items()
+        return (
+            isinstance(actual, dict)
+            and set(actual) >= set(expected)
+            and all(_matches(actual[key], value) for key, value in expected.items())
         )
     if isinstance(expected, list):
-        return isinstance(actual, list) and len(actual) == len(expected) and all(
-            _matches(left, right) for left, right in zip(actual, expected, strict=True)
+        return (
+            isinstance(actual, list)
+            and len(actual) == len(expected)
+            and all(_matches(left, right) for left, right in zip(actual, expected, strict=True))
         )
     if isinstance(expected, (int, float)) and not isinstance(expected, bool):
-        return isinstance(actual, (int, float)) and math.isclose(float(actual), float(expected), rel_tol=1e-7, abs_tol=1e-7)
+        return isinstance(actual, (int, float)) and math.isclose(
+            float(actual), float(expected), rel_tol=1e-7, abs_tol=1e-7
+        )
     return actual == expected
 
 
@@ -116,14 +122,20 @@ def _train_from_examples(
             reward=reward,
             observation=observation,
         )
-        results.append({
-            "task_id": example["task_id"],
-            "tool": example["tool"],
-            "reward": reward,
-            "execution_status": execution["status"],
-            "output_matches": output_matches,
-        })
-    return {"examples": len(results), "executions": results, "mean_reward": statistics.mean(r["reward"] for r in results)}
+        results.append(
+            {
+                "task_id": example["task_id"],
+                "tool": example["tool"],
+                "reward": reward,
+                "execution_status": execution["status"],
+                "output_matches": output_matches,
+            }
+        )
+    return {
+        "examples": len(results),
+        "executions": results,
+        "mean_reward": statistics.mean(r["reward"] for r in results),
+    }
 
 
 def _evaluate_policy(
@@ -155,32 +167,34 @@ def _evaluate_policy(
         output_matches = expected_output is None or _matches(observation.get("output"), expected_output)
         correct_tool = chosen_tool == info["expected_tool"]
         success = correct_tool and observation.get("status") == "success" and output_matches
-        rows.append({
-            "task_id": info["task_id"],
-            "description": info["description"],
-            "expected_tool": info["expected_tool"],
-            "chosen_tool": chosen_tool,
-            "distribution": {key: float(value) for key, value in distribution.items()},
-            "memory_rationale": decision_metadata.get("memory_rationale"),
-            "retrieved_memories": [
-                {
-                    "text": memory.get("text"),
-                    "similarity": memory.get("similarity", 0.0),
-                    "tool": memory.get("metadata", {}).get("tool"),
-                    "reward": memory.get("metadata", {}).get("reward"),
-                }
-                for memory in decision_metadata.get("retrieved_memories", [])
-            ],
-            "decision_factors": decision_metadata.get("decision_factors", {}),
-            "tool_accuracy": float(correct_tool),
-            "success": float(success),
-            "reward": 1.0 if success else 0.0,
-            "retries": 0,
-            "latency_ms": elapsed_ms,
-            "execution_status": execution["status"],
-            "output_matches": output_matches,
-            "observation": observation,
-        })
+        rows.append(
+            {
+                "task_id": info["task_id"],
+                "description": info["description"],
+                "expected_tool": info["expected_tool"],
+                "chosen_tool": chosen_tool,
+                "distribution": {key: float(value) for key, value in distribution.items()},
+                "memory_rationale": decision_metadata.get("memory_rationale"),
+                "retrieved_memories": [
+                    {
+                        "text": memory.get("text"),
+                        "similarity": memory.get("similarity", 0.0),
+                        "tool": memory.get("metadata", {}).get("tool"),
+                        "reward": memory.get("metadata", {}).get("reward"),
+                    }
+                    for memory in decision_metadata.get("retrieved_memories", [])
+                ],
+                "decision_factors": decision_metadata.get("decision_factors", {}),
+                "tool_accuracy": float(correct_tool),
+                "success": float(success),
+                "reward": 1.0 if success else 0.0,
+                "retries": 0,
+                "latency_ms": elapsed_ms,
+                "execution_status": execution["status"],
+                "output_matches": output_matches,
+                "observation": observation,
+            }
+        )
     return {"rows": rows, "metrics": _summarize_rows(rows)}
 
 
@@ -257,7 +271,11 @@ def run_benchmark(
             baseline_exp = ExperienceReplay(filepath=os.path.join(trial_dir, "baseline", "experiences.json"))
             baseline_memory = MemorySystem(base_dir=os.path.join(trial_dir, "baseline", "memory"))
             baseline_result = _evaluate_policy(
-                tasks, model, registry, baseline_exp, baseline_memory,
+                tasks,
+                model,
+                registry,
+                baseline_exp,
+                baseline_memory,
                 os.path.join(trial_dir, "baseline", "runtime"),
             )
             baseline_trials.append(baseline_result)
@@ -266,11 +284,18 @@ def run_benchmark(
             learned_exp = ExperienceReplay(filepath=os.path.join(trial_dir, "learned", "experiences.json"))
             learned_memory = MemorySystem(base_dir=os.path.join(trial_dir, "learned", "memory"))
             training_summary = _train_from_examples(
-                training_examples, learned_exp, learned_memory, registry,
+                training_examples,
+                learned_exp,
+                learned_memory,
+                registry,
                 os.path.join(trial_dir, "learned", "training-runtime"),
             )
             learned_result = _evaluate_policy(
-                tasks, model, registry, learned_exp, learned_memory,
+                tasks,
+                model,
+                registry,
+                learned_exp,
+                learned_memory,
                 os.path.join(trial_dir, "learned", "runtime"),
             )
             learned_result["training"] = training_summary
@@ -279,13 +304,13 @@ def run_benchmark(
 
     baseline_report = _aggregate_trial_metrics(baseline_trial_metrics)
     learned_report = _aggregate_trial_metrics(learned_trial_metrics)
+
     def summarize_task_rows(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         representative = dict(rows[0])
         selected_tools = Counter(row["chosen_tool"] for row in rows)
         representative["chosen_tool"] = selected_tools.most_common(1)[0][0]
         representative["distribution"] = {
-            tool: statistics.mean(row["distribution"].get(tool, 0.0) for row in rows)
-            for tool in available_tool_ids
+            tool: statistics.mean(row["distribution"].get(tool, 0.0) for row in rows) for tool in available_tool_ids
         }
         for field in ("tool_accuracy", "success", "reward", "retries", "latency_ms"):
             representative[field] = statistics.mean(row[field] for row in rows)
@@ -303,22 +328,25 @@ def run_benchmark(
             sum(
                 abs(trial_base["distribution"].get(tool, 0.0) - trial_learned["distribution"].get(tool, 0.0))
                 for tool in available_tool_ids
-            ) / 2
+            )
+            / 2
             for trial_base, trial_learned in zip(
                 [trial["rows"][task_index] for trial in baseline_trials],
                 [trial["rows"][task_index] for trial in learned_trials],
                 strict=True,
             )
         )
-        per_task.append({
-            "task_id": baseline_row["task_id"],
-            "description": baseline_row["description"],
-            "expected_tool": baseline_row["expected_tool"],
-            "baseline": baseline_row,
-            "learned": learned_row,
-            "policy_changed": baseline_row["chosen_tool"] != learned_row["chosen_tool"],
-            "probability_shift_l1": round(l1_shift, 6),
-        })
+        per_task.append(
+            {
+                "task_id": baseline_row["task_id"],
+                "description": baseline_row["description"],
+                "expected_tool": baseline_row["expected_tool"],
+                "baseline": baseline_row,
+                "learned": learned_row,
+                "policy_changed": baseline_row["chosen_tool"] != learned_row["chosen_tool"],
+                "probability_shift_l1": round(l1_shift, 6),
+            }
+        )
 
     report = {
         "status": "completed",
@@ -350,7 +378,12 @@ def run_benchmark(
         },
         "task_results": per_task,
         "trial_details": [
-            {"trial": index + 1, "seed": seed + index, "baseline": baseline_trials[index], "learned": learned_trials[index]}
+            {
+                "trial": index + 1,
+                "seed": seed + index,
+                "baseline": baseline_trials[index],
+                "learned": learned_trials[index],
+            }
             for index in range(trials)
         ],
     }

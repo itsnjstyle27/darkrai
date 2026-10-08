@@ -13,6 +13,7 @@ class TaskExecutor:
     Performs Section 2.3 Robust Observation generation & validation,
     Section 3.3 Failure Injection, and Section 3.7 Tool Reliability Tracking.
     """
+
     def __init__(self, tool_registry: ToolRegistry, reliability_tracker: Optional[ToolReliabilityTracker] = None):
         self.tool_registry = tool_registry
         self.reliability = reliability_tracker or ToolReliabilityTracker()
@@ -62,7 +63,7 @@ class TaskExecutor:
                 output=None,
                 error="No tool selected",
                 execution_time=0.0,
-                evidence={"validation": "missing_tool"}
+                evidence={"validation": "missing_tool"},
             )
             return task
 
@@ -74,7 +75,7 @@ class TaskExecutor:
                 output=None,
                 error=f"Tool '{task.selected_tool}' not found in registry",
                 execution_time=0.0,
-                evidence={"validation": "unknown_tool"}
+                evidence={"validation": "unknown_tool"},
             )
             return task
 
@@ -95,16 +96,18 @@ class TaskExecutor:
                 evidence={"validation": "input_schema", "errors": input_errors, "attempt": task.attempts},
             )
             self.reliability.record_execution(
-                task.selected_tool, success=False, latency_ms=0.0,
-                error=task.observation.error, task_type=task.description[:30],
+                task.selected_tool,
+                success=False,
+                latency_ms=0.0,
+                error=task.observation.error,
+                task_type=task.description[:30],
             )
             return task
 
         # Section 3.3: Failure Injection Mode
         # Inject intentional failure on first attempt to demonstrate replanning & recovery
-        should_inject = (
-            simulate_failure or
-            (self.failure_injection_enabled and task.attempts == 1 and task.task_id not in self.injected_failure_tasks)
+        should_inject = simulate_failure or (
+            self.failure_injection_enabled and task.attempts == 1 and task.task_id not in self.injected_failure_tasks
         )
         if should_inject:
             self.injected_failure_tasks.add(task.task_id)
@@ -115,7 +118,7 @@ class TaskExecutor:
                 output=None,
                 error="Simulated failure: Tool returned connection timeout / malformed output.",
                 execution_time=exec_time,
-                evidence={"failure_injected": True, "task_id": task.task_id, "attempt": task.attempts}
+                evidence={"failure_injected": True, "task_id": task.task_id, "attempt": task.attempts},
             )
             task.observation = obs
             # Injected failures are a demo device, not evidence about the tool, so
@@ -178,7 +181,7 @@ class TaskExecutor:
             output=result.output if obs_status == "success" else None,
             error=obs_error,
             execution_time=exec_time,
-            evidence=evidence
+            evidence=evidence,
         )
         task.observation = observation
 
@@ -194,8 +197,7 @@ class TaskExecutor:
             success=(obs_status == "success"),
             latency_ms=exec_time * 1000,
             error=obs_error,
-            task_type=task.description[:30]
+            task_type=task.description[:30],
         )
 
         return task
-

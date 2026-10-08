@@ -66,7 +66,7 @@ class EpisodicMemory:
             "tasks": [str(t) for t in task_sequence],
             "tools": tools_used,
             "outcome": outcome,
-            "reward": float(reward)
+            "reward": float(reward),
         }
         with self._lock:
             self.experiences.append(entry)
@@ -76,6 +76,7 @@ class EpisodicMemory:
 
 class VectorStore:
     """Local vector store for Semantic and Strategy memory with disk persistence."""
+
     def __init__(self, model_name: str = "all-MiniLM-L6-v2", filepath: Optional[str] = None):
         self.filepath = filepath
         self.encoder = _get_sentence_encoder(model_name, device="cpu")
@@ -157,6 +158,7 @@ class MemorySystem:
     Unified episodic, semantic, and strategy memory (Section 2.6).
     Enables retrieval of past experiences by embedding similarity to influence policy decisions.
     """
+
     MAX_AUDIT_ENTRIES = 200
 
     def __init__(self, base_dir: Optional[str] = None):
@@ -164,6 +166,7 @@ class MemorySystem:
         os.makedirs(self.base_dir, exist_ok=True)
         self.episodic = EpisodicMemory(os.path.join(self.base_dir, "episodic.json"))
         from backend.config.settings import settings
+
         vector_url = os.getenv("VECTOR_DATABASE_URL") or settings.VECTOR_DATABASE_URL
         self.semantic: VectorBackend
         self.strategy: VectorBackend
@@ -171,6 +174,7 @@ class MemorySystem:
             # Import lazily so local SQLite/file-backed development does not
             # require pgvector or a running PostgreSQL server.
             from backend.memory.pgvector_store import PostgresVectorStore
+
             self.semantic = PostgresVectorStore("semantic", vector_url)
             self.strategy = PostgresVectorStore("strategy", vector_url)
         else:
@@ -179,17 +183,25 @@ class MemorySystem:
         self.memory_audit_log: List[Dict[str, Any]] = []
 
     def store_strategy(
-        self, task_type: str, strategy: List[str], success_rate: float,
+        self,
+        task_type: str,
+        strategy: List[str],
+        success_rate: float,
         runtime_key: Optional[str] = None,
     ):
         text = f"Strategy for {task_type}: {', '.join(strategy)}"
         self.strategy.add(
-            text, {"task_type": task_type, "strategy": strategy, "success_rate": success_rate},
+            text,
+            {"task_type": task_type, "strategy": strategy, "success_rate": success_rate},
             runtime_key=runtime_key,
         )
 
     def store_experience(
-        self, task_desc: str, tool_used: str, reward: float, observation: Dict[str, Any],
+        self,
+        task_desc: str,
+        tool_used: str,
+        reward: float,
+        observation: Dict[str, Any],
         runtime_key: Optional[str] = None,
     ):
         """Embeds and indexes a state-action-observation-reward experience tuple."""
@@ -200,7 +212,7 @@ class MemorySystem:
             "tool": tool_used,
             "reward": reward,
             "outcome": outcome,
-            "observation_status": observation.get("status", "unknown") if observation else "unknown"
+            "observation_status": observation.get("status", "unknown") if observation else "unknown",
         }
         self.semantic.add(text, metadata, runtime_key=runtime_key)
 
@@ -219,11 +231,10 @@ class MemorySystem:
                     "text": m.get("text"),
                     "similarity": m.get("similarity", 0.0),
                     "tool": m.get("metadata", {}).get("tool"),
-                    "reward": m.get("metadata", {}).get("reward")
+                    "reward": m.get("metadata", {}).get("reward"),
                 }
                 for m in retrieved_memories
-            ]
+            ],
         }
         self.memory_audit_log.append(log_entry)
-        del self.memory_audit_log[:-self.MAX_AUDIT_ENTRIES]
-
+        del self.memory_audit_log[: -self.MAX_AUDIT_ENTRIES]

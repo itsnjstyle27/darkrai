@@ -8,6 +8,7 @@ args with a reason, and the runtime records a failed observation rather than
 running a guessed input. An LLM-backed generator can be added in front of this
 chain without changing the runtime contract.
 """
+
 import ast
 import re
 from dataclasses import dataclass, field
@@ -35,6 +36,7 @@ class ArgumentProposal:
 
 # ── Calculator: natural-language arithmetic → expression ───────────────────
 
+
 def _aggregate(match: re.Match) -> str:
     kind = match.group("kind")
     items = re.findall(NUM, match.group("items"))
@@ -52,7 +54,8 @@ def _rewrite_phrases(clause: str) -> str:
     s = re.sub(rf"({NUM})\s*(?:%|percent)\s+of\s+({NUM})", r" (\1 / 100 * \2) ", s)
     s = re.sub(
         rf"\b(?P<kind>sum|total|product|average|mean)\b[^0-9]{{0,40}}?(?P<items>{NUM_LIST})",
-        _aggregate, s,
+        _aggregate,
+        s,
     )
     s = re.sub(rf"\bdifference\s+between\s+({NUM})\s+and\s+({NUM})", r" (\1 - \2) ", s)
     s = re.sub(rf"\b(?:quotient|ratio)\s+of\s+({NUM})\s+(?:and|to)\s+({NUM})", r" (\1 / \2) ", s)
@@ -201,7 +204,11 @@ def _list_program(s: str, values: List[float]) -> Optional[str]:
         rf"\b(above|over|greater\s+than|more\s+than|exceeding|below|under|less\s+than)\s+({NUMBER_PATTERN})", s
     )
     if threshold:
-        op = "<" if threshold.group(1) in ("below", "under", "less than") or threshold.group(1).startswith("less") else ">"
+        op = (
+            "<"
+            if threshold.group(1) in ("below", "under", "less than") or threshold.group(1).startswith("less")
+            else ">"
+        )
         expressions.append((threshold.start(), f"[v for v in values if v {op} {threshold.group(2)}]"))
     sort_match = re.search(r"\bsort|\border\b|\brank", s)
     if sort_match and not k_match:
@@ -239,8 +246,9 @@ def build_python_code(text: str) -> Optional[str]:
 
     s = normalize(text)
     if "fibonacci" in s:
-        count = re.search(r"(\d+)\s*(?:st|nd|rd|th)?\s*(?:term|number|element|value)s?\b", s) or \
-            re.search(r"\b(?:first|up\s+to)\s+(\d+)\b", s)
+        count = re.search(r"(\d+)\s*(?:st|nd|rd|th)?\s*(?:term|number|element|value)s?\b", s) or re.search(
+            r"\b(?:first|up\s+to)\s+(\d+)\b", s
+        )
         if not count or not 1 <= int(count.group(1)) <= 500:
             return None
         lines = [
@@ -268,14 +276,12 @@ def build_python_code(text: str) -> Optional[str]:
     prime_check = re.search(rf"\bis\s+({NUM})\s+(?:a\s+)?prime\b", s)
     if prime_check:
         n = int(float(prime_check.group(1)))
-        return (
-            f"n = {n}\n"
-            "print(n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)))"
-        )
+        return f"n = {n}\nprint(n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)))"
     return None
 
 
 # ── Public entry point ─────────────────────────────────────────────────────
+
 
 def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
     numbers: List[float] = []
@@ -297,7 +303,8 @@ class ToolArgumentBuilder:
             expression = build_calculator_expression(description, _upstream_numbers(upstream_outputs or []))
             if expression is None:
                 return ArgumentProposal(
-                    None, "rule_based",
+                    None,
+                    "rule_based",
                     "No complete arithmetic expression could be derived from the task text.",
                 )
             return ArgumentProposal({"expression": expression}, "rule_based", details={"expression": expression})
@@ -305,7 +312,8 @@ class ToolArgumentBuilder:
             code = build_python_code(description)
             if code is None:
                 return ArgumentProposal(
-                    None, "template_library",
+                    None,
+                    "template_library",
                     "No vetted Python template matches this task, and no code block was provided.",
                 )
             source = "explicit_code_block" if _FENCED_CODE.search(description) else "template_library"

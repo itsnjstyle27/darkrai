@@ -9,11 +9,7 @@ def test_state_encoder_snapshot_and_reconstruction(tmp_path):
     snapshot_dir = str(tmp_path / "snapshots")
     encoder = StateEncoder(snapshot_dir=snapshot_dir)
 
-    goal = Goal(
-        original_prompt="Calculate 50 + 20 and evaluate",
-        objective="Compute sum",
-        required_output="number"
-    )
+    goal = Goal(original_prompt="Calculate 50 + 20 and evaluate", objective="Compute sum", required_output="number")
     t1 = Task(task_id="t1", description="Calculate 50 + 20", status=TaskStatus.SUCCESS, selected_tool="calculator")
     t2 = Task(task_id="t2", description="Evaluate result", status=TaskStatus.READY, dependencies=["t1"])
 
@@ -23,7 +19,7 @@ def test_state_encoder_snapshot_and_reconstruction(tmp_path):
         tasks={"t1": t1, "t2": t2},
         available_tools=["calculator", "python"],
         current_plan=["Calculate 50 + 20", "Evaluate result"],
-        previous_actions=[{"task_id": "t1", "tool": "calculator", "status": "success"}]
+        previous_actions=[{"task_id": "t1", "tool": "calculator", "status": "success"}],
     )
 
     # 1. Text encoding check

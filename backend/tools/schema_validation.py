@@ -4,6 +4,7 @@ Supports the common Draft 2020-12 keywords used by the tool registry. Unknown
 keywords are ignored so tools can add documentation metadata without changing
 runtime behavior.
 """
+
 from __future__ import annotations
 
 import math
