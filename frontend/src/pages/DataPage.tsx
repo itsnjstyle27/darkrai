@@ -1,6 +1,6 @@
 import { useRef, useState, type DragEvent } from 'react';
 import { FileSpreadsheet, FileText, Search, Trash2, UploadCloud } from 'lucide-react';
-import { Badge, Button, Card, CardHeader, EmptyState, ErrorNote, PageHeader } from '../components/ui';
+import { Badge, Button, Card, CardHeader, EmptyState, ErrorNote, PageHeader, Spinner } from '../components/ui';
 import { cx } from '../lib/style';
 import { usePolling } from '../hooks/usePolling';
 import { api } from '../lib/api';
@@ -10,7 +10,8 @@ import type { DocumentRecord, PassageMatch } from '../lib/types';
 const ACCEPT = '.txt,.md,.pdf,.csv';
 
 export function DataPage() {
-  const { data, error, refresh } = usePolling(() => api.documents(), 0);
+  // Refreshes periodically so the page recovers if it loaded before the API was ready.
+  const { data, error, loading, refresh } = usePolling(() => api.documents(), 10000);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -89,7 +90,9 @@ export function DataPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader icon={FileText} title="Documents" subtitle="Searchable by the document_search tool." />
-          {documents.length === 0 ? (
+          {loading && !data ? (
+            <Spinner label="Loading documents…" />
+          ) : documents.length === 0 ? (
             <EmptyState title="No documents yet">Try uploading <code className="font-mono">examples/documents/northwind_employee_handbook.md</code>.</EmptyState>
           ) : (
             <ul className="divide-y divide-line">
@@ -107,7 +110,9 @@ export function DataPage() {
         </Card>
         <Card>
           <CardHeader icon={FileSpreadsheet} title="Datasets" subtitle={<>Available to Python as <code className="font-mono">load_dataset(name)</code>.</>} />
-          {datasets.length === 0 ? (
+          {loading && !data ? (
+            <Spinner label="Loading datasets…" />
+          ) : datasets.length === 0 ? (
             <EmptyState title="No datasets yet">Try uploading <code className="font-mono">examples/datasets/sales.csv</code>.</EmptyState>
           ) : (
             <ul className="divide-y divide-line">
@@ -148,7 +153,10 @@ export function DataPage() {
               <li key={`${match.document_id}-${match.chunk_index}`} className="rounded-lg border border-line p-3">
                 <div className="mb-1 flex items-center justify-between text-[11px]">
                   <span className="font-medium text-ink-2">{match.document} · passage {match.chunk_index + 1}</span>
-                  <Badge tone={match.score >= 0.5 ? 'success' : match.score >= 0.3 ? 'warning' : 'neutral'}>{match.score.toFixed(2)}</Badge>
+                  {/* 0.35 is the evaluator's relevance threshold for accepting a passage as an answer. */}
+                  <Badge tone={match.score >= 0.45 ? 'success' : match.score >= 0.35 ? 'info' : 'neutral'} >
+                    {match.score.toFixed(2)}{match.score < 0.35 ? ' · below answer threshold' : ''}
+                  </Badge>
                 </div>
                 <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink">{match.text}</p>
               </li>

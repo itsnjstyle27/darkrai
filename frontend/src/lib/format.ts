@@ -32,8 +32,14 @@ export function clockTime(ts: number | undefined): string {
   return new Date(ts * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 
+const ACRONYMS = new Set(['qa', 'llm', 'api', 'csv', 'id', 'ope', 'mcp', 'url']);
+
 export const titleCase = (value: string) =>
-  value.replace(/[_-]+/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+  value
+    .replace(/[_-]+/g, ' ')
+    .split(' ')
+    .map((word) => (ACRONYMS.has(word.toLowerCase()) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(' ');
 
 /** Human-readable rendering of a tool output (mirrors the backend summarizer). */
 export function formatOutput(output: any): string {

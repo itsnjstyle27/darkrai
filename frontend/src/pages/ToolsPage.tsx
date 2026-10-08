@@ -38,7 +38,7 @@ function ToolCard({ tool, profile }: { tool: ToolInfo; profile?: ReliabilityProf
         ))}
         {tool.requires_approval && <Badge tone="warning"><ShieldCheck className="h-3 w-3" />needs approval</Badge>}
       </div>
-      {tool.usage_hint && <p className="mt-3 text-[11px] text-ink-3"><span className="font-medium text-ink-2">Planner hint:</span> {tool.usage_hint}</p>}
+      {tool.usage_hint && tool.usage_hint !== tool.description && <p className="mt-3 text-[11px] text-ink-3"><span className="font-medium text-ink-2">Planner hint:</span> {tool.usage_hint}</p>}
       <div className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-3 text-xs">
         <div>
           <div className="text-[10px] text-ink-3">Calls</div>

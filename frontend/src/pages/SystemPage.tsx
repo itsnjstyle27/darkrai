@@ -40,7 +40,7 @@ export function SystemPage() {
             <KeyValue
               items={{
                 Version: `${data.name} ${data.version} · Python ${data.python}`,
-                Database: titleCase(data.database),
+                Database: data.database === 'postgresql' ? 'PostgreSQL' : 'SQLite',
                 'Vector store': data.vector_store,
                 'Data directory': <code className="font-mono text-[11px]">{data.data_dir}</code>,
                 'Tool permissions': Array.isArray(data.components.granted_permissions) ? data.components.granted_permissions.join(', ') : 'all',
