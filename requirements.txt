@@ -31,3 +31,6 @@ sentence-transformers>=3.0
 
 # Optional LLM provider (Claude); Ollama needs no extra package
 anthropic>=1.0,<2
+
+# Model Context Protocol server (python -m backend.mcp_server)
+mcp>=2.0,<3
