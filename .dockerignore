@@ -1,0 +1,17 @@
+.git
+venv
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data
+tmp
+output
+frontend/node_modules
+frontend/dist
+ml/models/checkpoints
+docs/*.pdf
+docs/*.docx
+.env

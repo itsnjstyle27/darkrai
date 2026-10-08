@@ -17,7 +17,7 @@ import { useRun } from '../hooks/useRun';
 import { usePolling } from '../hooks/usePolling';
 import type { Route } from '../hooks/useHashRoute';
 import type { Theme } from '../hooks/useTheme';
-import { API_BASE, api } from '../lib/api';
+import { api, apiOrigin } from '../lib/api';
 import { cx } from '../lib/style';
 
 const NAV: Array<{ id: Route; label: string; icon: ComponentType<{ className?: string }>; group: string }> = [
@@ -91,7 +91,7 @@ function ApiStatus() {
   const online = !!data && !error;
   return (
     <a
-      href={`${API_BASE.replace(/\/api\/v1$/, '')}/docs`}
+      href={`${apiOrigin()}/docs`}
       target="_blank"
       rel="noreferrer"
       className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink-2 hover:bg-surface-2"

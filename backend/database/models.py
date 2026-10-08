@@ -8,7 +8,7 @@ metrics, and offline policy evaluation queryable.
 from datetime import UTC, datetime
 from typing import Any, List, Optional
 
-from sqlalchemy import JSON, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import JSON, ForeignKey, Index, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -138,6 +138,8 @@ class DBExperience(Base):
     """Reward-labelled experiences used for learning metrics."""
 
     __tablename__ = "experiences"
+    # Idempotency key: replaying an event never double-counts an experience.
+    __table_args__ = (Index("uq_experiences_runtime_key", "runtime_key", unique=True),)
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     task_desc: Mapped[str] = mapped_column(Text, nullable=False)
@@ -153,6 +155,7 @@ class DBStrategy(Base):
     """Persisted successful recovery strategies and task patterns."""
 
     __tablename__ = "strategies"
+    __table_args__ = (Index("uq_strategies_runtime_key", "runtime_key", unique=True),)
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     task_type: Mapped[Optional[str]] = mapped_column(String, index=True)

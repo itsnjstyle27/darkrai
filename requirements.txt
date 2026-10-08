@@ -1,22 +1,33 @@
-fastapi>=0.103.0
-uvicorn[standard]>=0.23.2
-pydantic>=2.4.0
-pydantic-settings>=2.0.3
-sqlalchemy>=2.0.20
-psycopg2-binary>=2.9.7
-pgvector>=0.2.4
-jsonschema>=4.21.0
-alembic>=1.12.0
-torch>=2.1.0
-transformers>=4.34.0
-sentence-transformers>=2.2.2
-scikit-learn>=1.3.1
-numpy>=1.26.0
-pandas>=2.1.1
-httpx>=0.25.0
-pytest>=7.4.2
-pytest-asyncio>=0.21.1
-black>=23.9.1
-flake8>=6.1.0
-isort>=5.12.0
-mypy>=1.5.1
+# Runtime dependencies (compatible ranges). The exact environment used to
+# produce the reported results is pinned in requirements.lock.
+#
+# PyTorch: in CI/Docker install the CPU wheel first to avoid multi-GB CUDA builds:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# API
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+httpx>=0.27,<1
+opentelemetry-api>=1.25,<2
+
+# Persistence
+sqlalchemy>=2.0.30,<3
+alembic>=1.13,<2
+psycopg2-binary>=2.9.9,<3
+pgvector>=0.3,<1
+
+# Tools and validation
+jsonschema>=4.21,<5
+pypdf>=4.2
+
+# ML
+numpy>=1.26
+torch>=2.3
+transformers>=4.44
+sentence-transformers>=3.0
+
+# Optional LLM provider (Claude); Ollama needs no extra package
+anthropic>=1.0,<2

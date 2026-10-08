@@ -1,17 +1,39 @@
-FROM python:3.11-slim
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app \
+    DARKRAI_DATA_DIR=/data \
+    HF_HOME=/models/huggingface
 
 WORKDIR /app
 
-# Copy the core dependencies
+# CPU-only PyTorch keeps the image a few hundred MB instead of several GB.
+RUN pip install --upgrade pip \
+ && pip install torch --index-url https://download.pytorch.org/whl/cpu
+
 COPY requirements.txt .
+RUN pip install -r requirements.txt
 
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+# Bake the sentence-embedding model into the image so containers start offline.
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
 
-# Copy backend, ml code
+COPY alembic.ini .
 COPY backend/ ./backend/
 COPY ml/ ./ml/
+COPY experiments/ ./experiments/
+COPY examples/ ./examples/
 
-ENV PYTHONPATH=/app
+RUN useradd --create-home --uid 10001 darkrai \
+ && mkdir -p /data /models \
+ && chown -R darkrai:darkrai /data /models /app
+USER darkrai
 
-CMD ["uvicorn", "backend.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=5s --start-period=40s --retries=5 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+
+# Apply migrations, then serve. create_all at startup is a no-op on a migrated schema.
+CMD ["sh", "-c", "alembic upgrade head && uvicorn backend.api.main:app --host 0.0.0.0 --port 8000"]

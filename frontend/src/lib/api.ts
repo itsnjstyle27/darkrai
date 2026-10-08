@@ -58,8 +58,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
+/** Absolute origin of the API (supports a relative base such as "/api/v1" behind a proxy). */
+export function apiOrigin(): string {
+  return API_BASE.startsWith('/') ? window.location.origin : API_BASE.replace(/\/api\/v1\/?$/, '');
+}
+
 export function streamUrl(sessionId: string): string {
-  const base = API_BASE.replace(/^http/, 'ws');
+  const absolute = API_BASE.startsWith('/') ? `${window.location.origin}${API_BASE}` : API_BASE;
+  const base = absolute.replace(/^http/, 'ws');
   const key = getApiKey();
   return `${base}/agent/sessions/${sessionId}/stream${key ? `?api_key=${encodeURIComponent(key)}` : ''}`;
 }
