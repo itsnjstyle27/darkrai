@@ -20,8 +20,12 @@ class ToolSelectionModel:
         self.last_decision_metadata: Dict[str, Any] = {}
         self._decision_lock = threading.Lock()
 
+    name = "heuristic"
+
     def select_tool_with_metadata(self, **kwargs) -> Tuple[Dict[str, float], Dict[str, Any]]:
         """Thread-safe selection for concurrent sessions sharing one selector."""
+        kwargs.pop("affordances", None)  # features used only by the bandit policy
+        kwargs.pop("reliability", None)
         with self._decision_lock:
             distribution = self.select_tool(**kwargs)
             return distribution, dict(self.last_decision_metadata)
