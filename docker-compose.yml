@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # ── PostgreSQL: Main task/session persistence ──────────────────────────
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: darkrai
+      POSTGRES_PASSWORD: darkrai_password
+      POSTGRES_DB: darkrai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U darkrai -d darkrai_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── pgvector: Semantic & Strategy Vector Memory ────────────────────────
+  vector_db:
+    image: ankane/pgvector:latest
+    environment:
+      POSTGRES_USER: darkrai_vector
+      POSTGRES_PASSWORD: darkrai_vector_password
+      POSTGRES_DB: darkrai_vector_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - vector_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U darkrai_vector -d darkrai_vector_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Backend: FastAPI + AgentRuntime ───────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://darkrai:darkrai_password@db:5432/darkrai_db
+      VECTOR_DATABASE_URL: postgresql://darkrai_vector:darkrai_vector_password@vector_db:5432/darkrai_vector_db
+      POSTGRES_SERVER: db
+      POSTGRES_USER: darkrai
+      POSTGRES_PASSWORD: darkrai_password
+      POSTGRES_DB: darkrai_db
+      VECTOR_DB_SERVER: vector_db
+      VECTOR_DB_PORT: 5432
+      VECTOR_DB_USER: darkrai_vector
+      VECTOR_DB_PASSWORD: darkrai_vector_password
+      VECTOR_DB_NAME: darkrai_vector_db
+    depends_on:
+      db:
+        condition: service_healthy
+      vector_db:
+        condition: service_healthy
+    volumes:
+      - ./ml/datasets:/app/ml/datasets
+
+  # ── Frontend: React Dashboard ──────────────────────────────────────────
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev -- --host"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  vector_data:

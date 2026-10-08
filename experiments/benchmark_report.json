@@ -1,0 +1,3205 @@
+{
+  "status": "completed",
+  "experiment": "baseline_vs_learned_tool_selection",
+  "generated_at": "2026-10-08T17:07:04.849855+00:00",
+  "seed": 42,
+  "trials": 3,
+  "tasks_evaluated": 7,
+  "training_examples": 6,
+  "config_sha256": "c841115a9cd6a8d5c3a0fd2e697f8175766b61323664d6a8b5cc867642243ac7",
+  "model_versions": {
+    "tool_selector": "all-MiniLM-L6-v2",
+    "goal_model": "google/flan-t5-small",
+    "evaluator": "google/flan-t5-small"
+  },
+  "protocol": {
+    "baseline": "Zero-shot selector with empty experience replay and semantic memory.",
+    "learned": "Same selector after executing labeled training examples and recording their measured outcomes.",
+    "evaluation": "Frozen tasks are executed by registered tools; success requires the expected tool, a successful observation, and any configured output match.",
+    "feedback_leakage": "Evaluation tasks are never added to replay or memory.",
+    "development_note": "Selector retrieval settings were tuned against experiments/development_config.json; this report uses different task IDs and input values.",
+    "retries": "One tool attempt per evaluation task; replanning retries are outside this selector experiment."
+  },
+  "baseline": {
+    "tool_accuracy": {
+      "mean": 0.5714,
+      "variance": 0.0
+    },
+    "success_rate": {
+      "mean": 0.5714,
+      "variance": 0.0
+    },
+    "avg_latency_ms": {
+      "mean": 43.885,
+      "variance": 11.139382
+    },
+    "avg_retries": {
+      "mean": 0,
+      "variance": 0
+    },
+    "avg_reward": {
+      "mean": 0.5714,
+      "variance": 0.0
+    }
+  },
+  "learned": {
+    "tool_accuracy": {
+      "mean": 1.0,
+      "variance": 0.0
+    },
+    "success_rate": {
+      "mean": 1.0,
+      "variance": 0.0
+    },
+    "avg_latency_ms": {
+      "mean": 103.7576,
+      "variance": 40.299791
+    },
+    "avg_retries": {
+      "mean": 0,
+      "variance": 0
+    },
+    "avg_reward": {
+      "mean": 1.0,
+      "variance": 0.0
+    }
+  },
+  "deltas": {
+    "tool_accuracy": 0.4286,
+    "success_rate": 0.4286,
+    "avg_latency_ms": 59.8727,
+    "avg_retries": 0,
+    "avg_reward": 0.4286
+  },
+  "task_results": [
+    {
+      "task_id": "test_math_01",
+      "description": "Compute 72 times 6, then add 35",
+      "expected_tool": "calculator",
+      "baseline": {
+        "task_id": "test_math_01",
+        "description": "Compute 72 times 6, then add 35",
+        "expected_tool": "calculator",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.21974678337574005,
+          "calculator": 0.7802531719207764
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.3706,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.1172,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 26.81973333286199,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "result": 467
+          },
+          "error": null,
+          "execution_time": 7.224082946777344e-05,
+          "evidence": {
+            "tool_id": "calculator",
+            "input_keys": [
+              "expression"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_math_01",
+        "description": "Compute 72 times 6, then add 35",
+        "expected_tool": "calculator",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.11741481721401215,
+          "calculator": 0.8825851082801819
+        },
+        "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Work out the total of eighteen multiplied by seven, then add four | Tool: calculator | Outcome: success | Reward: 1.00",
+            "similarity": 0.5675008296966553,
+            "tool": "calculator",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.3706,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.15
+          },
+          "python": {
+            "semantic_similarity": 0.1172,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 34.154266667125434,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "result": 467
+          },
+          "error": null,
+          "execution_time": 4.649162292480469e-05,
+          "evidence": {
+            "tool_id": "calculator",
+            "input_keys": [
+              "expression"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": false,
+      "probability_shift_l1": 0.102332
+    },
+    {
+      "task_id": "test_math_02",
+      "description": "Take 12.5 percent of 9600, then subtract 140",
+      "expected_tool": "calculator",
+      "baseline": {
+        "task_id": "test_math_02",
+        "description": "Take 12.5 percent of 9600, then subtract 140",
+        "expected_tool": "calculator",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.25756770372390747,
+          "calculator": 0.7424323558807373
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.2481,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.0364,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 25.33179999954882,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "result": 1060
+          },
+          "error": null,
+          "execution_time": 4.744529724121094e-05,
+          "evidence": {
+            "tool_id": "calculator",
+            "input_keys": [
+              "expression"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_math_02",
+        "description": "Take 12.5 percent of 9600, then subtract 140",
+        "expected_tool": "calculator",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.16265511512756348,
+          "calculator": 0.8373448848724365
+        },
+        "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+            "similarity": 0.3866366147994995,
+            "tool": "calculator",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.2481,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.116
+          },
+          "python": {
+            "semantic_similarity": 0.0364,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 38.68279999975736,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "result": 1060
+          },
+          "error": null,
+          "execution_time": 4.744529724121094e-05,
+          "evidence": {
+            "tool_id": "calculator",
+            "input_keys": [
+              "expression"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": false,
+      "probability_shift_l1": 0.094913
+    },
+    {
+      "task_id": "test_math_03",
+      "description": "Divide 252 by 9, then multiply the quotient by 4",
+      "expected_tool": "calculator",
+      "baseline": {
+        "task_id": "test_math_03",
+        "description": "Divide 252 by 9, then multiply the quotient by 4",
+        "expected_tool": "calculator",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.13942044973373413,
+          "calculator": 0.8605794906616211
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.3691,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.0051,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 28.898666664948298,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "result": 112
+          },
+          "error": null,
+          "execution_time": 7.343292236328125e-05,
+          "evidence": {
+            "tool_id": "calculator",
+            "input_keys": [
+              "expression"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_math_03",
+        "description": "Divide 252 by 9, then multiply the quotient by 4",
+        "expected_tool": "calculator",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.07108692079782486,
+          "calculator": 0.9289130568504333
+        },
+        "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+            "similarity": 0.5513348579406738,
+            "tool": "calculator",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.3691,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.15
+          },
+          "python": {
+            "semantic_similarity": 0.0051,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 39.382933333399706,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "result": 112
+          },
+          "error": null,
+          "execution_time": 4.673004150390625e-05,
+          "evidence": {
+            "tool_id": "calculator",
+            "input_keys": [
+              "expression"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": false,
+      "probability_shift_l1": 0.068334
+    },
+    {
+      "task_id": "test_data_01",
+      "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+      "expected_tool": "python",
+      "baseline": {
+        "task_id": "test_data_01",
+        "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+        "expected_tool": "python",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.37750694155693054,
+          "calculator": 0.6224930286407471
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.1384,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.0384,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 0.0,
+        "success": 0.0,
+        "reward": 0.0,
+        "retries": 0,
+        "latency_ms": 28.081766668037744,
+        "execution_status": "failed",
+        "output_matches": false,
+        "observation": {
+          "status": "error",
+          "output": null,
+          "error": "Invalid tool input: $.expression: required property is missing",
+          "execution_time": 0.0,
+          "evidence": {
+            "validation": "input_schema",
+            "errors": [
+              "$.expression: required property is missing"
+            ],
+            "attempt": 1
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_data_01",
+        "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+        "expected_tool": "python",
+        "chosen_tool": "python",
+        "distribution": {
+          "python": 0.5215016007423401,
+          "calculator": 0.4784983694553375
+        },
+        "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+            "similarity": 0.39080193638801575,
+            "tool": "python",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.1384,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.0384,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.1172
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 159.21923333371524,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "stdout": "18\n",
+            "stderr": ""
+          },
+          "error": null,
+          "execution_time": 0.12790703773498535,
+          "evidence": {
+            "tool_id": "python",
+            "input_keys": [
+              "code"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": true,
+      "probability_shift_l1": 0.143995
+    },
+    {
+      "task_id": "test_data_02",
+      "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+      "expected_tool": "python",
+      "baseline": {
+        "task_id": "test_data_02",
+        "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+        "expected_tool": "python",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.3637217879295349,
+          "calculator": 0.6362782120704651
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.1629,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.051,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 0.0,
+        "success": 0.0,
+        "reward": 0.0,
+        "retries": 0,
+        "latency_ms": 29.085866667931743,
+        "execution_status": "failed",
+        "output_matches": false,
+        "observation": {
+          "status": "error",
+          "output": null,
+          "error": "Invalid tool input: $.expression: required property is missing",
+          "execution_time": 0.0,
+          "evidence": {
+            "validation": "input_schema",
+            "errors": [
+              "$.expression: required property is missing"
+            ],
+            "attempt": 1
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_data_02",
+        "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+        "expected_tool": "python",
+        "chosen_tool": "python",
+        "distribution": {
+          "python": 0.5205537676811218,
+          "calculator": 0.47944629192352295
+        },
+        "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Use Python code to filter a collection of integers for prime numbers | Tool: python | Outcome: success | Reward: 1.00",
+            "similarity": 0.427671879529953,
+            "tool": "python",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.1629,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.051,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.1283
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 147.61953333315128,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "stdout": "[7, 11, 31]\n",
+            "stderr": ""
+          },
+          "error": null,
+          "execution_time": 0.0997166633605957,
+          "evidence": {
+            "tool_id": "python",
+            "input_keys": [
+              "code"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": true,
+      "probability_shift_l1": 0.156832
+    },
+    {
+      "task_id": "test_data_03",
+      "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+      "expected_tool": "python",
+      "baseline": {
+        "task_id": "test_data_03",
+        "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+        "expected_tool": "python",
+        "chosen_tool": "calculator",
+        "distribution": {
+          "python": 0.3709354102611542,
+          "calculator": 0.6290646195411682
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.075,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": -0.0306,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 0.0,
+        "success": 0.0,
+        "reward": 0.0,
+        "retries": 0,
+        "latency_ms": 30.093999999129057,
+        "execution_status": "failed",
+        "output_matches": false,
+        "observation": {
+          "status": "error",
+          "output": null,
+          "error": "Invalid tool input: $.expression: required property is missing",
+          "execution_time": 0.0,
+          "evidence": {
+            "validation": "input_schema",
+            "errors": [
+              "$.expression: required property is missing"
+            ],
+            "attempt": 1
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_data_03",
+        "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+        "expected_tool": "python",
+        "chosen_tool": "python",
+        "distribution": {
+          "python": 0.5552222728729248,
+          "calculator": 0.4447777271270752
+        },
+        "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+            "similarity": 0.5225670337677002,
+            "tool": "python",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": 0.075,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": -0.0306,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.15
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 150.44153333534874,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "stdout": "[0.94, 0.91, 0.88]\n",
+            "stderr": ""
+          },
+          "error": null,
+          "execution_time": 0.0965878963470459,
+          "evidence": {
+            "tool_id": "python",
+            "input_keys": [
+              "code"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": true,
+      "probability_shift_l1": 0.184287
+    },
+    {
+      "task_id": "test_data_04",
+      "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+      "expected_tool": "python",
+      "baseline": {
+        "task_id": "test_data_04",
+        "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+        "expected_tool": "python",
+        "chosen_tool": "python",
+        "distribution": {
+          "python": 0.7144621014595032,
+          "calculator": 0.2855379581451416
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": -0.085,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.0984,
+            "historical_reward_boost": 0.0,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 138.88303333321042,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "stdout": "[5, 8]\n",
+            "stderr": ""
+          },
+          "error": null,
+          "execution_time": 0.09770774841308594,
+          "evidence": {
+            "tool_id": "python",
+            "input_keys": [
+              "code"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "learned": {
+        "task_id": "test_data_04",
+        "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+        "expected_tool": "python",
+        "chosen_tool": "python",
+        "distribution": {
+          "python": 0.7144620418548584,
+          "calculator": 0.2855379581451416
+        },
+        "memory_rationale": "No previous memory consulted.",
+        "retrieved_memories": [
+          {
+            "text": "Task: Write Python to list prime values from a small integer array | Tool: python | Outcome: success | Reward: 1.00",
+            "similarity": 0.19315239787101746,
+            "tool": "python",
+            "reward": 1.0
+          }
+        ],
+        "decision_factors": {
+          "calculator": {
+            "semantic_similarity": -0.085,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          },
+          "python": {
+            "semantic_similarity": 0.0984,
+            "historical_reward_boost": 0.4,
+            "memory_boost": 0.0
+          }
+        },
+        "tool_accuracy": 1.0,
+        "success": 1.0,
+        "reward": 1.0,
+        "retries": 0,
+        "latency_ms": 156.80316666718377,
+        "execution_status": "success",
+        "output_matches": true,
+        "observation": {
+          "status": "success",
+          "output": {
+            "stdout": "[5, 8]\n",
+            "stderr": ""
+          },
+          "error": null,
+          "execution_time": 0.09692668914794922,
+          "evidence": {
+            "tool_id": "python",
+            "input_keys": [
+              "code"
+            ],
+            "input_schema_valid": true,
+            "attempt": 1,
+            "output_schema_valid": true
+          }
+        }
+      },
+      "policy_changed": false,
+      "probability_shift_l1": 0.0
+    }
+  ],
+  "trial_details": [
+    {
+      "trial": 1,
+      "seed": 42,
+      "baseline": {
+        "rows": [
+          {
+            "task_id": "test_math_01",
+            "description": "Compute 72 times 6, then add 35",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.7802531719207764,
+              "python": 0.21974678337574005
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3706,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.1172,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 28.216999999131076,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 467
+              },
+              "error": null,
+              "execution_time": 7.224082946777344e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_02",
+            "description": "Take 12.5 percent of 9600, then subtract 140",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.7424323558807373,
+              "python": 0.25756770372390747
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.2481,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0364,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 23.392399998556357,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 1060
+              },
+              "error": null,
+              "execution_time": 4.744529724121094e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_03",
+            "description": "Divide 252 by 9, then multiply the quotient by 4",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8605794906616211,
+              "python": 0.13942044973373413
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3691,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0051,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 26.44779999900493,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 112
+              },
+              "error": null,
+              "execution_time": 7.343292236328125e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_01",
+            "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6224930286407471,
+              "python": 0.37750694155693054
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1384,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0384,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 25.26660000148695,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_02",
+            "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6362782120704651,
+              "python": 0.3637217879295349
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1629,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.051,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 24.86480000152369,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_03",
+            "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6290646195411682,
+              "python": 0.3709354102611542
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.075,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": -0.0306,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 25.185599999531405,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_04",
+            "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.7144621014595032,
+              "calculator": 0.2855379581451416
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": -0.085,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0984,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 129.9445000004198,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[5, 8]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.09770774841308594,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "tool_accuracy": 0.5714285714285714,
+          "success_rate": 0.5714285714285714,
+          "avg_latency_ms": 40.4740999999506,
+          "avg_retries": 0,
+          "avg_reward": 0.5714285714285714
+        }
+      },
+      "learned": {
+        "rows": [
+          {
+            "task_id": "test_math_01",
+            "description": "Compute 72 times 6, then add 35",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8825851082801819,
+              "python": 0.11741481721401215
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Work out the total of eighteen multiplied by seven, then add four | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.5675008296966553,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3706,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              },
+              "python": {
+                "semantic_similarity": 0.1172,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 35.11110000181361,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 467
+              },
+              "error": null,
+              "execution_time": 4.649162292480469e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_02",
+            "description": "Take 12.5 percent of 9600, then subtract 140",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8373448848724365,
+              "python": 0.16265511512756348
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.3866366147994995,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.2481,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.116
+              },
+              "python": {
+                "semantic_similarity": 0.0364,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 32.531599998037564,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 1060
+              },
+              "error": null,
+              "execution_time": 4.744529724121094e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_03",
+            "description": "Divide 252 by 9, then multiply the quotient by 4",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.9289130568504333,
+              "python": 0.07108692079782486
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.5513348579406738,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3691,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              },
+              "python": {
+                "semantic_similarity": 0.0051,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 35.60469999865745,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 112
+              },
+              "error": null,
+              "execution_time": 4.673004150390625e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_01",
+            "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5215016007423401,
+              "calculator": 0.4784983694553375
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.39080193638801575,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1384,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0384,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.1172
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 170.9737999990466,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "18\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.12790703773498535,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_02",
+            "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5205537676811218,
+              "calculator": 0.47944629192352295
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use Python code to filter a collection of integers for prime numbers | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.427671879529953,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1629,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.051,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.1283
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 143.09940000021015,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[7, 11, 31]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.0997166633605957,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_03",
+            "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5552222728729248,
+              "calculator": 0.4447777271270752
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.5225670337677002,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.075,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": -0.0306,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 135.33680000182358,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[0.94, 0.91, 0.88]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.0965878963470459,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_04",
+            "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.7144620418548584,
+              "calculator": 0.2855379581451416
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Write Python to list prime values from a small integer array | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.19315239787101746,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": -0.085,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0984,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 143.0134000001999,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[5, 8]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.09692668914794922,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "tool_accuracy": 1.0,
+          "success_rate": 1.0,
+          "avg_latency_ms": 99.38154285711269,
+          "avg_retries": 0,
+          "avg_reward": 1.0
+        },
+        "training": {
+          "examples": 6,
+          "executions": [
+            {
+              "task_id": "train_math_01",
+              "tool": "calculator",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_math_02",
+              "tool": "calculator",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_01",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_02",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_03",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_04",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            }
+          ],
+          "mean_reward": 1.0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "seed": 43,
+      "baseline": {
+        "rows": [
+          {
+            "task_id": "test_math_01",
+            "description": "Compute 72 times 6, then add 35",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.7802531719207764,
+              "python": 0.21974678337574005
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3706,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.1172,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 27.03099999780534,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 467
+              },
+              "error": null,
+              "execution_time": 6.103515625e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_02",
+            "description": "Take 12.5 percent of 9600, then subtract 140",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.7424323558807373,
+              "python": 0.25756770372390747
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.2481,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0364,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 25.049100000615,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 1060
+              },
+              "error": null,
+              "execution_time": 4.7206878662109375e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_03",
+            "description": "Divide 252 by 9, then multiply the quotient by 4",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8605794906616211,
+              "python": 0.13942044973373413
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3691,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0051,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 25.814099997660378,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 112
+              },
+              "error": null,
+              "execution_time": 5.1975250244140625e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_01",
+            "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6224930286407471,
+              "python": 0.37750694155693054
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1384,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0384,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 25.482900000497466,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_02",
+            "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6362782120704651,
+              "python": 0.3637217879295349
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1629,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.051,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 26.392800002213335,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_03",
+            "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6290646195411682,
+              "python": 0.3709354102611542
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.075,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": -0.0306,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 32.63349999906495,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_04",
+            "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.7144621014595032,
+              "calculator": 0.2855379581451416
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": -0.085,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0984,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 136.95100000040838,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[5, 8]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.1011655330657959,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "tool_accuracy": 0.5714285714285714,
+          "success_rate": 0.5714285714285714,
+          "avg_latency_ms": 42.76491428546641,
+          "avg_retries": 0,
+          "avg_reward": 0.5714285714285714
+        }
+      },
+      "learned": {
+        "rows": [
+          {
+            "task_id": "test_math_01",
+            "description": "Compute 72 times 6, then add 35",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8825851082801819,
+              "python": 0.11741481721401215
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Work out the total of eighteen multiplied by seven, then add four | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.5675008296966553,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3706,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              },
+              "python": {
+                "semantic_similarity": 0.1172,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 33.218000000488246,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 467
+              },
+              "error": null,
+              "execution_time": 5.7220458984375e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_02",
+            "description": "Take 12.5 percent of 9600, then subtract 140",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8373448848724365,
+              "python": 0.16265511512756348
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.3866366147994995,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.2481,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.116
+              },
+              "python": {
+                "semantic_similarity": 0.0364,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 43.87710000082734,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 1060
+              },
+              "error": null,
+              "execution_time": 5.650520324707031e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_03",
+            "description": "Divide 252 by 9, then multiply the quotient by 4",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.9289130568504333,
+              "python": 0.07108692079782486
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.5513348579406738,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3691,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              },
+              "python": {
+                "semantic_similarity": 0.0051,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 40.302500001416774,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 112
+              },
+              "error": null,
+              "execution_time": 5.435943603515625e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_01",
+            "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5215016007423401,
+              "calculator": 0.4784983694553375
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.39080193638801575,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1384,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0384,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.1172
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 158.57160000086878,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "18\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.11420559883117676,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_02",
+            "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5205537676811218,
+              "calculator": 0.47944629192352295
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use Python code to filter a collection of integers for prime numbers | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.427671879529953,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1629,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.051,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.1283
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 162.86079999918002,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[7, 11, 31]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.11835741996765137,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_03",
+            "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5552222728729248,
+              "calculator": 0.4447777271270752
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.5225670337677002,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.075,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": -0.0306,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 186.35730000096373,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[0.94, 0.91, 0.88]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.12767696380615234,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_04",
+            "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.7144620418548584,
+              "calculator": 0.2855379581451416
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Write Python to list prime values from a small integer array | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.19315239787101746,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": -0.085,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0984,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 163.9537000010023,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[5, 8]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.10516548156738281,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "tool_accuracy": 1.0,
+          "success_rate": 1.0,
+          "avg_latency_ms": 112.73442857210674,
+          "avg_retries": 0,
+          "avg_reward": 1.0
+        },
+        "training": {
+          "examples": 6,
+          "executions": [
+            {
+              "task_id": "train_math_01",
+              "tool": "calculator",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_math_02",
+              "tool": "calculator",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_01",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_02",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_03",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_04",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            }
+          ],
+          "mean_reward": 1.0
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "seed": 44,
+      "baseline": {
+        "rows": [
+          {
+            "task_id": "test_math_01",
+            "description": "Compute 72 times 6, then add 35",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.7802531719207764,
+              "python": 0.21974678337574005
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3706,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.1172,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 25.21120000164956,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 467
+              },
+              "error": null,
+              "execution_time": 5.173683166503906e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_02",
+            "description": "Take 12.5 percent of 9600, then subtract 140",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.7424323558807373,
+              "python": 0.25756770372390747
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.2481,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0364,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 27.553899999475107,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 1060
+              },
+              "error": null,
+              "execution_time": 5.0067901611328125e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_03",
+            "description": "Divide 252 by 9, then multiply the quotient by 4",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8605794906616211,
+              "python": 0.13942044973373413
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3691,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0051,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 34.43409999817959,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 112
+              },
+              "error": null,
+              "execution_time": 5.030632019042969e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_01",
+            "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6224930286407471,
+              "python": 0.37750694155693054
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1384,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0384,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 33.49580000212882,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_02",
+            "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6362782120704651,
+              "python": 0.3637217879295349
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1629,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.051,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 36.00000000005821,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_03",
+            "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+            "expected_tool": "python",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.6290646195411682,
+              "python": 0.3709354102611542
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.075,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": -0.0306,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 0.0,
+            "success": 0.0,
+            "reward": 0.0,
+            "retries": 0,
+            "latency_ms": 32.46289999879082,
+            "execution_status": "failed",
+            "output_matches": false,
+            "observation": {
+              "status": "error",
+              "output": null,
+              "error": "Invalid tool input: $.expression: required property is missing",
+              "execution_time": 0.0,
+              "evidence": {
+                "validation": "input_schema",
+                "errors": [
+                  "$.expression: required property is missing"
+                ],
+                "attempt": 1
+              }
+            }
+          },
+          {
+            "task_id": "test_data_04",
+            "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.7144621014595032,
+              "calculator": 0.2855379581451416
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": -0.085,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0984,
+                "historical_reward_boost": 0.0,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 149.7535999988031,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[5, 8]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.10997462272644043,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "tool_accuracy": 0.5714285714285714,
+          "success_rate": 0.5714285714285714,
+          "avg_latency_ms": 48.41592857129789,
+          "avg_retries": 0,
+          "avg_reward": 0.5714285714285714
+        }
+      },
+      "learned": {
+        "rows": [
+          {
+            "task_id": "test_math_01",
+            "description": "Compute 72 times 6, then add 35",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8825851082801819,
+              "python": 0.11741481721401215
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Work out the total of eighteen multiplied by seven, then add four | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.5675008296966553,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3706,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              },
+              "python": {
+                "semantic_similarity": 0.1172,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 34.13369999907445,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 467
+              },
+              "error": null,
+              "execution_time": 5.412101745605469e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_02",
+            "description": "Take 12.5 percent of 9600, then subtract 140",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.8373448848724365,
+              "python": 0.16265511512756348
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.3866366147994995,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.2481,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.116
+              },
+              "python": {
+                "semantic_similarity": 0.0364,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 39.639700000407174,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 1060
+              },
+              "error": null,
+              "execution_time": 5.340576171875e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_math_03",
+            "description": "Divide 252 by 9, then multiply the quotient by 4",
+            "expected_tool": "calculator",
+            "chosen_tool": "calculator",
+            "distribution": {
+              "calculator": 0.9289130568504333,
+              "python": 0.07108692079782486
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Find the quotient when nine hundred forty five is divided by seven | Tool: calculator | Outcome: success | Reward: 1.00",
+                "similarity": 0.5513348579406738,
+                "tool": "calculator",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.3691,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              },
+              "python": {
+                "semantic_similarity": 0.0051,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 42.24160000012489,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "result": 112
+              },
+              "error": null,
+              "execution_time": 5.459785461425781e-05,
+              "evidence": {
+                "tool_id": "calculator",
+                "input_keys": [
+                  "expression"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_01",
+            "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5215016007423401,
+              "calculator": 0.4784983694553375
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.39080193638801575,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1384,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0384,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.1172
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 148.11230000123032,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "18\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.10936999320983887,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_02",
+            "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5205537676811218,
+              "calculator": 0.47944629192352295
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use Python code to filter a collection of integers for prime numbers | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.427671879529953,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.1629,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.051,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.1283
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 136.8984000000637,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[7, 11, 31]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.10021495819091797,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_03",
+            "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.5552222728729248,
+              "calculator": 0.4447777271270752
+            },
+            "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Use a Python routine to sort a list of scores and print the median | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.5225670337677002,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": 0.075,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": -0.0306,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.15
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 129.63050000325893,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[0.94, 0.91, 0.88]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.09043407440185547,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          },
+          {
+            "task_id": "test_data_04",
+            "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+            "expected_tool": "python",
+            "chosen_tool": "python",
+            "distribution": {
+              "python": 0.7144620418548584,
+              "calculator": 0.2855379581451416
+            },
+            "memory_rationale": "No previous memory consulted.",
+            "retrieved_memories": [
+              {
+                "text": "Task: Write Python to list prime values from a small integer array | Tool: python | Outcome: success | Reward: 1.00",
+                "similarity": 0.19315239787101746,
+                "tool": "python",
+                "reward": 1.0
+              }
+            ],
+            "decision_factors": {
+              "calculator": {
+                "semantic_similarity": -0.085,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              },
+              "python": {
+                "semantic_similarity": 0.0984,
+                "historical_reward_boost": 0.4,
+                "memory_boost": 0.0
+              }
+            },
+            "tool_accuracy": 1.0,
+            "success": 1.0,
+            "reward": 1.0,
+            "retries": 0,
+            "latency_ms": 163.44240000034915,
+            "execution_status": "success",
+            "output_matches": true,
+            "observation": {
+              "status": "success",
+              "output": {
+                "stdout": "[5, 8]\n",
+                "stderr": ""
+              },
+              "error": null,
+              "execution_time": 0.1161799430847168,
+              "evidence": {
+                "tool_id": "python",
+                "input_keys": [
+                  "code"
+                ],
+                "input_schema_valid": true,
+                "attempt": 1,
+                "output_schema_valid": true
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "tool_accuracy": 1.0,
+          "success_rate": 1.0,
+          "avg_latency_ms": 99.15694285778694,
+          "avg_retries": 0,
+          "avg_reward": 1.0
+        },
+        "training": {
+          "examples": 6,
+          "executions": [
+            {
+              "task_id": "train_math_01",
+              "tool": "calculator",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_math_02",
+              "tool": "calculator",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_01",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_02",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_03",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            },
+            {
+              "task_id": "train_code_04",
+              "tool": "python",
+              "reward": 1.0,
+              "execution_status": "success",
+              "output_matches": true
+            }
+          ],
+          "mean_reward": 1.0
+        }
+      }
+    }
+  ]
+}

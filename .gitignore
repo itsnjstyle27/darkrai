@@ -1,0 +1,50 @@
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ── Environments & secrets ────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+
+# ── Runtime state (database, memory, uploads, snapshots) ──────────────────
+# Everything the running system writes lives under data/ (DARKRAI_DATA_DIR).
+data/
+
+# ── Model weights ─────────────────────────────────────────────────────────
+# Checkpoints are large binaries; the registry (code + JSON) stays tracked.
+ml/models/checkpoints/
+*.safetensors
+*.bin
+*.pt
+
+# ── Frontend ──────────────────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# ── Scratch & generated output ────────────────────────────────────────────
+tmp/
+output/
+*.log
+
+# ── Editors & OS ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

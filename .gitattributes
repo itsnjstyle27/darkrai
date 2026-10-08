@@ -1,0 +1,17 @@
+# Normalize text to LF in the repository; check out with native endings.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Binaries: never touch line endings or attempt text diffs.
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.db binary
+*.safetensors binary

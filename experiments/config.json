@@ -1,0 +1,113 @@
+{
+  "experiment_name": "baseline_vs_learned_tool_selection",
+  "seed": 42,
+  "trials": 3,
+  "development_config": "experiments/development_config.json",
+  "model_versions": {
+    "tool_selector": "all-MiniLM-L6-v2",
+    "goal_model": "google/flan-t5-small",
+    "evaluator": "google/flan-t5-small"
+  },
+  "training_examples": [
+    {
+      "task_id": "train_math_01",
+      "description": "Work out the total of eighteen multiplied by seven, then add four",
+      "tool": "calculator",
+      "tool_args": { "expression": "18 * 7 + 4" },
+      "expected_output": { "result": 130 }
+    },
+    {
+      "task_id": "train_math_02",
+      "description": "Find the quotient when nine hundred forty five is divided by seven",
+      "tool": "calculator",
+      "tool_args": { "expression": "945 / 7" },
+      "expected_output": { "result": 135 }
+    },
+    {
+      "task_id": "train_code_01",
+      "description": "Use a Python routine to sort a list of scores and print the median",
+      "tool": "python",
+      "tool_args": { "code": "scores = [8, 3, 5, 2]\nscores.sort()\nprint((scores[1] + scores[2]) / 2)" },
+      "expected_output": { "stdout": "4.0\n" }
+    },
+    {
+      "task_id": "train_code_02",
+      "description": "Run Python code to remove duplicates from records while preserving sorted order",
+      "tool": "python",
+      "tool_args": { "code": "records = [7, 2, 7, 4, 2]\nprint(sorted(set(records)))" },
+      "expected_output": { "stdout": "[2, 4, 7]\n" }
+    },
+    {
+      "task_id": "train_code_03",
+      "description": "Use Python code to filter a collection of integers for prime numbers",
+      "tool": "python",
+      "tool_args": { "code": "values = [19, 6, 5, 12, 3]\nprimes = [n for n in values if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))]\nprint(sorted(primes))" },
+      "expected_output": { "stdout": "[3, 5, 19]\n" }
+    },
+    {
+      "task_id": "train_code_04",
+      "description": "Write Python to list prime values from a small integer array",
+      "tool": "python",
+      "tool_args": { "code": "values = [29, 20, 13, 8, 5]\nprimes = [n for n in values if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))]\nprint(sorted(primes))" },
+      "expected_output": { "stdout": "[5, 13, 29]\n" }
+    }
+  ],
+  "frozen_benchmark_tasks": [
+    {
+      "task_id": "test_math_01",
+      "description": "Compute 72 times 6, then add 35",
+      "expected_tool": "calculator",
+      "category": "arithmetic",
+      "tool_args": { "calculator": { "expression": "72 * 6 + 35" } },
+      "expected_output": { "result": 467 }
+    },
+    {
+      "task_id": "test_math_02",
+      "description": "Take 12.5 percent of 9600, then subtract 140",
+      "expected_tool": "calculator",
+      "category": "arithmetic",
+      "tool_args": { "calculator": { "expression": "9600 * 0.125 - 140" } },
+      "expected_output": { "result": 1060 }
+    },
+    {
+      "task_id": "test_math_03",
+      "description": "Divide 252 by 9, then multiply the quotient by 4",
+      "expected_tool": "calculator",
+      "category": "arithmetic",
+      "tool_args": { "calculator": { "expression": "252 / 9 * 4" } },
+      "expected_output": { "result": 112 }
+    },
+    {
+      "task_id": "test_data_01",
+      "description": "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+      "expected_tool": "python",
+      "category": "statistics",
+      "tool_args": { "python": { "code": "from statistics import median\nround_trip_times = [31, 12, 18, 7, 24]\nprint(median(round_trip_times))" } },
+      "expected_output": { "stdout": "18\n" }
+    },
+    {
+      "task_id": "test_data_02",
+      "description": "Which entries in this group are prime numbers? 31, 12, 11, 4, 7",
+      "expected_tool": "python",
+      "category": "data_transformation",
+      "tool_args": { "python": { "code": "values = [31, 12, 11, 4, 7]\nprimes = [n for n in values if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))]\nprint(sorted(primes))" } },
+      "expected_output": { "stdout": "[7, 11, 31]\n" }
+    },
+    {
+      "task_id": "test_data_03",
+      "description": "Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+      "expected_tool": "python",
+      "category": "data_analysis",
+      "tool_args": { "python": { "code": "scores = [0.82, 0.94, 0.77, 0.91, 0.88]\nprint(sorted(scores, reverse=True)[:3])" } },
+      "expected_output": { "stdout": "[0.94, 0.91, 0.88]\n" }
+    },
+    {
+      "task_id": "test_data_04",
+      "description": "From these telemetry JSON rows, print the IDs with latency above 20: [{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]",
+      "expected_tool": "python",
+      "category": "data_analysis",
+      "tool_args": { "python": { "code": "import json\nrows = json.loads('[{\"id\": 2, \"latency\": 18}, {\"id\": 5, \"latency\": 27}, {\"id\": 8, \"latency\": 34}]')\nprint([row['id'] for row in rows if row['latency'] > 20])" } },
+      "expected_output": { "stdout": "[5, 8]\n" }
+    }
+  ]
+}

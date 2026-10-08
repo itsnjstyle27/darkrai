@@ -1,0 +1,86 @@
+import pytest
+
+from backend.agent.executor.argument_builder import (
+    ToolArgumentBuilder, build_calculator_expression, build_python_code,
+)
+from backend.agent.text_rules import words_to_numbers
+from backend.tools.calculator import CalculatorTool, safe_arithmetic_eval
+from backend.tools.python_executor import PythonExecutorTool
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Calculate the sum of 100 and 200", 300),
+    ("Calculate 50 multiplied by 3", 150),
+    ("Calculate (450 * 12) + (350 / 7) - 18 deterministically", 5432),
+    ("Compute 72 times 6, then add 35", 467),
+    ("Take 12.5 percent of 9600, then subtract 140", 1060),
+    ("Divide 252 by 9, then multiply the quotient by 4", 112),
+    ("Work out the total of eighteen multiplied by seven, then add four", 130),
+    ("Find the quotient when nine hundred forty five is divided by seven", 135),
+    ("Calculate the mathematical average of laptop prices: 50000 and 60000", 55000),
+    ("What is 2 to the power of 10?", 1024),
+])
+def test_calculator_expressions_compute_the_requested_value(text, expected):
+    expression = build_calculator_expression(text)
+    assert expression is not None
+    assert safe_arithmetic_eval(expression) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("text", [
+    "Research five laptops under 70000 rupees and calculate average price",
+    "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
+    "Evaluate Fibonacci series up to 20th term and compute sum",
+    "Calculate 50",
+])
+def test_calculator_declines_text_that_is_not_one_expression(text):
+    # The old regex turned "Calculate 50 multiplied by 3" into "50" and reported success.
+    assert build_calculator_expression(text) is None
+
+
+def test_dependent_step_continues_upstream_result():
+    assert safe_arithmetic_eval(build_calculator_expression("Then double it", [300.0])) == 600
+    assert build_calculator_expression("then add 35", None) is None
+
+
+def test_number_words_follow_english_composition():
+    assert words_to_numbers("nine hundred forty five") == "945"
+    assert words_to_numbers("five and six") == "5 and 6"
+    assert words_to_numbers("one hundred and five") == "105"
+
+
+@pytest.mark.parametrize("text, stdout", [
+    ("Determine the median round-trip time from these samples: 31, 12, 18, 7, 24", "18"),
+    ("Which entries in this group are prime numbers? 31, 12, 11, 4, 7", "[7, 11, 31]"),
+    ("Return the top three values from these model scores in descending order: 0.82, 0.94, 0.77, 0.91, 0.88",
+     "[0.94, 0.91, 0.88]"),
+    ("List the values above 20 from 12, 25, 31, 8", "[25, 31]"),
+    ("What is the factorial of 10?", "3628800"),
+])
+def test_python_templates_execute_in_sandbox(text, stdout):
+    result = PythonExecutorTool().execute(code=build_python_code(text))
+    assert result.status == "success", result.error
+    assert result.output["stdout"].strip() == stdout
+
+
+def test_python_declines_tasks_without_a_template():
+    assert build_python_code("Research five laptops under 70000 rupees and create report") is None
+
+
+def test_builder_reports_why_arguments_are_missing():
+    proposal = ToolArgumentBuilder().build("python", "Summarise today's news")
+    assert proposal.args is None
+    assert "template" in proposal.note
+
+
+def test_calculator_rejects_exponent_bombs_without_hanging():
+    result = CalculatorTool().execute(expression="9 ** 9 ** 9")
+    assert result.status == "error"
+    assert "exponent" in result.error
+    assert CalculatorTool().execute(expression="1 / 0").error == "division by zero"
+
+
+def test_python_worker_shares_one_namespace_for_helpers():
+    code = "def sq(x):\n    return x * x\nprint(sum(sq(v) for v in [1, 2, 3]))"
+    result = PythonExecutorTool().execute(code=code)
+    assert result.status == "success", result.error
+    assert result.output["stdout"] == "14\n"

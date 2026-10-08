@@ -1,0 +1,195 @@
+{
+  "goal_model": [],
+  "tool_selector": [],
+  "evaluator": [],
+  "goal_understanding": [
+    {
+      "model_name": "google/flan-t5-small",
+      "version": "v1.1.0",
+      "stage": "goal_understanding",
+      "training_date": "2026-10-02T09:03:46.026813",
+      "dataset_version": "sha256:d1de5653056b",
+      "hyperparameters": {
+        "learning_rate": 3e-05,
+        "epochs": 3,
+        "batch_size": 4,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "max_input_length": 256,
+        "max_target_length": 128
+      },
+      "metrics": {
+        "test_samples": 9,
+        "valid_json_rate": 0.0,
+        "exact_match": 0.0,
+        "field_accuracy": 0.0278,
+        "field_matches": {
+          "objective": 0.0,
+          "entities": 0.0,
+          "constraints": 0.1111,
+          "required_output": 0.0
+        }
+      },
+      "checkpoint_path": "ml/models/checkpoints\\goal_model_v1.1.0"
+    },
+    {
+      "model_name": "google/flan-t5-small",
+      "version": "v1.2.0",
+      "stage": "goal_understanding",
+      "training_date": "2026-10-02T09:24:54.803985",
+      "dataset_version": "sha256:d1de5653056b",
+      "hyperparameters": {
+        "learning_rate": 3e-05,
+        "epochs": 3,
+        "batch_size": 4,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "max_input_length": 256,
+        "max_target_length": 128
+      },
+      "metrics": {
+        "test_samples": 9,
+        "valid_json_rate": 0.0,
+        "exact_match": 0.0,
+        "field_accuracy": 0.0278,
+        "field_matches": {
+          "objective": 0.0,
+          "entities": 0.0,
+          "constraints": 0.1111,
+          "required_output": 0.0
+        }
+      },
+      "checkpoint_path": "ml/models/checkpoints\\goal_model_v1.2.0"
+    },
+    {
+      "model_name": "google/flan-t5-small",
+      "version": "v1.3.0",
+      "stage": "goal_understanding",
+      "training_date": "2026-10-02T09:56:30.883370",
+      "dataset_version": "sha256:d1de5653056b",
+      "hyperparameters": {
+        "learning_rate": 3e-05,
+        "epochs": 3,
+        "batch_size": 4,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "max_input_length": 256,
+        "max_target_length": 128
+      },
+      "metrics": {
+        "test_samples": 9,
+        "valid_json_rate": 0.0,
+        "exact_match": 0.0,
+        "field_accuracy": 0.0278,
+        "field_matches": {
+          "objective": 0.0,
+          "entities": 0.0,
+          "constraints": 0.1111,
+          "required_output": 0.0
+        }
+      },
+      "checkpoint_path": "ml/models/checkpoints\\goal_model_v1.3.0"
+    },
+    {
+      "model_name": "google/flan-t5-small",
+      "version": "v1.4.0",
+      "stage": "goal_understanding",
+      "training_date": "2026-10-02T10:49:01.921104",
+      "dataset_version": "sha256:d1de5653056b",
+      "hyperparameters": {
+        "learning_rate": 3e-05,
+        "epochs": 20,
+        "batch_size": 4,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "max_input_length": 256,
+        "max_target_length": 128,
+        "prompt_template_version": "goal-json-v2-brace-tokens",
+        "added_json_tokens": [
+          "{",
+          "}"
+        ],
+        "added_json_tokens_count": 2,
+        "unknown_target_tokens": 0,
+        "best_epoch": 20,
+        "best_validation_loss": 1.5996949672698975
+      },
+      "metrics": {
+        "test_samples": 9,
+        "valid_json_rate": 0.0,
+        "schema_valid_rate": 0.0,
+        "repaired_output_rate": 1.0,
+        "postprocessed_output_rate": 1.0,
+        "field_recovery_rate": 0.4722,
+        "exact_match": 0.0,
+        "field_accuracy": 0.0278,
+        "recovered_fields": {
+          "objective": 8,
+          "entities": 8,
+          "constraints": 0,
+          "required_output": 1
+        },
+        "field_matches": {
+          "objective": 0.0,
+          "entities": 0.0,
+          "constraints": 0.1111,
+          "required_output": 0.0
+        }
+      },
+      "checkpoint_path": "ml/models/checkpoints/goal_model_v1.4.0"
+    },
+    {
+      "model_name": "google/flan-t5-small",
+      "version": "v1.5.0",
+      "stage": "goal_understanding",
+      "training_date": "2026-10-02T10:47:54.147922",
+      "dataset_version": "sha256:d1de5653056b",
+      "hyperparameters": {
+        "learning_rate": 3e-05,
+        "epochs": 40,
+        "batch_size": 4,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "max_input_length": 256,
+        "max_target_length": 128,
+        "prompt_template_version": "goal-json-v2-brace-tokens",
+        "added_json_tokens": [
+          "{",
+          "}"
+        ],
+        "added_json_tokens_count": 2,
+        "unknown_target_tokens": 0,
+        "best_epoch": 40,
+        "best_validation_loss": 1.4328128099441528
+      },
+      "metrics": {
+        "test_samples": 9,
+        "valid_json_rate": 0.0,
+        "schema_valid_rate": 0.0,
+        "repaired_output_rate": 1.0,
+        "postprocessed_output_rate": 1.0,
+        "field_recovery_rate": 0.7222,
+        "exact_match": 0.0,
+        "field_accuracy": 0.0833,
+        "recovered_fields": {
+          "objective": 9,
+          "entities": 8,
+          "constraints": 2,
+          "required_output": 7
+        },
+        "field_matches": {
+          "objective": 0.1111,
+          "entities": 0.1111,
+          "constraints": 0.1111,
+          "required_output": 0.0
+        }
+      },
+      "checkpoint_path": "ml/models/checkpoints/goal_model_v1.5.0"
+    }
+  ]
+}

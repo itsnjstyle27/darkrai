@@ -1,0 +1,104 @@
+{
+  "experiment_name": "baseline_vs_learned_tool_selection",
+  "seed": 42,
+  "trials": 3,
+  "model_versions": {
+    "tool_selector": "all-MiniLM-L6-v2",
+    "goal_model": "google/flan-t5-small",
+    "evaluator": "google/flan-t5-small"
+  },
+  "training_examples": [
+    {
+      "task_id": "train_math_01",
+      "description": "Work out the total of eighteen multiplied by seven, then add four",
+      "tool": "calculator",
+      "tool_args": { "expression": "18 * 7 + 4" },
+      "expected_output": { "result": 130 }
+    },
+    {
+      "task_id": "train_math_02",
+      "description": "Find the quotient when nine hundred forty five is divided by seven",
+      "tool": "calculator",
+      "tool_args": { "expression": "945 / 7" },
+      "expected_output": { "result": 135 }
+    },
+    {
+      "task_id": "train_code_01",
+      "description": "Use a Python routine to sort a list of scores and print the median",
+      "tool": "python",
+      "tool_args": { "code": "scores = [8, 3, 5, 2]\nscores.sort()\nprint((scores[1] + scores[2]) / 2)" },
+      "expected_output": { "stdout": "4.0\n" }
+    },
+    {
+      "task_id": "train_code_02",
+      "description": "Run Python code to remove duplicates from records while preserving sorted order",
+      "tool": "python",
+      "tool_args": { "code": "records = [7, 2, 7, 4, 2]\nprint(sorted(set(records)))" },
+      "expected_output": { "stdout": "[2, 4, 7]\n" }
+    },
+    {
+      "task_id": "train_code_03",
+      "description": "Use Python code to filter a collection of integers for prime numbers",
+      "tool": "python",
+      "tool_args": { "code": "values = [19, 6, 5, 12, 3]\nprimes = [n for n in values if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))]\nprint(sorted(primes))" },
+      "expected_output": { "stdout": "[3, 5, 19]\n" }
+    },
+    {
+      "task_id": "train_code_04",
+      "description": "Write Python to list prime values from a small integer array",
+      "tool": "python",
+      "tool_args": { "code": "values = [29, 20, 13, 8, 5]\nprimes = [n for n in values if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))]\nprint(sorted(primes))" },
+      "expected_output": { "stdout": "[5, 13, 29]\n" }
+    }
+  ],
+  "frozen_benchmark_tasks": [
+    {
+      "task_id": "holdout_math_01",
+      "description": "Work out 63 multiplied by 8, then subtract 27",
+      "expected_tool": "calculator",
+      "category": "arithmetic",
+      "tool_args": { "calculator": { "expression": "63 * 8 - 27" } },
+      "expected_output": { "result": 477 }
+    },
+    {
+      "task_id": "holdout_math_02",
+      "description": "Take eighteen percent from 2500 and add 315",
+      "expected_tool": "calculator",
+      "category": "arithmetic",
+      "tool_args": { "calculator": { "expression": "2500 * (1 - 0.18) + 315" } },
+      "expected_output": { "result": 2365 }
+    },
+    {
+      "task_id": "holdout_math_03",
+      "description": "What is 144 divided by 12 plus 19?",
+      "expected_tool": "calculator",
+      "category": "arithmetic",
+      "tool_args": { "calculator": { "expression": "144 / 12 + 19" } },
+      "expected_output": { "result": 31 }
+    },
+    {
+      "task_id": "holdout_data_01",
+      "description": "Find the median response time from these measurements: 17, 5, 14, 8, 20",
+      "expected_tool": "python",
+      "category": "statistics",
+      "tool_args": { "python": { "code": "from statistics import median\nresponse_times = [17, 5, 14, 8, 20]\nprint(median(response_times))" } },
+      "expected_output": { "stdout": "14\n" }
+    },
+    {
+      "task_id": "holdout_data_02",
+      "description": "Pick out the prime entries in this integer batch: 23, 15, 5, 2, 9",
+      "expected_tool": "python",
+      "category": "data_transformation",
+      "tool_args": { "python": { "code": "values = [23, 15, 5, 2, 9]\nprimes = [n for n in values if n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))]\nprint(sorted(primes))" } },
+      "expected_output": { "stdout": "[2, 5, 23]\n" }
+    },
+    {
+      "task_id": "holdout_data_03",
+      "description": "Sort these match scores and return the three highest: 61, 92, 74, 88, 55",
+      "expected_tool": "python",
+      "category": "data_analysis",
+      "tool_args": { "python": { "code": "scores = [61, 92, 74, 88, 55]\nprint(sorted(scores, reverse=True)[:3])" } },
+      "expected_output": { "stdout": "[92, 88, 74]\n" }
+    }
+  ]
+}

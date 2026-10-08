@@ -1,0 +1,87 @@
+import logging
+from datetime import datetime, timezone
+from typing import Optional, List, Dict, Any
+from backend.agent.state.models import Task, TaskStatus
+
+logger = logging.getLogger(__name__)
+
+
+class Replanner:
+    """
+    2.4 Re-planning Engine
+    When evaluation reports failure or incompleteness, generates an alternative strategy
+    using failure reason, prior attempts, state, available tools, and relevant memory.
+    Prevents endless repetition via strategy diversity and tool exclusion.
+    """
+
+    def replan(self, failed_task: Task, state_summary: str, memory_system=None) -> Task:
+        logger.info(f"Replanning for failed task: {failed_task.task_id} (attempts: {failed_task.attempts})")
+
+        # 1. Extract error details
+        obs = failed_task.observation
+        if obs is None:
+            obs_error = "unknown failure"
+        elif hasattr(obs, "error"):
+            obs_error = obs.error or "unknown failure"
+        elif isinstance(obs, dict):
+            obs_error = obs.get("error", "unknown failure")
+        else:
+            obs_error = str(obs)
+
+        # 2. Track attempt history
+        failed_task.attempt_history.append({
+            "attempt": failed_task.attempts,
+            "tool": failed_task.selected_tool,
+            "error": obs_error,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        })
+
+        # 3. Strategy Diversity Rule: Exclude the failed tool so the selector routes to an alternative
+        excluded = list(failed_task.excluded_tools)
+        if failed_task.selected_tool and failed_task.selected_tool not in excluded:
+            excluded.append(failed_task.selected_tool)
+
+        # 4. Check for stored recovery strategies in memory
+        known_recovery_strategy = ""
+        if memory_system and hasattr(memory_system, "strategy"):
+            try:
+                matches = memory_system.strategy.search(failed_task.description, top_k=1)
+                if matches and matches[0].get("metadata", {}).get("strategy"):
+                    alt_tools = matches[0]["metadata"]["strategy"]
+                    known_recovery_strategy = f" Known recovery suggests: {', '.join(alt_tools)}."
+            except Exception as e:
+                logger.warning(f"Strategy memory lookup failed: {e}")
+
+        # 5. Record the recovery rationale beside (not inside) the task description
+        recovery_note = (
+            f"Previous attempt with '{failed_task.selected_tool}' failed: {obs_error}. "
+            f"Do not reuse {failed_task.selected_tool}. Try alternative approach.{known_recovery_strategy}"
+        )
+
+        new_task = Task(
+            task_id=failed_task.task_id,
+            description=failed_task.description,
+            recovery_note=recovery_note,
+            dependencies=failed_task.dependencies,
+            attempts=failed_task.attempts,
+            max_attempts=failed_task.max_attempts,
+            attempt_history=failed_task.attempt_history,
+            excluded_tools=excluded,
+        )
+        new_task.selected_tool = None
+        new_task.status = TaskStatus.READY
+        return new_task
+
+    def record_recovery_success(self, task: Task, memory_system=None):
+        """Stores a successful recovery trajectory into strategy memory."""
+        if not memory_system or len(task.attempt_history) == 0:
+            return
+        recovery_tool = task.selected_tool
+        failed_tools = [h["tool"] for h in task.attempt_history if h.get("tool")]
+        logger.info(f"Storing recovery strategy: {failed_tools} -> {recovery_tool}")
+        memory_system.store_strategy(
+            task_type=f"recovery:{task.description[:40]}",
+            strategy=[recovery_tool],
+            success_rate=task.reward or 1.0,
+        )
+

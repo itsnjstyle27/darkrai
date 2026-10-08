@@ -1,0 +1,27 @@
+[
+  {
+    "prompt": "Research 5 laptops under 70000 rupees suitable for machine learning",
+    "objective": "Research and compare laptops for ML within budget",
+    "entities": [
+      "laptops",
+      "machine learning"
+    ],
+    "constraints": {
+      "max_price": 70000,
+      "currency": "INR"
+    },
+    "required_output": "Comparison table with recommendations"
+  },
+  {
+    "prompt": "Calculate the average price of the top 3 laptops found",
+    "objective": "Compute average price",
+    "entities": [
+      "laptops",
+      "price"
+    ],
+    "constraints": {
+      "count": 3
+    },
+    "required_output": "numeric average"
+  }
+]
