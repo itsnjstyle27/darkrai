@@ -1,0 +1,2061 @@
+{
+  "status": "completed",
+  "experiment": "policy_learning_curve",
+  "generated_at": "2026-10-08T18:59:47.475946+00:00",
+  "runtime_seconds": 429.6,
+  "config": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "train_size": 55,
+    "test_size": 39,
+    "categories": [
+      "arithmetic",
+      "list_stats",
+      "sequences",
+      "dataset_qa",
+      "document_qa"
+    ],
+    "tools": [
+      "calculator",
+      "python",
+      "document_search",
+      "web_search",
+      "web_fetch",
+      "report_writer"
+    ],
+    "checkpoints": [
+      0,
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      55
+    ],
+    "setting": "All tools are candidates; network tools are offline and fail; rewards come from the runtime evaluator; accuracy from ground-truth checkers on disjoint test tasks."
+  },
+  "results": {
+    "policies": {
+      "Random": {
+        "description": "Uniformly random tool (floor).",
+        "curve": [
+          {
+            "n": 0,
+            "mean": 0.1128,
+            "ci_low": 0.0596,
+            "ci_high": 0.1661,
+            "std": 0.0429
+          },
+          {
+            "n": 5,
+            "mean": 0.1436,
+            "ci_low": 0.0297,
+            "ci_high": 0.2575,
+            "std": 0.0917
+          },
+          {
+            "n": 10,
+            "mean": 0.1949,
+            "ci_low": 0.1289,
+            "ci_high": 0.2609,
+            "std": 0.0532
+          },
+          {
+            "n": 20,
+            "mean": 0.159,
+            "ci_low": 0.0864,
+            "ci_high": 0.2316,
+            "std": 0.0585
+          },
+          {
+            "n": 30,
+            "mean": 0.159,
+            "ci_low": 0.0766,
+            "ci_high": 0.2414,
+            "std": 0.0664
+          },
+          {
+            "n": 40,
+            "mean": 0.159,
+            "ci_low": 0.0937,
+            "ci_high": 0.2242,
+            "std": 0.0525
+          },
+          {
+            "n": 50,
+            "mean": 0.1692,
+            "ci_low": 0.0959,
+            "ci_high": 0.2425,
+            "std": 0.059
+          },
+          {
+            "n": 55,
+            "mean": 0.2051,
+            "ci_low": 0.1415,
+            "ci_high": 0.2688,
+            "std": 0.0513
+          }
+        ],
+        "final_by_category": {
+          "arithmetic": 0.175,
+          "list_stats": 0.225,
+          "sequences": 0.275,
+          "dataset_qa": 0.125,
+          "document_qa": 0.2286
+        }
+      },
+      "Semantic zero-shot": {
+        "description": "Highest cosine similarity between task and tool description; never learns.",
+        "curve": [
+          {
+            "n": 0,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 5,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 10,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 20,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 30,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 40,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 50,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 55,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          }
+        ],
+        "final_by_category": {
+          "arithmetic": 1.0,
+          "list_stats": 0.35,
+          "sequences": 0.0,
+          "dataset_qa": 0.65,
+          "document_qa": 0.2857
+        }
+      },
+      "Legacy heuristic + memory": {
+        "description": "Original selector: similarity + global reward average + nearest-memory nudge.",
+        "curve": [
+          {
+            "n": 0,
+            "mean": 0.3385,
+            "ci_low": 0.2862,
+            "ci_high": 0.3908,
+            "std": 0.0421
+          },
+          {
+            "n": 5,
+            "mean": 0.4462,
+            "ci_low": 0.1793,
+            "ci_high": 0.7131,
+            "std": 0.215
+          },
+          {
+            "n": 10,
+            "mean": 0.4154,
+            "ci_low": 0.254,
+            "ci_high": 0.5768,
+            "std": 0.13
+          },
+          {
+            "n": 20,
+            "mean": 0.4513,
+            "ci_low": 0.1405,
+            "ci_high": 0.762,
+            "std": 0.2503
+          },
+          {
+            "n": 30,
+            "mean": 0.5231,
+            "ci_low": 0.2468,
+            "ci_high": 0.7993,
+            "std": 0.2225
+          },
+          {
+            "n": 40,
+            "mean": 0.5333,
+            "ci_low": 0.2456,
+            "ci_high": 0.8211,
+            "std": 0.2318
+          },
+          {
+            "n": 50,
+            "mean": 0.6667,
+            "ci_low": 0.3758,
+            "ci_high": 0.9575,
+            "std": 0.2343
+          },
+          {
+            "n": 55,
+            "mean": 0.6564,
+            "ci_low": 0.3712,
+            "ci_high": 0.9417,
+            "std": 0.2298
+          }
+        ],
+        "final_by_category": {
+          "arithmetic": 0.85,
+          "list_stats": 0.8,
+          "sequences": 0.725,
+          "dataset_qa": 0.825,
+          "document_qa": 0.0
+        }
+      },
+      "Bandit prior only": {
+        "description": "Contextual bandit prior with no updates (zero-shot).",
+        "curve": [
+          {
+            "n": 0,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 5,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 10,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 20,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 30,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 40,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 50,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 55,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          }
+        ],
+        "final_by_category": {
+          "arithmetic": 1.0,
+          "list_stats": 0.85,
+          "sequences": 0.65,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      },
+      "Bandit w/o affordance": {
+        "description": "Learning bandit without the input-feasibility feature (ablation).",
+        "curve": [
+          {
+            "n": 0,
+            "mean": 0.4615,
+            "ci_low": 0.439,
+            "ci_high": 0.484,
+            "std": 0.0181
+          },
+          {
+            "n": 5,
+            "mean": 0.6308,
+            "ci_low": 0.4739,
+            "ci_high": 0.7877,
+            "std": 0.1264
+          },
+          {
+            "n": 10,
+            "mean": 0.6769,
+            "ci_low": 0.5608,
+            "ci_high": 0.793,
+            "std": 0.0935
+          },
+          {
+            "n": 20,
+            "mean": 0.7641,
+            "ci_low": 0.6676,
+            "ci_high": 0.8607,
+            "std": 0.0778
+          },
+          {
+            "n": 30,
+            "mean": 0.8051,
+            "ci_low": 0.6912,
+            "ci_high": 0.919,
+            "std": 0.0917
+          },
+          {
+            "n": 40,
+            "mean": 0.8513,
+            "ci_low": 0.7823,
+            "ci_high": 0.9203,
+            "std": 0.0556
+          },
+          {
+            "n": 50,
+            "mean": 0.8769,
+            "ci_low": 0.8421,
+            "ci_high": 0.9118,
+            "std": 0.0281
+          },
+          {
+            "n": 55,
+            "mean": 0.8615,
+            "ci_low": 0.8252,
+            "ci_high": 0.8978,
+            "std": 0.0292
+          }
+        ],
+        "final_by_category": {
+          "arithmetic": 0.925,
+          "list_stats": 0.95,
+          "sequences": 0.775,
+          "dataset_qa": 0.975,
+          "document_qa": 0.6571
+        }
+      },
+      "Contextual bandit": {
+        "description": "Learning bandit with all features (Darkrai default).",
+        "curve": [
+          {
+            "n": 0,
+            "mean": 0.8974,
+            "ci_low": 0.8103,
+            "ci_high": 0.9846,
+            "std": 0.0702
+          },
+          {
+            "n": 5,
+            "mean": 0.9897,
+            "ci_low": 0.9613,
+            "ci_high": 1.0182,
+            "std": 0.0229
+          },
+          {
+            "n": 10,
+            "mean": 0.9744,
+            "ci_low": 0.9032,
+            "ci_high": 1.0455,
+            "std": 0.0573
+          },
+          {
+            "n": 20,
+            "mean": 0.9795,
+            "ci_low": 0.9225,
+            "ci_high": 1.0364,
+            "std": 0.0459
+          },
+          {
+            "n": 30,
+            "mean": 0.9949,
+            "ci_low": 0.9806,
+            "ci_high": 1.0091,
+            "std": 0.0115
+          },
+          {
+            "n": 40,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          {
+            "n": 50,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          {
+            "n": 55,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          }
+        ],
+        "final_by_category": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      }
+    },
+    "ope": {
+      "truth": {
+        "mean": 0.9857,
+        "ci_low": 0.9614,
+        "ci_high": 1.01,
+        "std": 0.0196
+      },
+      "ips": {
+        "mean": 0.8143,
+        "ci_low": 0.4197,
+        "ci_high": 1.2089,
+        "std": 0.3178
+      },
+      "snips": {
+        "mean": 0.95,
+        "ci_low": 0.8112,
+        "ci_high": 1.0888,
+        "std": 0.1118
+      },
+      "dm": {
+        "mean": 0.9068,
+        "ci_low": 0.8707,
+        "ci_high": 0.9429,
+        "std": 0.0291
+      },
+      "dr": {
+        "mean": 0.9452,
+        "ci_low": 0.8908,
+        "ci_high": 0.9995,
+        "std": 0.0438
+      },
+      "ess": {
+        "mean": 4.0,
+        "ci_low": 2.2443,
+        "ci_high": 5.7557,
+        "std": 1.4142
+      },
+      "abs_error": {
+        "ips": 0.2857,
+        "snips": 0.05,
+        "dm": 0.0789,
+        "dr": 0.0406
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 11,
+      "train_size": 55,
+      "test_size": 39,
+      "curves": {
+        "Random": [
+          {
+            "n": 0,
+            "accuracy": 0.10256410256410256,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.05128205128205128,
+            "train_reward": 0.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.0
+          },
+          {
+            "n": 20,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.15
+          },
+          {
+            "n": 30,
+            "accuracy": 0.20512820512820512,
+            "train_reward": 0.13333333333333333
+          },
+          {
+            "n": 40,
+            "accuracy": 0.15384615384615385,
+            "train_reward": 0.175
+          },
+          {
+            "n": 50,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.14
+          },
+          {
+            "n": 55,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.14545454545454545
+          }
+        ],
+        "Semantic zero-shot": [
+          {
+            "n": 0,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.6
+          },
+          {
+            "n": 10,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.5
+          },
+          {
+            "n": 20,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.45
+          },
+          {
+            "n": 30,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4
+          },
+          {
+            "n": 40,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4
+          },
+          {
+            "n": 50,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4
+          },
+          {
+            "n": 55,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.41818181818181815
+          }
+        ],
+        "Legacy heuristic + memory": [
+          {
+            "n": 0,
+            "accuracy": 0.28205128205128205,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.8
+          },
+          {
+            "n": 10,
+            "accuracy": 0.6410256410256411,
+            "train_reward": 0.7
+          },
+          {
+            "n": 20,
+            "accuracy": 0.6410256410256411,
+            "train_reward": 0.65
+          },
+          {
+            "n": 30,
+            "accuracy": 0.6410256410256411,
+            "train_reward": 0.6666666666666666
+          },
+          {
+            "n": 40,
+            "accuracy": 0.6666666666666666,
+            "train_reward": 0.65
+          },
+          {
+            "n": 50,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.7
+          },
+          {
+            "n": 55,
+            "accuracy": 0.717948717948718,
+            "train_reward": 0.6909090909090909
+          }
+        ],
+        "Bandit prior only": [
+          {
+            "n": 0,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.7
+          },
+          {
+            "n": 20,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.85
+          },
+          {
+            "n": 30,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.8666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.875
+          },
+          {
+            "n": 50,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.88
+          },
+          {
+            "n": 55,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.8727272727272727
+          }
+        ],
+        "Bandit w/o affordance": [
+          {
+            "n": 0,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.6
+          },
+          {
+            "n": 10,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.6
+          },
+          {
+            "n": 20,
+            "accuracy": 0.7692307692307693,
+            "train_reward": 0.65
+          },
+          {
+            "n": 30,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.6666666666666666
+          },
+          {
+            "n": 40,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.65
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.68
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.7090909090909091
+          }
+        ],
+        "Contextual bandit": [
+          {
+            "n": 0,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 1.0,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 20,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 30,
+            "accuracy": 1.0,
+            "train_reward": 0.8666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 50,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 55,
+            "accuracy": 1.0,
+            "train_reward": 0.9090909090909091
+          }
+        ]
+      },
+      "final_by_category": {
+        "Random": {
+          "arithmetic": 0.0,
+          "list_stats": 0.375,
+          "sequences": 0.5,
+          "dataset_qa": 0.125,
+          "document_qa": 0.14285714285714285
+        },
+        "Semantic zero-shot": {
+          "arithmetic": 1.0,
+          "list_stats": 0.375,
+          "sequences": 0.0,
+          "dataset_qa": 0.625,
+          "document_qa": 0.2857142857142857
+        },
+        "Legacy heuristic + memory": {
+          "arithmetic": 1.0,
+          "list_stats": 0.875,
+          "sequences": 0.625,
+          "dataset_qa": 1.0,
+          "document_qa": 0.0
+        },
+        "Bandit prior only": {
+          "arithmetic": 1.0,
+          "list_stats": 0.875,
+          "sequences": 0.75,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        },
+        "Bandit w/o affordance": {
+          "arithmetic": 1.0,
+          "list_stats": 0.875,
+          "sequences": 0.75,
+          "dataset_qa": 1.0,
+          "document_qa": 0.7142857142857143
+        },
+        "Contextual bandit": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      },
+      "ope": {
+        "truth": 0.9642857142857143,
+        "ips": 0.6428571428571429,
+        "snips": 0.75,
+        "dm": 0.9068812115070212,
+        "dr": 0.8930954800559638,
+        "ess": 4.0,
+        "logged": 28
+      }
+    },
+    {
+      "seed": 22,
+      "train_size": 55,
+      "test_size": 39,
+      "curves": {
+        "Random": [
+          {
+            "n": 0,
+            "accuracy": 0.1794871794871795,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.07692307692307693,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.2
+          },
+          {
+            "n": 20,
+            "accuracy": 0.1794871794871795,
+            "train_reward": 0.1
+          },
+          {
+            "n": 30,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.16666666666666666
+          },
+          {
+            "n": 40,
+            "accuracy": 0.15384615384615385,
+            "train_reward": 0.2
+          },
+          {
+            "n": 50,
+            "accuracy": 0.10256410256410256,
+            "train_reward": 0.16
+          },
+          {
+            "n": 55,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.14545454545454545
+          }
+        ],
+        "Semantic zero-shot": [
+          {
+            "n": 0,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.6
+          },
+          {
+            "n": 10,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4
+          },
+          {
+            "n": 20,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.35
+          },
+          {
+            "n": 30,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.36666666666666664
+          },
+          {
+            "n": 40,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.375
+          },
+          {
+            "n": 50,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.44
+          },
+          {
+            "n": 55,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4727272727272727
+          }
+        ],
+        "Legacy heuristic + memory": [
+          {
+            "n": 0,
+            "accuracy": 0.38461538461538464,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.38461538461538464,
+            "train_reward": 0.0
+          },
+          {
+            "n": 20,
+            "accuracy": 0.3076923076923077,
+            "train_reward": 0.1
+          },
+          {
+            "n": 30,
+            "accuracy": 0.717948717948718,
+            "train_reward": 0.23333333333333334
+          },
+          {
+            "n": 40,
+            "accuracy": 0.7435897435897436,
+            "train_reward": 0.4
+          },
+          {
+            "n": 50,
+            "accuracy": 0.7692307692307693,
+            "train_reward": 0.48
+          },
+          {
+            "n": 55,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.5272727272727272
+          }
+        ],
+        "Bandit prior only": [
+          {
+            "n": 0,
+            "accuracy": 1.0,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 1.0,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 20,
+            "accuracy": 1.0,
+            "train_reward": 0.75
+          },
+          {
+            "n": 30,
+            "accuracy": 1.0,
+            "train_reward": 0.8
+          },
+          {
+            "n": 40,
+            "accuracy": 1.0,
+            "train_reward": 0.8
+          },
+          {
+            "n": 50,
+            "accuracy": 1.0,
+            "train_reward": 0.82
+          },
+          {
+            "n": 55,
+            "accuracy": 1.0,
+            "train_reward": 0.8363636363636363
+          }
+        ],
+        "Bandit w/o affordance": [
+          {
+            "n": 0,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.2
+          },
+          {
+            "n": 10,
+            "accuracy": 0.5641025641025641,
+            "train_reward": 0.1
+          },
+          {
+            "n": 20,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.35
+          },
+          {
+            "n": 30,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.5
+          },
+          {
+            "n": 40,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.6
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.6
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.6181818181818182
+          }
+        ],
+        "Contextual bandit": [
+          {
+            "n": 0,
+            "accuracy": 1.0,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 1.0,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 1.0,
+            "train_reward": 0.8
+          },
+          {
+            "n": 20,
+            "accuracy": 1.0,
+            "train_reward": 0.85
+          },
+          {
+            "n": 30,
+            "accuracy": 1.0,
+            "train_reward": 0.8666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 50,
+            "accuracy": 1.0,
+            "train_reward": 0.92
+          },
+          {
+            "n": 55,
+            "accuracy": 1.0,
+            "train_reward": 0.9090909090909091
+          }
+        ]
+      },
+      "final_by_category": {
+        "Random": {
+          "arithmetic": 0.5,
+          "list_stats": 0.25,
+          "sequences": 0.25,
+          "dataset_qa": 0.125,
+          "document_qa": 0.14285714285714285
+        },
+        "Semantic zero-shot": {
+          "arithmetic": 1.0,
+          "list_stats": 0.25,
+          "sequences": 0.0,
+          "dataset_qa": 0.75,
+          "document_qa": 0.2857142857142857
+        },
+        "Legacy heuristic + memory": {
+          "arithmetic": 0.875,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 0.0
+        },
+        "Bandit prior only": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        },
+        "Bandit w/o affordance": {
+          "arithmetic": 0.875,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 0.5714285714285714
+        },
+        "Contextual bandit": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      },
+      "ope": {
+        "truth": 1.0,
+        "ips": 1.2857142857142858,
+        "snips": 1.0,
+        "dm": 0.9420739933564856,
+        "dr": 0.9788004245239611,
+        "ess": 6.0,
+        "logged": 28
+      }
+    },
+    {
+      "seed": 33,
+      "train_size": 55,
+      "test_size": 39,
+      "curves": {
+        "Random": [
+          {
+            "n": 0,
+            "accuracy": 0.07692307692307693,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.1282051282051282,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.1282051282051282,
+            "train_reward": 0.2
+          },
+          {
+            "n": 20,
+            "accuracy": 0.07692307692307693,
+            "train_reward": 0.15
+          },
+          {
+            "n": 30,
+            "accuracy": 0.10256410256410256,
+            "train_reward": 0.13333333333333333
+          },
+          {
+            "n": 40,
+            "accuracy": 0.20512820512820512,
+            "train_reward": 0.175
+          },
+          {
+            "n": 50,
+            "accuracy": 0.15384615384615385,
+            "train_reward": 0.22
+          },
+          {
+            "n": 55,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.23636363636363636
+          }
+        ],
+        "Semantic zero-shot": [
+          {
+            "n": 0,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.2
+          },
+          {
+            "n": 20,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.35
+          },
+          {
+            "n": 30,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.3333333333333333
+          },
+          {
+            "n": 40,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.35
+          },
+          {
+            "n": 50,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.4
+          },
+          {
+            "n": 55,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.41818181818181815
+          }
+        ],
+        "Legacy heuristic + memory": [
+          {
+            "n": 0,
+            "accuracy": 0.358974358974359,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.358974358974359,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.358974358974359,
+            "train_reward": 0.2
+          },
+          {
+            "n": 20,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.25
+          },
+          {
+            "n": 30,
+            "accuracy": 0.3076923076923077,
+            "train_reward": 0.23333333333333334
+          },
+          {
+            "n": 40,
+            "accuracy": 0.3076923076923077,
+            "train_reward": 0.25
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.34
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.36363636363636365
+          }
+        ],
+        "Bandit prior only": [
+          {
+            "n": 0,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.8
+          },
+          {
+            "n": 10,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.8
+          },
+          {
+            "n": 20,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.8
+          },
+          {
+            "n": 30,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.8
+          },
+          {
+            "n": 40,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.8
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.84
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.8545454545454545
+          }
+        ],
+        "Bandit w/o affordance": [
+          {
+            "n": 0,
+            "accuracy": 0.46153846153846156,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.6410256410256411,
+            "train_reward": 0.6
+          },
+          {
+            "n": 10,
+            "accuracy": 0.6666666666666666,
+            "train_reward": 0.7
+          },
+          {
+            "n": 20,
+            "accuracy": 0.6666666666666666,
+            "train_reward": 0.8
+          },
+          {
+            "n": 30,
+            "accuracy": 0.6666666666666666,
+            "train_reward": 0.7333333333333333
+          },
+          {
+            "n": 40,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.7
+          },
+          {
+            "n": 50,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.7
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.7090909090909091
+          }
+        ],
+        "Contextual bandit": [
+          {
+            "n": 0,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 1.0,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 1.0,
+            "train_reward": 1.0
+          },
+          {
+            "n": 20,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.95
+          },
+          {
+            "n": 30,
+            "accuracy": 0.9743589743589743,
+            "train_reward": 0.9
+          },
+          {
+            "n": 40,
+            "accuracy": 1.0,
+            "train_reward": 0.925
+          },
+          {
+            "n": 50,
+            "accuracy": 1.0,
+            "train_reward": 0.94
+          },
+          {
+            "n": 55,
+            "accuracy": 1.0,
+            "train_reward": 0.9454545454545454
+          }
+        ]
+      },
+      "final_by_category": {
+        "Random": {
+          "arithmetic": 0.25,
+          "list_stats": 0.0,
+          "sequences": 0.25,
+          "dataset_qa": 0.125,
+          "document_qa": 0.5714285714285714
+        },
+        "Semantic zero-shot": {
+          "arithmetic": 1.0,
+          "list_stats": 0.375,
+          "sequences": 0.0,
+          "dataset_qa": 0.625,
+          "document_qa": 0.2857142857142857
+        },
+        "Legacy heuristic + memory": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 0.0
+        },
+        "Bandit prior only": {
+          "arithmetic": 1.0,
+          "list_stats": 0.875,
+          "sequences": 0.625,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        },
+        "Bandit w/o affordance": {
+          "arithmetic": 1.0,
+          "list_stats": 0.875,
+          "sequences": 0.625,
+          "dataset_qa": 0.875,
+          "document_qa": 0.7142857142857143
+        },
+        "Contextual bandit": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      },
+      "ope": {
+        "truth": 1.0,
+        "ips": 0.8571428571428571,
+        "snips": 1.0,
+        "dm": 0.8914081120522673,
+        "dr": 0.9989705059645935,
+        "ess": 4.0,
+        "logged": 28
+      }
+    },
+    {
+      "seed": 44,
+      "train_size": 55,
+      "test_size": 39,
+      "curves": {
+        "Random": [
+          {
+            "n": 0,
+            "accuracy": 0.1282051282051282,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.1794871794871795,
+            "train_reward": 0.2
+          },
+          {
+            "n": 10,
+            "accuracy": 0.20512820512820512,
+            "train_reward": 0.2
+          },
+          {
+            "n": 20,
+            "accuracy": 0.1794871794871795,
+            "train_reward": 0.25
+          },
+          {
+            "n": 30,
+            "accuracy": 0.1794871794871795,
+            "train_reward": 0.2
+          },
+          {
+            "n": 40,
+            "accuracy": 0.20512820512820512,
+            "train_reward": 0.225
+          },
+          {
+            "n": 50,
+            "accuracy": 0.1282051282051282,
+            "train_reward": 0.26
+          },
+          {
+            "n": 55,
+            "accuracy": 0.1282051282051282,
+            "train_reward": 0.2909090909090909
+          }
+        ],
+        "Semantic zero-shot": [
+          {
+            "n": 0,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.8
+          },
+          {
+            "n": 10,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.6
+          },
+          {
+            "n": 20,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.5
+          },
+          {
+            "n": 30,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.43333333333333335
+          },
+          {
+            "n": 40,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.425
+          },
+          {
+            "n": 50,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.42
+          },
+          {
+            "n": 55,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.41818181818181815
+          }
+        ],
+        "Legacy heuristic + memory": [
+          {
+            "n": 0,
+            "accuracy": 0.3076923076923077,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.3076923076923077,
+            "train_reward": 0.3
+          },
+          {
+            "n": 20,
+            "accuracy": 0.7948717948717948,
+            "train_reward": 0.45
+          },
+          {
+            "n": 30,
+            "accuracy": 0.6923076923076923,
+            "train_reward": 0.5666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 0.6923076923076923,
+            "train_reward": 0.575
+          },
+          {
+            "n": 50,
+            "accuracy": 0.6923076923076923,
+            "train_reward": 0.6
+          },
+          {
+            "n": 55,
+            "accuracy": 0.6923076923076923,
+            "train_reward": 0.6363636363636364
+          }
+        ],
+        "Bandit prior only": [
+          {
+            "n": 0,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 1.0
+          },
+          {
+            "n": 20,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 1.0
+          },
+          {
+            "n": 30,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.9666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.925
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.92
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.8909090909090909
+          }
+        ],
+        "Bandit w/o affordance": [
+          {
+            "n": 0,
+            "accuracy": 0.48717948717948717,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.6923076923076923,
+            "train_reward": 0.6
+          },
+          {
+            "n": 10,
+            "accuracy": 0.7435897435897436,
+            "train_reward": 0.6
+          },
+          {
+            "n": 20,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.65
+          },
+          {
+            "n": 30,
+            "accuracy": 0.8974358974358975,
+            "train_reward": 0.6666666666666666
+          },
+          {
+            "n": 40,
+            "accuracy": 0.9230769230769231,
+            "train_reward": 0.7
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.68
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.7090909090909091
+          }
+        ],
+        "Contextual bandit": [
+          {
+            "n": 0,
+            "accuracy": 0.8461538461538461,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.9487179487179487,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 1.0
+          },
+          {
+            "n": 20,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 30,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 40,
+            "accuracy": 1.0,
+            "train_reward": 0.925
+          },
+          {
+            "n": 50,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 55,
+            "accuracy": 1.0,
+            "train_reward": 0.9090909090909091
+          }
+        ]
+      },
+      "final_by_category": {
+        "Random": {
+          "arithmetic": 0.0,
+          "list_stats": 0.125,
+          "sequences": 0.25,
+          "dataset_qa": 0.125,
+          "document_qa": 0.14285714285714285
+        },
+        "Semantic zero-shot": {
+          "arithmetic": 1.0,
+          "list_stats": 0.375,
+          "sequences": 0.0,
+          "dataset_qa": 0.75,
+          "document_qa": 0.2857142857142857
+        },
+        "Legacy heuristic + memory": {
+          "arithmetic": 0.375,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 0.0
+        },
+        "Bandit prior only": {
+          "arithmetic": 1.0,
+          "list_stats": 0.75,
+          "sequences": 0.5,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        },
+        "Bandit w/o affordance": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 0.5,
+          "dataset_qa": 1.0,
+          "document_qa": 0.7142857142857143
+        },
+        "Contextual bandit": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      },
+      "ope": {
+        "truth": 0.9642857142857143,
+        "ips": 0.8571428571428571,
+        "snips": 1.0,
+        "dm": 0.9259786029904987,
+        "dr": 0.9398217498795971,
+        "ess": 4.0,
+        "logged": 28
+      }
+    },
+    {
+      "seed": 55,
+      "train_size": 55,
+      "test_size": 39,
+      "curves": {
+        "Random": [
+          {
+            "n": 0,
+            "accuracy": 0.07692307692307693,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.28205128205128205,
+            "train_reward": 0.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.15384615384615385,
+            "train_reward": 0.0
+          },
+          {
+            "n": 20,
+            "accuracy": 0.1282051282051282,
+            "train_reward": 0.0
+          },
+          {
+            "n": 30,
+            "accuracy": 0.07692307692307693,
+            "train_reward": 0.06666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 0.07692307692307693,
+            "train_reward": 0.125
+          },
+          {
+            "n": 50,
+            "accuracy": 0.23076923076923078,
+            "train_reward": 0.12
+          },
+          {
+            "n": 55,
+            "accuracy": 0.1794871794871795,
+            "train_reward": 0.10909090909090909
+          }
+        ],
+        "Semantic zero-shot": [
+          {
+            "n": 0,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.6
+          },
+          {
+            "n": 10,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.6
+          },
+          {
+            "n": 20,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.45
+          },
+          {
+            "n": 30,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.5
+          },
+          {
+            "n": 40,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.5
+          },
+          {
+            "n": 50,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.46
+          },
+          {
+            "n": 55,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.43636363636363634
+          }
+        ],
+        "Legacy heuristic + memory": [
+          {
+            "n": 0,
+            "accuracy": 0.358974358974359,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.358974358974359,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.38461538461538464,
+            "train_reward": 0.4
+          },
+          {
+            "n": 20,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.3
+          },
+          {
+            "n": 30,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.3333333333333333
+          },
+          {
+            "n": 40,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.275
+          },
+          {
+            "n": 50,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.26
+          },
+          {
+            "n": 55,
+            "accuracy": 0.2564102564102564,
+            "train_reward": 0.2545454545454545
+          }
+        ],
+        "Bandit prior only": [
+          {
+            "n": 0,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 1.0
+          },
+          {
+            "n": 10,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 1.0
+          },
+          {
+            "n": 20,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.9
+          },
+          {
+            "n": 30,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.8333333333333334
+          },
+          {
+            "n": 40,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.875
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.88
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.8545454545454545
+          }
+        ],
+        "Bandit w/o affordance": [
+          {
+            "n": 0,
+            "accuracy": 0.4358974358974359,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 0.5641025641025641,
+            "train_reward": 0.4
+          },
+          {
+            "n": 10,
+            "accuracy": 0.6153846153846154,
+            "train_reward": 0.4
+          },
+          {
+            "n": 20,
+            "accuracy": 0.717948717948718,
+            "train_reward": 0.55
+          },
+          {
+            "n": 30,
+            "accuracy": 0.7692307692307693,
+            "train_reward": 0.6666666666666666
+          },
+          {
+            "n": 40,
+            "accuracy": 0.7692307692307693,
+            "train_reward": 0.7
+          },
+          {
+            "n": 50,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.74
+          },
+          {
+            "n": 55,
+            "accuracy": 0.8717948717948718,
+            "train_reward": 0.7636363636363637
+          }
+        ],
+        "Contextual bandit": [
+          {
+            "n": 0,
+            "accuracy": 0.8205128205128205,
+            "train_reward": 0.0
+          },
+          {
+            "n": 5,
+            "accuracy": 1.0,
+            "train_reward": 0.8
+          },
+          {
+            "n": 10,
+            "accuracy": 1.0,
+            "train_reward": 0.8
+          },
+          {
+            "n": 20,
+            "accuracy": 1.0,
+            "train_reward": 0.85
+          },
+          {
+            "n": 30,
+            "accuracy": 1.0,
+            "train_reward": 0.8666666666666667
+          },
+          {
+            "n": 40,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 50,
+            "accuracy": 1.0,
+            "train_reward": 0.9
+          },
+          {
+            "n": 55,
+            "accuracy": 1.0,
+            "train_reward": 0.9090909090909091
+          }
+        ]
+      },
+      "final_by_category": {
+        "Random": {
+          "arithmetic": 0.125,
+          "list_stats": 0.375,
+          "sequences": 0.125,
+          "dataset_qa": 0.125,
+          "document_qa": 0.14285714285714285
+        },
+        "Semantic zero-shot": {
+          "arithmetic": 1.0,
+          "list_stats": 0.375,
+          "sequences": 0.0,
+          "dataset_qa": 0.5,
+          "document_qa": 0.2857142857142857
+        },
+        "Legacy heuristic + memory": {
+          "arithmetic": 1.0,
+          "list_stats": 0.125,
+          "sequences": 0.0,
+          "dataset_qa": 0.125,
+          "document_qa": 0.0
+        },
+        "Bandit prior only": {
+          "arithmetic": 1.0,
+          "list_stats": 0.75,
+          "sequences": 0.375,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        },
+        "Bandit w/o affordance": {
+          "arithmetic": 0.75,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 0.5714285714285714
+        },
+        "Contextual bandit": {
+          "arithmetic": 1.0,
+          "list_stats": 1.0,
+          "sequences": 1.0,
+          "dataset_qa": 1.0,
+          "document_qa": 1.0
+        }
+      },
+      "ope": {
+        "truth": 1.0,
+        "ips": 0.42857142857142855,
+        "snips": 1.0,
+        "dm": 0.8675776533921585,
+        "dr": 0.9150806484526186,
+        "ess": 2.0,
+        "logged": 28
+      }
+    }
+  ]
+}

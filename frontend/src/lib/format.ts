@@ -1,0 +1,53 @@
+export const pct = (value: number | null | undefined, digits = 1) =>
+  value == null || Number.isNaN(value) ? '—' : `${(value * 100).toFixed(digits)}%`;
+
+export const ms = (value: number | null | undefined) => {
+  if (value == null) return '—';
+  if (value >= 1000) return `${(value / 1000).toFixed(2)} s`;
+  return `${value.toFixed(value < 10 ? 1 : 0)} ms`;
+};
+
+export const bytes = (value: number) => {
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+  return `${(value / 1024 / 1024).toFixed(1)} MB`;
+};
+
+export const compact = (value: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(value);
+
+export function relativeTime(iso: string | null | undefined): string {
+  if (!iso) return '—';
+  const stamp = new Date(iso.endsWith('Z') || iso.includes('+') ? iso : `${iso}Z`).getTime();
+  const seconds = Math.round((Date.now() - stamp) / 1000);
+  if (seconds < 45) return 'just now';
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} h ago`;
+  return new Date(stamp).toLocaleDateString();
+}
+
+export function clockTime(ts: number | undefined): string {
+  if (!ts) return '';
+  return new Date(ts * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+export const titleCase = (value: string) =>
+  value.replace(/[_-]+/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+
+/** Human-readable rendering of a tool output (mirrors the backend summarizer). */
+export function formatOutput(output: any): string {
+  if (output == null) return '';
+  if (typeof output !== 'object') return String(output);
+  if ('result' in output && Object.keys(output).length === 1) return String(output.result);
+  if ('stdout' in output) return String(output.stdout).trim();
+  if (Array.isArray(output.results)) {
+    return output.results.slice(0, 3).map((r: any) => `${r.title}: ${r.snippet}`).join('\n');
+  }
+  if (Array.isArray(output.matches)) {
+    return output.matches.slice(0, 2).map((m: any) => `${m.document} — ${m.text}`).join('\n\n');
+  }
+  if ('text' in output) return `${output.title ?? ''}\n${String(output.text).slice(0, 600)}`;
+  if ('path' in output) return `Saved ${output.filename} (${output.bytes} bytes)`;
+  return JSON.stringify(output, null, 2);
+}

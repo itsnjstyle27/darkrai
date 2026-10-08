@@ -23,7 +23,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 # Entry-point scripts put the project root on sys.path before importing it.
-"experiments/*.py" = ["E402"]
+"experiments/*.py" = ["E402", "SIM105"]
 "scripts/*.py" = ["E402"]
 
 [tool.ruff.lint.isort]

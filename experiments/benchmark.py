@@ -221,7 +221,7 @@ def _aggregate_trial_metrics(trials: List[Dict[str, float]]) -> Dict[str, Dict[s
 
 def run_benchmark(
     config_path: str = "experiments/config.json",
-    report_path: str = "experiments/benchmark_report.json",
+    report_path: str = "experiments/reports/benchmark_report.json",
 ) -> Dict[str, Any]:
     """Run fixed zero-experience and experience-backed policies on real tools."""
     config_file = Path(config_path)
@@ -408,7 +408,7 @@ def run_benchmark(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Measure Darkrai's zero-shot and experience-backed tool policies.")
     parser.add_argument("--config", default="experiments/config.json")
-    parser.add_argument("--report", default="experiments/benchmark_report.json")
+    parser.add_argument("--report", default="experiments/reports/benchmark_report.json")
     return parser
 
 

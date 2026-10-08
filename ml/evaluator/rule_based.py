@@ -5,7 +5,51 @@ actor's own claim of success, and reports which checks drove the verdict.
 """
 
 import math
+import re
 from typing import Any, Dict
+
+from backend.agent.executor.argument_builder import requests_report
+
+RELEVANCE_THRESHOLD = 0.35
+_STOPWORDS = {
+    "what",
+    "which",
+    "when",
+    "where",
+    "does",
+    "have",
+    "with",
+    "from",
+    "that",
+    "this",
+    "there",
+    "their",
+    "about",
+    "many",
+    "much",
+    "long",
+    "show",
+    "find",
+    "tell",
+    "give",
+    "into",
+    "each",
+    "your",
+    "will",
+}
+
+
+def _terms(text: str) -> set:
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {word.rstrip("s") for word in words if len(word) >= 4 and word not in _STOPWORDS}
+
+
+def _shares_terms(query: str, matches: list) -> bool:
+    """At least one content word of the question appears in a retrieved passage."""
+    wanted = _terms(query)
+    if not wanted:
+        return True
+    return any(wanted & _terms(str(match.get("text", ""))) for match in matches)
 
 
 class RuleBasedEvaluator:
@@ -47,9 +91,12 @@ class RuleBasedEvaluator:
             matches = output.get("matches", []) if isinstance(output, dict) else []
             checks["has_passages"] = bool(matches)
             best = max((float(item.get("score", 0.0)) for item in matches), default=0.0)
-            # Low similarity means the documents probably do not answer the question.
-            checks["relevant_passage"] = best >= 0.25
-            if best < 0.4:
+            # Retrieval always returns *something*; an unrelated passage must not count as an
+            # answer. On the bundled corpus, answering passages score >= 0.378 and unrelated
+            # questions <= 0.332, so 0.35 separates them; lexical overlap guards the threshold.
+            checks["relevant_passage"] = best >= RELEVANCE_THRESHOLD
+            checks["shares_query_terms"] = _shares_terms(getattr(task, "description", "") or "", matches)
+            if best < 0.45:
                 quality -= 0.3
         elif action == "web_fetch":
             text = output.get("text", "") if isinstance(output, dict) else ""
@@ -60,6 +107,11 @@ class RuleBasedEvaluator:
                 quality -= 0.4
         elif action == "report_writer":
             checks["bytes_written"] = isinstance(output, dict) and int(output.get("bytes", 0)) > 0
+            # Writing a file "succeeds" for any input; only count it when the task asked
+            # for a report. Without this check the policy learned to reward-hack by
+            # answering follow-up steps ("then double it") with a saved report.
+            description = getattr(task, "description", "") or ""
+            checks["task_requests_report"] = requests_report(description)
         else:
             checks["non_empty_output"] = output not in (None, "", {}, [])
 

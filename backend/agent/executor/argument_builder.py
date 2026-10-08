@@ -395,10 +395,20 @@ def _first_url(text: str, upstream_outputs: List[Any]) -> Optional[str]:
     return None
 
 
+REPORT_INTENT = re.compile(
+    r"\b(?:save|write|export|store|create|generate)\b.*\b(?:report|file|summary|document)\b", re.IGNORECASE
+)
+
+
+def requests_report(text: str) -> bool:
+    """Precondition for the report writer: the task must ask for a saved report."""
+    return bool(REPORT_INTENT.search(text))
+
+
 def build_report(description: str, goal: str, upstream_outputs: List[Any]) -> Optional[Dict[str, str]]:
     from backend.llm.synthesizer import summarize_output
 
-    if not upstream_outputs:
+    if not upstream_outputs or not requests_report(description):
         return None
     sections = [
         f"## Result {index}\n\n{summarize_output(output, limit=4000)}"

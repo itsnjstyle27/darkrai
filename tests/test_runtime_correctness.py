@@ -6,7 +6,7 @@ import pytest
 
 from backend.agent.runtime.agent_runtime import AgentRuntime
 from backend.agent.runtime.services import AgentServices
-from backend.agent.state.models import Goal
+from backend.agent.state.models import Goal, Task
 from backend.documents.store import DocumentStore
 from backend.learning.experience import ExperienceReplay
 from backend.memory.memory import MemorySystem
@@ -103,3 +103,46 @@ def test_rule_based_evaluator_uses_observation_evidence():
     assert ok["complete"] is True and ok["evaluator"] == "rule_based"
     failed = evaluator.evaluate(None, "python", {"status": "error", "output": None, "error": "boom"})
     assert failed["complete"] is False and failed["failure_reason"] == "boom"
+
+
+def test_report_writer_cannot_be_used_to_reward_hack_follow_up_steps(services):
+    """Regression: the policy once answered "then double it" by saving a report (verified as success)."""
+    from backend.agent.executor.argument_builder import ToolArgumentBuilder
+
+    assert ToolArgumentBuilder().rule_based("report_writer", "then double it", [{"result": 105}]).args is None
+    verdict = RuleBasedEvaluator().evaluate(
+        Task(description="then double it"),
+        "report_writer",
+        {"status": "success", "output": {"path": "r.md", "filename": "r.md", "bytes": 10}, "evidence": {}},
+    )
+    assert verdict["complete"] is False and "task_requests_report" in verdict["failure_reason"]
+    for _ in range(3):  # repeated runs must not teach the policy to prefer the report writer
+        state, events = _run(services, "Calculate 19 + 86; then double it")
+        complete = next(event for event in events if event["event"] == "complete")
+        assert {"result": 210} in complete["final_outputs"].values()
+
+
+def test_unrelated_retrieval_is_not_accepted_as_an_answer():
+    """Regression: a warm policy once answered a dataset question with an irrelevant handbook passage."""
+    evaluator = RuleBasedEvaluator()
+    task = Task(description="Show the total cgpa per branch in students")
+    unrelated = {
+        "status": "success",
+        "evidence": {},
+        "output": {
+            "matches": [
+                {
+                    "document": "handbook.md",
+                    "document_id": "d",
+                    "chunk_index": 0,
+                    "score": 0.31,
+                    "text": "Every employee has an annual learning budget of 40,000.",
+                }
+            ]
+        },
+    }
+    verdict = evaluator.evaluate(task, "document_search", unrelated)
+    assert verdict["complete"] is False
+    task = Task(description="What is the annual learning budget for each employee?")
+    related = {**unrelated, "output": {"matches": [{**unrelated["output"]["matches"][0], "score": 0.62}]}}
+    assert evaluator.evaluate(task, "document_search", related)["complete"] is True
