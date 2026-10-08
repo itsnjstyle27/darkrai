@@ -30,6 +30,7 @@ def _apply_posix_limits() -> None:
 
 
 MAX_CODE_CHARS = 20_000
+MAX_PAYLOAD_CHARS = 6_000_000  # code plus up to ~5 MB of dataset text
 MAX_OUTPUT_CHARS = 32_768
 ALLOWED_MODULES = {
     "math",
@@ -66,9 +67,54 @@ class CappedTextBuffer(io.StringIO):
         return len(value)
 
 
+def _coerce(value: str):
+    text = value.strip()
+    for cast in (int, float):
+        try:
+            return cast(text)
+        except ValueError:
+            continue
+    return value
+
+
+def _dataset_loader(datasets: dict):
+    """Expose uploaded CSVs as lists of dict rows with numeric cells converted."""
+    import csv
+
+    cache: dict = {}
+
+    def load_dataset(name: str) -> list:
+        if name not in datasets:
+            raise KeyError(f"Unknown dataset {name!r}; available: {sorted(datasets)}")
+        if name not in cache:
+            reader = csv.DictReader(io.StringIO(datasets[name]))
+            cache[name] = [{key: _coerce(cell or "") for key, cell in row.items()} for row in reader]
+        return [dict(row) for row in cache[name]]
+
+    return load_dataset
+
+
+def _read_payload() -> tuple:
+    """Accept a JSON payload {code, datasets} or, for compatibility, raw code."""
+    raw = sys.stdin.read(MAX_PAYLOAD_CHARS + 1)
+    if len(raw) > MAX_PAYLOAD_CHARS:
+        raise ValueError("Input exceeds the payload limit.")
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError:
+        payload = None
+    if isinstance(payload, dict) and isinstance(payload.get("code"), str):
+        return payload["code"], payload.get("datasets") or {}
+    return raw, {}
+
+
 def main() -> None:
     _apply_posix_limits()
-    code = sys.stdin.read(MAX_CODE_CHARS + 1)
+    try:
+        code, datasets = _read_payload()
+    except ValueError as exc:
+        sys.stdout.write(json.dumps({"status": "error", "error": str(exc)}))
+        return
     if len(code) > MAX_CODE_CHARS:
         sys.stdout.write(json.dumps({"status": "error", "error": "Code exceeds the input limit."}))
         return
@@ -106,13 +152,30 @@ def main() -> None:
         "TypeError": TypeError,
         "KeyError": KeyError,
         "IndexError": IndexError,
+        "ZeroDivisionError": ZeroDivisionError,
+        "StopIteration": StopIteration,
+        "reversed": reversed,
+        "divmod": divmod,
+        "pow": pow,
+        "chr": chr,
+        "ord": ord,
+        "repr": repr,
+        "frozenset": frozenset,
+        "next": next,
+        "iter": iter,
         "__import__": _safe_import,
+    }
+    namespace = {
+        "__builtins__": builtins,
+        "__name__": "__darkrai_snippet__",
+        "load_dataset": _dataset_loader(datasets),
+        "DATASETS": sorted(datasets),
     }
     try:
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             # One namespace, as in a normal module: separate globals/locals would hide
             # top-level functions from comprehensions and other functions.
-            exec(code, {"__builtins__": builtins, "__name__": "__darkrai_snippet__"})
+            exec(code, namespace)
         result = {
             "status": "success",
             "stdout": stdout.getvalue() + ("\n[output truncated]" if stdout.truncated else ""),

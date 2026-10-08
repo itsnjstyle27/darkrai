@@ -16,36 +16,49 @@ class BaseTool(ABC):
     @abstractmethod
     def tool_id(self) -> str:
         """Unique identifier for the tool."""
-        pass
 
     @property
     @abstractmethod
     def name(self) -> str:
         """Human-readable name."""
-        pass
 
     @property
     @abstractmethod
     def description(self) -> str:
         """Description of what the tool does."""
-        pass
 
     @property
     @abstractmethod
     def input_schema(self) -> Dict[str, Any]:
         """JSON schema for input arguments."""
-        pass
 
     @property
     @abstractmethod
     def output_schema(self) -> Dict[str, Any]:
         """JSON schema for output."""
-        pass
 
     @property
     def permissions(self) -> List[str]:
-        """List of required permissions (e.g., 'filesystem', 'network')."""
+        """Capabilities the tool needs, checked against the runtime's grant list.
+
+        Known values: ``network``, ``documents:read``, ``workspace:write``.
+        """
         return []
+
+    @property
+    def requires_approval(self) -> bool:
+        """Side-effecting tools pause the run until a human approves the call."""
+        return False
+
+    @property
+    def category(self) -> str:
+        """Display grouping: compute, knowledge, documents, or output."""
+        return "compute"
+
+    @property
+    def usage_hint(self) -> str:
+        """When to use the tool; shown to the planner. Defaults to the description."""
+        return self.description
 
     @property
     def failure_types(self) -> List[str]:
@@ -59,4 +72,3 @@ class BaseTool(ABC):
     @abstractmethod
     def execute(self, **kwargs) -> ToolResult:
         """Executes the tool with the provided arguments."""
-        pass

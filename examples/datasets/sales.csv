@@ -1,0 +1,13 @@
+order_id,region,product,units,revenue
+1001,North,Aurora,2,3700000
+1002,South,Aurora,1,1850000
+1003,West,Service Plan,5,450000
+1004,North,Service Plan,3,270000
+1005,East,Aurora,4,6512000
+1006,South,Spare Parts,40,320000
+1007,West,Aurora,1,1850000
+1008,North,Spare Parts,25,200000
+1009,East,Service Plan,2,180000
+1010,South,Aurora,3,5550000
+1011,West,Spare Parts,60,480000
+1012,East,Spare Parts,15,120000

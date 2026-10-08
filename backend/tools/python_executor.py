@@ -2,12 +2,13 @@ import ast
 import ctypes
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import Any, Dict, Set
+from typing import Any, Callable, Dict, List, Optional, Set
 
 from backend.tools.base import BaseTool, ToolResult
 
@@ -173,11 +174,19 @@ class SafeASTValidator(ast.NodeVisitor):
         self.generic_visit(node)
 
 
+_LOAD_DATASET_CALL = re.compile(r"""load_dataset\(\s*['"]([A-Za-z0-9_\-]+)['"]\s*\)""")
+
+
 class PythonExecutorTool(BaseTool):
     TIMEOUT_SECONDS: float = 5.0
     MAX_CODE_CHARS: int = 20_000
     MAX_MEMORY_BYTES: int = 512 * 1024 * 1024
     MAX_CPU_SECONDS: int = 3
+    MAX_DATASET_CHARS: int = 5_000_000
+
+    def __init__(self, dataset_loader: Optional[Callable[[str], Optional[str]]] = None):
+        # Returns the CSV text of an uploaded dataset by name, or None when unknown.
+        self.dataset_loader = dataset_loader
 
     @property
     def tool_id(self) -> str:
@@ -190,7 +199,15 @@ class PythonExecutorTool(BaseTool):
     @property
     def description(self) -> str:
         return (
-            "Runs short Python snippets with restricted imports, CPU/memory limits, capped output, and a hard timeout."
+            "Runs short Python snippets with restricted imports, CPU/memory limits, capped output, and a hard timeout. "
+            "Can read uploaded CSV datasets with load_dataset(name)."
+        )
+
+    @property
+    def usage_hint(self) -> str:
+        return (
+            "Computation over lists, statistics, sequences, sorting/filtering, and analysis of uploaded CSV "
+            "datasets. Not for web or document lookups."
         )
 
     @property
@@ -203,7 +220,13 @@ class PythonExecutorTool(BaseTool):
                     "minLength": 1,
                     "maxLength": self.MAX_CODE_CHARS,
                     "description": "Python code to execute",
-                }
+                },
+                "datasets": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "maxItems": 5,
+                    "description": "Uploaded dataset names the code loads (inferred from load_dataset calls if omitted)",
+                },
             },
             "required": ["code"],
             "additionalProperties": False,
@@ -229,6 +252,22 @@ class PythonExecutorTool(BaseTool):
         validator = SafeASTValidator()
         validator.visit(tree)
 
+    def _collect_datasets(self, code: str, requested: Optional[List[str]]) -> Dict[str, str]:
+        names = list(dict.fromkeys((requested or []) + _LOAD_DATASET_CALL.findall(code)))
+        if not names:
+            return {}
+        if self.dataset_loader is None:
+            raise ValueError("No dataset store is configured for the Python tool.")
+        texts: Dict[str, str] = {}
+        for name in names:
+            text = self.dataset_loader(name)
+            if text is None:
+                raise ValueError(f"Unknown dataset {name!r}. Upload it on the Data page first.")
+            texts[name] = text
+        if sum(len(text) for text in texts.values()) > self.MAX_DATASET_CHARS:
+            raise ValueError("Datasets exceed the 5 MB sandbox input limit.")
+        return texts
+
     def execute(self, **kwargs) -> ToolResult:
         start_time = time.time()
         code = kwargs.get("code", "")
@@ -251,6 +290,12 @@ class PythonExecutorTool(BaseTool):
                 error=f"Security violation / Syntax error: {e}",
                 execution_time=time.time() - start_time,
             )
+
+        try:
+            datasets = self._collect_datasets(code, kwargs.get("datasets"))
+        except ValueError as exc:
+            return ToolResult(status="error", output=None, error=str(exc), execution_time=time.time() - start_time)
+        payload = json.dumps({"code": code, "datasets": datasets}, ensure_ascii=False)
 
         worker_path = Path(__file__).with_name("python_worker.py")
         creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
@@ -276,7 +321,7 @@ class PythonExecutorTool(BaseTool):
                 # boundary, not a hardened hostile-code execution service.
                 job_limits = _WindowsJobLimits(process, self.MAX_MEMORY_BYTES, self.MAX_CPU_SECONDS)
             try:
-                stdout, stderr = process.communicate(code, timeout=self.TIMEOUT_SECONDS)
+                stdout, stderr = process.communicate(payload, timeout=self.TIMEOUT_SECONDS)
             except subprocess.TimeoutExpired:
                 if job_limits:
                     job_limits.close()

@@ -280,7 +280,144 @@ def build_python_code(text: str) -> Optional[str]:
     return None
 
 
+# ── Python: analysis templates for uploaded CSV datasets ───────────────────
+
+_DATASET_OPS = [
+    ("sum", r"\b(?:total|sum|overall)\b"),
+    ("mean", r"\b(?:average|mean|avg)\b"),
+    ("median", r"\bmedian\b"),
+    ("max", r"\b(?:max(?:imum)?|highest|largest|most|top)\b"),
+    ("min", r"\b(?:min(?:imum)?|lowest|smallest|least)\b"),
+    ("count", r"\b(?:how\s+many|count|number\s+of)\b"),
+    ("unique", r"\b(?:unique|distinct|different)\b"),
+]
+
+
+def _column_mentions(text: str, columns: List[str]) -> List[str]:
+    found = []
+    for column in columns:
+        label = re.escape(column.lower()).replace("_", "[ _]")
+        match = re.search(rf"\b{label}s?\b", text)
+        if match:
+            found.append((match.start(), column))
+    return [column for _, column in sorted(found)]
+
+
+def build_dataset_code(text: str, datasets: Dict[str, Dict[str, List[str]]]) -> Optional[str]:
+    """Aggregate/group-by templates for questions about one uploaded CSV dataset."""
+    s = normalize(text)
+    name = next((n for n in datasets if re.search(rf"\b{re.escape(n).replace('_', '[ _]')}\b", s)), None)
+    if name is None and len(datasets) == 1 and re.search(r"\b(?:dataset|data|csv|table|rows?)\b", s):
+        name = next(iter(datasets))
+    if name is None:
+        return None
+    columns = datasets[name].get("columns", [])
+    numeric = set(datasets[name].get("numeric_columns", []))
+    group_match = re.search(r"\b(?:by|per|for\s+each|grouped\s+by)\s+([a-z_ ]+)", s)
+    group = None
+    if group_match:
+        group = next(iter(_column_mentions(group_match.group(1), columns)), None)
+    mentioned = [c for c in _column_mentions(s, columns) if c != group]
+    target = next((c for c in mentioned if c in numeric), None)
+    op = next((op for op, pattern in _DATASET_OPS if re.search(pattern, s)), None)
+    if op is None:
+        return None
+
+    lines = ["import statistics", "from collections import defaultdict", f"rows = load_dataset({name!r})"]
+    if op == "count" and target is None:
+        if group:
+            lines += [
+                "counts = defaultdict(int)",
+                f"for row in rows:\n    counts[row[{group!r}]] += 1",
+                "print(dict(sorted(counts.items())))",
+            ]
+        else:
+            lines.append("print(len(rows))")
+        return "\n".join(lines)
+    if op == "unique":
+        column = group or (mentioned[0] if mentioned else None)
+        if column is None:
+            return None
+        lines.append(f"print(sorted({{row[{column!r}] for row in rows}}))")
+        return "\n".join(lines)
+    if target is None:
+        return None
+    reducer = {
+        "sum": "sum(values)",
+        "mean": "statistics.mean(values)",
+        "median": "statistics.median(values)",
+        "max": "max(values)",
+        "min": "min(values)",
+        "count": "len(values)",
+    }[op]
+    numeric_filter = f"isinstance(row[{target!r}], (int, float))"
+    if group:
+        lines += [
+            "groups = defaultdict(list)",
+            f"for row in rows:\n    if {numeric_filter}:\n        groups[row[{group!r}]].append(row[{target!r}])",
+            f"result = {{key: round({reducer}, 4) for key, values in sorted(groups.items())}}",
+            "print(result)",
+        ]
+    else:
+        lines += [
+            f"values = [row[{target!r}] for row in rows if {numeric_filter}]",
+            f"value = {reducer}",
+            "print(round(value, 4) if isinstance(value, float) else value)",
+        ]
+    return "\n".join(lines)
+
+
+# ── Knowledge and document tools ───────────────────────────────────────────
+
+_URL = re.compile(r"https?://[^\s)\]>\"']+")
+_QUERY_PREFIX = re.compile(
+    r"^(?:please\s+)?(?:search(?:\s+the\s+web)?\s+for|look\s+up|find\s+(?:out|information\s+about)?|"
+    r"research|tell\s+me\s+about|what\s+does\s+the\s+\w+\s+say\s+about|according\s+to\s+[\w\s]+?,)\s*",
+    re.IGNORECASE,
+)
+
+
+def build_search_query(text: str) -> Optional[str]:
+    query = _QUERY_PREFIX.sub("", text.strip()).strip(" ?.")
+    query = re.sub(r"\s+", " ", query)
+    return query[:300] if len(re.findall(r"[A-Za-z]{2,}", query)) >= 1 and len(query) >= 2 else None
+
+
+def _first_url(text: str, upstream_outputs: List[Any]) -> Optional[str]:
+    match = _URL.search(text)
+    if match:
+        return match.group(0).rstrip(".,;")
+    for output in upstream_outputs:
+        if isinstance(output, dict) and isinstance(output.get("results"), list):
+            for result in output["results"]:
+                if isinstance(result, dict) and str(result.get("url", "")).startswith("http"):
+                    return str(result["url"])
+    return None
+
+
+def build_report(description: str, goal: str, upstream_outputs: List[Any]) -> Optional[Dict[str, str]]:
+    from backend.llm.synthesizer import summarize_output
+
+    if not upstream_outputs:
+        return None
+    sections = [
+        f"## Result {index}\n\n{summarize_output(output, limit=4000)}"
+        for index, output in enumerate(upstream_outputs, 1)
+    ]
+    title = (goal or description).strip().rstrip(".")[:100] or "Darkrai report"
+    content = f"_Generated by Darkrai for the goal:_ {goal or description}\n\n" + "\n\n".join(sections)
+    return {"title": title, "content": content}
+
+
 # ── Public entry point ─────────────────────────────────────────────────────
+
+
+@dataclass
+class BuildContext:
+    """Run-level information argument builders may use."""
+
+    goal: str = ""
+    datasets: Dict[str, Dict[str, List[str]]] = field(default_factory=dict)
 
 
 def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
@@ -296,19 +433,41 @@ def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
 
 
 class ToolArgumentBuilder:
-    """Turns a task description into validated arguments for a chosen tool."""
+    """Turns a task description into validated arguments for a chosen tool.
 
-    def build(self, tool_id: str, description: str, upstream_outputs: Optional[List[Any]] = None) -> ArgumentProposal:
+    Deterministic builders run first (fast, exact, free). When they cannot
+    interpret a task and an LLM argument generator is configured, the LLM
+    proposes arguments, which the executor still validates against the tool's
+    schema. The report writer asks the LLM first because prose benefits most.
+    """
+
+    LLM_FIRST = {"report_writer"}
+
+    def __init__(self, llm_generator: Any = None, registry: Any = None):
+        self.llm_generator = llm_generator
+        self.registry = registry
+
+    def rule_based(
+        self,
+        tool_id: str,
+        description: str,
+        upstream_outputs: Optional[List[Any]] = None,
+        context: Optional[BuildContext] = None,
+    ) -> ArgumentProposal:
+        upstream = upstream_outputs or []
+        context = context or BuildContext()
         if tool_id == "calculator":
-            expression = build_calculator_expression(description, _upstream_numbers(upstream_outputs or []))
+            expression = build_calculator_expression(description, _upstream_numbers(upstream))
             if expression is None:
                 return ArgumentProposal(
-                    None,
-                    "rule_based",
-                    "No complete arithmetic expression could be derived from the task text.",
+                    None, "rule_based", "No complete arithmetic expression could be derived from the task text."
                 )
             return ArgumentProposal({"expression": expression}, "rule_based", details={"expression": expression})
         if tool_id == "python":
+            if context.datasets:
+                code = build_dataset_code(description, context.datasets)
+                if code:
+                    return ArgumentProposal({"code": code}, "template_library")
             code = build_python_code(description)
             if code is None:
                 return ArgumentProposal(
@@ -318,4 +477,66 @@ class ToolArgumentBuilder:
                 )
             source = "explicit_code_block" if _FENCED_CODE.search(description) else "template_library"
             return ArgumentProposal({"code": code}, source)
+        if tool_id in ("web_search", "document_search"):
+            query = build_search_query(description)
+            if query is None:
+                return ArgumentProposal(None, "rule_based", "The task text contains no searchable terms.")
+            args: Dict[str, Any] = {"query": query}
+            args["max_results" if tool_id == "web_search" else "top_k"] = 5 if tool_id == "web_search" else 3
+            return ArgumentProposal(args, "rule_based")
+        if tool_id == "web_fetch":
+            url = _first_url(description, upstream)
+            if url is None:
+                return ArgumentProposal(None, "rule_based", "No URL in the task text or upstream search results.")
+            return ArgumentProposal({"url": url}, "rule_based")
+        if tool_id == "report_writer":
+            report = build_report(description, context.goal, upstream)
+            if report is None:
+                return ArgumentProposal(None, "rule_based", "There are no upstream results to write into a report.")
+            return ArgumentProposal(dict(report), "rule_based")
         return ArgumentProposal(None, "unsupported", f"No argument builder is registered for tool '{tool_id}'.")
+
+    def _llm(
+        self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
+    ) -> Optional[ArgumentProposal]:
+        if self.llm_generator is None or self.registry is None:
+            return None
+        tool = next((t for t in self.registry.list_tools() if t["tool_id"] == tool_id), None)
+        if tool is None:
+            return None
+        from backend.llm.provider import LLMError
+
+        try:
+            columns = {name: info.get("columns", []) for name, info in context.datasets.items()}
+            args = self.llm_generator.generate(tool, description, upstream, columns)
+        except LLMError as exc:
+            return ArgumentProposal(None, "llm", f"LLM argument generation failed: {exc}")
+        return ArgumentProposal(args, "llm")
+
+    def build(
+        self,
+        tool_id: str,
+        description: str,
+        upstream_outputs: Optional[List[Any]] = None,
+        context: Optional[BuildContext] = None,
+    ) -> ArgumentProposal:
+        upstream = upstream_outputs or []
+        context = context or BuildContext()
+        if tool_id in self.LLM_FIRST:
+            proposal = self._llm(tool_id, description, upstream, context)
+            if proposal is not None and proposal.args is not None:
+                return proposal
+        proposal = self.rule_based(tool_id, description, upstream, context)
+        if proposal.args is None and tool_id not in self.LLM_FIRST:
+            llm_proposal = self._llm(tool_id, description, upstream, context)
+            if llm_proposal is not None:
+                if llm_proposal.args is None:
+                    llm_proposal.note = f"{proposal.note} {llm_proposal.note}".strip()
+                return llm_proposal
+        return proposal
+
+    def deterministic_available(
+        self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
+    ) -> bool:
+        """Affordance feature for the tool policy: can rules alone build valid input?"""
+        return self.rule_based(tool_id, description, upstream, context).args is not None

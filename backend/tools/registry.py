@@ -29,6 +29,10 @@ class ToolRegistry:
                 "description": t.description,
                 "input_schema": t.input_schema,
                 "output_schema": t.output_schema,
+                "permissions": t.permissions,
+                "requires_approval": t.requires_approval,
+                "category": t.category,
+                "usage_hint": t.usage_hint,
             }
             for t in self._tools.values()
         ]

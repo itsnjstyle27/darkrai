@@ -1,5 +1,5 @@
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Iterable, Optional
 
 from backend.agent.state.models import Observation, Task, TaskStatus
 from backend.tools.registry import ToolRegistry
@@ -14,11 +14,18 @@ class TaskExecutor:
     Section 3.3 Failure Injection, and Section 3.7 Tool Reliability Tracking.
     """
 
-    def __init__(self, tool_registry: ToolRegistry, reliability_tracker: Optional[ToolReliabilityTracker] = None):
+    def __init__(
+        self,
+        tool_registry: ToolRegistry,
+        reliability_tracker: Optional[ToolReliabilityTracker] = None,
+        granted_permissions: Optional[Iterable[str]] = None,
+    ):
         self.tool_registry = tool_registry
         self.reliability = reliability_tracker or ToolReliabilityTracker()
         self.failure_injection_enabled: bool = False
         self.injected_failure_tasks: set = set()
+        # None means "grant everything a registered tool declares" (local development).
+        self.granted_permissions = set(granted_permissions) if granted_permissions is not None else None
 
     def record_unbuildable_input(self, task: Task, reason: str, source: str) -> Task:
         """Fail an attempt whose tool input could not be derived, without running the tool."""
@@ -78,6 +85,20 @@ class TaskExecutor:
                 evidence={"validation": "unknown_tool"},
             )
             return task
+
+        if self.granted_permissions is not None:
+            missing = sorted(set(tool.permissions) - self.granted_permissions)
+            if missing:
+                task.status = TaskStatus.FAILED
+                task.observation = Observation(
+                    status="error",
+                    output=None,
+                    error=f"Permission denied: tool '{tool.tool_id}' needs {', '.join(missing)}, "
+                    "which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).",
+                    execution_time=0.0,
+                    evidence={"validation": "permission", "missing_permissions": missing, "attempt": task.attempts},
+                )
+                return task
 
         input_errors = validate_json_schema(input_args, tool.input_schema)
         try:

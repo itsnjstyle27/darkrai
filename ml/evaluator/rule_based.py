@@ -39,10 +39,33 @@ class RuleBasedEvaluator:
                 quality -= 0.2
             if not checks["stdout_not_truncated"]:
                 quality -= 0.3
+        elif action == "web_search":
+            results = output.get("results", []) if isinstance(output, dict) else []
+            checks["has_results"] = bool(results)
+            checks["results_have_text"] = any(str(item.get("snippet", "")).strip() for item in results)
+        elif action == "document_search":
+            matches = output.get("matches", []) if isinstance(output, dict) else []
+            checks["has_passages"] = bool(matches)
+            best = max((float(item.get("score", 0.0)) for item in matches), default=0.0)
+            # Low similarity means the documents probably do not answer the question.
+            checks["relevant_passage"] = best >= 0.25
+            if best < 0.4:
+                quality -= 0.3
+        elif action == "web_fetch":
+            text = output.get("text", "") if isinstance(output, dict) else ""
+            checks["readable_text"] = len(text.strip()) >= 40
+            flags = output.get("injection_flags", []) if isinstance(output, dict) else []
+            checks["no_injection_phrasing"] = not flags
+            if flags:
+                quality -= 0.4
+        elif action == "report_writer":
+            checks["bytes_written"] = isinstance(output, dict) and int(output.get("bytes", 0)) > 0
         else:
             checks["non_empty_output"] = output not in (None, "", {}, [])
 
-        hard_checks = [value for key, value in checks.items() if key != "stdout_not_truncated"]
+        # Soft checks lower quality but do not fail the attempt.
+        soft = {"stdout_not_truncated", "no_injection_phrasing"}
+        hard_checks = [value for key, value in checks.items() if key not in soft]
         complete = all(hard_checks)
         return {
             "success_probability": 0.95 if complete else 0.2,
