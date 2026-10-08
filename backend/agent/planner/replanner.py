@@ -1,4 +1,5 @@
 import logging
+import re
 from datetime import UTC, datetime
 
 from backend.agent.state.models import Task, TaskStatus
@@ -38,9 +39,15 @@ class Replanner:
             }
         )
 
-        # 3. Strategy Diversity Rule: Exclude the failed tool so the selector routes to an alternative
+        # 3. Strategy diversity: a tool that failed for task-specific reasons is excluded so the
+        #    selector routes elsewhere. A transient failure (timeout, rate limit, dropped
+        #    connection) says nothing about fit, so the same tool may be retried.
+        evidence = (getattr(obs, "evidence", None) or {}) if obs is not None else {}
+        transient = bool(evidence.get("failure_injected")) or bool(
+            re.search(r"timed? ?out|timeout|rate limit|429|connection|temporarily", obs_error, re.IGNORECASE)
+        )
         excluded = list(failed_task.excluded_tools)
-        if failed_task.selected_tool and failed_task.selected_tool not in excluded:
+        if not transient and failed_task.selected_tool and failed_task.selected_tool not in excluded:
             excluded.append(failed_task.selected_tool)
 
         # 4. Check for stored recovery strategies in memory
@@ -55,10 +62,16 @@ class Replanner:
                 logger.warning(f"Strategy memory lookup failed: {e}")
 
         # 5. Record the recovery rationale beside (not inside) the task description
-        recovery_note = (
-            f"Previous attempt with '{failed_task.selected_tool}' failed: {obs_error}. "
-            f"Do not reuse {failed_task.selected_tool}. Try alternative approach.{known_recovery_strategy}"
-        )
+        if transient:
+            recovery_note = (
+                f"Previous attempt with '{failed_task.selected_tool}' hit a transient failure: {obs_error}. "
+                "Retrying; the same tool remains eligible."
+            )
+        else:
+            recovery_note = (
+                f"Previous attempt with '{failed_task.selected_tool}' failed: {obs_error}. "
+                f"Do not reuse {failed_task.selected_tool}. Try alternative approach.{known_recovery_strategy}"
+            )
 
         new_task = Task(
             task_id=failed_task.task_id,

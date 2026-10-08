@@ -1,23 +1,30 @@
 """
-AgentRuntime: The Central Orchestrator (Section 6, 8, 9, 11, 13, 15).
+AgentRuntime: the central orchestrator.
 
-This is the core execution loop that glues together every ML subsystem:
-  Goal → goal parser → planner → TaskGraphEngine
-  → (per ready task) ToolSelectionModel → ToolArgumentBuilder → TaskExecutor
-  → evaluator → Reward → ExperienceReplay → MemorySystem → (if failed) Replanner
+    Goal → goal parser → planner → TaskGraphEngine (DAG)
+      → per READY task: tool policy → argument builder → [approval gate]
+        → executor (normalized observation) → [code self-repair]
+        → independent evaluator → reward → policy update / replay / memory
+        → (on failure) replanner
+      → answer synthesizer
 
-This is NOT a LangChain/AutoGen wrapper — it is a custom agentic loop.
-Blocking work (model inference, tool execution) runs in worker threads so the
-API keeps serving pause/cancel requests and WebSocket streams during a run.
+This is a custom agent loop, not a framework wrapper. Blocking work (model
+inference, tool execution) runs in worker threads so the API keeps serving
+pause/cancel/approval requests and live streams during a run. Every event is
+timestamped; OpenTelemetry spans wrap the run, planning, and each attempt
+(no-ops unless an OpenTelemetry SDK is configured).
 """
 
 import asyncio
 import logging
+import time
 import uuid
 from statistics import mean
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from backend.agent.executor.argument_builder import ToolArgumentBuilder
+from opentelemetry import trace
+
+from backend.agent.executor.argument_builder import ArgumentProposal, BuildContext
 from backend.agent.executor.executor import TaskExecutor
 from backend.agent.planner.graph_engine import TaskGraphEngine
 from backend.agent.planner.replanner import Replanner
@@ -25,8 +32,13 @@ from backend.agent.runtime.services import AgentServices
 from backend.agent.state.models import AgentState, Goal, Observation, Task, TaskStatus
 from backend.agent.state.state_encoder import StateEncoder
 from backend.learning.reward import calculate_reward
+from backend.llm.structured import CURRENT_METER, UsageMeter
 
 logger = logging.getLogger(__name__)
+tracer = trace.get_tracer("darkrai.runtime")
+
+MAX_CODE_REPAIRS = 2
+APPROVAL_TIMEOUT_S = 15 * 60
 
 
 class AgentRuntime:
@@ -53,8 +65,10 @@ class AgentRuntime:
         self.current_state: Optional[AgentState] = None
         self.pause_requested = False
         self.cancel_requested = False
+        self.approval_decisions: Dict[str, Tuple[bool, str]] = {}
 
         services = services or AgentServices()
+        self.services = services
         self.registry = services.registry
         self.reliability = services.reliability
         self.goal_model = services.goal_model
@@ -63,16 +77,22 @@ class AgentRuntime:
         self.evaluator = services.evaluator
         self.memory = services.memory
         self.experience = services.experience
+        self.argument_builder = services.argument_builder
+        self.synthesizer = services.synthesizer
+        self.approval_policy = services.approval_policy
 
         # --- Per-session subsystems ---
-        self.executor = TaskExecutor(self.registry, self.reliability)
+        self.executor = TaskExecutor(self.registry, self.reliability, services.granted_permissions)
         self.executor.failure_injection_enabled = failure_injection
-        self.argument_builder = ToolArgumentBuilder()
         self.replanner = Replanner()
         self.state_encoder = StateEncoder()
+        self.meter = UsageMeter()
+        self.build_context = BuildContext()
+        self._pending_policy_updates: Dict[str, Tuple[str, List[float]]] = {}
 
     async def _emit(self, event: dict):
-        """Push an event to any connected WebSocket listener."""
+        """Persist/stream one event. Failures stop the run (see below)."""
+        event.setdefault("ts", round(time.time(), 3))
         try:
             result = self.event_callback(event)
             if asyncio.iscoroutine(result):
@@ -84,6 +104,7 @@ class AgentRuntime:
             logger.warning(f"Durable event emit failed: {e}")
             raise
 
+    # ── Session controls ────────────────────────────────────────────────────
     def request_pause(self) -> None:
         self.pause_requested = True
         if self.current_state:
@@ -99,6 +120,15 @@ class AgentRuntime:
         if self.current_state:
             self.current_state.is_cancelled = True
 
+    def resolve_approval(self, task_id: str, approved: bool, note: str = "") -> bool:
+        """Record a human decision for a task waiting on approval. Thread-safe (dict write)."""
+        state = self.current_state
+        task = state.tasks.get(task_id) if state else None
+        if task is None or task.status != TaskStatus.AWAITING_APPROVAL:
+            return False
+        self.approval_decisions[task_id] = (approved, note)
+        return True
+
     def _persist_checkpoint(self, state: AgentState, step_name: str) -> None:
         self.state_encoder.persist_snapshot(state, step_name=step_name)
         if self.checkpoint_callback:
@@ -106,34 +136,68 @@ class AgentRuntime:
 
     def _parser_diagnostics(self) -> Dict[str, Any]:
         parser = self.goal_model
+        source = getattr(parser, "source", "model")
         return {
             "model_name": getattr(parser, "model_name", type(parser).__name__),
-            "source": getattr(parser, "source", "model"),
+            "source": source,
             "raw_json_valid": getattr(parser, "last_output_valid", None),
             "raw_schema_valid": getattr(parser, "last_output_schema_valid", None),
             "repaired": getattr(parser, "last_output_repaired", False),
             "postprocessed": getattr(parser, "last_output_postprocessed", False),
             "grounded_fields": getattr(parser, "last_recovered_fields", []),
             "normalized_schema_valid": True,
-            "stage": "experimental" if getattr(parser, "source", "model") == "model" else "rule_based",
+            "stage": "experimental" if source == "model" else source,
         }
 
+    def _resources(self) -> Tuple[BuildContext, str]:
+        """Datasets and documents the tools can use, for builders and the planner."""
+        documents = self.services.documents
+        datasets: Dict[str, Dict[str, List[str]]] = {}
+        doc_names: List[str] = []
+        for record in documents.list():
+            if record["kind"] == "dataset":
+                datasets[record["name"]] = {
+                    "columns": record["meta"].get("columns", []),
+                    "numeric_columns": record["meta"].get("numeric_columns", []),
+                }
+            else:
+                doc_names.append(record["name"])
+        lines = [f"- dataset {name}: columns {', '.join(info['columns'])}" for name, info in datasets.items()]
+        lines += [f"- document {name}" for name in doc_names]
+        return BuildContext(datasets=datasets), "\n".join(lines)
+
+    # ── Main loop ───────────────────────────────────────────────────────────
     async def run(
         self,
         goal_prompt: str,
         session_id: Optional[str] = None,
         resume_state: Optional[AgentState] = None,
     ) -> AgentState:
-        """
-        Full agentic loop. Returns the final AgentState after completion or exhaustion.
-        """
+        """Full agent loop. Returns the final AgentState after completion or exhaustion."""
+        CURRENT_METER.set(self.meter)
+        with tracer.start_as_current_span("darkrai.run") as span:
+            span.set_attribute("darkrai.goal", goal_prompt[:200])
+            state = await self._run(goal_prompt, session_id, resume_state)
+            span.set_attribute("darkrai.session_id", state.session_id)
+            return state
+
+    async def _run(
+        self,
+        goal_prompt: str,
+        session_id: Optional[str],
+        resume_state: Optional[AgentState],
+    ) -> AgentState:
         graph = TaskGraphEngine()
+        self.build_context, resource_text = await asyncio.to_thread(self._resources)
+        self.build_context.goal = goal_prompt
         if resume_state is not None:
             state = resume_state
             state.session_id = session_id or state.session_id
             state.is_paused = self.pause_requested
             state.is_cancelled = self.cancel_requested
             for task in state.tasks.values():
+                if task.status == TaskStatus.AWAITING_APPROVAL:
+                    task.status = TaskStatus.READY  # the approval is requested again
                 if task.status == TaskStatus.RUNNING and task.task_id != state.pending_evaluation_task_id:
                     if task.attempts >= task.max_attempts:
                         task.status = TaskStatus.FAILED
@@ -184,7 +248,6 @@ class AgentRuntime:
             await self._emit({"event": "start", "prompt": goal_prompt})
 
             # ── Phase 1: Parse Goal ──────────────────────────────────────────
-            logger.info("Phase 1: Parsing goal...")
             goal_dict = await asyncio.to_thread(self.goal_model.parse_goal, goal_prompt)
             goal = Goal(
                 original_prompt=goal_prompt,
@@ -194,30 +257,17 @@ class AgentRuntime:
                 required_output=goal_dict.get("required_output", "text summary"),
             )
             await self._emit(
-                {
-                    "event": "goal_parsed",
-                    "goal": goal.model_dump(),
-                    "parser_diagnostics": self._parser_diagnostics(),
-                }
+                {"event": "goal_parsed", "goal": goal.model_dump(), "parser_diagnostics": self._parser_diagnostics()}
             )
 
             # ── Phase 2: Decompose into Tasks (DAG) ──────────────────────────
-            logger.info("Phase 2: Decomposing goal into task DAG...")
-            planning_state = AgentState(
-                session_id=session_id or str(uuid.uuid4()),
-                goal=goal,
-                available_tools=self.registry.tool_ids(),
-            )
-            task_list: List[Task] = await asyncio.to_thread(
-                self.planner_model.decompose,
-                goal,
-                self.state_encoder.encode_text(planning_state),
-            )
+            with tracer.start_as_current_span("darkrai.plan"):
+                task_list: List[Task] = await asyncio.to_thread(self.planner_model.decompose, goal, resource_text)
             for task in task_list:
                 graph.add_task(task)
 
             state = AgentState(
-                session_id=planning_state.session_id,
+                session_id=session_id or str(uuid.uuid4()),
                 goal=goal,
                 tasks=graph.tasks,
                 available_tools=self.registry.tool_ids(),
@@ -235,6 +285,7 @@ class AgentRuntime:
                         "status": task.status.value,
                         "max_attempts": task.max_attempts,
                         "dependencies": task.dependencies,
+                        "suggested_tool": task.suggested_tool,
                     }
                 )
             self._persist_checkpoint(state, "plan_initialized")
@@ -249,18 +300,15 @@ class AgentRuntime:
             )
 
         # ── Phase 3: Main Execution Loop ─────────────────────────────────────
-        logger.info("Phase 3: Entering main execution loop...")
         max_loop_iterations = 50  # Safety cap — avoids infinite loops
         iterations = 0
 
         while graph.has_pending_tasks() and iterations < max_loop_iterations:
             if state.is_cancelled:
-                logger.info("Execution cancelled by user.")
                 await self._emit({"event": "cancelled", "session_id": state.session_id})
                 break
 
             if state.is_paused and not state.is_cancelled:
-                logger.info("Execution paused. Waiting...")
                 self._persist_checkpoint(state, "paused")
                 await self._emit({"event": "paused", "session_id": state.session_id})
                 while state.is_paused and not state.is_cancelled:
@@ -282,9 +330,9 @@ class AgentRuntime:
                     break
                 await self._run_task(task, graph, state)
 
+        # ── Phase 4: Answer ──────────────────────────────────────────────────
         final_success = sum(1 for t in graph.tasks.values() if t.status == TaskStatus.SUCCESS)
         total = len(graph.tasks)
-        self._persist_checkpoint(state, "run_completed")
         for task in graph.tasks.values():
             await self._emit(
                 {
@@ -296,6 +344,27 @@ class AgentRuntime:
                     "reward": task.reward or 0.0,
                 }
             )
+        task_results = [
+            {
+                "description": task.description,
+                "status": task.status.value,
+                "output": task.observation.output if task.observation else None,
+                "error": task.observation.error if task.observation else None,
+            }
+            for task in graph.tasks.values()
+        ]
+        if not state.is_cancelled:
+            state.final_answer = await asyncio.to_thread(
+                self.synthesizer.answer, state.goal.original_prompt if state.goal else goal_prompt, task_results
+            )
+            await self._emit(
+                {
+                    "event": "answer",
+                    "answer": state.final_answer,
+                    "source": getattr(self.synthesizer, "last_source", ""),
+                }
+            )
+        self._persist_checkpoint(state, "run_completed")
         await asyncio.to_thread(self._record_episode, state, final_success, total)
         await self._emit(
             {
@@ -307,6 +376,8 @@ class AgentRuntime:
                     for task in graph.tasks.values()
                     if task.status == TaskStatus.SUCCESS and task.observation is not None
                 },
+                "final_answer": state.final_answer,
+                "llm_usage": self.meter.totals(),
             }
         )
         logger.info(f"Agent loop complete: {final_success}/{total} tasks succeeded.")
@@ -339,96 +410,237 @@ class AgentRuntime:
                 outputs.append(dependency.observation.output)
         return outputs
 
+    def _unavailable_tools(self, affordances: Dict[str, bool]) -> List[str]:
+        """Tools that cannot succeed here, so the policy never wastes an attempt on them.
+
+        A tool is unavailable when its permissions are not granted, when it has
+        nothing to work on (document search with no uploads), or — without an
+        LLM argument generator — when no valid input can be built for the task.
+        """
+        granted = self.executor.granted_permissions
+        can_generate = self.argument_builder.llm_generator is not None
+        unavailable = []
+        for tool_id in self.registry.tool_ids():
+            tool = self.registry.get_tool(tool_id)
+            if tool is None:
+                continue
+            if granted is not None and not set(tool.permissions) <= granted:
+                unavailable.append(tool_id)
+            elif tool_id == "document_search" and not self.services.documents.has_documents():
+                unavailable.append(tool_id)
+            elif not can_generate and not affordances.get(tool_id, False):
+                unavailable.append(tool_id)
+        return unavailable
+
+    def _policy_features(self, task: Task, upstream: List[Any]) -> Tuple[Dict[str, bool], Dict[str, float]]:
+        """Affordances (can rules build input?) and smoothed empirical reliability per tool."""
+        affordances = {
+            tool_id: self.argument_builder.deterministic_available(
+                tool_id, task.description, upstream, self.build_context
+            )
+            for tool_id in self.registry.tool_ids()
+        }
+        profiles = self.reliability.get_profiles()
+        reliability = {
+            tool_id: (profiles.get(tool_id, {}).get("success_count", 0) + 1)
+            / (profiles.get(tool_id, {}).get("total_calls", 0) + 2)
+            for tool_id in self.registry.tool_ids()
+        }
+        return affordances, reliability
+
+    async def _await_approval(
+        self, task: Task, tool_id: str, args: Dict[str, Any], state: AgentState
+    ) -> Tuple[bool, str]:
+        if self.approval_policy == "auto":
+            return True, "auto-approved by policy"
+        if self.approval_policy == "deny":
+            return False, "denied by policy (DARKRAI_APPROVAL_POLICY=deny)"
+        task.status = TaskStatus.AWAITING_APPROVAL
+        self._persist_checkpoint(state, f"task_{task.task_id}_awaiting_approval")
+        await self._emit(
+            {
+                "event": "approval_required",
+                "task_id": task.task_id,
+                "description": task.description,
+                "tool": tool_id,
+                "input_args": args,
+            }
+        )
+        deadline = time.monotonic() + APPROVAL_TIMEOUT_S
+        while task.task_id not in self.approval_decisions:
+            if state.is_cancelled:
+                return False, "run cancelled while waiting for approval"
+            if time.monotonic() > deadline:
+                return False, "approval timed out"
+            await asyncio.sleep(0.2)
+        approved, note = self.approval_decisions.pop(task.task_id)
+        await self._emit({"event": "approval_resolved", "task_id": task.task_id, "approved": approved, "note": note})
+        return approved, note
+
     async def _run_task(self, task: Task, graph: TaskGraphEngine, state: AgentState):
-        """Executes a single ready task through the full ML pipeline."""
+        """Executes a single ready task through the full pipeline."""
         if task.attempts >= task.max_attempts:
             task.status = TaskStatus.FAILED
             graph.update_task_status(task.task_id, TaskStatus.FAILED)
             self._persist_checkpoint(state, f"task_{task.task_id}_retry_budget_exhausted")
             return
-        logger.info(f"Executing task: '{task.description}' (attempt {task.attempts + 1})")
 
-        # ── Step 1: Tool Selection with Memory & Bandit Influence (Section 2.6) ───
-        distribution, decision_meta = await asyncio.to_thread(
-            self.tool_selector.select_tool_with_metadata,
-            task=task,
-            registry=self.registry,
-            experience_replay=self.experience,
-            memory_system=self.memory,
-            excluded_tools=task.excluded_tools,
-            state=state,
-        )
-        chosen_tool = next(iter(distribution))  # Highest probability tool
-        task.selected_tool = chosen_tool
-        state.memory_context = list(decision_meta.get("retrieved_memories", []))
+        with tracer.start_as_current_span("darkrai.task_attempt") as span:
+            span.set_attribute("darkrai.task_id", task.task_id)
+            upstream = self._upstream_outputs(task, graph)
 
-        # ── Step 2: Argument construction (no guessed inputs) ────────────────
-        proposal = self.argument_builder.build(chosen_tool, task.description, self._upstream_outputs(task, graph))
-        input_args = proposal.args
+            # ── Step 1: Tool selection (contextual policy) ───────────────────
+            affordances, reliability = await asyncio.to_thread(self._policy_features, task, upstream)
+            unavailable = await asyncio.to_thread(self._unavailable_tools, affordances)
+            distribution, decision_meta = await asyncio.to_thread(
+                self.tool_selector.select_tool_with_metadata,
+                task=task,
+                registry=self.registry,
+                experience_replay=self.experience,
+                memory_system=self.memory,
+                excluded_tools=list(dict.fromkeys(task.excluded_tools + unavailable)),
+                state=state,
+                affordances=affordances,
+                reliability=reliability,
+            )
+            chosen_tool = decision_meta.get("chosen_tool") or next(iter(distribution))
+            task.selected_tool = chosen_tool
+            state.memory_context = list(decision_meta.get("retrieved_memories", []))
+            span.set_attribute("darkrai.tool", chosen_tool)
+            runtime_key = f"{state.session_id}:{task.task_id}:{task.attempts + 1}"
+            if decision_meta.get("context") is not None:
+                self._pending_policy_updates[runtime_key] = (chosen_tool, decision_meta["context"])
 
-        await self._emit(
-            {
-                "event": "tool_selected",
-                "task_id": task.task_id,
-                "description": task.description,
-                "tool": chosen_tool,
-                "attempt": task.attempts + 1,
-                "input_args": input_args,
-                "argument_source": proposal.source,
-                "argument_note": proposal.note,
-                "distribution": distribution,
-                "metadata": decision_meta,  # Section 3.4 Decision Metadata Panel
-            }
-        )
-
-        # ── Step 3: Execution & Normalized Observation (Section 2.3 & 3.3) ───────
-        task.status = TaskStatus.RUNNING
-        task.attempts += 1
-        self._persist_checkpoint(state, f"task_{task.task_id}_running")
-        if input_args is None:
-            executed_task = self.executor.record_unbuildable_input(task, proposal.note, proposal.source)
-        else:
-            executed_task = await asyncio.to_thread(
-                self.executor.execute_task,
-                task,
-                input_args,
-                attempt_already_counted=True,
+            # ── Step 2: Argument construction (no guessed inputs) ────────────
+            proposal: ArgumentProposal = await asyncio.to_thread(
+                self.argument_builder.build, chosen_tool, task.description, upstream, self.build_context
+            )
+            input_args = proposal.args
+            public_meta = {key: value for key, value in decision_meta.items() if key != "context"}
+            await self._emit(
+                {
+                    "event": "tool_selected",
+                    "task_id": task.task_id,
+                    "description": task.description,
+                    "tool": chosen_tool,
+                    "attempt": task.attempts + 1,
+                    "input_args": input_args,
+                    "argument_source": proposal.source,
+                    "argument_note": proposal.note,
+                    "distribution": distribution,
+                    "metadata": public_meta,
+                    "runtime_key": runtime_key,
+                }
             )
 
-        raw_obs = executed_task.observation
-        if raw_obs is None:
-            obs_dict = {"status": "unknown", "output": None, "error": None, "execution_time": 0.0}
-        elif hasattr(raw_obs, "model_dump"):
-            obs_dict = raw_obs.model_dump()
-        elif isinstance(raw_obs, dict):
-            obs_dict = raw_obs
-        else:
-            obs_dict = {"status": str(raw_obs), "output": None, "error": None, "execution_time": 0.0}
+            # ── Step 3: Human approval for side-effecting tools ──────────────
+            tool = self.registry.get_tool(chosen_tool)
+            if tool is not None and tool.requires_approval and input_args is not None:
+                approved, note = await self._await_approval(task, chosen_tool, input_args, state)
+                if not approved:
+                    await self._reject_task(task, graph, state, chosen_tool, note, runtime_key)
+                    return
 
-        execution_status = executed_task.status.value
-        state.previous_actions.append(
-            {
-                "task_id": task.task_id,
-                "tool": chosen_tool,
-                "status": execution_status,
-                "error": obs_dict.get("error"),
-            }
+            # ── Step 4: Execution & normalized observation ───────────────────
+            task.status = TaskStatus.RUNNING
+            task.attempts += 1
+            self._persist_checkpoint(state, f"task_{task.task_id}_running")
+            if input_args is None:
+                executed_task = self.executor.record_unbuildable_input(task, proposal.note, proposal.source)
+            else:
+                with tracer.start_as_current_span("darkrai.tool_execute"):
+                    executed_task = await asyncio.to_thread(
+                        self.executor.execute_task, task, input_args, attempt_already_counted=True
+                    )
+                executed_task = await self._repair_code(executed_task, chosen_tool, input_args, upstream)
+
+            raw_obs = executed_task.observation
+            obs_dict = (
+                raw_obs.model_dump()
+                if raw_obs is not None
+                else {"status": "unknown", "output": None, "error": None, "execution_time": 0.0}
+            )
+            execution_status = executed_task.status.value
+            state.previous_actions.append(
+                {
+                    "task_id": task.task_id,
+                    "tool": chosen_tool,
+                    "status": execution_status,
+                    "error": obs_dict.get("error"),
+                }
+            )
+            task.status = TaskStatus.RUNNING
+            state.pending_evaluation_task_id = task.task_id
+            self._persist_checkpoint(state, f"task_{task.task_id}_result_pending_evaluation")
+
+            await self._emit(
+                {
+                    "event": "task_executed",
+                    "task_id": task.task_id,
+                    "status": execution_status,
+                    "attempt": task.attempts,
+                    "observation": obs_dict,
+                }
+            )
+
+            await self._evaluate_and_resolve(task, graph, state, chosen_tool, obs_dict)
+
+    async def _repair_code(self, task: Task, tool_id: str, args: Dict[str, Any], upstream: List[Any]) -> Task:
+        """Feed execution errors back to the LLM to fix generated Python (bounded rounds)."""
+        generator = self.services.argument_generator
+        if generator is None or tool_id != "python":
+            return task
+        tool_entry = next(t for t in self.registry.list_tools() if t["tool_id"] == tool_id)
+        datasets = {name: info.get("columns", []) for name, info in self.build_context.datasets.items()}
+        for round_number in range(1, MAX_CODE_REPAIRS + 1):
+            observation = task.observation
+            if observation is None or observation.status == "success":
+                return task
+            evidence = observation.evidence or {}
+            if evidence.get("failure_injected") or evidence.get("validation") == "permission":
+                return task
+            from backend.llm.provider import LLMError
+
+            try:
+                args = await asyncio.to_thread(
+                    generator.repair, tool_entry, task.description, args, observation.error or "", upstream, datasets
+                )
+            except LLMError as exc:
+                logger.info("Code repair unavailable: %s", exc)
+                return task
+            await self._emit(
+                {"event": "code_repaired", "task_id": task.task_id, "round": round_number, "input_args": args}
+            )
+            task.status = TaskStatus.RUNNING
+            task = await asyncio.to_thread(self.executor.execute_task, task, args, attempt_already_counted=True)
+            if task.observation is not None:
+                task.observation.evidence = {**(task.observation.evidence or {}), "repair_rounds": round_number}
+        return task
+
+    async def _reject_task(
+        self, task: Task, graph: TaskGraphEngine, state: AgentState, tool_id: str, note: str, runtime_key: str
+    ) -> None:
+        """A human (or policy) declined the side effect: fail the task without retries or learning."""
+        task.attempts += 1
+        task.observation = Observation(
+            status="error",
+            output=None,
+            error=f"Not approved: {note}",
+            evidence={"approval": "rejected", "attempt": task.attempts, "tool_id": tool_id},
         )
-        task.status = TaskStatus.RUNNING
-        state.pending_evaluation_task_id = task.task_id
-        self._persist_checkpoint(state, f"task_{task.task_id}_result_pending_evaluation")
-
+        self._pending_policy_updates.pop(runtime_key, None)
+        graph.update_task_status(task.task_id, TaskStatus.FAILED)
         await self._emit(
             {
-                "event": "task_executed",
+                "event": "task_resolved",
                 "task_id": task.task_id,
-                "status": execution_status,
-                "attempt": task.attempts,
-                "observation": obs_dict,
+                "description": task.description,
+                "status": task.status.value,
+                "attempts": task.attempts,
+                "reward": 0.0,
             }
         )
-
-        await self._evaluate_and_resolve(task, graph, state, chosen_tool, obs_dict)
+        self._persist_checkpoint(state, f"task_{task.task_id}_rejected")
 
     async def _evaluate_and_resolve(
         self,
@@ -440,7 +652,7 @@ class AgentRuntime:
     ) -> None:
         """Finish an attempt from its durable observation, including after restart."""
 
-        # ── Step 4: Independent Evaluation ───────────────────────────────────
+        # ── Independent evaluation ───────────────────────────────────────────
         evidence = obs_dict.get("evidence") or {}
         uncertain_side_effect = evidence.get("side_effect_status") == "unknown"
         injected_failure = bool(evidence.get("failure_injected"))
@@ -453,39 +665,50 @@ class AgentRuntime:
                 "evaluator": "recovery_guard",
             }
         else:
-            evaluation = await asyncio.to_thread(
-                self.evaluator.evaluate,
-                task,
-                chosen_tool,
-                obs_dict,
-                self.state_encoder.encode_text(state),
-            )
+            with tracer.start_as_current_span("darkrai.evaluate"):
+                evaluation = await asyncio.to_thread(
+                    self.evaluator.evaluate,
+                    task,
+                    chosen_tool,
+                    obs_dict,
+                    self.state_encoder.encode_text(state),
+                )
         task.evaluation = evaluation
+        runtime_key = f"{state.session_id}:{task.task_id}:{task.attempts}"
         await self._emit(
             {
                 "event": "task_evaluated",
                 "task_id": task.task_id,
+                "attempt": task.attempts,
+                "runtime_key": runtime_key,
                 "evaluation": evaluation,
             }
         )
 
-        # ── Step 5: Reward, Experience Logging & Semantic Memory Store ─────────
+        # ── Reward, policy update, experience logging & memory ───────────────
         reward = calculate_reward(evaluation, task.attempts, obs_dict.get("execution_time", 0.0))
         task.reward = reward
-        runtime_key = f"{state.session_id}:{task.task_id}:{task.attempts}"
+        pending_update = self._pending_policy_updates.pop(runtime_key, None)
 
-        if injected_failure:
-            # A simulated failure says nothing about the tool or task, so it must not
-            # train the policy; recording it would bias every later decision.
+        if injected_failure or uncertain_side_effect:
+            # A simulated failure (or an unknown outcome) says nothing about the tool,
+            # so it must not train the policy; recording it would bias later decisions.
             await self._emit(
                 {
                     "event": "experience_skipped",
                     "task_id": task.task_id,
-                    "reason": "failure_injection",
+                    "reason": "failure_injection" if injected_failure else "unknown_outcome",
                     "runtime_key": runtime_key,
                 }
             )
         else:
+            if pending_update is not None and hasattr(self.tool_selector, "update"):
+                tool_id, context = pending_update
+                success = 1.0 if evaluation.get("complete") else 0.0
+                await asyncio.to_thread(self.tool_selector.update, tool_id, context, success)
+                await self._emit(
+                    {"event": "policy_updated", "task_id": task.task_id, "tool": tool_id, "reward": success}
+                )
             self.experience.record(
                 state={"task_desc": task.description, "tool": chosen_tool},
                 action=chosen_tool,
@@ -512,13 +735,11 @@ class AgentRuntime:
                 }
             )
 
-        # ── Step 6: Status Resolution with Retry / Replanning (Section 2.4) ────
+        # ── Status resolution with retry / replanning ────────────────────────
         if evaluation.get("complete", False):
             graph.update_task_status(task.task_id, TaskStatus.SUCCESS)
-            # If succeeded after previous failures, record recovery strategy
             if len(task.attempt_history) > 0:
                 await asyncio.to_thread(self.replanner.record_recovery_success, task, self.memory)
-            # Store successful strategy in semantic memory
             await asyncio.to_thread(
                 self.memory.store_strategy,
                 task_type=task.description[:50],
@@ -537,9 +758,8 @@ class AgentRuntime:
                 }
             )
         elif task.attempts < task.max_attempts and not uncertain_side_effect:
-            # Replan and retry using Section 2.4 rules
-            logger.info(f"Task failed. Replanning... (attempt {task.attempts}/{task.max_attempts})")
             replanned = await asyncio.to_thread(self.replanner.replan, task, state.to_vector_text(), self.memory)
+            replanned.suggested_tool = None if task.suggested_tool == chosen_tool else task.suggested_tool
             graph.tasks[task.task_id] = replanned
             state.tasks = graph.tasks
             graph.update_task_status(task.task_id, TaskStatus.READY)
@@ -554,7 +774,6 @@ class AgentRuntime:
             )
             task = replanned
         else:
-            logger.error(f"Task exhausted max attempts: {task.task_id}")
             graph.update_task_status(task.task_id, TaskStatus.FAILED)
         state.pending_evaluation_task_id = None
         await self._emit(

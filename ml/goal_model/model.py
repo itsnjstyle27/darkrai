@@ -36,6 +36,7 @@ class GoalUnderstandingModel:
         self.last_output_postprocessed = False
         self.last_recovered_fields: List[str] = []
         self.last_raw_output = ""
+        self.source = "model"
 
     def generate_prompt(self, text: str) -> str:
         return build_goal_prompt(text)

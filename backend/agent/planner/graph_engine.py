@@ -56,7 +56,14 @@ class TaskGraphEngine:
     def has_pending_tasks(self) -> bool:
         """Checks if there's any active task remaining in the graph."""
         return any(
-            task.status in [TaskStatus.PENDING, TaskStatus.READY, TaskStatus.RUNNING, TaskStatus.RETRYING]
+            task.status
+            in [
+                TaskStatus.PENDING,
+                TaskStatus.READY,
+                TaskStatus.RUNNING,
+                TaskStatus.RETRYING,
+                TaskStatus.AWAITING_APPROVAL,
+            ]
             for task in self.tasks.values()
         )
 

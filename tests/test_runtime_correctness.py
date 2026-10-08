@@ -7,11 +7,13 @@ import pytest
 from backend.agent.runtime.agent_runtime import AgentRuntime
 from backend.agent.runtime.services import AgentServices
 from backend.agent.state.models import Goal
+from backend.documents.store import DocumentStore
 from backend.learning.experience import ExperienceReplay
 from backend.memory.memory import MemorySystem
 from backend.tools.reliability import ToolReliabilityTracker
 from ml.evaluator.rule_based import RuleBasedEvaluator
 from ml.planner_model.rule_based import RuleBasedPlanner
+from ml.policy.bandit import LinUCBPolicy
 
 
 @pytest.fixture
@@ -20,6 +22,9 @@ def services(tmp_path):
         experience=ExperienceReplay(filepath=str(tmp_path / "experiences.json")),
         memory=MemorySystem(base_dir=str(tmp_path / "memory")),
         reliability=ToolReliabilityTracker(filepath=str(tmp_path / "reliability.json")),
+        documents=DocumentStore(base_dir=str(tmp_path / "documents")),
+        policy=LinUCBPolicy(persist=False),
+        llm=None,
     )
 
 

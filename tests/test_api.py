@@ -9,7 +9,7 @@ client = TestClient(app)
 def test_root():
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json() == {"message": "Welcome to Darkrai API"}
+    assert response.json()["message"] == "Welcome to Darkrai API"
 
 
 def test_get_tools():
@@ -17,7 +17,15 @@ def test_get_tools():
     assert response.status_code == 200
     tools = response.json()
     assert isinstance(tools, list)
-    assert len(tools) == 2
+    assert {tool["tool_id"] for tool in tools} == {
+        "calculator",
+        "python",
+        "document_search",
+        "web_search",
+        "web_fetch",
+        "report_writer",
+    }
+    assert next(t for t in tools if t["tool_id"] == "report_writer")["requires_approval"] is True
 
 
 def test_get_learning_metrics():

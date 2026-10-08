@@ -13,9 +13,12 @@ from backend.agent.state.models import Goal, Task
 from backend.agent.text_rules import REFERENCE_PATTERN, normalize
 
 _STEP_VERBS = (
-    r"(?:compute|calculate|find|determine|evaluate|get|return|list|print|sort|count|show|work\s+out|what\s+is)"
+    r"(?:compute|calculate|find|determine|evaluate|get|return|list|print|sort|count|show|work\s+out|what\s+is|"
+    r"save|write|export|store|search|look\s+up)"
 )
 _OPERATION_VERBS = r"\b(?:add|subtract|multiply|divide|double|halve|square|cube|raise|increase|decrease)\b"
+# "save a report of the results" is a step of its own that needs every earlier result.
+_REPORT_STEP = r"\b(?:save|write|export|store)\b.*\b(?:report|file|summary|results?)\b"
 
 
 class RuleBasedPlanner:
@@ -33,6 +36,7 @@ class RuleBasedPlanner:
                 steps
                 and not re.search(r"\d", normalize(piece))
                 and not re.search(_OPERATION_VERBS, piece, re.IGNORECASE)
+                and not re.search(_REPORT_STEP, piece, re.IGNORECASE)
             ):
                 # Steps without data or an operation ("and report it") describe presentation, not new work.
                 steps[-1] = f"{steps[-1]} and {piece}"
@@ -43,7 +47,12 @@ class RuleBasedPlanner:
     def decompose(self, goal: Goal, state_context: str = "") -> List[Task]:
         tasks: List[Task] = []
         for step in self.split_goal(goal.original_prompt or goal.objective):
-            dependencies = [tasks[-1].task_id] if tasks and REFERENCE_PATTERN.search(step) else []
+            if tasks and re.search(_REPORT_STEP, step, re.IGNORECASE):
+                dependencies = [task.task_id for task in tasks]
+            elif tasks and REFERENCE_PATTERN.search(step):
+                dependencies = [tasks[-1].task_id]
+            else:
+                dependencies = []
             tasks.append(Task(description=step, dependencies=dependencies))
         return tasks
 

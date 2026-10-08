@@ -16,10 +16,12 @@ from backend.config.settings import settings
 from backend.database.models import (
     Base,
     DBAction,
+    DBDocument,
     DBEvaluation,
     DBExperience,
     DBModelVersion,
     DBObservation,
+    DBPolicyDecision,
     DBSessionCheckpoint,
     DBSessionEvent,
     DBSessionState,
@@ -276,6 +278,23 @@ class DatabaseRepository:
                     )
                 )
                 db.flush()
+            metadata = event.get("metadata") or {}
+            runtime_key = event.get("runtime_key")
+            if runtime_key and metadata.get("policy") and "propensity" in metadata:
+                exists = db.query(DBPolicyDecision.id).filter(DBPolicyDecision.runtime_key == runtime_key).first()
+                if not exists:
+                    db.add(
+                        DBPolicyDecision(
+                            runtime_key=runtime_key,
+                            session_id=session_id,
+                            task_id=task_id,
+                            task_desc=event.get("description", ""),
+                            policy=metadata["policy"],
+                            chosen_tool=event.get("tool", "unknown"),
+                            propensity=float(metadata["propensity"]),
+                            distribution=event.get("distribution") or {},
+                        )
+                    )
             return
 
         if kind == "task_executed":
@@ -317,6 +336,12 @@ class DatabaseRepository:
                 judgment.quality_score = float(evaluation.get("quality_score", 0.0))
                 judgment.complete = bool(evaluation.get("complete", False))
                 judgment.failure_reason = evaluation.get("failure_reason")
+            if event.get("runtime_key"):
+                decision = (
+                    db.query(DBPolicyDecision).filter(DBPolicyDecision.runtime_key == event["runtime_key"]).first()
+                )
+                if decision is not None:
+                    decision.reward = 1.0 if evaluation.get("complete") else 0.0
             return
 
         if kind == "experience_recorded":
@@ -531,6 +556,95 @@ class DatabaseRepository:
             exp = DBExperience(task_desc=task_desc, tool_used=tool_used, reward=reward, user_feedback=feedback)
             db.add(exp)
             db.commit()
+
+    # ── Uploaded documents and datasets ──────────────────────────────────
+    @staticmethod
+    def _document_dict(row: DBDocument) -> Dict[str, Any]:
+        return {
+            "id": row.id,
+            "name": row.name,
+            "kind": row.kind,
+            "media_type": row.media_type,
+            "size_bytes": row.size_bytes,
+            "chunk_count": row.chunk_count,
+            "meta": row.meta or {},
+            "created_at": row.created_at.isoformat() if row.created_at else None,
+        }
+
+    @staticmethod
+    def add_document(record: Dict[str, Any]) -> Dict[str, Any]:
+        with SessionLocal() as db:
+            row = DBDocument(**record)
+            db.add(row)
+            db.commit()
+            db.refresh(row)
+            return DatabaseRepository._document_dict(row)
+
+    @staticmethod
+    def list_documents(kind: Optional[str] = None) -> List[Dict[str, Any]]:
+        with SessionLocal() as db:
+            query = db.query(DBDocument)
+            if kind:
+                query = query.filter(DBDocument.kind == kind)
+            return [DatabaseRepository._document_dict(row) for row in query.order_by(DBDocument.created_at.desc())]
+
+    @staticmethod
+    def get_document(document_id: str) -> Optional[Dict[str, Any]]:
+        with SessionLocal() as db:
+            row = db.get(DBDocument, document_id)
+            return DatabaseRepository._document_dict(row) if row else None
+
+    @staticmethod
+    def find_document(name: str, kind: str) -> Optional[Dict[str, Any]]:
+        with SessionLocal() as db:
+            row = db.query(DBDocument).filter(DBDocument.name == name, DBDocument.kind == kind).first()
+            return DatabaseRepository._document_dict(row) if row else None
+
+    @staticmethod
+    def delete_document(document_id: str) -> bool:
+        with SessionLocal() as db:
+            row = db.get(DBDocument, document_id)
+            if row is None:
+                return False
+            db.delete(row)
+            db.commit()
+            return True
+
+    # ── Policy decision log (for off-policy evaluation) ─────────────────
+    @staticmethod
+    def record_policy_decision(record: Dict[str, Any]) -> None:
+        with SessionLocal() as db:
+            if db.query(DBPolicyDecision.id).filter(DBPolicyDecision.runtime_key == record["runtime_key"]).first():
+                return
+            db.add(DBPolicyDecision(**record))
+            db.commit()
+
+    @staticmethod
+    def set_policy_reward(runtime_key: str, reward: float) -> None:
+        with SessionLocal() as db:
+            row = db.query(DBPolicyDecision).filter(DBPolicyDecision.runtime_key == runtime_key).first()
+            if row is not None:
+                row.reward = reward
+                db.commit()
+
+    @staticmethod
+    def list_policy_decisions(limit: int = 500) -> List[Dict[str, Any]]:
+        with SessionLocal() as db:
+            rows = db.query(DBPolicyDecision).order_by(DBPolicyDecision.id.desc()).limit(limit).all()
+            return [
+                {
+                    "runtime_key": row.runtime_key,
+                    "session_id": row.session_id,
+                    "task_desc": row.task_desc,
+                    "policy": row.policy,
+                    "chosen_tool": row.chosen_tool,
+                    "propensity": row.propensity,
+                    "distribution": row.distribution,
+                    "reward": row.reward,
+                    "created_at": row.created_at.isoformat() if row.created_at else None,
+                }
+                for row in rows
+            ]
 
 
 # Auto-create tables on module import

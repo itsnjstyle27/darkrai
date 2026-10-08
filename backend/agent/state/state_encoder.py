@@ -99,6 +99,7 @@ class StateEncoder:
             is_paused=snapshot_data.get("is_paused", False),
             is_cancelled=snapshot_data.get("is_cancelled", False),
             pending_evaluation_task_id=snapshot_data.get("pending_evaluation_task_id"),
+            final_answer=snapshot_data.get("final_answer"),
             snapshots=snapshot_data.get("snapshots", []),
         )
         return state

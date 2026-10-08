@@ -1,32 +1,50 @@
 """Long-lived components shared by the API and every AgentRuntime.
 
 Model weights load once per process, and every session reads and writes the
-same experience replay, memory, and reliability objects. Separate copies would
-each hold a stale view of the JSON stores and overwrite each other's records
-on save.
+same experience replay, memory, policy, and reliability objects. Separate
+copies would each hold a stale view of the JSON stores and overwrite each
+other's records on save.
 
-Fine-tuned checkpoints are used when their path variables are set; otherwise
-the deterministic rule-based components run. Base (un-tuned) flan-t5 never
-produces valid JSON for these prompts, so loading it by default only adds
-latency while every call falls back anyway.
+Component selection (all optional, all with deterministic fallbacks):
+
+* ``DARKRAI_LLM_PROVIDER`` — ``anthropic`` | ``ollama`` | ``none`` (default).
+  With an LLM, goal parsing, planning, argument/code generation, code repair,
+  and answer synthesis use it, and fall back to rules on any failure.
+* ``DARKRAI_GOAL_MODEL_PATH`` / ``DARKRAI_PLANNER_MODEL_PATH`` /
+  ``DARKRAI_EVALUATOR_MODEL_PATH`` — fine-tuned seq2seq checkpoints; they take
+  precedence over the LLM for their stage.
+* ``DARKRAI_POLICY`` — ``bandit`` (default contextual bandit) | ``heuristic``.
+* ``DARKRAI_TOOL_PERMISSIONS`` — comma-separated grants (default: all).
+* ``DARKRAI_APPROVAL_POLICY`` — ``manual`` (default) | ``auto`` | ``deny`` for
+  tools that require approval.
 """
+
+from __future__ import annotations
 
 import logging
 import os
 import threading
-from typing import Optional
+from typing import Any, Dict, List, Optional
 
+from backend.documents.store import DocumentStore
 from backend.learning.experience import ExperienceReplay
-from backend.memory.memory import MemorySystem
+from backend.llm.provider import LLMProvider, get_llm_provider
+from backend.memory.memory import MemorySystem, _get_sentence_encoder
 from backend.tools.calculator import CalculatorTool
+from backend.tools.documents import DocumentSearchTool, ReportWriterTool
 from backend.tools.python_executor import PythonExecutorTool
 from backend.tools.registry import ToolRegistry
 from backend.tools.reliability import ToolReliabilityTracker
+from backend.tools.web import WebFetchTool, WebSearchTool
 
 logger = logging.getLogger(__name__)
 
+_UNSET: Any = object()
 
-def build_goal_parser():
+
+def build_goal_parser(llm: Optional[LLMProvider]):
+    from ml.goal_model.rule_based import RuleBasedGoalParser
+
     path = os.getenv("DARKRAI_GOAL_MODEL_PATH")
     if path:
         from ml.goal_model.model import GoalUnderstandingModel
@@ -34,19 +52,25 @@ def build_goal_parser():
         parser = GoalUnderstandingModel(model_name=path, device="cpu")
         parser.source = "model"
         return parser
-    from ml.goal_model.rule_based import RuleBasedGoalParser
+    if llm is not None:
+        from backend.llm.goal_parser import LLMGoalParser
 
+        return LLMGoalParser(llm, fallback=RuleBasedGoalParser())
     return RuleBasedGoalParser()
 
 
-def build_planner():
+def build_planner(llm: Optional[LLMProvider], registry: ToolRegistry):
+    from ml.planner_model.rule_based import RuleBasedPlanner
+
     path = os.getenv("DARKRAI_PLANNER_MODEL_PATH")
     if path:
         from ml.planner_model.model import TaskDecompositionModel
 
         return TaskDecompositionModel(model_name=path, device="cpu")
-    from ml.planner_model.rule_based import RuleBasedPlanner
+    if llm is not None:
+        from backend.llm.planner import LLMPlanner
 
+        return LLMPlanner(llm, registry.list_tools(), fallback=RuleBasedPlanner())
     return RuleBasedPlanner()
 
 
@@ -63,11 +87,34 @@ def build_evaluator():
     return RuleBasedEvaluator()
 
 
-def build_registry() -> ToolRegistry:
+def build_registry(documents: Optional[DocumentStore] = None) -> ToolRegistry:
     registry = ToolRegistry()
     registry.register(CalculatorTool())
-    registry.register(PythonExecutorTool())
+    registry.register(PythonExecutorTool(dataset_loader=documents.dataset_text if documents else None))
+    if documents is not None:
+        registry.register(DocumentSearchTool(documents))
+    registry.register(WebSearchTool())
+    registry.register(WebFetchTool())
+    registry.register(ReportWriterTool())
     return registry
+
+
+def build_selector(policy: Any = None):
+    choice = (os.getenv("DARKRAI_POLICY") or "bandit").lower()
+    if choice == "heuristic":
+        from ml.tool_selector.model import ToolSelectionModel
+
+        return ToolSelectionModel(device="cpu")
+    from ml.policy.bandit import BanditToolSelector
+
+    return BanditToolSelector(_get_sentence_encoder("all-MiniLM-L6-v2"), policy=policy)
+
+
+def granted_permissions() -> Optional[List[str]]:
+    raw = os.getenv("DARKRAI_TOOL_PERMISSIONS")
+    if raw is None or raw.strip().lower() in ("", "all"):
+        return None
+    return [item.strip() for item in raw.split(",") if item.strip()]
 
 
 class AgentServices:
@@ -76,18 +123,45 @@ class AgentServices:
         experience: Optional[ExperienceReplay] = None,
         memory: Optional[MemorySystem] = None,
         reliability: Optional[ToolReliabilityTracker] = None,
+        documents: Optional[DocumentStore] = None,
+        policy: Any = None,
+        llm: Any = _UNSET,
+        approval_policy: Optional[str] = None,
     ):
-        from ml.tool_selector.model import ToolSelectionModel
+        from backend.agent.executor.argument_builder import ToolArgumentBuilder
+        from backend.llm.arguments import LLMArgumentGenerator
+        from backend.llm.synthesizer import AnswerSynthesizer
 
         logger.info("Initialising Darkrai services (loads model weights once)...")
-        self.registry = build_registry()
+        self.llm: Optional[LLMProvider] = get_llm_provider() if llm is _UNSET else llm
+        self.documents = documents or DocumentStore()
+        self.registry = build_registry(self.documents)
         self.reliability = reliability or ToolReliabilityTracker()
         self.experience = experience or ExperienceReplay()
         self.memory = memory or MemorySystem()
-        self.tool_selector = ToolSelectionModel(device="cpu")
-        self.goal_model = build_goal_parser()
-        self.planner_model = build_planner()
+        self.tool_selector = build_selector(policy)
+        self.goal_model = build_goal_parser(self.llm)
+        self.planner_model = build_planner(self.llm, self.registry)
         self.evaluator = build_evaluator()
+        self.argument_generator = LLMArgumentGenerator(self.llm) if self.llm else None
+        self.argument_builder = ToolArgumentBuilder(llm_generator=self.argument_generator, registry=self.registry)
+        self.synthesizer = AnswerSynthesizer(self.llm)
+        self.granted_permissions = granted_permissions()
+        self.approval_policy = (approval_policy or os.getenv("DARKRAI_APPROVAL_POLICY") or "manual").lower()
+
+    def describe(self) -> Dict[str, Any]:
+        """Configuration summary for the system-status endpoint."""
+        return {
+            "llm": {"provider": self.llm.name, "model": self.llm.model} if self.llm else None,
+            "goal_parser": getattr(self.goal_model, "source", "model"),
+            "planner": getattr(self.planner_model, "source", "model"),
+            "evaluator": getattr(self.evaluator, "source", "model"),
+            "policy": getattr(self.tool_selector, "name", type(self.tool_selector).__name__),
+            "policy_exploration": getattr(self.tool_selector, "exploration", None),
+            "granted_permissions": self.granted_permissions or "all",
+            "approval_policy": self.approval_policy,
+            "tools": self.registry.tool_ids(),
+        }
 
 
 _shared: Optional[AgentServices] = None

@@ -1,14 +1,28 @@
-from typing import Optional
+from typing import List, Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Process configuration, read from the environment or a local ``.env`` file.
+
+    Component switches that are read where the component is built (LLM
+    provider, policy, permissions, model checkpoints) are documented in
+    ``backend/agent/runtime/services.py`` and ``.env.example``.
+    """
+
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=True, extra="ignore")
 
     PROJECT_NAME: str = "Darkrai"
-    DEBUG: bool = True
+    VERSION: str = "0.2.0"
+    DEBUG: bool = False
     API_V1_STR: str = "/api/v1"
+
+    # API security. With DARKRAI_API_KEY set, every /api/v1 route requires the
+    # key in the X-API-Key header (WebSockets: ?api_key=...).
+    DARKRAI_API_KEY: Optional[str] = None
+    DARKRAI_CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    DARKRAI_RATE_LIMIT_PER_MINUTE: int = 30
 
     # Database
     POSTGRES_SERVER: str = "localhost"
@@ -30,6 +44,10 @@ class Settings(BaseSettings):
     PLANNER_MODEL_NAME: str = "google/flan-t5-small"
     EVALUATOR_MODEL_NAME: str = "google/flan-t5-small"
     TOOL_SELECTOR_MODEL: str = "all-MiniLM-L6-v2"
+
+    @property
+    def cors_origins(self) -> List[str]:
+        return [origin.strip() for origin in self.DARKRAI_CORS_ORIGINS.split(",") if origin.strip()]
 
     @property
     def database_url(self) -> str:

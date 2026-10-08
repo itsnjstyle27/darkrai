@@ -15,6 +15,7 @@ class TaskStatus(StrEnum):
     BLOCKED = "blocked"
     RETRYING = "retrying"
     CANCELLED = "cancelled"
+    AWAITING_APPROVAL = "awaiting_approval"
 
 
 class Goal(BaseModel):
@@ -57,6 +58,8 @@ class Task(BaseModel):
     # Why the latest retry differs from the failed attempt. Kept separate from the
     # description so tool arguments and memory keys stay tied to the user's task.
     recovery_note: Optional[str] = None
+    # Tool proposed by the planner; a feature for the tool policy, not a command.
+    suggested_tool: Optional[str] = None
 
 
 class AgentState(BaseModel):
@@ -71,6 +74,7 @@ class AgentState(BaseModel):
     is_paused: bool = False
     is_cancelled: bool = False
     pending_evaluation_task_id: Optional[str] = None
+    final_answer: Optional[str] = None
     snapshots: List[Dict[str, Any]] = Field(default_factory=list)
 
     def to_vector_text(self) -> str:
@@ -137,6 +141,7 @@ class AgentState(BaseModel):
             "is_paused": self.is_paused,
             "is_cancelled": self.is_cancelled,
             "pending_evaluation_task_id": self.pending_evaluation_task_id,
+            "final_answer": self.final_answer,
         }
         self.snapshots.append(snap)
         return snap

@@ -17,8 +17,16 @@ for variable in (
     "DARKRAI_GOAL_MODEL_PATH",
     "DARKRAI_PLANNER_MODEL_PATH",
     "DARKRAI_EVALUATOR_MODEL_PATH",
+    "DARKRAI_LLM_PROVIDER",
+    "DARKRAI_API_KEY",
+    "DARKRAI_POLICY",
+    "DARKRAI_POLICY_EXPLORATION",
+    "TAVILY_API_KEY",
 ):
     os.environ.pop(variable, None)
+# Tests are offline and deterministic: no network grant, approvals auto-resolved.
+os.environ["DARKRAI_TOOL_PERMISSIONS"] = "documents:read,workspace:write"
+os.environ["DARKRAI_APPROVAL_POLICY"] = "auto"
 
 
 def pytest_sessionfinish(session, exitstatus):
