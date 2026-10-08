@@ -78,7 +78,7 @@ def services() -> AgentServices:
 
 
 @server.tool(
-    annotations=ToolAnnotations(title="Run a goal", readOnlyHint=False, destructiveHint=False, openWorldHint=True)
+    annotations=ToolAnnotations(title="Run a goal", read_only_hint=False, destructive_hint=False, open_world_hint=True)
 )
 async def run_goal(goal: str) -> GoalResult:
     """Plan and execute a natural-language goal; returns the verified answer and per-task results."""
@@ -126,13 +126,13 @@ def _execute(tool_id: str, **arguments: Any) -> ToolCallResult:
     return ToolCallResult(status=result.status, output=result.output, error=result.error)
 
 
-@server.tool(annotations=ToolAnnotations(title="Calculate", readOnlyHint=True, idempotentHint=True))
+@server.tool(annotations=ToolAnnotations(title="Calculate", read_only_hint=True, idempotent_hint=True))
 def calculate(expression: str) -> ToolCallResult:
     """Evaluate an arithmetic expression (+ - * / // ** and parentheses) safely."""
     return _execute("calculator", expression=expression)
 
 
-@server.tool(annotations=ToolAnnotations(title="Run Python (sandboxed)", readOnlyHint=True))
+@server.tool(annotations=ToolAnnotations(title="Run Python (sandboxed)", read_only_hint=True))
 def run_python(code: str) -> ToolCallResult:
     """Run a short Python snippet in Darkrai's sandbox (stdlib allowlist, CPU/memory/time limits).
 
@@ -141,13 +141,13 @@ def run_python(code: str) -> ToolCallResult:
     return _execute("python", code=code)
 
 
-@server.tool(annotations=ToolAnnotations(title="Search documents", readOnlyHint=True, idempotentHint=True))
+@server.tool(annotations=ToolAnnotations(title="Search documents", read_only_hint=True, idempotent_hint=True))
 def search_documents(query: str, top_k: int = 4) -> List[Dict[str, Any]]:
     """Semantic search over documents uploaded to Darkrai; returns passages with source and score."""
     return services().documents.search(query, top_k=max(1, min(top_k, 10)))
 
 
-@server.tool(annotations=ToolAnnotations(title="List datasets", readOnlyHint=True, idempotentHint=True))
+@server.tool(annotations=ToolAnnotations(title="List datasets", read_only_hint=True, idempotent_hint=True))
 def list_datasets() -> List[Dict[str, Any]]:
     """Uploaded CSV datasets with their columns and row counts."""
     return [
