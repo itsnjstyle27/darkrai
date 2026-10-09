@@ -100,9 +100,12 @@ def test_handwritten_evaluation_endpoint_labels_blind_runs():
 def test_language_comparison_endpoint_lists_systems_and_suites():
     report = client.get("/api/v1/experiments/language").json()
     assert {s["id"] for s in report["systems"]} >= {"rules", "model", "hybrid", "llm"}
-    assert next(s for s in report["suites"] if s["id"] == "set_3")["blind"] is True
-    # The rules baseline on set 3 was recorded before the model existed.
-    assert "rules_before" in report["results"].get("set_3", {})
+    assert next(s for s in report["suites"] if s["id"] == "set_3_blind")["blind"] is True
+    assert next(s for s in report["suites"] if s["id"] == "set_3")["blind"] is False
+    # The rules baseline on set 3 was recorded before the model existed, and only appears as blind.
+    blind = report["results"].get("set_3_blind", {})
+    assert "rules_before" in blind and "hybrid" in blind
+    assert "rules_before" not in report["results"].get("set_3", {})
 
 
 def test_run_request_validation():

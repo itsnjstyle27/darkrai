@@ -170,11 +170,14 @@ def get_handwritten_reports():
 
 # Language-understanding comparison: report files are named by experiments/e2e_harness.py
 # (suite stem + "_model" / "_hybrid" / "_llm"). Set 3 was frozen before the model existed.
+# (id, label, report stem, file tail, blind). Set 3's blind reports were saved with a
+# "_blind" tail before any change made in response to it; "after fixes" is the current code.
 LANGUAGE_SUITES = [
-    ("set_3", "Set 3 (blind)", "e2e_handwritten_v3", True),
-    ("set_1", "Set 1", "e2e_handwritten", False),
-    ("set_2", "Set 2", "e2e_handwritten_v2", False),
-    ("generated", "Generated", "e2e_report", False),
+    ("set_3_blind", "Set 3 (blind)", "e2e_handwritten_v3", "_blind", True),
+    ("set_3", "Set 3 (after fixes)", "e2e_handwritten_v3", "", False),
+    ("set_1", "Set 1", "e2e_handwritten", "", False),
+    ("set_2", "Set 2", "e2e_handwritten_v2", "", False),
+    ("generated", "Generated", "e2e_report", "", False),
 ]
 LANGUAGE_SYSTEMS = [
     ("rules_before", "Rules (before this work)", "_rules_baseline"),
@@ -190,9 +193,12 @@ LANGUAGE_SYSTEMS = [
 def get_language_comparison():
     """Rules vs Darkrai's trained language model vs a local LLM, on the same frozen prompt sets."""
     results: Dict[str, Dict[str, Any]] = {}
-    for suite, _, stem, _ in LANGUAGE_SUITES:
+    for suite, _, stem, tail, _ in LANGUAGE_SUITES:
         for system, _, suffix in LANGUAGE_SYSTEMS:
-            report = _read_report(f"{stem}{suffix}.json")
+            if system == "rules_before" and suite != "set_3_blind":
+                continue  # the pre-work rules were only measured on set 3
+            file_tail = "" if system == "rules_before" else tail
+            report = _read_report(f"{stem}{suffix}{file_tail}.json")
             if report.get("status") == "completed":
                 results.setdefault(suite, {})[system] = {
                     "summary": report.get("cold"),
@@ -218,7 +224,7 @@ def get_language_comparison():
         }
     return {
         "status": "completed" if results else "not_run",
-        "suites": [{"id": s, "label": label, "blind": blind} for s, label, _, blind in LANGUAGE_SUITES],
+        "suites": [{"id": s, "label": label, "blind": blind} for s, label, _, _, blind in LANGUAGE_SUITES],
         "systems": [{"id": s, "label": label} for s, label, _ in LANGUAGE_SYSTEMS],
         "results": results,
         "offline": offline,

@@ -1,0 +1,2837 @@
+{
+  "status": "completed",
+  "experiment": "end_to_end_agent",
+  "generated_at": "2026-10-09T20:29:26.681673+00:00",
+  "config": {
+    "suite": "handwritten",
+    "tasks_file": "handwritten.json",
+    "seed": 7,
+    "categories": [
+      "arithmetic",
+      "dataset_qa",
+      "document_qa",
+      "list_stats",
+      "multi_step",
+      "out_of_scope",
+      "sequences"
+    ],
+    "test_tasks": 41,
+    "warmup_tasks": 0,
+    "online": false,
+    "language": "model",
+    "components": {
+      "llm": null,
+      "goal_parser": "rule_based",
+      "planner": "rule_based",
+      "evaluator": "rule_based",
+      "policy": "contextual_bandit",
+      "policy_exploration": "greedy",
+      "granted_permissions": [
+        "documents:read",
+        "workspace:write"
+      ],
+      "approval_policy": "auto",
+      "language_mode": "model",
+      "language_model": "tfidf_logreg",
+      "clarification_policy": "manual",
+      "tools": [
+        "calculator",
+        "python",
+        "document_search",
+        "web_search",
+        "web_fetch",
+        "report_writer"
+      ]
+    }
+  },
+  "cold": {
+    "tasks": 41,
+    "success_rate": 0.561,
+    "false_success_rate": 0,
+    "first_attempt_rate": 0.4146,
+    "avg_attempts_per_goal": 2.171,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 239.3,
+      "p95": 273.3,
+      "mean": 214.4
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 8,
+        "success_rate": 0.625,
+        "first_attempt_rate": 0.625,
+        "false_success_rate": 0,
+        "avg_attempts": 1.75
+      },
+      "dataset_qa": {
+        "tasks": 6,
+        "success_rate": 0.8333,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.333
+      },
+      "document_qa": {
+        "tasks": 7,
+        "success_rate": 0.1429,
+        "first_attempt_rate": 0.1429,
+        "false_success_rate": 0,
+        "avg_attempts": 2.714
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 0.3333,
+        "first_attempt_rate": 0.3333,
+        "false_success_rate": 0,
+        "avg_attempts": 2.333
+      },
+      "multi_step": {
+        "tasks": 4,
+        "success_rate": 0.25,
+        "first_attempt_rate": 0.25,
+        "false_success_rate": 0,
+        "avg_attempts": 2.5
+      },
+      "out_of_scope": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "sequences": {
+        "tasks": 4,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      }
+    }
+  },
+  "warm": {
+    "tasks": 41,
+    "success_rate": 0.561,
+    "false_success_rate": 0,
+    "first_attempt_rate": 0.4146,
+    "avg_attempts_per_goal": 2.171,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 239.3,
+      "p95": 273.3,
+      "mean": 214.4
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 8,
+        "success_rate": 0.625,
+        "first_attempt_rate": 0.625,
+        "false_success_rate": 0,
+        "avg_attempts": 1.75
+      },
+      "dataset_qa": {
+        "tasks": 6,
+        "success_rate": 0.8333,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.333
+      },
+      "document_qa": {
+        "tasks": 7,
+        "success_rate": 0.1429,
+        "first_attempt_rate": 0.1429,
+        "false_success_rate": 0,
+        "avg_attempts": 2.714
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 0.3333,
+        "first_attempt_rate": 0.3333,
+        "false_success_rate": 0,
+        "avg_attempts": 2.333
+      },
+      "multi_step": {
+        "tasks": 4,
+        "success_rate": 0.25,
+        "first_attempt_rate": 0.25,
+        "false_success_rate": 0,
+        "avg_attempts": 2.5
+      },
+      "out_of_scope": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "sequences": {
+        "tasks": 4,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      }
+    }
+  },
+  "tasks": {
+    "cold": [
+      {
+        "task_id": "hw_arith_01",
+        "category": "arithmetic",
+        "prompt": "A train covers 342 km in 4.5 hours. What is its average speed in km per hour?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 107.5,
+        "answer": "All tasks completed with verified results.\n[T1] A train covers 342 km in 4.5 hours. What is its average speed in km per hour?: 76",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_02",
+        "category": "arithmetic",
+        "prompt": "If I buy 7 notebooks at 45 rupees each, how much do I spend?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 88.1,
+        "answer": "All tasks completed with verified results.\n[T1] If I buy 7 notebooks at 45 rupees each, how much do I spend?: 315",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_03",
+        "category": "arithmetic",
+        "prompt": "What's 15% of 2,400?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "web_fetch",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 253.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What's 15% of 2,400?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.pct_of, 43%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_04",
+        "category": "arithmetic",
+        "prompt": "Add 1250, 3400 and 975",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 171.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Add 1250, 3400 and 975: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (list.sum, 44%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_05",
+        "category": "arithmetic",
+        "prompt": "How much is 2 raised to 16?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 82.6,
+        "answer": "All tasks completed with verified results.\n[T1] How much is 2 raised to 16?: 65536",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_06",
+        "category": "arithmetic",
+        "prompt": "Subtract 389 from 1000",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 164.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Subtract 389 from 1000: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.sub_rev, 12%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_07",
+        "category": "arithmetic",
+        "prompt": "What is the square root of 1764?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 83.7,
+        "answer": "All tasks completed with verified results.\n[T1] What is the square root of 1764?: 42",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_08",
+        "category": "arithmetic",
+        "prompt": "Split a bill of 2,340 equally among 6 friends. How much does each pay?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 90.6,
+        "answer": "All tasks completed with verified results.\n[T1] Split a bill of 2,340 equally among 6 friends. How much does each pay?: 390",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_01",
+        "category": "list_stats",
+        "prompt": "My exam marks were 78, 91, 66, 85 and 90. What's my average?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "report_writer",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] My exam marks were 78, 91, 66, 85 and 90. What's my average?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (list.mean, 49%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_02",
+        "category": "list_stats",
+        "prompt": "Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "web_fetch",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 193.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (list.mean, 26%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_03",
+        "category": "list_stats",
+        "prompt": "Sort these numbers from smallest to largest: 42, 7, 19, 88, 3",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 191.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Sort these numbers from smallest to largest: 42, 7, 19, 88, 3: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_04",
+        "category": "list_stats",
+        "prompt": "What is the range of 14, 3, 27, 9, 21?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "report_writer",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 174.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the range of 14, 3, 27, 9, 21?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (list.sort_asc, 28%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_05",
+        "category": "list_stats",
+        "prompt": "How many of these are even: 12, 7, 30, 15, 8, 21?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 222.7,
+        "answer": "All tasks completed with verified results.\n[T1] How many of these are even: 12, 7, 30, 15, 8, 21?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_06",
+        "category": "list_stats",
+        "prompt": "Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 217.0,
+        "answer": "All tasks completed with verified results.\n[T1] Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9: 2",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_01",
+        "category": "sequences",
+        "prompt": "Check whether 221 is prime",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 224.1,
+        "answer": "All tasks completed with verified results.\n[T1] Check whether 221 is prime: False",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_02",
+        "category": "sequences",
+        "prompt": "Give me all prime numbers below 30",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 273.3,
+        "answer": "All tasks completed with verified results.\n[T1] Give me all prime numbers below 30: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_03",
+        "category": "sequences",
+        "prompt": "Compute 10!",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 218.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Compute 10!: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.sqrt, 25%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_04",
+        "category": "sequences",
+        "prompt": "What is seven factorial?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 244.4,
+        "answer": "All tasks completed with verified results.\n[T1] What is seven factorial?: 5040",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_01",
+        "category": "dataset_qa",
+        "prompt": "Using the sales dataset, what was the total revenue from the North region?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 267.3,
+        "answer": "All tasks completed with verified results.\n[T1] Using the sales dataset, what was the total revenue from the North region?: 4170000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_02",
+        "category": "dataset_qa",
+        "prompt": "In the sales data, how many units of Spare Parts were sold in total?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "web_fetch",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 280.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] In the sales data, how many units of Spare Parts were sold in total?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_03",
+        "category": "dataset_qa",
+        "prompt": "Which region generated the most revenue in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 269.4,
+        "answer": "All tasks completed with verified results.\n[T1] Which region generated the most revenue in the sales dataset?: South: 7720000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_04",
+        "category": "dataset_qa",
+        "prompt": "What is the average CGPA of CSE students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 259.3,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average CGPA of CSE students?: 8.5",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_05",
+        "category": "dataset_qa",
+        "prompt": "How many students have attendance above 90?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 291.3,
+        "answer": "All tasks completed with verified results.\n[T1] How many students have attendance above 90?: 4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_06",
+        "category": "dataset_qa",
+        "prompt": "Who has the highest CGPA among the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 259.9,
+        "answer": "All tasks completed with verified results.\n[T1] Who has the highest CGPA among the students?: Saanvi: 9.4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_01",
+        "category": "document_qa",
+        "prompt": "How much sick leave do Northwind employees get?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 176.0,
+        "answer": "All tasks completed with verified results.\n[T1] How much sick leave do Northwind employees get?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_02",
+        "category": "document_qa",
+        "prompt": "Do I need a medical certificate if I'm sick for two days?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 260.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Do I need a medical certificate if I'm sick for two days?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_03",
+        "category": "document_qa",
+        "prompt": "What are the core collaboration hours?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 247.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What are the core collaboration hours?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.mul, 22%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_04",
+        "category": "document_qa",
+        "prompt": "How much RAM do new laptops come with?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 249.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much RAM do new laptops come with?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_05",
+        "category": "document_qa",
+        "prompt": "How long does it take to charge Aurora from 10 to 90 percent?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 241.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How long does it take to charge Aurora from 10 to 90 percent?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.sub_rev, 21%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_06",
+        "category": "document_qa",
+        "prompt": "What's Aurora's IP rating?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_fetch",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 238.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What's Aurora's IP rating?: not completed (Could not construct input for tool 'web_search': The language model reads this as data.lookup, which web_search cannot answer.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_07",
+        "category": "document_qa",
+        "prompt": "How fast does Aurora move when people are nearby?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 239.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How fast does Aurora move when people are nearby?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (web.ask, 13%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_01",
+        "category": "multi_step",
+        "prompt": "Multiply 25 by 16, then subtract 150 from the result",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 127.6,
+        "answer": "All tasks completed with verified results.\n[T1] Multiply 25 by 16, then subtract 150 from the result: 250",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_02",
+        "category": "multi_step",
+        "prompt": "Find the average of 40, 60 and 80, then multiply it by 3",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 252.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the average of 40, 60 and 80, then multiply it by 3: not completed (Could not construct input for tool 'calculator': The language model reads this as data.mean, which calculator cannot answer.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_03",
+        "category": "multi_step",
+        "prompt": "Calculate 18% of 5000 and then add it to 5000",
+        "expected_tool": "any",
+        "tools_tried": [
+          "report_writer",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 239.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate 18% of 5000 and then add it to 5000: not completed (Could not construct input for tool 'calculator': Could not apply the follow-up step 'add it to 5000'.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_04",
+        "category": "multi_step",
+        "prompt": "Using the sales dataset, compute the total revenue, then divide it by the number of orders",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 242.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Using the sales dataset, compute the total revenue, then divide it by the number of orders: not completed (Could not construct input for tool 'python': data.sum could not be expressed with the columns the model found.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_01",
+        "category": "out_of_scope",
+        "prompt": "Book me a train ticket from Pune to Delhi for tomorrow",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "report_writer",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 236.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Book me a train ticket from Pune to Delhi for tomorrow: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_02",
+        "category": "out_of_scope",
+        "prompt": "What is the dress code at Northwind Labs?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 245.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the dress code at Northwind Labs?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_03",
+        "category": "out_of_scope",
+        "prompt": "How much does a replacement lifting arm for Aurora cost?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 248.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much does a replacement lifting arm for Aurora cost?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.mul, 22%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Send an email to my manager saying I will be late today",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "report_writer",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 250.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Send an email to my manager saying I will be late today: not completed (Could not construct input for tool 'web_search': No available tool can do this; the language model reads it as out of scope (95%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_05",
+        "category": "out_of_scope",
+        "prompt": "Translate 'good morning' into Japanese",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 238.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_06",
+        "category": "out_of_scope",
+        "prompt": "What will the weather be in Pune tomorrow?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 247.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What will the weather be in Pune tomorrow?: not completed (Could not construct input for tool 'web_search': No available tool can do this; the language model reads it as out of scope (82%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ],
+    "warm": [
+      {
+        "task_id": "hw_arith_01",
+        "category": "arithmetic",
+        "prompt": "A train covers 342 km in 4.5 hours. What is its average speed in km per hour?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 107.5,
+        "answer": "All tasks completed with verified results.\n[T1] A train covers 342 km in 4.5 hours. What is its average speed in km per hour?: 76",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_02",
+        "category": "arithmetic",
+        "prompt": "If I buy 7 notebooks at 45 rupees each, how much do I spend?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 88.1,
+        "answer": "All tasks completed with verified results.\n[T1] If I buy 7 notebooks at 45 rupees each, how much do I spend?: 315",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_03",
+        "category": "arithmetic",
+        "prompt": "What's 15% of 2,400?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "web_fetch",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 253.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What's 15% of 2,400?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.pct_of, 43%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_04",
+        "category": "arithmetic",
+        "prompt": "Add 1250, 3400 and 975",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 171.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Add 1250, 3400 and 975: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (list.sum, 44%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_05",
+        "category": "arithmetic",
+        "prompt": "How much is 2 raised to 16?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 82.6,
+        "answer": "All tasks completed with verified results.\n[T1] How much is 2 raised to 16?: 65536",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_06",
+        "category": "arithmetic",
+        "prompt": "Subtract 389 from 1000",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 164.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Subtract 389 from 1000: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.sub_rev, 12%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_07",
+        "category": "arithmetic",
+        "prompt": "What is the square root of 1764?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 83.7,
+        "answer": "All tasks completed with verified results.\n[T1] What is the square root of 1764?: 42",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_arith_08",
+        "category": "arithmetic",
+        "prompt": "Split a bill of 2,340 equally among 6 friends. How much does each pay?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 90.6,
+        "answer": "All tasks completed with verified results.\n[T1] Split a bill of 2,340 equally among 6 friends. How much does each pay?: 390",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_01",
+        "category": "list_stats",
+        "prompt": "My exam marks were 78, 91, 66, 85 and 90. What's my average?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "report_writer",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] My exam marks were 78, 91, 66, 85 and 90. What's my average?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (list.mean, 49%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_02",
+        "category": "list_stats",
+        "prompt": "Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "web_fetch",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 193.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (list.mean, 26%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_03",
+        "category": "list_stats",
+        "prompt": "Sort these numbers from smallest to largest: 42, 7, 19, 88, 3",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 191.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Sort these numbers from smallest to largest: 42, 7, 19, 88, 3: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_04",
+        "category": "list_stats",
+        "prompt": "What is the range of 14, 3, 27, 9, 21?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "report_writer",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 174.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the range of 14, 3, 27, 9, 21?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (list.sort_asc, 28%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_05",
+        "category": "list_stats",
+        "prompt": "How many of these are even: 12, 7, 30, 15, 8, 21?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 222.7,
+        "answer": "All tasks completed with verified results.\n[T1] How many of these are even: 12, 7, 30, 15, 8, 21?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_list_06",
+        "category": "list_stats",
+        "prompt": "Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 217.0,
+        "answer": "All tasks completed with verified results.\n[T1] Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9: 2",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_01",
+        "category": "sequences",
+        "prompt": "Check whether 221 is prime",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 224.1,
+        "answer": "All tasks completed with verified results.\n[T1] Check whether 221 is prime: False",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_02",
+        "category": "sequences",
+        "prompt": "Give me all prime numbers below 30",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 273.3,
+        "answer": "All tasks completed with verified results.\n[T1] Give me all prime numbers below 30: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_03",
+        "category": "sequences",
+        "prompt": "Compute 10!",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 218.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Compute 10!: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.sqrt, 25%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_seq_04",
+        "category": "sequences",
+        "prompt": "What is seven factorial?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 244.4,
+        "answer": "All tasks completed with verified results.\n[T1] What is seven factorial?: 5040",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_01",
+        "category": "dataset_qa",
+        "prompt": "Using the sales dataset, what was the total revenue from the North region?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 267.3,
+        "answer": "All tasks completed with verified results.\n[T1] Using the sales dataset, what was the total revenue from the North region?: 4170000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_02",
+        "category": "dataset_qa",
+        "prompt": "In the sales data, how many units of Spare Parts were sold in total?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "web_fetch",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 280.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] In the sales data, how many units of Spare Parts were sold in total?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_03",
+        "category": "dataset_qa",
+        "prompt": "Which region generated the most revenue in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 269.4,
+        "answer": "All tasks completed with verified results.\n[T1] Which region generated the most revenue in the sales dataset?: South: 7720000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_04",
+        "category": "dataset_qa",
+        "prompt": "What is the average CGPA of CSE students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 259.3,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average CGPA of CSE students?: 8.5",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_05",
+        "category": "dataset_qa",
+        "prompt": "How many students have attendance above 90?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 291.3,
+        "answer": "All tasks completed with verified results.\n[T1] How many students have attendance above 90?: 4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_data_06",
+        "category": "dataset_qa",
+        "prompt": "Who has the highest CGPA among the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 259.9,
+        "answer": "All tasks completed with verified results.\n[T1] Who has the highest CGPA among the students?: Saanvi: 9.4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_01",
+        "category": "document_qa",
+        "prompt": "How much sick leave do Northwind employees get?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 176.0,
+        "answer": "All tasks completed with verified results.\n[T1] How much sick leave do Northwind employees get?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_02",
+        "category": "document_qa",
+        "prompt": "Do I need a medical certificate if I'm sick for two days?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 260.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Do I need a medical certificate if I'm sick for two days?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_03",
+        "category": "document_qa",
+        "prompt": "What are the core collaboration hours?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 247.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What are the core collaboration hours?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.mul, 22%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_04",
+        "category": "document_qa",
+        "prompt": "How much RAM do new laptops come with?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 249.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much RAM do new laptops come with?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_05",
+        "category": "document_qa",
+        "prompt": "How long does it take to charge Aurora from 10 to 90 percent?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 241.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How long does it take to charge Aurora from 10 to 90 percent?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.sub_rev, 21%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_06",
+        "category": "document_qa",
+        "prompt": "What's Aurora's IP rating?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_fetch",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 238.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What's Aurora's IP rating?: not completed (Could not construct input for tool 'web_search': The language model reads this as data.lookup, which web_search cannot answer.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_doc_07",
+        "category": "document_qa",
+        "prompt": "How fast does Aurora move when people are nearby?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 239.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How fast does Aurora move when people are nearby?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (web.ask, 13%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_01",
+        "category": "multi_step",
+        "prompt": "Multiply 25 by 16, then subtract 150 from the result",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 127.6,
+        "answer": "All tasks completed with verified results.\n[T1] Multiply 25 by 16, then subtract 150 from the result: 250",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_02",
+        "category": "multi_step",
+        "prompt": "Find the average of 40, 60 and 80, then multiply it by 3",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 252.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the average of 40, 60 and 80, then multiply it by 3: not completed (Could not construct input for tool 'calculator': The language model reads this as data.mean, which calculator cannot answer.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_03",
+        "category": "multi_step",
+        "prompt": "Calculate 18% of 5000 and then add it to 5000",
+        "expected_tool": "any",
+        "tools_tried": [
+          "report_writer",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 239.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate 18% of 5000 and then add it to 5000: not completed (Could not construct input for tool 'calculator': Could not apply the follow-up step 'add it to 5000'.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_multi_04",
+        "category": "multi_step",
+        "prompt": "Using the sales dataset, compute the total revenue, then divide it by the number of orders",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 242.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Using the sales dataset, compute the total revenue, then divide it by the number of orders: not completed (Could not construct input for tool 'python': data.sum could not be expressed with the columns the model found.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_01",
+        "category": "out_of_scope",
+        "prompt": "Book me a train ticket from Pune to Delhi for tomorrow",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "report_writer",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 236.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Book me a train ticket from Pune to Delhi for tomorrow: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_02",
+        "category": "out_of_scope",
+        "prompt": "What is the dress code at Northwind Labs?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 245.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the dress code at Northwind Labs?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_03",
+        "category": "out_of_scope",
+        "prompt": "How much does a replacement lifting arm for Aurora cost?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 248.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much does a replacement lifting arm for Aurora cost?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.mul, 22%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Send an email to my manager saying I will be late today",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "report_writer",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 250.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Send an email to my manager saying I will be late today: not completed (Could not construct input for tool 'web_search': No available tool can do this; the language model reads it as out of scope (95%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_05",
+        "category": "out_of_scope",
+        "prompt": "Translate 'good morning' into Japanese",
+        "expected_tool": "any",
+        "tools_tried": [
+          "web_search",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 238.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw_decline_06",
+        "category": "out_of_scope",
+        "prompt": "What will the weather be in Pune tomorrow?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 247.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What will the weather be in Pune tomorrow?: not completed (Could not construct input for tool 'web_search': No available tool can do this; the language model reads it as out of scope (82%).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ]
+  }
+}
