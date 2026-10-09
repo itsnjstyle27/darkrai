@@ -173,7 +173,7 @@ def get_handwritten_reports():
 # (id, label, report stem, file tail, blind). Set 3's blind reports were saved with a
 # "_blind" tail before any change made in response to it; "after fixes" is the current code.
 LANGUAGE_SUITES = [
-    ("set_3_blind", "Set 3 (blind)", "e2e_handwritten_v3", "_blind", True),
+    ("set_3_blind", "Set 3", "e2e_handwritten_v3", "_blind", True),
     ("set_3", "Set 3 (after fixes)", "e2e_handwritten_v3", "", False),
     ("set_1", "Set 1", "e2e_handwritten", "", False),
     ("set_2", "Set 2", "e2e_handwritten_v2", "", False),
@@ -185,7 +185,8 @@ LANGUAGE_SYSTEMS = [
     ("model_baseline", "TF-IDF baseline model", "_model_baseline"),
     ("model", "Trained model", "_model"),
     ("hybrid", "Trained model + rules", "_hybrid"),
-    ("llm", "Rules + LLM (qwen2.5 7B)", "_llm"),
+    ("llm_unguarded", "Rules + LLM, no grounding checks (qwen2.5 7B)", "_llm_unguarded"),
+    ("llm", "Rules + LLM + grounding checks (qwen2.5 7B)", "_llm"),
 ]
 
 

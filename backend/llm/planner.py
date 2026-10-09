@@ -7,6 +7,7 @@ import uuid
 from typing import Any, Dict, List, Optional
 
 from backend.agent.state.models import Goal, Task
+from backend.llm.grounding import plan_drops_numbers
 from backend.llm.provider import LLMError, LLMProvider
 from backend.llm.structured import UsageMeter, complete_json
 
@@ -101,6 +102,12 @@ class LLMPlanner:
             )
         except LLMError as exc:
             logger.warning("LLM planner failed, using rule-based plan: %s", exc)
+            self.last_source = "llm_fallback"
+            return self.fallback.decompose(goal, state_context)
+        dropped = plan_drops_numbers(goal.original_prompt or goal.objective, [t["description"] for t in data["tasks"]])
+        if dropped:
+            # A plan that loses the goal's data cannot be answered correctly by any later step.
+            logger.warning("LLM plan rejected, using rule-based plan: %s", dropped)
             self.last_source = "llm_fallback"
             return self.fallback.decompose(goal, state_context)
 

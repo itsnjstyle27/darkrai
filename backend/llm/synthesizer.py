@@ -6,6 +6,7 @@ import json
 import logging
 from typing import Any, Dict, List, Optional
 
+from backend.llm.grounding import ungrounded_answer_numbers
 from backend.llm.guardrails import UNTRUSTED_DATA_RULE, wrap_untrusted
 from backend.llm.provider import LLMError, LLMProvider
 from backend.llm.structured import UsageMeter, complete_text
@@ -97,8 +98,18 @@ class AnswerSynthesizer:
                 meter=self.meter,
             )
             if text:
-                self.last_source = "llm"
-                return text
+                evidence_texts = [
+                    json.dumps(item.get("output"), default=str) for item in task_results if item["status"] == "success"
+                ]
+                evidence_texts += [item["description"] for item in task_results]
+                ungrounded = ungrounded_answer_numbers(text, evidence_texts, goal)
+                if not ungrounded:
+                    self.last_source = "llm"
+                    return text
+                # The answer states a number no verified output contains: say only what was verified.
+                logger.warning("LLM answer rejected; numbers %s are not in any verified output", ungrounded)
+                self.last_source = "template_ungrounded"
+                return self.template_answer(goal, task_results)
         except LLMError as exc:
             logger.warning("Answer synthesis fell back to template: %s", exc)
         self.last_source = "template"

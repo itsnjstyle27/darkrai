@@ -24,7 +24,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opentelemetry import trace
 
-from backend.agent.executor.argument_builder import ArgumentProposal, BuildContext
+from backend.agent.executor.argument_builder import ArgumentProposal, BuildContext, _upstream_numbers
 from backend.agent.executor.executor import TaskExecutor
 from backend.agent.planner.graph_engine import TaskGraphEngine
 from backend.agent.planner.replanner import Replanner
@@ -32,6 +32,7 @@ from backend.agent.runtime.services import AgentServices
 from backend.agent.state.models import AgentState, Goal, Observation, Task, TaskStatus
 from backend.agent.state.state_encoder import StateEncoder
 from backend.learning.reward import calculate_reward
+from backend.llm.grounding import invented_numbers
 from backend.llm.structured import CURRENT_METER, UsageMeter
 
 logger = logging.getLogger(__name__)
@@ -668,6 +669,12 @@ class AgentRuntime:
                 )
             except LLMError as exc:
                 logger.info("Code repair unavailable: %s", exc)
+                return task
+            invented = invented_numbers(
+                tool_id, args, [task.description, self.build_context.goal], _upstream_numbers(upstream)
+            )
+            if invented:
+                logger.info("Repaired code rejected: it invents numbers %s", invented)
                 return task
             await self._emit(
                 {"event": "code_repaired", "task_id": task.task_id, "round": round_number, "input_args": args}
