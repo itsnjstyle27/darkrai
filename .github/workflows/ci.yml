@@ -47,7 +47,7 @@ jobs:
         run: ruff format --check .
 
       - name: Mypy
-        run: mypy backend ml
+        run: mypy backend ml experiments
 
       - name: Tests
         run: pytest -m "not slow" --cov --cov-report=term-missing:skip-covered
@@ -56,7 +56,7 @@ jobs:
         run: python experiments/e2e_harness.py --suite smoke --warmup 6 --min-success 0.9 --report "$RUNNER_TEMP/e2e_report.json"
 
   frontend:
-    name: Frontend (lint, types, build)
+    name: Frontend (lint, tests, types, build)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -73,4 +73,6 @@ jobs:
 
       - run: npm ci
       - run: npx oxlint
+      # Node's built-in runner with type stripping (Node >= 22.18); no test framework dependency.
+      - run: npm test
       - run: npm run build
