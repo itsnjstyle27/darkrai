@@ -15,6 +15,7 @@ export interface RunContextValue {
   resume: () => Promise<void>;
   cancel: () => Promise<void>;
   decide: (taskId: string, approved: boolean, note?: string) => Promise<void>;
+  clarify: (taskId: string, choice: string | null) => Promise<void>;
   reset: () => void;
 }
 

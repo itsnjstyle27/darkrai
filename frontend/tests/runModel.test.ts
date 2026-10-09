@@ -56,6 +56,30 @@ describe('buildRunModel', () => {
     assert.equal(rejected.awaiting_approval, null);
   });
 
+  it('tracks a clarifying question and the rewritten task', () => {
+    const base = [
+      ev('task_created', { task_id: 't1', description: 'What is the average revenu in the sales dataset?', status: 'ready', dependencies: [] }),
+      ev('clarification_required', {
+        task_id: 't1',
+        question: "The sales dataset has no column called 'revenu'. Did you mean 'revenue'?",
+        options: ['revenue'],
+        kind: 'column',
+      }),
+    ];
+    const waiting = buildRunModel(base).tasks[0];
+    assert.equal(waiting.status, 'awaiting_clarification');
+    assert.deepEqual(waiting.awaiting_clarification?.options, ['revenue']);
+
+    const answered = buildRunModel([
+      ...base,
+      ev('clarification_resolved', { task_id: 't1', choice: 'revenue' }),
+      ev('tool_selected', { task_id: 't1', attempt: 1, tool: 'python', input_args: { code: '...' }, description: 'What is the average revenue in the sales dataset?' }),
+    ]).tasks[0];
+    assert.equal(answered.awaiting_clarification, null);
+    assert.equal(answered.description, 'What is the average revenue in the sales dataset?');
+    assert.equal(answered.status, 'running');
+  });
+
   it('ignores events for unknown tasks instead of crashing', () => {
     const model = buildRunModel([ev('tool_selected', { task_id: 'missing', attempt: 1, tool: 'calculator' })]);
     assert.equal(model.tasks.length, 0);

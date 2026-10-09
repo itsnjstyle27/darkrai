@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { AlertTriangle, CheckCircle2, Clock, FlaskConical, Gauge, ShieldAlert, Target, XCircle } from 'lucide-react';
 import { HandwrittenResults } from '../components/evaluation/HandwrittenResults';
+import { LanguageComparisonCard } from '../components/evaluation/LanguageComparisonCard';
 import { Badge, Card, CardHeader, EmptyState, PageHeader, Stat, Tabs } from '../components/ui';
 import { usePolling } from '../hooks/usePolling';
 import { api } from '../lib/api';
@@ -11,6 +12,7 @@ import { ms, pct, relativeTime, titleCase } from '../lib/format';
 export function EvaluationPage() {
   const { data: report } = usePolling(api.e2e, 0);
   const { data: handwritten } = usePolling(api.handwritten, 0);
+  const { data: language } = usePolling(api.language, 0);
   const { data: benchmark } = usePolling(api.benchmark, 0);
   const [phase, setPhase] = useState<'warm' | 'cold'>('warm');
   const [onlyFailures, setOnlyFailures] = useState(false);
@@ -35,6 +37,7 @@ export function EvaluationPage() {
         title="Evaluation"
         description="End-to-end runs of the full agent, scored by ground-truth checkers — not by the agent's own judgement. Generated tasks gate CI; hand-written prompts measure generalization."
       />
+      {language?.status === 'completed' && <LanguageComparisonCard report={language} />}
       {handwritten?.status === 'completed' && <HandwrittenResults report={handwritten} />}
       {!ready ? (
         <Card>

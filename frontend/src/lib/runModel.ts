@@ -71,6 +71,8 @@ export function buildRunModel(events: AgentEvent[]): RunModel {
       case 'tool_selected':
         if (task) {
           task.status = 'running';
+          // After a clarification the task text is rewritten ("revenu" -> "revenue").
+          if (event.description) task.description = event.description;
           task.attempts.push({
             attempt: event.attempt,
             tool: event.tool,
@@ -93,6 +95,18 @@ export function buildRunModel(events: AgentEvent[]): RunModel {
         if (task) {
           task.awaiting_approval = null;
           task.status = event.approved ? 'running' : 'failed';
+        }
+        break;
+      case 'clarification_required':
+        if (task) {
+          task.status = 'awaiting_clarification';
+          task.awaiting_clarification = { question: event.question, options: event.options ?? [], kind: event.kind };
+        }
+        break;
+      case 'clarification_resolved':
+        if (task) {
+          task.awaiting_clarification = null;
+          task.status = 'ready';
         }
         break;
       case 'code_repaired': {
@@ -126,6 +140,7 @@ export function buildRunModel(events: AgentEvent[]): RunModel {
           task.status = event.status as TaskStatus;
           task.reward = event.reward;
           if (task.status !== 'awaiting_approval') task.awaiting_approval = null;
+          if (task.status !== 'awaiting_clarification') task.awaiting_clarification = null;
         }
         break;
       case 'answer':
@@ -185,6 +200,8 @@ export const eventLabel: Record<string, string> = {
   tool_selected: 'Tool selected',
   approval_required: 'Approval requested',
   approval_resolved: 'Approval decided',
+  clarification_required: 'Question for you',
+  clarification_resolved: 'Question answered',
   code_repaired: 'Code repaired',
   task_executed: 'Tool executed',
   task_evaluated: 'Result evaluated',

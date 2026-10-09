@@ -20,6 +20,7 @@ const borderFor = (status: string, selected: boolean) => {
     case 'running':
       return 'border-sky-500/50';
     case 'awaiting_approval':
+    case 'awaiting_clarification':
       return 'border-amber-500/60 pulse-ring';
     default:
       return 'border-line';

@@ -8,7 +8,7 @@ const QUIET = new Set(['task_status_sync', 'experience_recorded', 'strategy_stor
 
 const dotColor = (event: AgentEvent) => {
   if (event.event === 'task_evaluated') return event.evaluation?.complete ? 'bg-emerald-500' : 'bg-rose-500';
-  if (event.event === 'replanned' || event.event === 'approval_required' || event.event === 'code_repaired') return 'bg-amber-500';
+  if (['replanned', 'approval_required', 'clarification_required', 'code_repaired'].includes(event.event)) return 'bg-amber-500';
   if (event.event === 'complete' || event.event === 'answer') return 'bg-accent';
   if (event.event === 'cancelled') return 'bg-rose-500';
   return 'bg-line-strong';
@@ -34,6 +34,10 @@ function detail(event: AgentEvent): string {
       return event.reason;
     case 'approval_resolved':
       return event.approved ? 'approved' : 'rejected';
+    case 'clarification_required':
+      return event.question ?? '';
+    case 'clarification_resolved':
+      return event.choice ? `answered: ${event.choice}` : 'no option chosen';
     case 'code_repaired':
       return `round ${event.round}`;
     default:

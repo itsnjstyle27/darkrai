@@ -146,6 +146,7 @@ export function RunProvider({ children }: { children: ReactNode }) {
     resume: () => guard(api.resume),
     cancel: () => guard(api.cancel),
     decide: (taskId, approved, note = '') => guard((id) => api.approve(id, taskId, approved, note)),
+    clarify: (taskId, choice) => guard((id) => api.clarify(id, taskId, choice)),
     reset: () => {
       resetState();
       setSessionId(null);

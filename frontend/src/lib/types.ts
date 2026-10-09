@@ -10,7 +10,8 @@ export type TaskStatus =
   | 'blocked'
   | 'retrying'
   | 'cancelled'
-  | 'awaiting_approval';
+  | 'awaiting_approval'
+  | 'awaiting_clarification';
 
 export type SessionStatus = 'running' | 'paused' | 'completed' | 'cancelled' | 'failed' | 'interrupted';
 
@@ -87,6 +88,14 @@ export interface TaskView {
   excluded_tools?: string[];
   reward?: number;
   awaiting_approval?: { tool: string; input_args: any } | null;
+  awaiting_clarification?: Clarification | null;
+}
+
+/** A question the agent asks instead of failing (misspelled column, vague "best", unknown value). */
+export interface Clarification {
+  question: string;
+  options: string[];
+  kind: 'column' | 'direction' | 'value' | string;
 }
 
 export interface SessionSummary {
@@ -203,6 +212,27 @@ export interface HandwrittenRun {
   summary: E2ESummary;
 }
 
+export interface NLUSplitMetrics {
+  examples: number;
+  frame_accuracy: number;
+  intent_accuracy: number;
+  slot_f1: number;
+  exact_match: number;
+  coverage?: Array<{ threshold: number; coverage: number; accuracy: number }>;
+}
+
+export interface LanguageComparison {
+  status: string;
+  suites: Array<{ id: string; label: string; blind: boolean }>;
+  systems: Array<{ id: string; label: string }>;
+  results: Record<string, Record<string, { summary: E2ESummary & { clarifications_asked?: number; llm_tokens?: number }; language_model?: string | null }>>;
+  offline: null | {
+    corpus: Record<string, { examples: number; frames: number }>;
+    decontamination: { dropped: number; evaluation_prompts: number };
+    models: Record<string, { train_seconds?: number; dev: NLUSplitMetrics; test_generated: NLUSplitMetrics; dev_handwritten: NLUSplitMetrics }>;
+  };
+}
+
 export interface HandwrittenReport {
   status: string;
   runs: HandwrittenRun[];
@@ -235,6 +265,9 @@ export interface SystemStatus {
     policy_exploration: string | null;
     granted_permissions: string[] | 'all';
     approval_policy: string;
+    language_mode?: string;
+    language_model?: string | null;
+    clarification_policy?: string;
     tools: string[];
   };
   counts: Record<string, number>;

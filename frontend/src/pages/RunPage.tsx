@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BrainCircuit, GitBranch, ListTree, Radio, ScrollText, ShieldCheck, Sparkles, Target, Workflow } from 'lucide-react';
 import { AnswerCard } from '../components/run/AnswerCard';
 import { ApprovalBanner } from '../components/run/ApprovalBanner';
+import { ClarificationBanner } from '../components/run/ClarificationBanner';
 import { DagGraph } from '../components/run/DagGraph';
 import { EventTimeline } from '../components/run/EventTimeline';
 import { GoalComposer } from '../components/run/GoalComposer';
@@ -39,8 +40,13 @@ export function RunPage() {
   // then the first task, is shown. Derived during render, so no effect is needed.
   const [pick, setPick] = useState<{ session: string | null; task: string } | null>(null);
   const pending = useMemo(() => model.tasks.filter((task) => task.status === 'awaiting_approval' && task.awaiting_approval), [model.tasks]);
+  const questions = useMemo(
+    () => model.tasks.filter((task) => task.status === 'awaiting_clarification' && task.awaiting_clarification),
+    [model.tasks],
+  );
   const picked = pick && pick.session === run.sessionId ? pick.task : null;
-  const selected = pending[0]?.task_id ?? (model.tasks.some((task) => task.task_id === picked) ? picked : model.tasks[0]?.task_id ?? null);
+  const selected =
+    questions[0]?.task_id ?? pending[0]?.task_id ?? (model.tasks.some((task) => task.task_id === picked) ? picked : model.tasks[0]?.task_id ?? null);
   const setSelected = (task: string) => setPick({ session: run.sessionId, task });
 
   const selectedTask = model.tasks.find((task) => task.task_id === selected) ?? null;
@@ -100,6 +106,9 @@ export function RunPage() {
             )}
           </div>
 
+          {questions.map((task) => (
+            <ClarificationBanner key={task.task_id} task={task} onAnswer={run.clarify} />
+          ))}
           {pending.map((task) => (
             <ApprovalBanner key={task.task_id} task={task} onDecide={run.decide} />
           ))}

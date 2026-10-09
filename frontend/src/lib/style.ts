@@ -15,6 +15,7 @@ export const statusTone = (status?: string | null): Tone => {
     case 'retrying':
       return 'info';
     case 'awaiting_approval':
+    case 'awaiting_clarification':
     case 'paused':
     case 'interrupted':
       return 'warning';

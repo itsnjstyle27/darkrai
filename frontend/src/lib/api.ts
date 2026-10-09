@@ -2,6 +2,7 @@ import type {
   DocumentRecord,
   E2EReport,
   HandwrittenReport,
+  LanguageComparison,
   LearningCurveReport,
   PassageMatch,
   PolicyState,
@@ -87,6 +88,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ approved, note }),
     }),
+  clarify: (id: string, taskId: string, choice: string | null) =>
+    request(`/agent/sessions/${id}/clarifications/${taskId}`, {
+      method: 'POST',
+      body: JSON.stringify({ choice }),
+    }),
   feedback: (body: { session_id: string; task_desc: string; tool_used: string; feedback: 1 | -1; comment?: string }) =>
     request('/agent/feedback', { method: 'POST', body: JSON.stringify(body) }),
 
@@ -115,6 +121,7 @@ export const api = {
   learningCurve: () => request<LearningCurveReport>('/experiments/learning-curve/latest'),
   e2e: () => request<E2EReport>('/experiments/e2e/latest'),
   handwritten: () => request<HandwrittenReport>('/experiments/e2e/handwritten'),
+  language: () => request<LanguageComparison>('/experiments/language'),
   benchmark: () => request<any>('/experiments/benchmark/latest'),
   system: () => request<SystemStatus>('/system/status'),
 };

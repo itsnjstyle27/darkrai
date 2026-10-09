@@ -28,6 +28,12 @@ export function SystemPage() {
             <KeyValue
               items={{
                 LLM: data.components.llm ? <span><Badge tone="accent">{data.components.llm.provider}</Badge> <span className="font-mono">{data.components.llm.model}</span></span> : <span className="text-ink-2">None (rule-based mode)</span>,
+                'Language model': data.components.language_model ? (
+                  <span><Badge tone="accent">{titleCase(data.components.language_mode ?? 'rules')}</Badge> <span className="font-mono">{data.components.language_model}</span></span>
+                ) : (
+                  <span className="text-ink-2">Rules (train one with <code className="font-mono">python -m ml.nlu.train</code>)</span>
+                ),
+                'Clarifying questions': titleCase(data.components.clarification_policy ?? 'manual'),
                 'Goal parser': <Badge tone={sourceTone(data.components.goal_parser)}>{titleCase(data.components.goal_parser)}</Badge>,
                 Planner: <Badge tone={sourceTone(data.components.planner)}>{titleCase(data.components.planner)}</Badge>,
                 Evaluator: <Badge tone={sourceTone(data.components.evaluator)}>{titleCase(data.components.evaluator)}</Badge>,
