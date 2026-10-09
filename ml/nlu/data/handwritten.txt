@@ -1,0 +1,203 @@
+# Hand-written NLU examples:  frame | schema (or -) | text with <T>/<G>/<V>/<C> slot markers.
+# Numbers are not tagged; their textual order decides direction (arith.div = first / second).
+# Schemas refer to ml/nlu/templates.py (never the bundled sales/students data).
+# Every fifth line is held out as the hand-written dev split.
+arith.mul | - | A pack of crayons costs 35 rupees. What do 6 packs cost?
+arith.mul | - | Each bus can carry 48 passengers. How many people can 7 buses carry?
+arith.mul | - | Kavya practises piano for 45 minutes a day. How many minutes is that in 12 days?
+arith.mul | - | A farmer plants 18 rows with 24 saplings in each row. How many saplings are planted?
+arith.mul | - | If a printer prints 30 pages a minute, how many pages does it print in 15 minutes?
+arith.mul | - | A movie pass is 180 rupees. What is the cost for a family of 5?
+arith.mul | - | Rent is 12,000 per month. How much is paid in 12 months?
+arith.mul | - | 9 crates contain 125 marbles each. How many marbles are there in all?
+arith.mul | - | A garden hose delivers 14 litres per minute. How much water flows in 25 minutes?
+arith.mul | - | Work out 64 lots of 25
+arith.mul | - | Compute 17 x 23
+arith.mul | - | how much is 250 times 4
+arith.add | - | A school has 412 boys and 389 girls. How many children study there?
+arith.add | - | Omar paid 1,250 for shoes and 640 for a belt. How much did he spend altogether?
+arith.add | - | What do I get if I add 78 to 156?
+arith.add | - | The first leg was 120 km and the second leg was 95 km. How long was the whole trip?
+arith.add | - | Yash had 34 marbles and won 19 more. How many does he have now?
+arith.add | - | 3500 plus 2750
+arith.add | - | Put 48 and 52 together. What is the total?
+arith.sub | - | Maya had 500 rupees and spent 135 on lunch. How much money is left?
+arith.sub | - | A 750 page novel has 290 pages unread. How many pages have been read?
+arith.sub | - | A flight has 180 seats and 164 are booked. How many seats are still available?
+arith.sub | - | What is 1000 minus 375?
+arith.sub | - | The old price was 899 and the new price is 749. By how much did the price drop?
+arith.sub | - | Find the difference between 963 and 478
+arith.sub | - | A flask holds 2000 ml and 650 ml has been drunk. How much is left?
+arith.sub_rev | - | Remove 125 from a stock of 900. What remains?
+arith.sub_rev | - | Nikhil weighed 62 kg last year and weighs 70 kg now. How much weight did he gain?
+arith.sub_rev | - | A share was bought at 340 and sold at 415. What was the gain?
+arith.sub_rev | - | Deduct 45 from 300
+arith.sub_rev | - | Ira ran 5 km on Monday and 8 km on Tuesday. How much farther did she run on Tuesday?
+arith.div | - | 96 cookies are put into bags of 8. How many bags are filled?
+arith.div | - | A 420 km journey takes 6 hours. What is the average speed?
+arith.div | - | Share 7,500 rupees equally between 3 siblings. How much does each get?
+arith.div | - | A ribbon of 150 cm is cut into 6 equal parts. How long is each part?
+arith.div | - | 360 guests are seated at tables of 12. How many tables are needed?
+arith.div | - | Split 845 into 5 equal groups. How big is each group?
+arith.div | - | A 9,000 rupee prize is split among 4 winners. What does each winner receive?
+arith.div | - | A pool of 6000 litres drains at 150 litres per minute. How many minutes does it take to empty?
+arith.div | - | A press printed 1,200 pages in 40 minutes. How many pages per minute is that?
+arith.div_rev | - | A scooter uses 4 litres to go 220 km. How many km does it go per litre?
+arith.div_rev | - | 8 friends share a 1,000 rupee taxi fare equally. How much does each pay?
+arith.div_rev | - | Over 5 days, Dev cycled 135 km. What was his average distance per day?
+arith.div_rev | - | 12 identical stools cost 4,800 rupees. What is the price of one stool?
+arith.div_rev | - | In 4 hours a boat travels 96 km. What is its speed?
+arith.pct_of | - | What is 35% of 1,800?
+arith.pct_of | - | A kurta marked 1,200 has a 15% discount. How much do I save?
+arith.pct_of | - | 40 percent of 250 students are girls. How many girls are there?
+arith.pct_of | - | GST of 18% applies to an invoice of 2,500. What is the GST amount?
+arith.pct_of | - | Farhan invests 8% of his 60,000 income. How much does he invest?
+arith.pct_of | - | A battery loses 12 percent of its 5000 mAh capacity. How much capacity is lost?
+arith.pct_increase | - | A rent of 15,000 goes up by 10%. What is the new rent?
+arith.pct_increase | - | Add 5% interest to 20,000. What is the total?
+arith.pct_increase | - | The price of 800 is raised by 25 percent. What is it now?
+arith.pct_decrease | - | A laptop costs 50,000 and is offered at 20% off. What is the final price?
+arith.pct_decrease | - | A 1,500 rupee jacket is on sale for 30% less. What does it cost now?
+arith.pct_decrease | - | Reduce 960 by 25%
+arith.ratio_pct | - | Zoya got 42 out of 50 in the quiz. What percentage did she score?
+arith.ratio_pct | - | 18 of the 24 seeds sprouted. What percentage sprouted?
+arith.ratio_pct_rev | - | What percentage of 80 is 20?
+arith.ratio_pct_rev | - | Out of 200 emails, 30 were spam. What percent were spam?
+arith.ratio_pct_rev | - | Of the 40 players, 10 are left-handed. What percentage is that?
+arith.pow | - | What is 3 to the power 6?
+arith.pow | - | Compute 2 raised to the power of 12
+arith.sqrt | - | Which number multiplied by itself gives 2,025?
+arith.sqrt | - | Find the side of a square whose area is 196 square cm
+arith.square | - | What is 45 squared?
+arith.square | - | Find the area of a square with a side of 13 m
+list.mean | - | Find the average of 15, 25, 35 and 45
+list.mean | - | Temperatures this week were 31, 33, 29, 35, 32. What was the average temperature?
+list.mean | - | what's the mean of 7 9 11 13
+list.median | - | Line up 23, 11, 45, 8, 30 and give me the middle one
+list.median | - | What is the middle value when 4, 19, 7, 12, 15 are sorted?
+list.sum | - | Total these amounts: 250, 480, 125, 900
+list.sum | - | What do 12, 15, 18 and 21 add up to?
+list.max | - | Which is the biggest number among 56, 91, 43, 77?
+list.max | - | Highest of 3.5, 2.8, 4.1 and 3.9?
+list.min | - | Which is the smallest: 88, 23, 47, 15, 60?
+list.min | - | What is the lowest reading in 12.4, 11.9, 13.1, 12.0?
+list.range | - | How big is the gap between the largest and smallest of 40, 12, 33, 27?
+list.count | - | How many values <C>above 50</C> are there in 34, 67, 89, 12, 55?
+list.count | - | In 2, 9, 14, 21, 30, how many are <C>odd</C>?
+list.count | - | Count the <C>prime</C> numbers in 4, 7, 9, 11, 15
+list.sort_asc | - | Sort these in increasing order: 33, 8, 19, 2
+list.sort_asc | - | Put 77, 12, 45, 3 from lowest to highest
+list.sort_desc | - | List 15, 42, 8, 23 from highest to lowest
+list.sort_desc | - | Sort 5.5, 9.2, 1.1 in decreasing order
+list.stdev | - | Standard deviation of 10, 12, 23, 23, 16, 23, 21, 16?
+list.variance | - | Find the variance of 3, 5, 7, 9
+list.filter | - | Which of 22, 35, 47, 51, 60 are <C>odd</C>?
+list.filter | - | Show values <C>greater than 40</C> in 12, 45, 38, 61, 40
+list.filter | - | Pick the <C>prime</C> numbers from 10, 13, 17, 20, 23
+list.filter | - | Give me the numbers <C>under 15</C> from 4, 18, 9, 27, 13
+list.top_k | - | What are the 3 highest scores in 66, 82, 74, 91, 58?
+list.top_k | - | Top 2 values from 15, 48, 33, 27?
+seq.factorial | - | What's 9 factorial?
+seq.factorial | - | Work out 12!
+seq.factorial | - | factorial of six
+seq.fib_list | - | Give me the first 12 terms of the Fibonacci series
+seq.fib_list | - | Generate 7 Fibonacci numbers
+seq.fib_sum | - | Find the total of the first 15 Fibonacci numbers
+seq.is_prime | - | Is 101 a prime?
+seq.is_prime | - | Find out whether 143 is prime
+seq.primes | - | Name all primes <C>between 50 and 70</C>
+seq.primes | - | Prime numbers <C>less than 40</C>, please
+seq.primes | - | Which primes lie <C>between 100 and 130</C>?
+data.sum | employees | What is the total <T>salary</T> paid to the <V>Finance</V> department?
+data.sum | employees | How much <T>bonus</T> did <V>Engineering</V> employees receive in total?
+data.sum | orders | Sum of <T>amount</T> for the <V>Online</V> channel
+data.sum | orders | What is the total <T>quantity</T> ordered in <V>Electronics</V>?
+data.sum | stores | Total <T>profit</T> by <G>city</G>
+data.sum | players | How many <T>runs</T> did the <V>Tigers</V> score altogether?
+data.sum | flights | How many <T>passengers</T> flew with <V>AirNova</V>?
+data.sum | inventory | What is the combined <T>stock</T> held in <V>Surat</V>?
+data.sum | fleet | Total <T>fuel cost</T> for <V>Diesel</V> vehicles
+data.sum | courses | Add up the <T>fee</T> for each <G>subject</G>
+data.mean | employees | What is the mean <T>age</T> of employees in <V>Pune</V>?
+data.mean | patients | Average <T>bill</T> per <G>ward</G>
+data.mean | exams | What <T>score</T> did candidates get on average in <V>Maths</V>?
+data.mean | flights | On average how long was the <T>delay</T> for <V>Skyline</V> flights?
+data.mean | stores | Average <T>footfall</T> across all stores
+data.mean | players | Mean <T>strike rate</T> of <V>Batter</V> players
+data.median | patients | Median <T>stay</T> for patients in the <V>ICU</V>
+data.median | orders | What is the median <T>discount</T> in the orders data?
+data.max | employees | Highest <T>salary</T> in <V>HR</V>?
+data.max | flights | What was the longest <T>delay</T> on flights from <V>Goa</V>?
+data.max | inventory | What is the highest <T>price</T> of any item?
+data.min | exams | Lowest <T>marks</T> in <V>English</V>
+data.min | fleet | What is the smallest <T>load</T> carried by an <V>Electric</V> vehicle?
+data.count | employees | How many employees work in <V>Support</V>?
+data.count | patients | How many patients have an <C>age above 60</C>?
+data.count | orders | Count orders with a <C>discount of more than 10</C>
+data.count | flights | Number of flights in <V>March</V>
+data.count | players | How many <V>Bowler</V> players are there?
+data.count | courses | How many courses in <C>year 2</C> have a <C>rating above 4</C>?
+data.count | stores | How many stores have <C>staff below 10</C>?
+data.count | employees | How many people in <C>grade 3</C> earn a <C>salary over 60000</C>?
+data.argmax_total | orders | Which <G>zone</G> had the highest total order <T>amount</T>?
+data.argmax_total | stores | Which <G>city</G> makes the most <T>profit</T> overall?
+data.argmax_total | players | Which <G>team</G> scored the most <T>runs</T>?
+data.argmax_total | flights | Which <G>airline</G> carried the most <T>passengers</T>?
+data.argmax_total | employees | Which <G>department</G> has the most employees?
+data.argmax_mean | employees | Which <G>city</G> pays the highest average <T>salary</T>?
+data.argmax_mean | courses | Which <G>subject</G> has the highest mean <T>rating</T>?
+data.argmax_mean | patients | In which <G>ward</G> is the average <T>stay</T> longest?
+data.argmax_row | employees | Who earns the highest <T>salary</T>?
+data.argmax_row | players | Which <G>player</G> took the most <T>wickets</T>?
+data.argmax_row | exams | Which <G>candidate</G> got the top <T>percentile</T>?
+data.argmax_row | inventory | Which <G>item</G> has the largest <T>stock</T>?
+data.argmin_total | orders | Which <G>channel</G> generated the least <T>amount</T> overall?
+data.argmin_total | stores | Which <G>format</G> has the lowest total <T>rent</T>?
+data.argmin_total | flights | Which <G>origin</G> has the fewest flights?
+data.argmin_mean | employees | Which <G>department</G> has the lowest average <T>experience</T>?
+data.argmin_mean | patients | Which <G>insurer</G> has the smallest average <T>bill</T>?
+data.argmin_row | exams | Who has the lowest <T>rank</T>?
+data.argmin_row | fleet | Which <G>vehicle</G> has the least <T>mileage</T>?
+data.argmin_row | players | Which <G>player</G> played the fewest <T>matches</T>?
+data.distinct | orders | What <G>categories</G> of orders exist?
+data.distinct | employees | List every <G>city</G> in the employees data
+data.distinct | flights | Which <G>airlines</G> are in the data?
+data.lookup | employees | What <T>salary</T> does <V>Nikhil</V> get?
+data.lookup | players | How many <T>wickets</T> has <V>Yash</V> taken?
+data.lookup | inventory | What is the <T>price</T> of the <V>drill</V>?
+data.lookup | exams | <V>Omar</V>'s <T>marks</T>?
+doc.ask | - | How many days of casual leave am I allowed?
+doc.ask | - | What is the reimbursement limit for client dinners?
+doc.ask | - | Is overtime paid on weekends?
+doc.ask | - | How long does the Atlas forklift take to charge?
+doc.ask | - | What is the maximum load of the Zephyr drone?
+doc.ask | - | Can I carry forward 3 unused leave days into next year?
+doc.ask | - | Who approves travel requests?
+doc.ask | - | What happens if I lose my access card?
+doc.ask | - | What does the manual say about cleaning the Vega printer?
+doc.ask | - | How many weeks of paternity leave are offered?
+doc.ask | - | Does the Orion scanner work in 40 degree heat?
+doc.ask | - | When is the probation review done?
+web.ask | - | Which city is the capital of Argentina?
+web.ask | - | Who painted the Mona Lisa?
+web.ask | - | How far is the Moon from Earth?
+web.ask | - | When was the Taj Mahal built?
+web.ask | - | Who is known as the father of computers?
+web.ask | - | What is the boiling point of water in Fahrenheit?
+web.ask | - | Who discovered penicillin?
+web.ask | - | What is the tallest mountain in Africa?
+oos | - | Book two movie seats for tonight
+oos | - | Email the report to my professor
+oos | - | Can you call an ambulance?
+oos | - | Remind me about the dentist on Friday
+oos | - | Write me a haiku about rain
+oos | - | Turn up the volume
+oos | - | Order a new charger from Amazon
+oos | - | What will the stock market do tomorrow?
+oos | - | Design a poster for my startup
+oos | - | Translate this paragraph to Korean
+oos | - | Summarise this YouTube video for me
+oos | - | Unlock the front door
+oos | - | What's the traffic like on the highway right now?
+oos | - | Buy 2 kg of onions
+oos | - | Set my status to busy

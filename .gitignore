@@ -23,7 +23,8 @@ env/
 
 # ── Runtime state (database, memory, uploads, snapshots) ──────────────────
 # Everything the running system writes lives under data/ (DARKRAI_DATA_DIR).
-data/
+# Anchored to the root: ml/nlu/data/ holds tracked training data.
+/data/
 
 # ── Model weights ─────────────────────────────────────────────────────────
 # Checkpoints are large binaries; the registry (code + JSON) stays tracked.
