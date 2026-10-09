@@ -16,6 +16,7 @@ class TaskStatus(StrEnum):
     RETRYING = "retrying"
     CANCELLED = "cancelled"
     AWAITING_APPROVAL = "awaiting_approval"
+    AWAITING_CLARIFICATION = "awaiting_clarification"
 
 
 class Goal(BaseModel):

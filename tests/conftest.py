@@ -24,9 +24,13 @@ for variable in (
     "TAVILY_API_KEY",
 ):
     os.environ.pop(variable, None)
-# Tests are offline and deterministic: no network grant, approvals auto-resolved.
+# Tests are offline and deterministic: no network grant, approvals auto-resolved,
+# clarifying questions declined, and rules-only language understanding (a local
+# trained checkpoint must not change test outcomes; NLU tests opt in explicitly).
 os.environ["DARKRAI_TOOL_PERMISSIONS"] = "documents:read,workspace:write"
 os.environ["DARKRAI_APPROVAL_POLICY"] = "auto"
+os.environ["DARKRAI_CLARIFICATION_POLICY"] = "decline"
+os.environ["DARKRAI_LANGUAGE_MODE"] = "rules"
 
 
 def pytest_sessionfinish(session, exitstatus):

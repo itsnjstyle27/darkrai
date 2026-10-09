@@ -15,7 +15,14 @@ from backend.agent.runtime.recovery import reconcile_latest_action
 from backend.agent.runtime.services import get_services
 from backend.agent.state.state_encoder import StateEncoder
 from backend.api.deps import limit_runs, websocket_authorized
-from backend.api.schemas import ApprovalRequest, ControlResponse, FeedbackRequest, RunRequest, RunResponse
+from backend.api.schemas import (
+    ApprovalRequest,
+    ClarificationRequest,
+    ControlResponse,
+    FeedbackRequest,
+    RunRequest,
+    RunResponse,
+)
 from backend.database.db import DatabaseRepository
 
 logger = logging.getLogger(__name__)
@@ -236,6 +243,17 @@ def resolve_approval(session_id: str, task_id: str, request: ApprovalRequest):
     if not runtime.resolve_approval(task_id, request.approved, request.note):
         return _error(409, "This task is not waiting for approval")
     return {"session_id": session_id, "task_id": task_id, "approved": request.approved}
+
+
+@router.post("/sessions/{session_id}/clarifications/{task_id}")
+def resolve_clarification(session_id: str, task_id: str, request: ClarificationRequest):
+    """Answer a clarifying question (choose an offered option, or null for none of them)."""
+    runtime = _active_runtimes.get(session_id)
+    if runtime is None:
+        return _error(404, "No active run for this session")
+    if not runtime.resolve_clarification(task_id, request.choice):
+        return _error(409, "This task is not waiting for a clarification")
+    return {"session_id": session_id, "task_id": task_id, "choice": request.choice}
 
 
 @router.post("/feedback")

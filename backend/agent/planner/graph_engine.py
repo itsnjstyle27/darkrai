@@ -63,6 +63,7 @@ class TaskGraphEngine:
                 TaskStatus.RUNNING,
                 TaskStatus.RETRYING,
                 TaskStatus.AWAITING_APPROVAL,
+                TaskStatus.AWAITING_CLARIFICATION,
             ]
             for task in self.tasks.values()
         )

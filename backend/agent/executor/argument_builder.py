@@ -13,8 +13,9 @@ import ast
 import re
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
+from backend.agent.executor.clarify import resolve_dataset
 from backend.agent.text_rules import (
     NUMBER_PATTERN,
     REFERENCE_PATTERN,
@@ -33,6 +34,7 @@ class ArgumentProposal:
     source: str
     note: str = ""
     details: Dict[str, Any] = field(default_factory=dict)
+    clarification: Optional[Any] = None  # a clarify.Clarification to ask when args is None
 
 
 # ── Calculator: natural-language arithmetic → expression ───────────────────
@@ -307,26 +309,63 @@ def _list_program(
             aggregates.append((match.start(), template.format(p=population), True))
     if not (filters or aggregates) or not _all_numbers_consumed(s, consumed):
         return None
-
-    lines = [*_PROGRAM_HELPERS, f"values = {values_source or _clean(values)}"]
-    lines += [f"values = {expression}" for _, expression in sorted(filters)]
     aggregates.sort(key=lambda item: item[0])
+    return emit_list_program(
+        values_source or _clean(values),
+        [expression for _, expression in sorted(filters)],
+        [(expression, scalar) for _, expression, scalar in aggregates],
+        continuations,
+    )
+
+
+def emit_list_program(
+    values_source: str, filters: List[str], aggregates: List[Tuple[str, bool]], continuations: List[str]
+) -> Optional[str]:
+    """Sandbox code: apply filters in order, then print each aggregate (or the filtered list).
+
+    ``aggregates`` holds (expression over ``values``, returns a single number).
+    """
+    lines = [*_PROGRAM_HELPERS, f"values = {values_source}"]
+    lines += [f"values = {expression}" for expression in filters]
     if continuations:
         # "the average of 40, 60 and 80, then multiply it by 3": the follow-up
         # applies to a single number, so exactly one scalar aggregate is required.
-        if len(aggregates) != 1 or not aggregates[0][2]:
+        if len(aggregates) != 1 or not aggregates[0][1]:
             return None
         steps = [_continuation(clause) for clause in continuations]
         if any(step is None for step in steps):
             return None
-        lines.append(f"result = {aggregates[0][1]}")
+        lines.append(f"result = {aggregates[0][0]}")
         lines += [f"result = result {step}" for step in steps]
         lines.append("print(show(result))")
     elif aggregates:
-        lines += [f"print(show({expression}))" for _, expression, _ in aggregates]
+        lines += [f"print(show({expression}))" for expression, _ in aggregates]
     else:
         lines.append("print(show(values))")
     return "\n".join(lines)
+
+
+def fibonacci_program(n: int, with_sum: bool) -> Optional[str]:
+    if not 1 <= n <= 500:
+        return None
+    lines = [
+        f"n = {n}",
+        "terms = [0, 1][:n]",
+        "while len(terms) < n:",
+        "    terms.append(terms[-1] + terms[-2])",
+        "print(terms)",
+    ]
+    if with_sum:
+        lines.append("print(sum(terms))")
+    return "\n".join(lines)
+
+
+def factorial_program(n: int) -> Optional[str]:
+    return f"import math\nprint(math.factorial({n}))" if 0 <= n <= 500 else None
+
+
+def prime_check_program(n: int) -> str:
+    return f"n = {n}\nprint(n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)))"
 
 
 def build_python_code(text: str) -> Optional[str]:
@@ -352,30 +391,17 @@ def build_python_code(text: str) -> Optional[str]:
         count = re.search(r"(\d+)\s*(?:st|nd|rd|th)?\s*(?:term|number|element|value)s?\b", s) or re.search(
             r"\b(?:first|up\s+to)\s+(\d+)\b", s
         )
-        if not count or not 1 <= int(count.group(1)) <= 500:
+        if not count:
             return None
-        lines = [
-            f"n = {int(count.group(1))}",
-            "terms = [0, 1][:n]",
-            "while len(terms) < n:",
-            "    terms.append(terms[-1] + terms[-2])",
-            "print(terms)",
-        ]
-        if re.search(r"\bsum\b|\btotal\b", s):
-            lines.append("print(sum(terms))")
-        return "\n".join(lines)
+        return fibonacci_program(int(count.group(1)), with_sum=bool(re.search(r"\bsum\b|\btotal\b", s)))
 
     factorial = re.search(rf"\bfactorial\s+of\s+({NUM})|({NUM})\s*!", s)
     if factorial:
-        n = int(float(factorial.group(1) or factorial.group(2)))
-        if 0 <= n <= 500:
-            return f"import math\nprint(math.factorial({n}))"
-        return None
+        return factorial_program(int(float(factorial.group(1) or factorial.group(2))))
 
     prime_check = re.search(rf"\bis\s+({NUM})\s+(?:a\s+)?prime\b|\b({NUM})\s+is\s+(?:a\s+)?prime\b", s)
     if prime_check:
-        n = int(float(prime_check.group(1) or prime_check.group(2)))
-        return f"n = {n}\nprint(n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)))"
+        return prime_check_program(int(float(prime_check.group(1) or prime_check.group(2))))
     return None
 
 
@@ -463,16 +489,9 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Option
     if _COMPOUND_QUESTION.search(head):
         return None
     s = head
-    name_match = None
-    for candidate in datasets:
-        name_match = re.search(rf"\b{re.escape(candidate).replace('_', '[ _]')}\b", s)
-        if name_match:
-            name = candidate
-            break
-    if name_match is None:
-        if len(datasets) != 1 or not re.search(r"\b(?:dataset|data|csv|table|rows?)\b", s):
-            return None
-        name = next(iter(datasets))
+    name, name_match = resolve_dataset(s, datasets)
+    if name is None:
+        return None
     meta = datasets[name]
     columns: List[str] = meta.get("columns") or []
     numeric = set(meta.get("numeric_columns") or [])
@@ -553,48 +572,105 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Option
     if labels:
         return None  # a column the question names but the template would not use
 
-    lines = ["import statistics", "from collections import defaultdict", f"rows = load_dataset({name!r})"]
-    conditions = [f"row[{column!r}] in {values!r}" for column, values in filters.items()]
-    conditions += [
-        f"isinstance(row[{column!r}], (int, float)) and row[{column!r}] {symbol} {number}"
-        for column, symbol, number in comparisons
-    ]
-    conditions += [f"row[{column!r}] == {number}" for column, number in equalities]
-    if conditions:
-        lines.append(f"rows = [row for row in rows if {' and '.join(conditions)}]")
-
+    reducer: Optional[str]
     if which:
         if continuations:
             return None
         if target is None:
-            reducer = "len(values)"
+            reducer = "count"
         elif re.search(_MEAN_WORDS, s):
-            reducer = "statistics.mean(values)"
+            reducer = "mean"
         elif re.search(_TOTAL_WORDS, s):
-            reducer = "sum(values)"
+            reducer = "sum"
         else:
-            reducer = f"{op}(values)"
+            reducer = op
+    else:
+        reducer = None
+    if op == "unique" and group is None:
+        return None
+    query = DatasetQuery(
+        dataset=name,
+        op=op,
+        target=target,
+        group=group,
+        label=label,
+        reducer=reducer,
+        filters=filters,
+        comparisons=comparisons,
+        equalities=equalities,
+        continuations=continuations,
+    )
+    return dataset_program(query)
+
+
+@dataclass
+class DatasetQuery:
+    """A fully resolved question about one dataset; ``dataset_program`` turns it into code.
+
+    Built either by the rule-based parser (``build_dataset_code``) or from a
+    language-model frame (``frame_compiler``); both share the code generation.
+    """
+
+    dataset: str
+    op: Optional[str]  # sum | mean | median | max | min | count | unique | None (lookup)
+    target: Optional[str] = None
+    group: Optional[str] = None
+    label: Optional[str] = None  # set for "which/who" questions: the column to name
+    reducer: Optional[str] = None  # how a label question scores each group: sum | mean | max | min | count
+    filters: Dict[str, List[str]] = field(default_factory=dict)
+    comparisons: List[tuple] = field(default_factory=list)  # (column, symbol, number)
+    equalities: List[tuple] = field(default_factory=list)  # (column, number)
+    continuations: List[str] = field(default_factory=list)
+
+
+_REDUCERS = {
+    "sum": "sum(values)",
+    "mean": "statistics.mean(values)",
+    "median": "statistics.median(values)",
+    "max": "max(values)",
+    "min": "min(values)",
+    "count": "len(values)",
+}
+
+
+def dataset_program(query: DatasetQuery) -> Optional[str]:
+    """Python for the sandbox, or None when the query cannot be expressed exactly."""
+    target, group, continuations = query.target, query.group, query.continuations
+    lines = ["import statistics", "from collections import defaultdict", f"rows = load_dataset({query.dataset!r})"]
+    conditions = [f"row[{column!r}] in {values!r}" for column, values in query.filters.items()]
+    conditions += [
+        f"isinstance(row[{column!r}], (int, float)) and row[{column!r}] {symbol} {number}"
+        for column, symbol, number in query.comparisons
+    ]
+    conditions += [f"row[{column!r}] == {number}" for column, number in query.equalities]
+    if conditions:
+        lines.append(f"rows = [row for row in rows if {' and '.join(conditions)}]")
+
+    if query.label:
+        if continuations or query.op not in ("max", "min") or query.reducer not in _REDUCERS:
+            return None
+        if target is None and query.reducer != "count":
+            return None
         value_of = f"row[{target!r}]" if target else "1"
         keep = f"isinstance(row[{target!r}], (int, float))" if target else "True"
-        pick = "max" if op == "max" else "min"
+        reducer = "sum(values)" if target is None else _REDUCERS[query.reducer]
         lines += [
             "groups = defaultdict(list)",
-            f"for row in rows:\n    if {keep}:\n        groups[row[{label!r}]].append({value_of})",
+            f"for row in rows:\n    if {keep}:\n        groups[row[{query.label!r}]].append({value_of})",
             f"scores = {{key: round({reducer}, 4) for key, values in groups.items()}}",
-            f"best = {pick}(scores.values())",
+            f"best = {query.op}(scores.values())",
             "winners = sorted(str(key) for key, value in scores.items() if value == best)",
             'print(", ".join(winners) + ": " + str(best))',
         ]
         return "\n".join(lines)
 
-    if op == "unique":
-        column = group
-        if column is None or continuations:
+    if query.op == "unique":
+        if group is None or continuations:
             return None
-        lines.append(f"print(sorted({{row[{column!r}] for row in rows}}))")
+        lines.append(f"print(sorted({{row[{group!r}] for row in rows}}))")
         return "\n".join(lines)
 
-    if op == "count" and target is None:
+    if query.op == "count" and target is None:
         if continuations:
             return None
         if group:
@@ -610,7 +686,7 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Option
     if target is None:
         return None
     numeric_filter = f"isinstance(row[{target!r}], (int, float))"
-    if op is None:
+    if query.op is None:
         # A lookup such as "What is Aarav's attendance?": filters select the rows.
         if not conditions or group or continuations:
             return None
@@ -620,14 +696,10 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Option
         ]
         return "\n".join(lines)
 
-    reducer = {
-        "sum": "sum(values)",
-        "mean": "statistics.mean(values)",
-        "median": "statistics.median(values)",
-        "max": "max(values)",
-        "min": "min(values)",
-        "count": "len(values)",
-    }[op]
+    aggregate = _REDUCERS.get(query.op)
+    if aggregate is None:
+        return None
+    reducer = aggregate
     if group:
         if continuations:
             return None
@@ -723,20 +795,92 @@ def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
     return numbers
 
 
+LANGUAGE_MODES = ("rules", "model", "hybrid")
+MODEL_TOOLS = {"calculator", "python", "document_search", "web_search"}
+
+
 class ToolArgumentBuilder:
     """Turns a task description into validated arguments for a chosen tool.
 
-    Deterministic builders run first (fast, exact, free). When they cannot
-    interpret a task and an LLM argument generator is configured, the LLM
-    proposes arguments, which the executor still validates against the tool's
-    schema. The report writer asks the LLM first because prose benefits most.
+    Language understanding runs in one of three modes:
+
+    * ``rules``: the rule-based compiler and templates in this module.
+    * ``model``: Darkrai's trained language model reads the request into a
+      frame, and ``frame_compiler`` turns it into input deterministically.
+    * ``hybrid``: the model first, the rules when the model's frame does not
+      compile.
+
+    When none of them can build an input, a fixable cause (a misspelled column,
+    a vague "best") becomes a clarifying question instead of a dead end. An LLM
+    argument generator, when configured, is tried before asking. The executor
+    validates every input against the tool's schema either way, and the report
+    writer asks the LLM first because prose benefits most.
     """
 
     LLM_FIRST = {"report_writer"}
 
-    def __init__(self, llm_generator: Any = None, registry: Any = None):
+    def __init__(self, llm_generator: Any = None, registry: Any = None, nlu: Any = None, mode: str = "rules"):
         self.llm_generator = llm_generator
         self.registry = registry
+        self.nlu = nlu
+        if mode not in LANGUAGE_MODES:
+            raise ValueError(f"language mode must be one of {LANGUAGE_MODES}")
+        self.mode = mode if nlu is not None else "rules"
+        self._compiler: Any = None
+
+    def model_based(
+        self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
+    ) -> Optional[ArgumentProposal]:
+        """The trained model's reading, compiled; None when the model does not cover this tool."""
+        if self.nlu is None or tool_id not in MODEL_TOOLS:
+            return None
+        from backend.agent.executor.frame_compiler import FrameCompiler, context_for
+
+        if self._compiler is None:
+            self._compiler = FrameCompiler()
+        # The model reads only the first clause: "Add 120 and 80, then divide by 4" is an addition
+        # with a follow-up step, which the compiler applies deterministically.
+        head = (_split_steps(normalize(description)) or [description])[0]
+        frame = self.nlu.predict(head, context_for(context))
+        return self._compiler.compile(frame, tool_id, description, context, _upstream_numbers(upstream))
+
+    def deterministic(
+        self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
+    ) -> ArgumentProposal:
+        """Rules and/or the trained model (per mode), plus a clarifying question when both fail."""
+        from backend.agent.executor.clarify import ClarificationNeeded, detect
+
+        clarification = None
+        attempts: List[ArgumentProposal] = []
+        order = {"rules": ["rules"], "model": ["model"], "hybrid": ["model", "rules"]}[self.mode]
+        if tool_id not in MODEL_TOOLS or self.nlu is None:
+            order = ["rules"]
+        for strategy in order:
+            try:
+                proposal = (
+                    self.rule_based(tool_id, description, upstream, context)
+                    if strategy == "rules"
+                    else self.model_based(tool_id, description, upstream, context)
+                )
+            except ClarificationNeeded as needed:
+                clarification = clarification or needed.clarification
+                continue
+            if proposal is None:
+                continue
+            if proposal.args is not None:
+                return proposal
+            attempts.append(proposal)
+        result = (
+            attempts[-1]
+            if attempts
+            else ArgumentProposal(None, "model", "The language model could not read this request.")
+        )
+        if len(attempts) > 1:
+            result.note = " / ".join(dict.fromkeys(p.note for p in attempts if p.note))
+        if tool_id == "python" and context.datasets:
+            clarification = clarification or detect(description, context.datasets)
+        result.clarification = clarification
+        return result
 
     def rule_based(
         self,
@@ -817,17 +961,18 @@ class ToolArgumentBuilder:
             proposal = self._llm(tool_id, description, upstream, context)
             if proposal is not None and proposal.args is not None:
                 return proposal
-        proposal = self.rule_based(tool_id, description, upstream, context)
+        proposal = self.deterministic(tool_id, description, upstream, context)
         if proposal.args is None and tool_id not in self.LLM_FIRST:
             llm_proposal = self._llm(tool_id, description, upstream, context)
             if llm_proposal is not None:
-                if llm_proposal.args is None:
-                    llm_proposal.note = f"{proposal.note} {llm_proposal.note}".strip()
-                return llm_proposal
+                if llm_proposal.args is not None:
+                    return llm_proposal
+                proposal.note = f"{proposal.note} {llm_proposal.note}".strip()
         return proposal
 
     def deterministic_available(
         self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
     ) -> bool:
-        """Affordance feature for the tool policy: can rules alone build valid input?"""
-        return self.rule_based(tool_id, description, upstream, context).args is not None
+        """Affordance feature for the tool policy: can input be built without an LLM (or after one question)?"""
+        proposal = self.deterministic(tool_id, description, upstream, context)
+        return proposal.args is not None or proposal.clarification is not None

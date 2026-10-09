@@ -32,6 +32,12 @@ class ApprovalRequest(BaseModel):
     note: str = Field("", max_length=500)
 
 
+class ClarificationRequest(BaseModel):
+    choice: Optional[str] = Field(
+        None, max_length=200, description="One of the offered options, or null for none of them"
+    )
+
+
 class ControlResponse(BaseModel):
     session_id: str
     status: str

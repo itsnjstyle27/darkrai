@@ -168,6 +168,63 @@ def get_handwritten_reports():
     return {"status": "completed" if runs else "not_run", "runs": runs, "current_tasks": current_tasks}
 
 
+# Language-understanding comparison: report files are named by experiments/e2e_harness.py
+# (suite stem + "_model" / "_hybrid" / "_llm"). Set 3 was frozen before the model existed.
+LANGUAGE_SUITES = [
+    ("set_3", "Set 3 (blind)", "e2e_handwritten_v3", True),
+    ("set_1", "Set 1", "e2e_handwritten", False),
+    ("set_2", "Set 2", "e2e_handwritten_v2", False),
+    ("generated", "Generated", "e2e_report", False),
+]
+LANGUAGE_SYSTEMS = [
+    ("rules_before", "Rules (before this work)", "_rules_baseline"),
+    ("rules", "Rules + clarification", ""),
+    ("model_baseline", "TF-IDF baseline model", "_model_baseline"),
+    ("model", "Trained model", "_model"),
+    ("hybrid", "Trained model + rules", "_hybrid"),
+    ("llm", "Rules + LLM (qwen2.5 7B)", "_llm"),
+]
+
+
+@router.get("/experiments/language", tags=["experiments"])
+def get_language_comparison():
+    """Rules vs Darkrai's trained language model vs a local LLM, on the same frozen prompt sets."""
+    results: Dict[str, Dict[str, Any]] = {}
+    for suite, _, stem, _ in LANGUAGE_SUITES:
+        for system, _, suffix in LANGUAGE_SYSTEMS:
+            report = _read_report(f"{stem}{suffix}.json")
+            if report.get("status") == "completed":
+                results.setdefault(suite, {})[system] = {
+                    "summary": report.get("cold"),
+                    "generated_at": report.get("generated_at"),
+                    "language_model": (report.get("config", {}).get("components") or {}).get("language_model"),
+                }
+    nlu = _read_report("nlu_report.json")
+    offline = None
+    if nlu.get("status") == "completed":
+        offline = {
+            "corpus": nlu.get("corpus"),
+            "decontamination": {k: v for k, v in (nlu.get("decontamination") or {}).items() if k != "sample"},
+            "models": {
+                name: {
+                    "train_seconds": data.get("train_seconds"),
+                    **{
+                        split: {k: v for k, v in (data.get(split) or {}).items() if k != "frame_errors_sample"}
+                        for split in ("dev", "test_generated", "dev_handwritten")
+                    },
+                }
+                for name, data in (nlu.get("models") or {}).items()
+            },
+        }
+    return {
+        "status": "completed" if results else "not_run",
+        "suites": [{"id": s, "label": label, "blind": blind} for s, label, _, blind in LANGUAGE_SUITES],
+        "systems": [{"id": s, "label": label} for s, label, _ in LANGUAGE_SYSTEMS],
+        "results": results,
+        "offline": offline,
+    }
+
+
 # ── System ───────────────────────────────────────────────────────────────────
 @router.get("/system/status", tags=["system"])
 def system_status():

@@ -17,6 +17,10 @@ Component selection (all optional, all with deterministic fallbacks):
 * ``DARKRAI_TOOL_PERMISSIONS`` — comma-separated grants (default: all).
 * ``DARKRAI_APPROVAL_POLICY`` — ``manual`` (default) | ``auto`` | ``deny`` for
   tools that require approval.
+* ``DARKRAI_LANGUAGE_MODE`` — ``hybrid`` (default: trained model first, rules
+  as fallback) | ``model`` | ``rules``. Without a trained checkpoint
+  (``python -m ml.nlu.train``) every mode behaves like ``rules``.
+* ``DARKRAI_CLARIFICATION_POLICY`` — ``manual`` (default: ask the user) | ``decline``.
 """
 
 from __future__ import annotations
@@ -127,8 +131,11 @@ class AgentServices:
         policy: Any = None,
         llm: Any = _UNSET,
         approval_policy: Optional[str] = None,
+        nlu: Any = _UNSET,
+        language_mode: Optional[str] = None,
+        clarification_policy: Optional[str] = None,
     ):
-        from backend.agent.executor.argument_builder import ToolArgumentBuilder
+        from backend.agent.executor.argument_builder import LANGUAGE_MODES, ToolArgumentBuilder
         from backend.llm.arguments import LLMArgumentGenerator
         from backend.llm.synthesizer import AnswerSynthesizer
 
@@ -144,10 +151,27 @@ class AgentServices:
         self.planner_model = build_planner(self.llm, self.registry)
         self.evaluator = build_evaluator()
         self.argument_generator = LLMArgumentGenerator(self.llm) if self.llm else None
-        self.argument_builder = ToolArgumentBuilder(llm_generator=self.argument_generator, registry=self.registry)
+        mode = (language_mode or os.getenv("DARKRAI_LANGUAGE_MODE") or "hybrid").lower()
+        if mode not in LANGUAGE_MODES:
+            raise ValueError(f"DARKRAI_LANGUAGE_MODE must be one of {LANGUAGE_MODES}")
+        if nlu is _UNSET:
+            from ml.nlu.predictor import load_predictor
+
+            nlu = load_predictor() if mode != "rules" else None
+        if nlu is None and mode != "rules":
+            logger.info("No trained language model found; language mode falls back to rules.")
+        self.nlu = nlu
+        self.argument_builder = ToolArgumentBuilder(
+            llm_generator=self.argument_generator, registry=self.registry, nlu=nlu, mode=mode
+        )
+        self.language_mode = self.argument_builder.mode
         self.synthesizer = AnswerSynthesizer(self.llm)
         self.granted_permissions = granted_permissions()
         self.approval_policy = (approval_policy or os.getenv("DARKRAI_APPROVAL_POLICY") or "manual").lower()
+        # How a clarifying question is answered: "manual" (the user, via UI/API) or "decline" (never ask).
+        self.clarification_policy = (
+            clarification_policy or os.getenv("DARKRAI_CLARIFICATION_POLICY") or "manual"
+        ).lower()
 
     def describe(self) -> Dict[str, Any]:
         """Configuration summary for the system-status endpoint."""
@@ -160,6 +184,9 @@ class AgentServices:
             "policy_exploration": getattr(self.tool_selector, "exploration", None),
             "granted_permissions": self.granted_permissions or "all",
             "approval_policy": self.approval_policy,
+            "language_mode": self.language_mode,
+            "language_model": getattr(self.nlu, "name", None),
+            "clarification_policy": self.clarification_policy,
             "tools": self.registry.tool_ids(),
         }
 

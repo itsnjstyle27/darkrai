@@ -38,6 +38,7 @@ logger = logging.getLogger(__name__)
 tracer = trace.get_tracer("darkrai.runtime")
 
 MAX_CODE_REPAIRS = 2
+MAX_CLARIFICATIONS = 2  # e.g. a misspelled column, then a vague "best"
 APPROVAL_TIMEOUT_S = 15 * 60
 
 
@@ -53,9 +54,12 @@ class AgentRuntime:
         failure_injection: bool = False,
         checkpoint_callback: Optional[Callable[[AgentState, str], None]] = None,
         services: Optional[AgentServices] = None,
+        clarification_handler: Optional[Callable[[Dict[str, Any]], Optional[str]]] = None,
     ):
         """
         event_callback: callable(event: dict), sync or async; used to persist/stream events.
+        clarification_handler: answers clarifying questions programmatically (returns an
+        option or None); without it the services' clarification policy applies.
         services: shared models and stores. The API passes its process-wide instance;
         standalone callers get a private set.
         """
@@ -66,6 +70,9 @@ class AgentRuntime:
         self.pause_requested = False
         self.cancel_requested = False
         self.approval_decisions: Dict[str, Tuple[bool, str]] = {}
+        self.clarification_answers: Dict[str, Optional[str]] = {}
+        # Answers clarifying questions without a human (evaluation harness); None means use the policy.
+        self.clarification_handler = clarification_handler
 
         services = services or AgentServices()
         self.services = services
@@ -127,6 +134,15 @@ class AgentRuntime:
         if task is None or task.status != TaskStatus.AWAITING_APPROVAL:
             return False
         self.approval_decisions[task_id] = (approved, note)
+        return True
+
+    def resolve_clarification(self, task_id: str, choice: Optional[str]) -> bool:
+        """Record the user's answer (an offered option, or None for "none of these")."""
+        state = self.current_state
+        task = state.tasks.get(task_id) if state else None
+        if task is None or task.status != TaskStatus.AWAITING_CLARIFICATION:
+            return False
+        self.clarification_answers[task_id] = choice
         return True
 
     def _persist_checkpoint(self, state: AgentState, step_name: str) -> None:
@@ -196,8 +212,8 @@ class AgentRuntime:
             state.is_paused = self.pause_requested
             state.is_cancelled = self.cancel_requested
             for task in state.tasks.values():
-                if task.status == TaskStatus.AWAITING_APPROVAL:
-                    task.status = TaskStatus.READY  # the approval is requested again
+                if task.status in (TaskStatus.AWAITING_APPROVAL, TaskStatus.AWAITING_CLARIFICATION):
+                    task.status = TaskStatus.READY  # the approval or question is asked again
                 if task.status == TaskStatus.RUNNING and task.task_id != state.pending_evaluation_task_id:
                     if task.attempts >= task.max_attempts:
                         task.status = TaskStatus.FAILED
@@ -477,6 +493,53 @@ class AgentRuntime:
         await self._emit({"event": "approval_resolved", "task_id": task.task_id, "approved": approved, "note": note})
         return approved, note
 
+    async def _await_clarification(
+        self, task: Task, tool_id: str, clarification: Any, state: AgentState
+    ) -> Optional[str]:
+        """Ask the user a clarifying question; returns the chosen option or None."""
+        payload = {"task_id": task.task_id, "description": task.description, "tool": tool_id, **clarification.to_dict()}
+        if self.clarification_handler is None and self.services.clarification_policy == "decline":
+            return None
+        task.status = TaskStatus.AWAITING_CLARIFICATION
+        self._persist_checkpoint(state, f"task_{task.task_id}_awaiting_clarification")
+        await self._emit({"event": "clarification_required", **payload})
+        if self.clarification_handler is not None:
+            choice = self.clarification_handler(payload)
+        else:
+            deadline = time.monotonic() + APPROVAL_TIMEOUT_S
+            while task.task_id not in self.clarification_answers:
+                if state.is_cancelled or time.monotonic() > deadline:
+                    break
+                await asyncio.sleep(0.2)
+            choice = self.clarification_answers.pop(task.task_id, None)
+        if choice not in clarification.options:
+            choice = None
+        task.status = TaskStatus.READY
+        await self._emit({"event": "clarification_resolved", "task_id": task.task_id, "choice": choice})
+        return choice
+
+    async def _build_with_clarification(
+        self, task: Task, tool_id: str, upstream: List[Any], state: AgentState
+    ) -> ArgumentProposal:
+        """Build tool input; when it needs one answer from the user, ask, rewrite the task, and rebuild."""
+        proposal = await asyncio.to_thread(
+            self.argument_builder.build, tool_id, task.description, upstream, self.build_context
+        )
+        for _ in range(MAX_CLARIFICATIONS):
+            clarification = proposal.clarification
+            if proposal.args is not None or clarification is None:
+                break
+            choice = await self._await_clarification(task, tool_id, clarification, state)
+            rewritten = clarification.apply(task.description, choice) if choice else None
+            if rewritten is None:
+                proposal.note = f"{proposal.note} Needs clarification: {clarification.question}".strip()
+                break
+            task.description = rewritten
+            proposal = await asyncio.to_thread(
+                self.argument_builder.build, tool_id, task.description, upstream, self.build_context
+            )
+        return proposal
+
     async def _run_task(self, task: Task, graph: TaskGraphEngine, state: AgentState):
         """Executes a single ready task through the full pipeline."""
         if task.attempts >= task.max_attempts:
@@ -511,10 +574,8 @@ class AgentRuntime:
             if decision_meta.get("context") is not None:
                 self._pending_policy_updates[runtime_key] = (chosen_tool, decision_meta["context"])
 
-            # ── Step 2: Argument construction (no guessed inputs) ────────────
-            proposal: ArgumentProposal = await asyncio.to_thread(
-                self.argument_builder.build, chosen_tool, task.description, upstream, self.build_context
-            )
+            # ── Step 2: Argument construction (no guessed inputs; ask when one answer would do) ──
+            proposal = await self._build_with_clarification(task, chosen_tool, upstream, state)
             input_args = proposal.args
             public_meta = {key: value for key, value in decision_meta.items() if key != "context"}
             await self._emit(

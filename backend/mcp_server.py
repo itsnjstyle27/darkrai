@@ -73,7 +73,12 @@ def services() -> AgentServices:
     global _services
     with _services_lock:
         if _services is None:
-            _services = AgentServices(approval_policy=os.getenv("DARKRAI_MCP_APPROVAL_POLICY", "deny"))
+            # No human is watching an MCP call: side effects are denied and clarifying questions are
+            # not waited on; the question is returned in the failure message for the client to act on.
+            _services = AgentServices(
+                approval_policy=os.getenv("DARKRAI_MCP_APPROVAL_POLICY", "deny"),
+                clarification_policy=os.getenv("DARKRAI_MCP_CLARIFICATION_POLICY", "decline"),
+            )
         return _services
 
 
