@@ -15,13 +15,14 @@ success is measured, never self-reported. Categories:
 from __future__ import annotations
 
 import csv
+import json
 import math
 import random
 import re
 import statistics
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from backend.llm.synthesizer import summarize_output
 
@@ -63,7 +64,26 @@ def check_output(task: EvalTask, outputs: List[Any]) -> bool:
         return all(str(part).lower() in text.lower() for part in (value if isinstance(value, list) else [value]))
     if kind == "exact_line":
         return any(line.strip() == str(value) for line in text.splitlines())
+    if kind == "contains_only":
+        # The answer must name the expected value and none of the alternatives,
+        # so printing every group does not count as answering "which one".
+        lowered = text.lower()
+        return str(value).lower() in lowered and not any(
+            str(other).lower() in lowered for other in task.check["exclude"]
+        )
     raise ValueError(f"Unknown check type {kind}")
+
+
+HANDWRITTEN_TASKS = Path(__file__).resolve().parent / "tasks" / "handwritten.json"
+
+
+def load_handwritten(path: Path = HANDWRITTEN_TASKS) -> List[EvalTask]:
+    """Hand-written prompts (see the file's description). ``decline`` tasks expect no claimed success."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return [
+        EvalTask(item["id"], item["category"], item["prompt"], item.get("expected_tool", "any"), item["check"])
+        for item in data["tasks"]
+    ]
 
 
 # ── Generators ───────────────────────────────────────────────────────────────
@@ -93,7 +113,7 @@ def _list_stats(rng: random.Random, index: int) -> EvalTask:
     threshold = sorted(values)[len(values) // 2]
     k = rng.randint(2, 3)
     primes = sorted(v for v in values if v > 1 and all(v % d for d in range(2, int(v**0.5) + 1)))
-    templates = [
+    templates: List[Tuple[str, Dict[str, Any]]] = [
         (f"Find the median of these samples: {listing}", {"type": "number", "value": statistics.median(values)}),
         (f"What is the mean of {listing}?", {"type": "number", "value": statistics.mean(values)}),
         (
@@ -155,7 +175,7 @@ def _load_csv(name: str) -> List[Dict[str, Any]]:
     return rows
 
 
-_REDUCERS = {
+_REDUCERS: Dict[str, Callable[[List[float]], float]] = {
     "total": sum,
     "average": statistics.mean,
     "median": statistics.median,

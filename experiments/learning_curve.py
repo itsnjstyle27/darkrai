@@ -202,7 +202,8 @@ def build_policies(env: Environment, encoder: Any, seed: int, work_dir: str) -> 
 
 # ── Experiment ───────────────────────────────────────────────────────────────
 def evaluate(policy: Any, env: Environment, tasks: List[EvalTask]) -> Dict[str, Any]:
-    correct, by_category = [], {}
+    correct: List[bool] = []
+    by_category: Dict[str, List[bool]] = {}
     for task in tasks:
         tool = policy.choose(task, explore=False)
         hit = env.outcome(task, tool)["correct"]
@@ -392,7 +393,7 @@ def main() -> Dict[str, Any]:
         descriptions = {p.label: p.description for p in build_policies(env, encoder, 0, work_dir)}
         tool_ids = env.tool_ids
 
-    report = {
+    report: Dict[str, Any] = {
         "status": "completed",
         "experiment": "policy_learning_curve",
         "generated_at": datetime.now(UTC).isoformat(),
