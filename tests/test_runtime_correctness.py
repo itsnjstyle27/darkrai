@@ -1,6 +1,7 @@
 """End-to-end checks that the runtime computes real answers and learns only from real outcomes."""
 
 import asyncio
+from pathlib import Path
 
 import pytest
 
@@ -9,6 +10,7 @@ from backend.agent.runtime.services import AgentServices
 from backend.agent.state.models import Goal, Task
 from backend.documents.store import DocumentStore
 from backend.learning.experience import ExperienceReplay
+from backend.llm.synthesizer import summarize_output
 from backend.memory.memory import MemorySystem
 from backend.tools.reliability import ToolReliabilityTracker
 from ml.evaluator.rule_based import RuleBasedEvaluator
@@ -89,6 +91,41 @@ def test_rule_based_planner_splits_only_at_step_boundaries():
     goal.original_prompt = "Calculate 100 + 200; then double it"
     first, second = planner.decompose(goal)
     assert second.dependencies == [first.task_id]
+
+
+def test_rule_based_planner_keeps_separate_questions_separate():
+    """Regression: a second question without numbers was merged into the first step, and
+    the first step's template answered only its own half while reporting success."""
+    planner = RuleBasedPlanner()
+    steps = planner.split_goal(
+        "What is the total revenue by region in the sales dataset; "
+        "how many days of paid annual leave do employees get; then save a report of the results"
+    )
+    assert len(steps) == 3
+    assert steps[1].startswith("how many days")
+    # Fragments that present or refer back to the previous result still belong to it.
+    assert planner.split_goal("Find the median of 3, 9, 4 and report it") == [
+        "Find the median of 3, 9, 4 and report it"
+    ]
+    assert len(planner.split_goal("Evaluate the Fibonacci series up to the 24th term and compute the sum")) == 1
+    # A request about something else does not, even without numbers.
+    assert len(planner.split_goal("Calculate 5 + 3 and find the leave policy in the handbook")) == 2
+
+
+def test_mixed_goal_answers_every_question(services):
+    """The README's demo goal: a dataset question, a document question, and a report of both."""
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    for path in [examples / "datasets" / "sales.csv", examples / "documents" / "northwind_employee_handbook.md"]:
+        services.documents.ingest(path.name, path.read_bytes())
+    state, events = _run(
+        services,
+        "What is the total revenue by region in the sales dataset; "
+        "how many days of paid annual leave do employees get; then save a report of the results",
+    )
+    complete = next(event for event in events if event["event"] == "complete")
+    assert complete["tasks_succeeded"] == complete["tasks_total"] == 3
+    rendered = " ".join(summarize_output(output, limit=5000) for output in complete["final_outputs"].values())
+    assert "'South': 7720000" in rendered and "24 days" in rendered
 
 
 def test_dependent_task_consumes_upstream_result(services):

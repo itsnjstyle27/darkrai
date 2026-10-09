@@ -152,13 +152,13 @@ class AgentRuntime:
     def _resources(self) -> Tuple[BuildContext, str]:
         """Datasets and documents the tools can use, for builders and the planner."""
         documents = self.services.documents
-        datasets: Dict[str, Dict[str, List[str]]] = {}
+        datasets: Dict[str, Dict[str, Any]] = {}
         doc_names: List[str] = []
         for record in documents.list():
             if record["kind"] == "dataset":
+                meta = documents.dataset_meta(record)
                 datasets[record["name"]] = {
-                    "columns": record["meta"].get("columns", []),
-                    "numeric_columns": record["meta"].get("numeric_columns", []),
+                    key: meta.get(key) for key in ("columns", "numeric_columns", "categories", "levels", "identifier")
                 }
             else:
                 doc_names.append(record["name"])

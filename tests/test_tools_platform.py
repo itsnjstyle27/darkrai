@@ -14,6 +14,7 @@ from backend.tools.documents import DocumentSearchTool, ReportWriterTool
 from backend.tools.python_executor import PythonExecutorTool
 from backend.tools.registry import ToolRegistry
 from backend.tools.web import UnsafeURLError, WebFetchTool, WebSearchTool, ensure_public_url
+from ml.evaluator.rule_based import RuleBasedEvaluator
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -37,6 +38,25 @@ def test_document_search_finds_the_right_section(store):
     assert top["document"] == "northwind_employee_handbook.md"
 
 
+@pytest.mark.parametrize(
+    "question, answerable",
+    [
+        ("How many days of paid annual leave do employees get?", True),
+        ("What is the payload capacity of the Aurora robot?", True),
+        # On-topic questions the documents cannot answer. Each retrieves a passage that
+        # scores above the 0.35 passage threshold, which alone used to accept it.
+        ("Who is the CEO of Northwind Labs?", False),
+        ("What colour is the Aurora robot?", False),
+        ("How many employees does Northwind have?", False),
+    ],
+)
+def test_evaluator_rejects_on_topic_passages_that_do_not_answer(store, question, answerable):
+    result = DocumentSearchTool(store).execute(query=question)
+    observation = {"status": result.status, "output": result.output, "evidence": {}}
+    verdict = RuleBasedEvaluator().evaluate(Task(description=question), "document_search", observation)
+    assert verdict["complete"] is answerable, verdict["checks"]
+
+
 def test_chunks_carry_title_and_section_context():
     chunks = chunk_text("# Guide\n\nIntro text.\n\n## Refunds\n\nRefunds take 7 days.")
     assert chunks == ["Guide\nIntro text.", "Guide > Refunds\nRefunds take 7 days."]
@@ -51,6 +71,50 @@ def test_dataset_ingest_and_template_analysis(store):
     result = PythonExecutorTool(dataset_loader=store.dataset_text).execute(**proposal.args)
     assert result.status == "success", result.error
     assert result.output["stdout"].strip() == "{'East': 6812000, 'North': 4170000, 'South': 7720000, 'West': 2780000}"
+
+
+@pytest.mark.parametrize(
+    "question, stdout",
+    [
+        # Category values become row filters (was: aggregated over every row).
+        ("What is the total units sold in the West region in the sales dataset?", "66"),
+        # Thresholds attach to their column (was: counted every student).
+        ("How many students have a cgpa above 9?", "2"),
+        # "Which ..." returns the label, not the value (was: the largest revenue figure).
+        ("Which product earned the most revenue in the sales data?", "Aurora: 19462000"),
+        ("Who has the lowest attendance among the students?", "Rohan: 71"),
+        # Short codes match case-sensitively: "me" is not the ME branch.
+        ("Tell me the average cgpa of the students", "8.27"),
+        ("What is the average cgpa of ME students?", "8.1"),
+        # Arg-max over group means, although "average" is the first operation word.
+        ("Which region has the lowest average units per order in the sales data?", "East: 7"),
+        # A numeric column followed by one of its observed values is an equality filter.
+        ("What is the average cgpa of semester 5 students?", "8.26"),
+    ],
+)
+def test_dataset_templates_answer_the_question_asked(store, question, stdout):
+    datasets = {record["name"]: store.dataset_meta(record) for record in store.list("dataset")}
+    proposal = ToolArgumentBuilder().build("python", question, context=BuildContext(datasets=datasets))
+    assert proposal.args is not None, proposal.note
+    result = PythonExecutorTool(dataset_loader=store.dataset_text).execute(**proposal.args)
+    assert result.status == "success", result.error
+    assert result.output["stdout"].strip() == stdout
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is the total revenue from the Central region in the sales dataset?",  # unknown value, unused column
+        "What is the total revenue in the sales dataset, then divide it by the number of orders",
+        "What is the average revenue of orders in 2025 in the sales dataset?",  # unattributed number
+        # Two questions in one task: answering only the first used to count as success.
+        "What is the total revenue by region in the sales dataset and how many days of leave do employees get",
+    ],
+)
+def test_dataset_templates_decline_unexpressible_qualifiers(store, question):
+    datasets = {record["name"]: store.dataset_meta(record) for record in store.list("dataset")}
+    proposal = ToolArgumentBuilder().build("python", question, context=BuildContext(datasets=datasets))
+    assert proposal.args is None
 
 
 def test_upload_validation_rejects_unsafe_inputs(tmp_path):

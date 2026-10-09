@@ -20,12 +20,15 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from backend.config.paths import data_path
 from backend.database.db import DatabaseRepository
+from backend.documents.relevance import passage_parts, split_sentences
 from backend.memory.memory import VectorBackend, VectorStore
 
 DOCUMENT_TYPES = {".txt": "text/plain", ".md": "text/markdown", ".pdf": "application/pdf"}
 DATASET_TYPES = {".csv": "text/csv"}
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 MAX_DATASET_ROWS = 50_000
+MAX_CATEGORY_VALUES = 50
+MAX_NUMERIC_LEVELS = 12
 CHUNK_CHARS = 600
 CHUNK_OVERLAP = 120
 
@@ -191,7 +194,12 @@ class DocumentStore:
                     "media_type": "text/csv",
                     "size_bytes": len(data),
                     "chunk_count": 0,
-                    "meta": {"columns": columns, "numeric_columns": numeric, "rows": len(rows)},
+                    "meta": {
+                        "columns": columns,
+                        "numeric_columns": numeric,
+                        "rows": len(rows),
+                        **profile_columns(columns, rows, numeric),
+                    },
                 }
             )
 
@@ -228,7 +236,35 @@ class DocumentStore:
                     "score": round(float(item.get("similarity", 0.0)), 4),
                 }
             )
-        return matches[:top_k]
+        matches = matches[:top_k]
+        self._attach_best_sentences(query, matches)
+        return matches
+
+    def _attach_best_sentences(self, query: str, matches: List[Dict[str, Any]]) -> None:
+        """Add each passage's best-supporting sentence and its similarity to the query."""
+        encoder = getattr(self.vectors, "encoder", None)
+        if encoder is None or not matches:
+            return
+        sentences: List[str] = []
+        owners: List[int] = []
+        for index, match in enumerate(matches):
+            for sentence in split_sentences(passage_parts(match["text"])[2]):
+                sentences.append(sentence)
+                owners.append(index)
+        if not sentences:
+            return
+        vectors = encoder.encode([query, *sentences], normalize_embeddings=True)
+        scores = vectors[1:] @ vectors[0]
+        for index, match in enumerate(matches):
+            candidates = [
+                (float(score), text)
+                for score, text, owner in zip(scores, sentences, owners, strict=True)
+                if owner == index
+            ]
+            if candidates:
+                score, text = max(candidates)
+                match["sentence"] = text
+                match["sentence_score"] = round(score, 4)
 
     def has_documents(self) -> bool:
         return bool(DatabaseRepository.list_documents("document"))
@@ -239,6 +275,42 @@ class DocumentStore:
 
     def dataset_catalog(self) -> Dict[str, List[str]]:
         return {record["name"]: record["meta"].get("columns", []) for record in self.list("dataset")}
+
+    def dataset_meta(self, record: Dict[str, Any]) -> Dict[str, Any]:
+        """A dataset's metadata, profiling the file for records stored before profiles existed."""
+        meta = dict(record.get("meta") or {})
+        if "categories" not in meta or "levels" not in meta:
+            text = self.dataset_text(record["name"])
+            if text is not None:
+                rows = list(csv.reader(io.StringIO(text)))[1:]
+                meta.update(profile_columns(meta.get("columns", []), rows, meta.get("numeric_columns", [])))
+        return meta
+
+
+def profile_columns(columns: List[str], rows: List[List[str]], numeric: List[str]) -> Dict[str, Any]:
+    """Distinct values of low-cardinality text columns, and the column that identifies rows.
+
+    The argument builder uses these to turn "revenue from the North region"
+    into a row filter instead of silently ignoring the qualifier.
+    """
+    categories: Dict[str, List[str]] = {}
+    levels: Dict[str, List[float]] = {}
+    identifier: Optional[str] = None
+    for index, column in enumerate(columns):
+        if column in numeric:
+            # Few distinct values ("semester": 3, 5) make "semester 3" a meaningful filter.
+            cells = (row[index].strip() for row in rows if index < len(row))
+            numbers = {float(cell) for cell in cells if cell and _is_number(cell)}
+            if len(numbers) <= MAX_NUMERIC_LEVELS:
+                levels[column] = sorted(numbers)
+            continue
+        values = [row[index].strip() for row in rows if index < len(row) and row[index].strip()]
+        distinct = sorted(set(values))
+        if identifier is None and values and len(distinct) == len(values):
+            identifier = column
+        if len(distinct) <= MAX_CATEGORY_VALUES:
+            categories[column] = distinct
+    return {"categories": categories, "levels": levels, "identifier": identifier}
 
 
 def _is_number(value: str) -> bool:

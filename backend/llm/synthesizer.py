@@ -35,7 +35,13 @@ def summarize_output(output: Any, limit: int = 600) -> str:
             ]
             return "\n".join(lines)[:limit]
         if "matches" in output and isinstance(output["matches"], list):
-            lines = [f"{item.get('document', '')} — {item.get('text', '')}" for item in output["matches"][:2]]
+            top = output["matches"][:2]
+            lines = [f"{item.get('document', '')} — {item.get('text', '')}" for item in top]
+            # Lead with the single sentence that best supports the answer, when known.
+            supported = [item for item in top if item.get("sentence")]
+            if supported:
+                best = max(supported, key=lambda item: float(item.get("sentence_score", 0.0)))
+                lines.insert(0, f"{best['sentence']} ({best.get('document', '')})")
             return "\n".join(lines)[:limit]
         if "text" in output:
             return str(output.get("title") or output.get("url") or "") + ": " + str(output["text"])[:limit]

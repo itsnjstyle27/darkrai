@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "baseline_vs_learned_tool_selection",
-  "generated_at": "2026-10-08T17:07:04.849855+00:00",
+  "generated_at": "2026-10-09T13:17:55.057608+00:00",
   "seed": 42,
   "trials": 3,
   "tasks_evaluated": 7,
@@ -30,8 +30,8 @@
       "variance": 0.0
     },
     "avg_latency_ms": {
-      "mean": 43.885,
-      "variance": 11.139382
+      "mean": 137.1791,
+      "variance": 4.44948
     },
     "avg_retries": {
       "mean": 0,
@@ -52,8 +52,8 @@
       "variance": 0.0
     },
     "avg_latency_ms": {
-      "mean": 103.7576,
-      "variance": 40.299791
+      "mean": 303.278,
+      "variance": 129.243505
     },
     "avg_retries": {
       "mean": 0,
@@ -67,7 +67,7 @@
   "deltas": {
     "tool_accuracy": 0.4286,
     "success_rate": 0.4286,
-    "avg_latency_ms": 59.8727,
+    "avg_latency_ms": 166.0989,
     "avg_retries": 0,
     "avg_reward": 0.4286
   },
@@ -82,8 +82,8 @@
         "expected_tool": "calculator",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.21974678337574005,
-          "calculator": 0.7802531719207764
+          "python": 0.15283161401748657,
+          "calculator": 0.8471683859825134
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -94,7 +94,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.1172,
+            "semantic_similarity": 0.0281,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -103,7 +103,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 26.81973333286199,
+        "latency_ms": 98.80189999967115,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -112,7 +112,7 @@
             "result": 467
           },
           "error": null,
-          "execution_time": 7.224082946777344e-05,
+          "execution_time": 0.00017976760864257812,
           "evidence": {
             "tool_id": "calculator",
             "input_keys": [
@@ -130,8 +130,8 @@
         "expected_tool": "calculator",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.11741481721401215,
-          "calculator": 0.8825851082801819
+          "python": 0.07852470129728317,
+          "calculator": 0.9214752912521362
         },
         "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
         "retrieved_memories": [
@@ -149,7 +149,7 @@
             "memory_boost": 0.15
           },
           "python": {
-            "semantic_similarity": 0.1172,
+            "semantic_similarity": 0.0281,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.0
           }
@@ -158,7 +158,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 34.154266667125434,
+        "latency_ms": 122.19346666703738,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -167,7 +167,7 @@
             "result": 467
           },
           "error": null,
-          "execution_time": 4.649162292480469e-05,
+          "execution_time": 0.0001437664031982422,
           "evidence": {
             "tool_id": "calculator",
             "input_keys": [
@@ -180,7 +180,7 @@
         }
       },
       "policy_changed": false,
-      "probability_shift_l1": 0.102332
+      "probability_shift_l1": 0.074307
     },
     {
       "task_id": "test_math_02",
@@ -192,8 +192,8 @@
         "expected_tool": "calculator",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.25756770372390747,
-          "calculator": 0.7424323558807373
+          "python": 0.19385360181331635,
+          "calculator": 0.8061463832855225
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -204,7 +204,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.0364,
+            "semantic_similarity": -0.0369,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -213,7 +213,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 25.33179999954882,
+        "latency_ms": 89.9784999989303,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -222,7 +222,7 @@
             "result": 1060
           },
           "error": null,
-          "execution_time": 4.744529724121094e-05,
+          "execution_time": 0.00013947486877441406,
           "evidence": {
             "tool_id": "calculator",
             "input_keys": [
@@ -240,8 +240,8 @@
         "expected_tool": "calculator",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.16265511512756348,
-          "calculator": 0.8373448848724365
+          "python": 0.11866673082113266,
+          "calculator": 0.8813332915306091
         },
         "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
         "retrieved_memories": [
@@ -259,7 +259,7 @@
             "memory_boost": 0.116
           },
           "python": {
-            "semantic_similarity": 0.0364,
+            "semantic_similarity": -0.0369,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.0
           }
@@ -268,7 +268,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 38.68279999975736,
+        "latency_ms": 127.41733333314187,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -277,7 +277,7 @@
             "result": 1060
           },
           "error": null,
-          "execution_time": 4.744529724121094e-05,
+          "execution_time": 0.00012636184692382812,
           "evidence": {
             "tool_id": "calculator",
             "input_keys": [
@@ -290,7 +290,7 @@
         }
       },
       "policy_changed": false,
-      "probability_shift_l1": 0.094913
+      "probability_shift_l1": 0.075187
     },
     {
       "task_id": "test_math_03",
@@ -302,8 +302,8 @@
         "expected_tool": "calculator",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.13942044973373413,
-          "calculator": 0.8605794906616211
+          "python": 0.08905540406703949,
+          "calculator": 0.9109445810317993
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -314,7 +314,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.0051,
+            "semantic_similarity": -0.0959,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -323,7 +323,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 28.898666664948298,
+        "latency_ms": 87.28396666629124,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -332,7 +332,7 @@
             "result": 112
           },
           "error": null,
-          "execution_time": 7.343292236328125e-05,
+          "execution_time": 0.00017189979553222656,
           "evidence": {
             "tool_id": "calculator",
             "input_keys": [
@@ -350,8 +350,8 @@
         "expected_tool": "calculator",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.07108692079782486,
-          "calculator": 0.9289130568504333
+          "python": 0.044140905141830444,
+          "calculator": 0.9558591246604919
         },
         "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
         "retrieved_memories": [
@@ -369,7 +369,7 @@
             "memory_boost": 0.15
           },
           "python": {
-            "semantic_similarity": 0.0051,
+            "semantic_similarity": -0.0959,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.0
           }
@@ -378,7 +378,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 39.382933333399706,
+        "latency_ms": 116.41276666584115,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -387,7 +387,7 @@
             "result": 112
           },
           "error": null,
-          "execution_time": 4.673004150390625e-05,
+          "execution_time": 0.0001494884490966797,
           "evidence": {
             "tool_id": "calculator",
             "input_keys": [
@@ -400,7 +400,7 @@
         }
       },
       "policy_changed": false,
-      "probability_shift_l1": 0.068334
+      "probability_shift_l1": 0.044915
     },
     {
       "task_id": "test_data_01",
@@ -412,8 +412,8 @@
         "expected_tool": "python",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.37750694155693054,
-          "calculator": 0.6224930286407471
+          "python": 0.4111303389072418,
+          "calculator": 0.5888696312904358
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -424,7 +424,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.0384,
+            "semantic_similarity": 0.0666,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -433,18 +433,18 @@
         "success": 0.0,
         "reward": 0.0,
         "retries": 0,
-        "latency_ms": 28.081766668037744,
+        "latency_ms": 91.27950000038254,
         "execution_status": "failed",
         "output_matches": false,
         "observation": {
           "status": "error",
           "output": null,
-          "error": "Invalid tool input: $.expression: required property is missing",
+          "error": "Invalid tool input: $: 'expression' is a required property",
           "execution_time": 0.0,
           "evidence": {
             "validation": "input_schema",
             "errors": [
-              "$.expression: required property is missing"
+              "$: 'expression' is a required property"
             ],
             "attempt": 1
           }
@@ -456,8 +456,8 @@
         "expected_tool": "python",
         "chosen_tool": "python",
         "distribution": {
-          "python": 0.5215016007423401,
-          "calculator": 0.4784983694553375
+          "python": 0.5564850568771362,
+          "calculator": 0.44351500272750854
         },
         "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
         "retrieved_memories": [
@@ -475,7 +475,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.0384,
+            "semantic_similarity": 0.0666,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.1172
           }
@@ -484,7 +484,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 159.21923333371524,
+        "latency_ms": 453.6255666668391,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -494,7 +494,7 @@
             "stderr": ""
           },
           "error": null,
-          "execution_time": 0.12790703773498535,
+          "execution_time": 0.34436631202697754,
           "evidence": {
             "tool_id": "python",
             "input_keys": [
@@ -507,7 +507,7 @@
         }
       },
       "policy_changed": true,
-      "probability_shift_l1": 0.143995
+      "probability_shift_l1": 0.145355
     },
     {
       "task_id": "test_data_02",
@@ -519,8 +519,8 @@
         "expected_tool": "python",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.3637217879295349,
-          "calculator": 0.6362782120704651
+          "python": 0.3634472191333771,
+          "calculator": 0.6365528106689453
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -531,7 +531,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.051,
+            "semantic_similarity": 0.0508,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -540,18 +540,18 @@
         "success": 0.0,
         "reward": 0.0,
         "retries": 0,
-        "latency_ms": 29.085866667931743,
+        "latency_ms": 94.46489999997236,
         "execution_status": "failed",
         "output_matches": false,
         "observation": {
           "status": "error",
           "output": null,
-          "error": "Invalid tool input: $.expression: required property is missing",
+          "error": "Invalid tool input: $: 'expression' is a required property",
           "execution_time": 0.0,
           "evidence": {
             "validation": "input_schema",
             "errors": [
-              "$.expression: required property is missing"
+              "$: 'expression' is a required property"
             ],
             "attempt": 1
           }
@@ -563,8 +563,8 @@
         "expected_tool": "python",
         "chosen_tool": "python",
         "distribution": {
-          "python": 0.5205537676811218,
-          "calculator": 0.47944629192352295
+          "python": 0.5202575325965881,
+          "calculator": 0.47974246740341187
         },
         "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
         "retrieved_memories": [
@@ -582,7 +582,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.051,
+            "semantic_similarity": 0.0508,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.1283
           }
@@ -591,7 +591,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 147.61953333315128,
+        "latency_ms": 413.53469999982434,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -601,7 +601,7 @@
             "stderr": ""
           },
           "error": null,
-          "execution_time": 0.0997166633605957,
+          "execution_time": 0.2380533218383789,
           "evidence": {
             "tool_id": "python",
             "input_keys": [
@@ -614,7 +614,7 @@
         }
       },
       "policy_changed": true,
-      "probability_shift_l1": 0.156832
+      "probability_shift_l1": 0.15681
     },
     {
       "task_id": "test_data_03",
@@ -626,8 +626,8 @@
         "expected_tool": "python",
         "chosen_tool": "calculator",
         "distribution": {
-          "python": 0.3709354102611542,
-          "calculator": 0.6290646195411682
+          "python": 0.3927686810493469,
+          "calculator": 0.6072313189506531
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -638,7 +638,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": -0.0306,
+            "semantic_similarity": -0.0121,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -647,18 +647,18 @@
         "success": 0.0,
         "reward": 0.0,
         "retries": 0,
-        "latency_ms": 30.093999999129057,
+        "latency_ms": 93.68663333346679,
         "execution_status": "failed",
         "output_matches": false,
         "observation": {
           "status": "error",
           "output": null,
-          "error": "Invalid tool input: $.expression: required property is missing",
+          "error": "Invalid tool input: $: 'expression' is a required property",
           "execution_time": 0.0,
           "evidence": {
             "validation": "input_schema",
             "errors": [
-              "$.expression: required property is missing"
+              "$: 'expression' is a required property"
             ],
             "attempt": 1
           }
@@ -670,8 +670,8 @@
         "expected_tool": "python",
         "chosen_tool": "python",
         "distribution": {
-          "python": 0.5552222728729248,
-          "calculator": 0.4447777271270752
+          "python": 0.5779372453689575,
+          "calculator": 0.4220627546310425
         },
         "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
         "retrieved_memories": [
@@ -689,7 +689,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": -0.0306,
+            "semantic_similarity": -0.0121,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.15
           }
@@ -698,7 +698,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 150.44153333534874,
+        "latency_ms": 432.1782333330096,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -708,7 +708,7 @@
             "stderr": ""
           },
           "error": null,
-          "execution_time": 0.0965878963470459,
+          "execution_time": 0.27089762687683105,
           "evidence": {
             "tool_id": "python",
             "input_keys": [
@@ -721,7 +721,7 @@
         }
       },
       "policy_changed": true,
-      "probability_shift_l1": 0.184287
+      "probability_shift_l1": 0.185169
     },
     {
       "task_id": "test_data_04",
@@ -733,8 +733,8 @@
         "expected_tool": "python",
         "chosen_tool": "python",
         "distribution": {
-          "python": 0.7144621014595032,
-          "calculator": 0.2855379581451416
+          "python": 0.7675114274024963,
+          "calculator": 0.23248860239982605
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [],
@@ -745,7 +745,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.0984,
+            "semantic_similarity": 0.1539,
             "historical_reward_boost": 0.0,
             "memory_boost": 0.0
           }
@@ -754,7 +754,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 138.88303333321042,
+        "latency_ms": 404.7583999999915,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -764,7 +764,7 @@
             "stderr": ""
           },
           "error": null,
-          "execution_time": 0.09770774841308594,
+          "execution_time": 0.3044130802154541,
           "evidence": {
             "tool_id": "python",
             "input_keys": [
@@ -782,8 +782,8 @@
         "expected_tool": "python",
         "chosen_tool": "python",
         "distribution": {
-          "python": 0.7144620418548584,
-          "calculator": 0.2855379581451416
+          "python": 0.7675114274024963,
+          "calculator": 0.23248855769634247
         },
         "memory_rationale": "No previous memory consulted.",
         "retrieved_memories": [
@@ -801,7 +801,7 @@
             "memory_boost": 0.0
           },
           "python": {
-            "semantic_similarity": 0.0984,
+            "semantic_similarity": 0.1539,
             "historical_reward_boost": 0.4,
             "memory_boost": 0.0
           }
@@ -810,7 +810,7 @@
         "success": 1.0,
         "reward": 1.0,
         "retries": 0,
-        "latency_ms": 156.80316666718377,
+        "latency_ms": 457.5838333342593,
         "execution_status": "success",
         "output_matches": true,
         "observation": {
@@ -820,7 +820,7 @@
             "stderr": ""
           },
           "error": null,
-          "execution_time": 0.09692668914794922,
+          "execution_time": 0.23355817794799805,
           "evidence": {
             "tool_id": "python",
             "input_keys": [
@@ -848,8 +848,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.7802531719207764,
-              "python": 0.21974678337574005
+              "calculator": 0.8471683859825134,
+              "python": 0.15283161401748657
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -860,7 +860,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.1172,
+                "semantic_similarity": 0.0281,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -869,7 +869,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 28.216999999131076,
+            "latency_ms": 105.71409999829484,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -878,7 +878,7 @@
                 "result": 467
               },
               "error": null,
-              "execution_time": 7.224082946777344e-05,
+              "execution_time": 0.00017976760864257812,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -896,8 +896,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.7424323558807373,
-              "python": 0.25756770372390747
+              "calculator": 0.8061463832855225,
+              "python": 0.19385360181331635
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -908,7 +908,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0364,
+                "semantic_similarity": -0.0369,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -917,7 +917,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 23.392399998556357,
+            "latency_ms": 91.4106999989599,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -926,7 +926,7 @@
                 "result": 1060
               },
               "error": null,
-              "execution_time": 4.744529724121094e-05,
+              "execution_time": 0.00013947486877441406,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -944,8 +944,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8605794906616211,
-              "python": 0.13942044973373413
+              "calculator": 0.9109445810317993,
+              "python": 0.08905540406703949
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -956,7 +956,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0051,
+                "semantic_similarity": -0.0959,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -965,7 +965,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 26.44779999900493,
+            "latency_ms": 90.54199999809498,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -974,7 +974,7 @@
                 "result": 112
               },
               "error": null,
-              "execution_time": 7.343292236328125e-05,
+              "execution_time": 0.00017189979553222656,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -992,8 +992,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6224930286407471,
-              "python": 0.37750694155693054
+              "calculator": 0.5888696312904358,
+              "python": 0.4111303389072418
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1004,7 +1004,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0384,
+                "semantic_similarity": 0.0666,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1013,18 +1013,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 25.26660000148695,
+            "latency_ms": 89.58300000085728,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -1036,8 +1036,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6362782120704651,
-              "python": 0.3637217879295349
+              "calculator": 0.6365528106689453,
+              "python": 0.3634472191333771
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1048,7 +1048,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.051,
+                "semantic_similarity": 0.0508,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1057,18 +1057,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 24.86480000152369,
+            "latency_ms": 88.84490000127698,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -1080,8 +1080,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6290646195411682,
-              "python": 0.3709354102611542
+              "calculator": 0.6072313189506531,
+              "python": 0.3927686810493469
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1092,7 +1092,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": -0.0306,
+                "semantic_similarity": -0.0121,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1101,18 +1101,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 25.185599999531405,
+            "latency_ms": 91.59500000168919,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -1124,8 +1124,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.7144621014595032,
-              "calculator": 0.2855379581451416
+              "python": 0.7675114274024963,
+              "calculator": 0.23248860239982605
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1136,7 +1136,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0984,
+                "semantic_similarity": 0.1539,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1145,7 +1145,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 129.9445000004198,
+            "latency_ms": 416.811900002358,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1155,7 +1155,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.09770774841308594,
+              "execution_time": 0.3044130802154541,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -1171,7 +1171,7 @@
         "metrics": {
           "tool_accuracy": 0.5714285714285714,
           "success_rate": 0.5714285714285714,
-          "avg_latency_ms": 40.4740999999506,
+          "avg_latency_ms": 139.21451428593303,
           "avg_retries": 0,
           "avg_reward": 0.5714285714285714
         }
@@ -1184,8 +1184,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8825851082801819,
-              "python": 0.11741481721401215
+              "calculator": 0.9214752912521362,
+              "python": 0.07852470129728317
             },
             "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1203,7 +1203,7 @@
                 "memory_boost": 0.15
               },
               "python": {
-                "semantic_similarity": 0.1172,
+                "semantic_similarity": 0.0281,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -1212,7 +1212,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 35.11110000181361,
+            "latency_ms": 124.71780000123545,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1221,7 +1221,7 @@
                 "result": 467
               },
               "error": null,
-              "execution_time": 4.649162292480469e-05,
+              "execution_time": 0.0001437664031982422,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -1239,8 +1239,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8373448848724365,
-              "python": 0.16265511512756348
+              "calculator": 0.8813332915306091,
+              "python": 0.11866673082113266
             },
             "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1258,7 +1258,7 @@
                 "memory_boost": 0.116
               },
               "python": {
-                "semantic_similarity": 0.0364,
+                "semantic_similarity": -0.0369,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -1267,7 +1267,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 32.531599998037564,
+            "latency_ms": 122.84599999838974,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1276,7 +1276,7 @@
                 "result": 1060
               },
               "error": null,
-              "execution_time": 4.744529724121094e-05,
+              "execution_time": 0.00012636184692382812,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -1294,8 +1294,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.9289130568504333,
-              "python": 0.07108692079782486
+              "calculator": 0.9558591246604919,
+              "python": 0.044140905141830444
             },
             "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1313,7 +1313,7 @@
                 "memory_boost": 0.15
               },
               "python": {
-                "semantic_similarity": 0.0051,
+                "semantic_similarity": -0.0959,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -1322,7 +1322,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 35.60469999865745,
+            "latency_ms": 135.6664000013552,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1331,7 +1331,7 @@
                 "result": 112
               },
               "error": null,
-              "execution_time": 4.673004150390625e-05,
+              "execution_time": 0.0001494884490966797,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -1349,8 +1349,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5215016007423401,
-              "calculator": 0.4784983694553375
+              "python": 0.5564850568771362,
+              "calculator": 0.44351500272750854
             },
             "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1368,7 +1368,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0384,
+                "semantic_similarity": 0.0666,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.1172
               }
@@ -1377,7 +1377,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 170.9737999990466,
+            "latency_ms": 484.1626000015822,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1387,7 +1387,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.12790703773498535,
+              "execution_time": 0.34436631202697754,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -1405,8 +1405,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5205537676811218,
-              "calculator": 0.47944629192352295
+              "python": 0.5202575325965881,
+              "calculator": 0.47974246740341187
             },
             "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1424,7 +1424,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.051,
+                "semantic_similarity": 0.0508,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.1283
               }
@@ -1433,7 +1433,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 143.09940000021015,
+            "latency_ms": 360.3462999999465,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1443,7 +1443,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.0997166633605957,
+              "execution_time": 0.2380533218383789,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -1461,8 +1461,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5552222728729248,
-              "calculator": 0.4447777271270752
+              "python": 0.5779372453689575,
+              "calculator": 0.4220627546310425
             },
             "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1480,7 +1480,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": -0.0306,
+                "semantic_similarity": -0.0121,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.15
               }
@@ -1489,7 +1489,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 135.33680000182358,
+            "latency_ms": 413.2272999995621,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1499,7 +1499,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.0965878963470459,
+              "execution_time": 0.27089762687683105,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -1517,8 +1517,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.7144620418548584,
-              "calculator": 0.2855379581451416
+              "python": 0.7675114274024963,
+              "calculator": 0.23248855769634247
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [
@@ -1536,7 +1536,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0984,
+                "semantic_similarity": 0.1539,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -1545,7 +1545,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 143.0134000001999,
+            "latency_ms": 382.8125,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1555,7 +1555,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.09692668914794922,
+              "execution_time": 0.23355817794799805,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -1571,7 +1571,7 @@
         "metrics": {
           "tool_accuracy": 1.0,
           "success_rate": 1.0,
-          "avg_latency_ms": 99.38154285711269,
+          "avg_latency_ms": 289.1112714288673,
           "avg_retries": 0,
           "avg_reward": 1.0
         },
@@ -1636,8 +1636,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.7802531719207764,
-              "python": 0.21974678337574005
+              "calculator": 0.8471683859825134,
+              "python": 0.15283161401748657
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1648,7 +1648,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.1172,
+                "semantic_similarity": 0.0281,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1657,7 +1657,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 27.03099999780534,
+            "latency_ms": 83.29799999773968,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1666,7 +1666,7 @@
                 "result": 467
               },
               "error": null,
-              "execution_time": 6.103515625e-05,
+              "execution_time": 0.00018906593322753906,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -1684,8 +1684,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.7424323558807373,
-              "python": 0.25756770372390747
+              "calculator": 0.8061463832855225,
+              "python": 0.19385360181331635
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1696,7 +1696,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0364,
+                "semantic_similarity": -0.0369,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1705,7 +1705,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 25.049100000615,
+            "latency_ms": 91.28939999936847,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1714,7 +1714,7 @@
                 "result": 1060
               },
               "error": null,
-              "execution_time": 4.7206878662109375e-05,
+              "execution_time": 0.00013017654418945312,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -1732,8 +1732,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8605794906616211,
-              "python": 0.13942044973373413
+              "calculator": 0.9109445810317993,
+              "python": 0.08905540406703949
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1744,7 +1744,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0051,
+                "semantic_similarity": -0.0959,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1753,7 +1753,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 25.814099997660378,
+            "latency_ms": 77.39650000075926,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1762,7 +1762,7 @@
                 "result": 112
               },
               "error": null,
-              "execution_time": 5.1975250244140625e-05,
+              "execution_time": 0.00011277198791503906,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -1780,8 +1780,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6224930286407471,
-              "python": 0.37750694155693054
+              "calculator": 0.5888696312904358,
+              "python": 0.4111303389072418
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1792,7 +1792,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0384,
+                "semantic_similarity": 0.0666,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1801,18 +1801,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 25.482900000497466,
+            "latency_ms": 84.7247999990941,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -1824,8 +1824,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6362782120704651,
-              "python": 0.3637217879295349
+              "calculator": 0.6365528106689453,
+              "python": 0.3634472191333771
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1836,7 +1836,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.051,
+                "semantic_similarity": 0.0508,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1845,18 +1845,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 26.392800002213335,
+            "latency_ms": 97.94390000024578,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -1868,8 +1868,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6290646195411682,
-              "python": 0.3709354102611542
+              "calculator": 0.6072313189506531,
+              "python": 0.3927686810493469
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1880,7 +1880,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": -0.0306,
+                "semantic_similarity": -0.0121,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1889,18 +1889,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 32.63349999906495,
+            "latency_ms": 93.93039999849861,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -1912,8 +1912,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.7144621014595032,
-              "calculator": 0.2855379581451416
+              "python": 0.7675114274024963,
+              "calculator": 0.23248860239982605
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -1924,7 +1924,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0984,
+                "semantic_similarity": 0.1539,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -1933,7 +1933,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 136.95100000040838,
+            "latency_ms": 411.3261999991664,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -1943,7 +1943,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.1011655330657959,
+              "execution_time": 0.3062021732330322,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -1959,7 +1959,7 @@
         "metrics": {
           "tool_accuracy": 0.5714285714285714,
           "success_rate": 0.5714285714285714,
-          "avg_latency_ms": 42.76491428546641,
+          "avg_latency_ms": 134.27274285641033,
           "avg_retries": 0,
           "avg_reward": 0.5714285714285714
         }
@@ -1972,8 +1972,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8825851082801819,
-              "python": 0.11741481721401215
+              "calculator": 0.9214752912521362,
+              "python": 0.07852470129728317
             },
             "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -1991,7 +1991,7 @@
                 "memory_boost": 0.15
               },
               "python": {
-                "semantic_similarity": 0.1172,
+                "semantic_similarity": 0.0281,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2000,7 +2000,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 33.218000000488246,
+            "latency_ms": 131.03920000139624,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2009,7 +2009,7 @@
                 "result": 467
               },
               "error": null,
-              "execution_time": 5.7220458984375e-05,
+              "execution_time": 0.00019359588623046875,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2027,8 +2027,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8373448848724365,
-              "python": 0.16265511512756348
+              "calculator": 0.8813332915306091,
+              "python": 0.11866673082113266
             },
             "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2046,7 +2046,7 @@
                 "memory_boost": 0.116
               },
               "python": {
-                "semantic_similarity": 0.0364,
+                "semantic_similarity": -0.0369,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2055,7 +2055,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 43.87710000082734,
+            "latency_ms": 139.91950000126963,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2064,7 +2064,7 @@
                 "result": 1060
               },
               "error": null,
-              "execution_time": 5.650520324707031e-05,
+              "execution_time": 0.00011801719665527344,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2082,8 +2082,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.9289130568504333,
-              "python": 0.07108692079782486
+              "calculator": 0.9558591246604919,
+              "python": 0.044140905141830444
             },
             "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2101,7 +2101,7 @@
                 "memory_boost": 0.15
               },
               "python": {
-                "semantic_similarity": 0.0051,
+                "semantic_similarity": -0.0959,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2110,7 +2110,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 40.302500001416774,
+            "latency_ms": 103.53469999972731,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2119,7 +2119,7 @@
                 "result": 112
               },
               "error": null,
-              "execution_time": 5.435943603515625e-05,
+              "execution_time": 0.000102996826171875,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2137,8 +2137,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5215016007423401,
-              "calculator": 0.4784983694553375
+              "python": 0.5564850568771362,
+              "calculator": 0.44351500272750854
             },
             "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2156,7 +2156,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0384,
+                "semantic_similarity": 0.0666,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.1172
               }
@@ -2165,7 +2165,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 158.57160000086878,
+            "latency_ms": 443.04420000116806,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2175,7 +2175,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.11420559883117676,
+              "execution_time": 0.3131988048553467,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -2193,8 +2193,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5205537676811218,
-              "calculator": 0.47944629192352295
+              "python": 0.5202575325965881,
+              "calculator": 0.47974246740341187
             },
             "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2212,7 +2212,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.051,
+                "semantic_similarity": 0.0508,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.1283
               }
@@ -2221,7 +2221,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 162.86079999918002,
+            "latency_ms": 465.1522999993176,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2231,7 +2231,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.11835741996765137,
+              "execution_time": 0.31390380859375,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -2249,8 +2249,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5552222728729248,
-              "calculator": 0.4447777271270752
+              "python": 0.5779372453689575,
+              "calculator": 0.4220627546310425
             },
             "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2268,7 +2268,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": -0.0306,
+                "semantic_similarity": -0.0121,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.15
               }
@@ -2277,7 +2277,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 186.35730000096373,
+            "latency_ms": 424.74570000194944,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2287,7 +2287,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.12767696380615234,
+              "execution_time": 0.3012979030609131,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -2305,8 +2305,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.7144620418548584,
-              "calculator": 0.2855379581451416
+              "python": 0.7675114274024963,
+              "calculator": 0.23248855769634247
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [
@@ -2324,7 +2324,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0984,
+                "semantic_similarity": 0.1539,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2333,7 +2333,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 163.9537000010023,
+            "latency_ms": 511.17880000310834,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2343,7 +2343,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.10516548156738281,
+              "execution_time": 0.337327241897583,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -2359,7 +2359,7 @@
         "metrics": {
           "tool_accuracy": 1.0,
           "success_rate": 1.0,
-          "avg_latency_ms": 112.73442857210674,
+          "avg_latency_ms": 316.9449142868481,
           "avg_retries": 0,
           "avg_reward": 1.0
         },
@@ -2424,8 +2424,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.7802531719207764,
-              "python": 0.21974678337574005
+              "calculator": 0.8471683859825134,
+              "python": 0.15283161401748657
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2436,7 +2436,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.1172,
+                "semantic_similarity": 0.0281,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2445,7 +2445,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 25.21120000164956,
+            "latency_ms": 107.39360000297893,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2454,7 +2454,7 @@
                 "result": 467
               },
               "error": null,
-              "execution_time": 5.173683166503906e-05,
+              "execution_time": 0.00011229515075683594,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2472,8 +2472,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.7424323558807373,
-              "python": 0.25756770372390747
+              "calculator": 0.8061463832855225,
+              "python": 0.19385360181331635
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2484,7 +2484,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0364,
+                "semantic_similarity": -0.0369,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2493,7 +2493,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 27.553899999475107,
+            "latency_ms": 87.23539999846253,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2502,7 +2502,7 @@
                 "result": 1060
               },
               "error": null,
-              "execution_time": 5.0067901611328125e-05,
+              "execution_time": 6.246566772460938e-05,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2520,8 +2520,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8605794906616211,
-              "python": 0.13942044973373413
+              "calculator": 0.9109445810317993,
+              "python": 0.08905540406703949
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2532,7 +2532,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0051,
+                "semantic_similarity": -0.0959,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2541,7 +2541,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 34.43409999817959,
+            "latency_ms": 93.91340000001946,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2550,7 +2550,7 @@
                 "result": 112
               },
               "error": null,
-              "execution_time": 5.030632019042969e-05,
+              "execution_time": 0.00016045570373535156,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2568,8 +2568,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6224930286407471,
-              "python": 0.37750694155693054
+              "calculator": 0.5888696312904358,
+              "python": 0.4111303389072418
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2580,7 +2580,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0384,
+                "semantic_similarity": 0.0666,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2589,18 +2589,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 33.49580000212882,
+            "latency_ms": 99.53070000119624,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -2612,8 +2612,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6362782120704651,
-              "python": 0.3637217879295349
+              "calculator": 0.6365528106689453,
+              "python": 0.3634472191333771
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2624,7 +2624,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.051,
+                "semantic_similarity": 0.0508,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2633,18 +2633,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 36.00000000005821,
+            "latency_ms": 96.6058999983943,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -2656,8 +2656,8 @@
             "expected_tool": "python",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.6290646195411682,
-              "python": 0.3709354102611542
+              "calculator": 0.6072313189506531,
+              "python": 0.3927686810493469
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2668,7 +2668,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": -0.0306,
+                "semantic_similarity": -0.0121,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2677,18 +2677,18 @@
             "success": 0.0,
             "reward": 0.0,
             "retries": 0,
-            "latency_ms": 32.46289999879082,
+            "latency_ms": 95.53450000021257,
             "execution_status": "failed",
             "output_matches": false,
             "observation": {
               "status": "error",
               "output": null,
-              "error": "Invalid tool input: $.expression: required property is missing",
+              "error": "Invalid tool input: $: 'expression' is a required property",
               "execution_time": 0.0,
               "evidence": {
                 "validation": "input_schema",
                 "errors": [
-                  "$.expression: required property is missing"
+                  "$: 'expression' is a required property"
                 ],
                 "attempt": 1
               }
@@ -2700,8 +2700,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.7144621014595032,
-              "calculator": 0.2855379581451416
+              "python": 0.7675114274024963,
+              "calculator": 0.23248860239982605
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [],
@@ -2712,7 +2712,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0984,
+                "semantic_similarity": 0.1539,
                 "historical_reward_boost": 0.0,
                 "memory_boost": 0.0
               }
@@ -2721,7 +2721,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 149.7535999988031,
+            "latency_ms": 386.13709999845014,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2731,7 +2731,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.10997462272644043,
+              "execution_time": 0.27222371101379395,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -2747,7 +2747,7 @@
         "metrics": {
           "tool_accuracy": 0.5714285714285714,
           "success_rate": 0.5714285714285714,
-          "avg_latency_ms": 48.41592857129789,
+          "avg_latency_ms": 138.0500857142449,
           "avg_retries": 0,
           "avg_reward": 0.5714285714285714
         }
@@ -2760,8 +2760,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8825851082801819,
-              "python": 0.11741481721401215
+              "calculator": 0.9214752912521362,
+              "python": 0.07852470129728317
             },
             "memory_rationale": "Retrieved memory with similarity 0.57 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2779,7 +2779,7 @@
                 "memory_boost": 0.15
               },
               "python": {
-                "semantic_similarity": 0.1172,
+                "semantic_similarity": 0.0281,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2788,7 +2788,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 34.13369999907445,
+            "latency_ms": 110.82339999848045,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2797,7 +2797,7 @@
                 "result": 467
               },
               "error": null,
-              "execution_time": 5.412101745605469e-05,
+              "execution_time": 5.793571472167969e-05,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2815,8 +2815,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.8373448848724365,
-              "python": 0.16265511512756348
+              "calculator": 0.8813332915306091,
+              "python": 0.11866673082113266
             },
             "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2834,7 +2834,7 @@
                 "memory_boost": 0.116
               },
               "python": {
-                "semantic_similarity": 0.0364,
+                "semantic_similarity": -0.0369,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2843,7 +2843,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 39.639700000407174,
+            "latency_ms": 119.48649999976624,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2852,7 +2852,7 @@
                 "result": 1060
               },
               "error": null,
-              "execution_time": 5.340576171875e-05,
+              "execution_time": 0.0001518726348876953,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2870,8 +2870,8 @@
             "expected_tool": "calculator",
             "chosen_tool": "calculator",
             "distribution": {
-              "calculator": 0.9289130568504333,
-              "python": 0.07108692079782486
+              "calculator": 0.9558591246604919,
+              "python": 0.044140905141830444
             },
             "memory_rationale": "Retrieved memory with similarity 0.55 for tool 'calculator' (historical reward: 1.00); evidence weight: +0.17. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2889,7 +2889,7 @@
                 "memory_boost": 0.15
               },
               "python": {
-                "semantic_similarity": 0.0051,
+                "semantic_similarity": -0.0959,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -2898,7 +2898,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 42.24160000012489,
+            "latency_ms": 110.0371999964409,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2907,7 +2907,7 @@
                 "result": 112
               },
               "error": null,
-              "execution_time": 5.459785461425781e-05,
+              "execution_time": 0.0001125335693359375,
               "evidence": {
                 "tool_id": "calculator",
                 "input_keys": [
@@ -2925,8 +2925,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5215016007423401,
-              "calculator": 0.4784983694553375
+              "python": 0.5564850568771362,
+              "calculator": 0.44351500272750854
             },
             "memory_rationale": "Retrieved memory with similarity 0.39 for tool 'python' (historical reward: 1.00); evidence weight: +0.12. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -2944,7 +2944,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0384,
+                "semantic_similarity": 0.0666,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.1172
               }
@@ -2953,7 +2953,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 148.11230000123032,
+            "latency_ms": 433.66989999776706,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -2963,7 +2963,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.10936999320983887,
+              "execution_time": 0.3054325580596924,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -2981,8 +2981,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5205537676811218,
-              "calculator": 0.47944629192352295
+              "python": 0.5202575325965881,
+              "calculator": 0.47974246740341187
             },
             "memory_rationale": "Retrieved memory with similarity 0.43 for tool 'python' (historical reward: 1.00); evidence weight: +0.13. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -3000,7 +3000,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.051,
+                "semantic_similarity": 0.0508,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.1283
               }
@@ -3009,7 +3009,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 136.8984000000637,
+            "latency_ms": 415.10550000020885,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -3019,7 +3019,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.10021495819091797,
+              "execution_time": 0.28259992599487305,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -3037,8 +3037,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.5552222728729248,
-              "calculator": 0.4447777271270752
+              "python": 0.5779372453689575,
+              "calculator": 0.4220627546310425
             },
             "memory_rationale": "Retrieved memory with similarity 0.52 for tool 'python' (historical reward: 1.00); evidence weight: +0.16. Per-tool memory shift is capped at +/-0.15.",
             "retrieved_memories": [
@@ -3056,7 +3056,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": -0.0306,
+                "semantic_similarity": -0.0121,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.15
               }
@@ -3065,7 +3065,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 129.63050000325893,
+            "latency_ms": 458.5616999975173,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -3075,7 +3075,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.09043407440185547,
+              "execution_time": 0.3310887813568115,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -3093,8 +3093,8 @@
             "expected_tool": "python",
             "chosen_tool": "python",
             "distribution": {
-              "python": 0.7144620418548584,
-              "calculator": 0.2855379581451416
+              "python": 0.7675114274024963,
+              "calculator": 0.23248855769634247
             },
             "memory_rationale": "No previous memory consulted.",
             "retrieved_memories": [
@@ -3112,7 +3112,7 @@
                 "memory_boost": 0.0
               },
               "python": {
-                "semantic_similarity": 0.0984,
+                "semantic_similarity": 0.1539,
                 "historical_reward_boost": 0.4,
                 "memory_boost": 0.0
               }
@@ -3121,7 +3121,7 @@
             "success": 1.0,
             "reward": 1.0,
             "retries": 0,
-            "latency_ms": 163.44240000034915,
+            "latency_ms": 478.76019999966957,
             "execution_status": "success",
             "output_matches": true,
             "observation": {
@@ -3131,7 +3131,7 @@
                 "stderr": ""
               },
               "error": null,
-              "execution_time": 0.1161799430847168,
+              "execution_time": 0.33066582679748535,
               "evidence": {
                 "tool_id": "python",
                 "input_keys": [
@@ -3147,7 +3147,7 @@
         "metrics": {
           "tool_accuracy": 1.0,
           "success_rate": 1.0,
-          "avg_latency_ms": 99.15694285778694,
+          "avg_latency_ms": 303.7777714271215,
           "avg_retries": 0,
           "avg_reward": 1.0
         },

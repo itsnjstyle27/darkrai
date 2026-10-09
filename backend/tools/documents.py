@@ -63,6 +63,8 @@ class DocumentSearchTool(BaseTool):
                 "chunk_index": {"type": "integer"},
                 "text": {"type": "string"},
                 "score": {"type": "number"},
+                "sentence": {"type": "string", "description": "Best-supporting sentence of the passage"},
+                "sentence_score": {"type": "number"},
             },
             "required": ["document", "document_id", "chunk_index", "text", "score"],
         }

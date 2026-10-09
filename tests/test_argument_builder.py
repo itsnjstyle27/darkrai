@@ -79,6 +79,43 @@ def test_python_declines_tasks_without_a_template():
     assert build_python_code("Research five laptops under 70000 rupees and create report") is None
 
 
+# Regressions from the first hand-written evaluation (docs/EVALUATION.md): each
+# template answered a different question than the one asked and reported success.
+@pytest.mark.parametrize(
+    "text, stdout",
+    [
+        # Filters narrow the list before aggregates run (was: counted every value).
+        ("How many values are odd in 3, 8, 11, 14?", "2"),
+        ("Add up the values above 10 in 4, 12, 20", "32"),
+        # "population" selects pstdev (was: sample standard deviation).
+        ("What is the population standard deviation of 1, 2, 3, 4?", "1.118033988749895"),
+        # A follow-up step applies to the aggregate (was: silently dropped).
+        ("Take the median of 5, 9, 1, then double it", "10"),
+        # A range is not a two-item list (was: primes of [10, 30] -> "[]", accepted as success).
+        ("List the primes between 40 and 60", "[41, 43, 47, 53, 59]"),
+        ("How many odd numbers are there below 10?", "5"),
+        ("Which values between 10 and 20 appear in 5, 12, 18, 25?", "[12, 18]"),
+        ("Tell me whether 89 is prime", "True"),
+    ],
+)
+def test_python_templates_honour_every_qualifier(text, stdout):
+    result = PythonExecutorTool().execute(code=build_python_code(text))
+    assert result.status == "success", result.error
+    assert result.output["stdout"].strip() == stdout
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "List the values greater than or equal to 20 from 12, 25, 31",  # unused number: a dropped qualifier
+        "Find the mean of 2, 4, 6, then explain why it matters",  # follow-up that cannot be computed
+        "Sort 9, 2, 7, then double it",  # follow-up on a list result
+    ],
+)
+def test_python_templates_decline_what_they_cannot_express(text):
+    assert build_python_code(text) is None
+
+
 def test_builder_reports_why_arguments_are_missing():
     proposal = ToolArgumentBuilder().build("python", "Summarise today's news")
     assert proposal.args is None

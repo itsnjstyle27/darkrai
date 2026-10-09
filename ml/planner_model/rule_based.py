@@ -19,6 +19,11 @@ _STEP_VERBS = (
 _OPERATION_VERBS = r"\b(?:add|subtract|multiply|divide|double|halve|square|cube|raise|increase|decrease)\b"
 # "save a report of the results" is a step of its own that needs every earlier result.
 _REPORT_STEP = r"\b(?:save|write|export|store)\b.*\b(?:report|file|summary|results?)\b"
+# Fragments such as "and report it" describe how to present the previous step's answer.
+_PRESENTATION = (
+    r"^(?:and\s+)?(?:report|explain|show|present|summari[sz]e|display|describe|print|format|give|tell|return)\b"
+)
+_QUESTION = r"^(?:and\s+)?(?:what|which|who|whom|whose|when|where|why|how|is|are|was|were|does|do|did|can|could)\b"
 
 
 class RuleBasedPlanner:
@@ -34,11 +39,16 @@ class RuleBasedPlanner:
                 continue
             if (
                 steps
+                # Presents or refers back to the previous result ("and report it", "and compute
+                # the sum"), so it is part of that step. A new question or a request about
+                # something else is a step of its own: merging those once let a template
+                # answer only the first half of the merged task and still report success.
+                and (re.search(_PRESENTATION, piece, re.IGNORECASE) or REFERENCE_PATTERN.search(piece))
+                and not re.search(_QUESTION, piece, re.IGNORECASE)
                 and not re.search(r"\d", normalize(piece))
                 and not re.search(_OPERATION_VERBS, piece, re.IGNORECASE)
                 and not re.search(_REPORT_STEP, piece, re.IGNORECASE)
             ):
-                # Steps without data or an operation ("and report it") describe presentation, not new work.
                 steps[-1] = f"{steps[-1]} and {piece}"
             else:
                 steps.append(piece)

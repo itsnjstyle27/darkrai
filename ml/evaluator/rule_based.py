@@ -5,51 +5,10 @@ actor's own claim of success, and reports which checks drove the verdict.
 """
 
 import math
-import re
 from typing import Any, Dict
 
 from backend.agent.executor.argument_builder import requests_report
-
-RELEVANCE_THRESHOLD = 0.35
-_STOPWORDS = {
-    "what",
-    "which",
-    "when",
-    "where",
-    "does",
-    "have",
-    "with",
-    "from",
-    "that",
-    "this",
-    "there",
-    "their",
-    "about",
-    "many",
-    "much",
-    "long",
-    "show",
-    "find",
-    "tell",
-    "give",
-    "into",
-    "each",
-    "your",
-    "will",
-}
-
-
-def _terms(text: str) -> set:
-    words = re.findall(r"[a-z0-9]+", text.lower())
-    return {word.rstrip("s") for word in words if len(word) >= 4 and word not in _STOPWORDS}
-
-
-def _shares_terms(query: str, matches: list) -> bool:
-    """At least one content word of the question appears in a retrieved passage."""
-    wanted = _terms(query)
-    if not wanted:
-        return True
-    return any(wanted & _terms(str(match.get("text", ""))) for match in matches)
+from backend.documents.relevance import COVERAGE_THRESHOLD, PASSAGE_THRESHOLD, SENTENCE_THRESHOLD, question_coverage
 
 
 class RuleBasedEvaluator:
@@ -91,11 +50,17 @@ class RuleBasedEvaluator:
             matches = output.get("matches", []) if isinstance(output, dict) else []
             checks["has_passages"] = bool(matches)
             best = max((float(item.get("score", 0.0)) for item in matches), default=0.0)
-            # Retrieval always returns *something*; an unrelated passage must not count as an
-            # answer. On the bundled corpus, answering passages score >= 0.378 and unrelated
-            # questions <= 0.332, so 0.35 separates them; lexical overlap guards the threshold.
-            checks["relevant_passage"] = best >= RELEVANCE_THRESHOLD
-            checks["shares_query_terms"] = _shares_terms(getattr(task, "description", "") or "", matches)
+            # Retrieval always returns *something*, and an on-topic passage is not an answer:
+            # "What is the dress code?" retrieves the working-hours section. Three calibrated
+            # signals must agree (see backend/documents/relevance.py).
+            question = getattr(task, "description", "") or ""
+            checks["relevant_passage"] = best >= PASSAGE_THRESHOLD
+            checks["covers_question_terms"] = bool(matches) and (
+                question_coverage(question, str(matches[0].get("text", ""))) >= COVERAGE_THRESHOLD
+            )
+            sentence_scores = [float(item["sentence_score"]) for item in matches[:2] if "sentence_score" in item]
+            if sentence_scores:
+                checks["supporting_sentence"] = max(sentence_scores) >= SENTENCE_THRESHOLD
             if best < 0.45:
                 quality -= 0.3
         elif action == "web_fetch":

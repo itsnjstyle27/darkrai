@@ -1,8 +1,8 @@
 {
   "status": "completed",
   "experiment": "policy_learning_curve",
-  "generated_at": "2026-10-08T18:59:47.475946+00:00",
-  "runtime_seconds": 429.6,
+  "generated_at": "2026-10-09T13:26:46.006678+00:00",
+  "runtime_seconds": 492.9,
   "config": {
     "seeds": [
       11,

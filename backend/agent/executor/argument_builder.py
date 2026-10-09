@@ -11,6 +11,7 @@ chain without changing the runtime contract.
 
 import ast
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -171,21 +172,36 @@ def build_calculator_expression(text: str, upstream_numbers: Optional[List[float
 
 _FENCED_CODE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
 
-_LIST_OPERATIONS = [
-    # (name, trigger regex, code template using `values`)
-    ("median", r"\bmedian\b", "statistics.median(values)"),
-    ("mean", r"\b(?:mean|average|avg)\b", "statistics.mean(values)"),
-    ("stdev", r"\bstandard\s+deviation\b|\bstd(?:ev)?\b", "statistics.stdev(values)"),
-    ("variance", r"\bvariance\b", "statistics.variance(values)"),
-    ("range", r"\brange\b(?!\s*\()", "max(values) - min(values)"),
+# Filters narrow the list; aggregates then run on what is left, so
+# "how many of these are even" counts the even values, not all of them.
+_LIST_FILTERS = [
     ("primes", r"\bprimes?\b", "sorted(v for v in values if is_prime(v))"),
     ("even", r"\beven\b", "[v for v in values if v % 2 == 0]"),
     ("odd", r"\bodd\b", "[v for v in values if v % 2 == 1]"),
     ("unique", r"\b(?:unique|distinct|duplicates?|dedupe)\b", "sorted(set(values))"),
+]
+_LIST_AGGREGATES = [
+    ("median", r"\bmedian\b", "statistics.median(values)"),
+    ("mean", r"\b(?:mean|average|avg)\b", "statistics.mean(values)"),
+    ("stdev", r"\bstandard\s+deviation\b|\bstd(?:ev)?\b", "statistics.{p}stdev(values)"),
+    ("variance", r"\bvariance\b", "statistics.{p}variance(values)"),
+    ("range", r"\brange\b(?!\s*\()", "max(values) - min(values)"),
     ("count", r"\bhow\s+many\b|\bcount\b", "len(values)"),
     ("sum", r"\bsum\b|\btotal\b|\badd\s+up\b", "sum(values)"),
     ("max", r"\b(?:max(?:imum)?|largest|highest|biggest)\b(?!\s+\d)", "max(values)"),
     ("min", r"\b(?:min(?:imum)?|smallest|lowest)\b(?!\s+\d)", "min(values)"),
+]
+_PROGRAM_HELPERS = [
+    "import statistics",
+    "def is_prime(n):",
+    "    n = int(n)",
+    "    return n == abs(n) and n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))",
+    "def show(value):",
+    "    if isinstance(value, float) and value.is_integer():",
+    "        value = int(value)",
+    "    if isinstance(value, list):",
+    "        value = [int(v) if isinstance(v, float) and v.is_integer() else v for v in value]",
+    "    return value",
 ]
 
 
@@ -193,49 +209,123 @@ def _clean(values: List[float]) -> str:
     return "[" + ", ".join(as_number_literal(v) for v in values) + "]"
 
 
-def _list_program(s: str, values: List[float]) -> Optional[str]:
-    expressions: List[tuple] = []
+def _split_steps(s: str) -> List[str]:
+    """Split "X, then Y; after that Z" the same way the calculator compiler does."""
+    return [clause for clause in re.split(r",?\s*(?:\band\s+)?\bthen\b|;\s*|\bafter\s+that\b", s) if clause.strip()]
+
+
+# "What is the total revenue ... and how many days of leave ...": two questions in one
+# task. A template answers at most one of them, so it declines instead.
+_COMPOUND_QUESTION = re.compile(r"\band\s+(?:how|what|which|who|when|where|why)\b")
+
+
+def _all_numbers_consumed(text: str, consumed: List[float]) -> bool:
+    """True when every number in the text is accounted for by the program.
+
+    A number the template did not use is a qualifier it silently dropped
+    ("values greater than or equal to 20", "the first 5 readings"), so the
+    template declines instead of answering a different question.
+    """
+    remaining = Counter(float(n) for n in re.findall(NUMBER_PATTERN, text))
+    remaining.subtract(Counter(float(n) for n in consumed))
+    return all(count <= 0 for count in remaining.values())
+
+
+_BETWEEN = re.compile(
+    rf"\b(?:between\s+({NUMBER_PATTERN})\s+and|from\s+({NUMBER_PATTERN})\s+to)\s+({NUMBER_PATTERN})\b"
+)
+_UP_TO = re.compile(r"\b(below|under|less\s+than|up\s+to)\s+(\d+)\b")
+MAX_RANGE = 100_000
+
+
+def _bounds(match: re.Match) -> tuple:
+    low, high = float(match.group(1) or match.group(2)), float(match.group(3))
+    return min(low, high), max(low, high)
+
+
+def _integer_range(s: str, values: Optional[List[float]]) -> Optional[tuple]:
+    """(numbers stated in the text, program source) when the task names a range.
+
+    "primes between 10 and 30" would otherwise be read as the two-item list
+    [10, 30]; "even numbers below 20" has no list at all.
+    """
+    between = _BETWEEN.search(s)
+    if between and (values is None or sorted(values) == list(_bounds(between))):
+        low, high = _bounds(between)
+        if not (low.is_integer() and high.is_integer()):
+            return None
+        stated, start, stop = [low, high], int(low), int(high) + 1
+    elif values is None and (bound := _UP_TO.search(s)):
+        limit = int(bound.group(2))
+        # "even numbers up to 10" means the counting numbers 1..10.
+        stated, start, stop = [float(limit)], 1, limit + (1 if bound.group(1).startswith("up") else 0)
+    else:
+        return None
+    if stop - start > MAX_RANGE:
+        return None
+    return stated, f"list(range({start}, {stop}))"
+
+
+def _list_program(
+    s: str, values: List[float], continuations: List[str], values_source: Optional[str] = None
+) -> Optional[str]:
+    filters: List[tuple] = []
+    aggregates: List[tuple] = []  # (position, expression, returns_scalar)
+    consumed = list(values)
+    between = _BETWEEN.search(s)
+    if between and values_source is None:
+        low, high = _bounds(between)
+        consumed += [low, high]
+        filters.append(
+            (between.start(), f"[v for v in values if {as_number_literal(low)} <= v <= {as_number_literal(high)}]")
+        )
     k_match = re.search(r"\b(top|largest|highest|bottom|smallest|lowest)\s+(\d+)\b", s)
     if k_match:
         k = int(k_match.group(2))
+        consumed.append(k)
         descending = k_match.group(1) in ("top", "largest", "highest")
-        expressions.append((k_match.start(), f"sorted(values, reverse={descending})[:{k}]"))
+        aggregates.append((k_match.start(), f"sorted(values, reverse={descending})[:{k}]", False))
     threshold = re.search(
         rf"\b(above|over|greater\s+than|more\s+than|exceeding|below|under|less\s+than)\s+({NUMBER_PATTERN})", s
     )
-    if threshold:
-        op = (
-            "<"
-            if threshold.group(1) in ("below", "under", "less than") or threshold.group(1).startswith("less")
-            else ">"
-        )
-        expressions.append((threshold.start(), f"[v for v in values if v {op} {threshold.group(2)}]"))
+    if threshold and not (values_source and threshold.group(1) in ("below", "under", "less than")):
+        consumed.append(float(threshold.group(2)))
+        op = "<" if threshold.group(1) in ("below", "under") or threshold.group(1).startswith("less") else ">"
+        filters.append((threshold.start(), f"[v for v in values if v {op} {threshold.group(2)}]"))
     sort_match = re.search(r"\bsort|\border\b|\brank", s)
     if sort_match and not k_match:
         descending = bool(re.search(r"descend|decreas|high(?:est)?\s+to\s+low|largest\s+first|reverse", s))
-        expressions.append((sort_match.start(), f"sorted(values, reverse={descending})"))
-    for _, pattern, template in _LIST_OPERATIONS:
+        aggregates.append((sort_match.start(), f"sorted(values, reverse={descending})", False))
+    for _, pattern, template in _LIST_FILTERS:
         match = re.search(pattern, s)
         if match:
-            expressions.append((match.start(), template))
-    if not expressions:
+            filters.append((match.start(), template))
+    population = "p" if re.search(r"\bpopulation\b", s) else ""
+    for _, pattern, template in _LIST_AGGREGATES:
+        match = re.search(pattern, s)
+        if match and not (k_match and template in ("max(values)", "min(values)")):
+            aggregates.append((match.start(), template.format(p=population), True))
+    if not (filters or aggregates) or not _all_numbers_consumed(s, consumed):
         return None
-    expressions.sort(key=lambda item: item[0])
-    lines = [
-        "import statistics",
-        "def is_prime(n):",
-        "    n = int(n)",
-        "    return n == abs(n) and n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))",
-        "def show(value):",
-        "    if isinstance(value, float) and value.is_integer():",
-        "        value = int(value)",
-        "    if isinstance(value, list):",
-        "        value = [int(v) if isinstance(v, float) and v.is_integer() else v for v in value]",
-        "    return value",
-        f"values = {_clean(values)}",
-    ]
-    for _, expression in expressions:
-        lines.append(f"print(show({expression}))")
+
+    lines = [*_PROGRAM_HELPERS, f"values = {values_source or _clean(values)}"]
+    lines += [f"values = {expression}" for _, expression in sorted(filters)]
+    aggregates.sort(key=lambda item: item[0])
+    if continuations:
+        # "the average of 40, 60 and 80, then multiply it by 3": the follow-up
+        # applies to a single number, so exactly one scalar aggregate is required.
+        if len(aggregates) != 1 or not aggregates[0][2]:
+            return None
+        steps = [_continuation(clause) for clause in continuations]
+        if any(step is None for step in steps):
+            return None
+        lines.append(f"result = {aggregates[0][1]}")
+        lines += [f"result = result {step}" for step in steps]
+        lines.append("print(show(result))")
+    elif aggregates:
+        lines += [f"print(show({expression}))" for _, expression, _ in aggregates]
+    else:
+        lines.append("print(show(values))")
     return "\n".join(lines)
 
 
@@ -244,7 +334,20 @@ def build_python_code(text: str) -> Optional[str]:
     if fenced and fenced.group(1).strip():
         return fenced.group(1).strip()
 
-    s = normalize(text)
+    head, *continuations = _split_steps(normalize(text)) or [""]
+    if _COMPOUND_QUESTION.search(head):
+        return None
+    values = longest_number_list(head)
+    numbered_range = _integer_range(head, values)
+    if numbered_range:
+        stated, source = numbered_range
+        return _list_program(head, stated, continuations, values_source=source)
+    if values:
+        return _list_program(head, values, continuations)
+    if continuations:
+        return None  # the sequence templates below produce one result and cannot chain
+
+    s = head
     if "fibonacci" in s:
         count = re.search(r"(\d+)\s*(?:st|nd|rd|th)?\s*(?:term|number|element|value)s?\b", s) or re.search(
             r"\b(?:first|up\s+to)\s+(\d+)\b", s
@@ -269,13 +372,9 @@ def build_python_code(text: str) -> Optional[str]:
             return f"import math\nprint(math.factorial({n}))"
         return None
 
-    values = longest_number_list(text)
-    if values:
-        return _list_program(s, values)
-
-    prime_check = re.search(rf"\bis\s+({NUM})\s+(?:a\s+)?prime\b", s)
+    prime_check = re.search(rf"\bis\s+({NUM})\s+(?:a\s+)?prime\b|\b({NUM})\s+is\s+(?:a\s+)?prime\b", s)
     if prime_check:
-        n = int(float(prime_check.group(1)))
+        n = int(float(prime_check.group(1) or prime_check.group(2)))
         return f"n = {n}\nprint(n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)))"
     return None
 
@@ -291,40 +390,213 @@ _DATASET_OPS = [
     ("count", r"\b(?:how\s+many|count|number\s+of)\b"),
     ("unique", r"\b(?:unique|distinct|different)\b"),
 ]
+_COUNT_PHRASE = r"\b(?:how\s+many|count|number\s+of)\b"
+_COMPARATOR = re.compile(
+    rf"\b(above|over|greater\s+than|more\s+than|exceeding|at\s+least|below|under|less\s+than|fewer\s+than|at\s+most)"
+    rf"\s+({NUMBER_PATTERN})"
+)
+_COMPARATOR_OPS = {
+    "above": ">",
+    "over": ">",
+    "exceeding": ">",
+    "at least": ">=",
+    "below": "<",
+    "under": "<",
+    "at most": "<=",
+}
+# "Which region generated the most revenue" totals each region; "highest CGPA"
+# alone compares rows, and "highest average CGPA" compares group means.
+_TOTAL_WORDS = r"\b(?:total|sum|overall|most|least|generated|sold|earned|made|spent)\b"
+_MEAN_WORDS = r"\b(?:average|mean|avg)\b"
 
 
-def _column_mentions(text: str, columns: List[str]) -> List[str]:
+def _column_spans(text: str, columns: List[str]) -> List[tuple]:
+    """(start, end, column) for each column named in the text, in order."""
     found = []
     for column in columns:
         label = re.escape(column.lower()).replace("_", "[ _]")
-        match = re.search(rf"\b{label}s?\b", text)
-        if match:
-            found.append((match.start(), column))
-    return [column for _, column in sorted(found)]
+        for match in re.finditer(rf"\b{label}s?\b", text):
+            found.append((match.start(), match.end(), column))
+    return sorted(found)
 
 
-def build_dataset_code(text: str, datasets: Dict[str, Dict[str, List[str]]]) -> Optional[str]:
-    """Aggregate/group-by templates for questions about one uploaded CSV dataset."""
-    s = normalize(text)
-    name = next((n for n in datasets if re.search(rf"\b{re.escape(n).replace('_', '[ _]')}\b", s)), None)
-    if name is None and len(datasets) == 1 and re.search(r"\b(?:dataset|data|csv|table|rows?)\b", s):
-        name = next(iter(datasets))
-    if name is None:
+def _column_mentions(text: str, columns: List[str]) -> List[str]:
+    seen: List[str] = []
+    for _, _, column in _column_spans(text, columns):
+        if column not in seen:
+            seen.append(column)
+    return seen
+
+
+def _blank(text: str, start: int, end: int) -> str:
+    return text[:start] + " " * (end - start) + text[end:]
+
+
+def _value_filters(original: str, s: str, categories: Dict[str, List[str]]) -> Dict[str, List[str]]:
+    """Category values named in the question, e.g. {"region": ["North"]}."""
+    filters: Dict[str, List[str]] = {}
+    for column, values in categories.items():
+        hits = []
+        for value in values:
+            if len(value) <= 3:
+                # Short codes ("ME", "CSE") must match case-sensitively, or "tell me" filters on ME.
+                found = re.search(rf"(?<![A-Za-z0-9]){re.escape(value)}(?![A-Za-z0-9])", original)
+            else:
+                found = re.search(rf"\b{re.escape(value.lower())}\b", s)
+            if found:
+                hits.append(value)
+        # "Aurora" inside "Aurora Pro" is not a second filter value.
+        hits = [h for h in hits if not any(h != other and h.lower() in other.lower() for other in hits)]
+        if hits:
+            filters[column] = hits
+    return filters
+
+
+def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Optional[str]:
+    """Filter / aggregate / group-by / arg-max templates for one uploaded CSV dataset.
+
+    Every part of the question must be accounted for: a qualifier the template
+    cannot express (an unattributed number, an unused column, a follow-up step
+    it cannot apply) makes it decline rather than answer a different question.
+    """
+    head, *continuations = _split_steps(normalize(text)) or [""]
+    if _COMPOUND_QUESTION.search(head):
         return None
-    columns = datasets[name].get("columns", [])
-    numeric = set(datasets[name].get("numeric_columns", []))
-    group_match = re.search(r"\b(?:by|per|for\s+each|grouped\s+by)\s+([a-z_ ]+)", s)
+    s = head
+    name_match = None
+    for candidate in datasets:
+        name_match = re.search(rf"\b{re.escape(candidate).replace('_', '[ _]')}\b", s)
+        if name_match:
+            name = candidate
+            break
+    if name_match is None:
+        if len(datasets) != 1 or not re.search(r"\b(?:dataset|data|csv|table|rows?)\b", s):
+            return None
+        name = next(iter(datasets))
+    meta = datasets[name]
+    columns: List[str] = meta.get("columns") or []
+    numeric = set(meta.get("numeric_columns") or [])
+    categories: Dict[str, List[str]] = meta.get("categories") or {}
+    remaining = _blank(s, *name_match.span()) if name_match else s
+
+    filters = _value_filters(text, s, categories)
+    for values in filters.values():
+        for value in values:
+            remaining = re.sub(rf"\b{re.escape(value.lower())}\b", lambda m: " " * len(m.group(0)), remaining)
+
+    comparisons: List[tuple] = []
+    for match in _COMPARATOR.finditer(remaining):
+        spans = [span for span in _column_spans(remaining, columns) if span[2] in numeric]
+        before = [span for span in spans if match.start() - 30 <= span[1] <= match.start()]
+        after = [span for span in spans if match.end() <= span[0] <= match.end() + 20]
+        attached = before[-1] if before else after[0] if after else None
+        if attached is None:
+            if len({span[2] for span in spans}) != 1:
+                return None  # a threshold that cannot be tied to one column
+            attached = spans[0]
+        word = re.sub(r"\s+", " ", match.group(1))
+        symbol = (
+            ">"
+            if word.startswith(("greater", "more"))
+            else "<"
+            if word.startswith(("less", "fewer"))
+            else _COMPARATOR_OPS[word]
+        )
+        comparisons.append((attached[2], symbol, match.group(2)))
+        remaining = _blank(_blank(remaining, *match.span()), attached[0], attached[1])
+
+    # "semester 3 students": a numeric column followed by one of its observed values.
+    levels: Dict[str, List[float]] = meta.get("levels") or {}
+    equalities: List[tuple] = []
+    for start, end, column in _column_spans(remaining, list(levels)):
+        follow = re.match(rf"\s*(?:=|is|of)?\s*({NUMBER_PATTERN})\b", remaining[end:])
+        if follow and float(follow.group(1)) in levels[column]:
+            equalities.append((column, follow.group(1)))
+            remaining = _blank(remaining, start, end + follow.end())
+
     group = None
+    group_match = re.search(r"\b(?:by|per|for\s+each|grouped\s+by)\s+([a-z_ ]+)", remaining)
     if group_match:
         group = next(iter(_column_mentions(group_match.group(1), columns)), None)
-    mentioned = [c for c in _column_mentions(s, columns) if c != group]
-    target = next((c for c in mentioned if c in numeric), None)
-    op = next((op for op, pattern in _DATASET_OPS if re.search(pattern, s)), None)
-    if op is None:
+        if group:
+            remaining = _blank(remaining, group_match.start(), group_match.end())
+
+    unexplained = remaining
+    for start, end, _ in _column_spans(remaining, columns):
+        unexplained = _blank(unexplained, start, end)  # digits inside a column name such as "q1_sales"
+    if re.findall(NUMBER_PATTERN, unexplained):
+        return None  # a number the template would silently ignore
+    mentioned = _column_mentions(remaining, columns)
+    targets = [column for column in mentioned if column in numeric]
+    labels = [column for column in mentioned if column not in numeric and column not in filters]
+    if len(targets) > 1:
         return None
+    target = targets[0] if targets else None
+    op = next((op for op, pattern in _DATASET_OPS if re.search(pattern, s)), None)
+    if target is None and re.search(_COUNT_PHRASE, s):
+        op = "count"
+    # "Which branch has the highest average CGPA" is an arg-max even though "average" matches first.
+    extreme = next((name for name, pattern in _DATASET_OPS if name in ("max", "min") and re.search(pattern, s)), None)
+    which = bool(extreme and re.search(r"\b(?:which|who)\b", s))
+    if which:
+        op = extreme
+    label = None
+    if which:
+        label = labels.pop(0) if labels else meta.get("identifier")
+        if label is None:
+            return None
+    if op == "unique" and group is None:
+        if labels:
+            group = labels.pop(0)
+        elif target:
+            group, target = target, None
+    if labels:
+        return None  # a column the question names but the template would not use
 
     lines = ["import statistics", "from collections import defaultdict", f"rows = load_dataset({name!r})"]
+    conditions = [f"row[{column!r}] in {values!r}" for column, values in filters.items()]
+    conditions += [
+        f"isinstance(row[{column!r}], (int, float)) and row[{column!r}] {symbol} {number}"
+        for column, symbol, number in comparisons
+    ]
+    conditions += [f"row[{column!r}] == {number}" for column, number in equalities]
+    if conditions:
+        lines.append(f"rows = [row for row in rows if {' and '.join(conditions)}]")
+
+    if which:
+        if continuations:
+            return None
+        if target is None:
+            reducer = "len(values)"
+        elif re.search(_MEAN_WORDS, s):
+            reducer = "statistics.mean(values)"
+        elif re.search(_TOTAL_WORDS, s):
+            reducer = "sum(values)"
+        else:
+            reducer = f"{op}(values)"
+        value_of = f"row[{target!r}]" if target else "1"
+        keep = f"isinstance(row[{target!r}], (int, float))" if target else "True"
+        pick = "max" if op == "max" else "min"
+        lines += [
+            "groups = defaultdict(list)",
+            f"for row in rows:\n    if {keep}:\n        groups[row[{label!r}]].append({value_of})",
+            f"scores = {{key: round({reducer}, 4) for key, values in groups.items()}}",
+            f"best = {pick}(scores.values())",
+            "winners = sorted(str(key) for key, value in scores.items() if value == best)",
+            'print(", ".join(winners) + ": " + str(best))',
+        ]
+        return "\n".join(lines)
+
+    if op == "unique":
+        column = group
+        if column is None or continuations:
+            return None
+        lines.append(f"print(sorted({{row[{column!r}] for row in rows}}))")
+        return "\n".join(lines)
+
     if op == "count" and target is None:
+        if continuations:
+            return None
         if group:
             lines += [
                 "counts = defaultdict(int)",
@@ -334,14 +606,20 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, List[str]]]) -> 
         else:
             lines.append("print(len(rows))")
         return "\n".join(lines)
-    if op == "unique":
-        column = group or (mentioned[0] if mentioned else None)
-        if column is None:
-            return None
-        lines.append(f"print(sorted({{row[{column!r}] for row in rows}}))")
-        return "\n".join(lines)
+
     if target is None:
         return None
+    numeric_filter = f"isinstance(row[{target!r}], (int, float))"
+    if op is None:
+        # A lookup such as "What is Aarav's attendance?": filters select the rows.
+        if not conditions or group or continuations:
+            return None
+        lines += [
+            f"values = [row[{target!r}] for row in rows if {numeric_filter}]",
+            "print(values[0] if len(values) == 1 else values)",
+        ]
+        return "\n".join(lines)
+
     reducer = {
         "sum": "sum(values)",
         "mean": "statistics.mean(values)",
@@ -350,20 +628,23 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, List[str]]]) -> 
         "min": "min(values)",
         "count": "len(values)",
     }[op]
-    numeric_filter = f"isinstance(row[{target!r}], (int, float))"
     if group:
+        if continuations:
+            return None
         lines += [
             "groups = defaultdict(list)",
             f"for row in rows:\n    if {numeric_filter}:\n        groups[row[{group!r}]].append(row[{target!r}])",
             f"result = {{key: round({reducer}, 4) for key, values in sorted(groups.items())}}",
             "print(result)",
         ]
-    else:
-        lines += [
-            f"values = [row[{target!r}] for row in rows if {numeric_filter}]",
-            f"value = {reducer}",
-            "print(round(value, 4) if isinstance(value, float) else value)",
-        ]
+        return "\n".join(lines)
+
+    steps = [_continuation(clause) for clause in continuations]
+    if any(step is None for step in steps):
+        return None
+    lines += [f"values = [row[{target!r}] for row in rows if {numeric_filter}]", f"value = {reducer}"]
+    lines += [f"value = value {step}" for step in steps]
+    lines.append("print(round(value, 4) if isinstance(value, float) else value)")
     return "\n".join(lines)
 
 
@@ -427,7 +708,7 @@ class BuildContext:
     """Run-level information argument builders may use."""
 
     goal: str = ""
-    datasets: Dict[str, Dict[str, List[str]]] = field(default_factory=dict)
+    datasets: Dict[str, Dict[str, Any]] = field(default_factory=dict)
 
 
 def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
