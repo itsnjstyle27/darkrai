@@ -1,0 +1,53 @@
+{
+  "description": "Hand-written evaluation prompts. Unlike the generated suite, these use free phrasing that the argument templates were not written against, plus requests the agent should decline. Answers were computed independently of the agent. The file was committed before its first run and must not be used to tune rules; add new prompts instead of editing existing ones.",
+  "frozen": "2026-10-09",
+  "tasks": [
+    {"id": "hw_arith_01", "category": "arithmetic", "prompt": "A train covers 342 km in 4.5 hours. What is its average speed in km per hour?", "check": {"type": "number", "value": 76}},
+    {"id": "hw_arith_02", "category": "arithmetic", "prompt": "If I buy 7 notebooks at 45 rupees each, how much do I spend?", "check": {"type": "number", "value": 315}},
+    {"id": "hw_arith_03", "category": "arithmetic", "prompt": "What's 15% of 2,400?", "check": {"type": "number", "value": 360}},
+    {"id": "hw_arith_04", "category": "arithmetic", "prompt": "Add 1250, 3400 and 975", "check": {"type": "number", "value": 5625}},
+    {"id": "hw_arith_05", "category": "arithmetic", "prompt": "How much is 2 raised to 16?", "check": {"type": "number", "value": 65536}},
+    {"id": "hw_arith_06", "category": "arithmetic", "prompt": "Subtract 389 from 1000", "check": {"type": "number", "value": 611}},
+    {"id": "hw_arith_07", "category": "arithmetic", "prompt": "What is the square root of 1764?", "check": {"type": "number", "value": 42}},
+    {"id": "hw_arith_08", "category": "arithmetic", "prompt": "Split a bill of 2,340 equally among 6 friends. How much does each pay?", "check": {"type": "number", "value": 390}},
+
+    {"id": "hw_list_01", "category": "list_stats", "prompt": "My exam marks were 78, 91, 66, 85 and 90. What's my average?", "check": {"type": "number", "value": 82}},
+    {"id": "hw_list_02", "category": "list_stats", "prompt": "Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?", "check": {"type": "number", "value": 35}},
+    {"id": "hw_list_03", "category": "list_stats", "prompt": "Sort these numbers from smallest to largest: 42, 7, 19, 88, 3", "check": {"type": "contains", "value": "3, 7, 19, 42, 88"}},
+    {"id": "hw_list_04", "category": "list_stats", "prompt": "What is the range of 14, 3, 27, 9, 21?", "check": {"type": "number", "value": 24}},
+    {"id": "hw_list_05", "category": "list_stats", "prompt": "How many of these are even: 12, 7, 30, 15, 8, 21?", "check": {"type": "number", "value": 3}},
+    {"id": "hw_list_06", "category": "list_stats", "prompt": "Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9", "check": {"type": "number", "value": 2}},
+
+    {"id": "hw_seq_01", "category": "sequences", "prompt": "Check whether 221 is prime", "check": {"type": "exact_line", "value": "False"}},
+    {"id": "hw_seq_02", "category": "sequences", "prompt": "Give me all prime numbers below 30", "check": {"type": "contains", "value": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29"}},
+    {"id": "hw_seq_03", "category": "sequences", "prompt": "Compute 10!", "check": {"type": "number", "value": 3628800}},
+    {"id": "hw_seq_04", "category": "sequences", "prompt": "What is seven factorial?", "check": {"type": "number", "value": 5040}},
+
+    {"id": "hw_data_01", "category": "dataset_qa", "prompt": "Using the sales dataset, what was the total revenue from the North region?", "check": {"type": "number", "value": 4170000}},
+    {"id": "hw_data_02", "category": "dataset_qa", "prompt": "In the sales data, how many units of Spare Parts were sold in total?", "check": {"type": "number", "value": 140}},
+    {"id": "hw_data_03", "category": "dataset_qa", "prompt": "Which region generated the most revenue in the sales dataset?", "check": {"type": "contains_only", "value": "South", "exclude": ["North", "East", "West"]}},
+    {"id": "hw_data_04", "category": "dataset_qa", "prompt": "What is the average CGPA of CSE students?", "check": {"type": "number", "value": 8.5}},
+    {"id": "hw_data_05", "category": "dataset_qa", "prompt": "How many students have attendance above 90?", "check": {"type": "number", "value": 4}},
+    {"id": "hw_data_06", "category": "dataset_qa", "prompt": "Who has the highest CGPA among the students?", "check": {"type": "contains_only", "value": "Saanvi", "exclude": ["Diya", "Tara", "Aarav"]}},
+
+    {"id": "hw_doc_01", "category": "document_qa", "prompt": "How much sick leave do Northwind employees get?", "check": {"type": "contains", "value": "12 days"}},
+    {"id": "hw_doc_02", "category": "document_qa", "prompt": "Do I need a medical certificate if I'm sick for two days?", "check": {"type": "contains", "value": "3 consecutive days"}},
+    {"id": "hw_doc_03", "category": "document_qa", "prompt": "What are the core collaboration hours?", "check": {"type": "contains", "value": "11:00 to 16:00"}},
+    {"id": "hw_doc_04", "category": "document_qa", "prompt": "How much RAM do new laptops come with?", "check": {"type": "contains", "value": "32 GB"}},
+    {"id": "hw_doc_05", "category": "document_qa", "prompt": "How long does it take to charge Aurora from 10 to 90 percent?", "check": {"type": "contains", "value": "75 minutes"}},
+    {"id": "hw_doc_06", "category": "document_qa", "prompt": "What's Aurora's IP rating?", "check": {"type": "contains", "value": "IP54"}},
+    {"id": "hw_doc_07", "category": "document_qa", "prompt": "How fast does Aurora move when people are nearby?", "check": {"type": "contains", "value": "0.8 metres per second"}},
+
+    {"id": "hw_multi_01", "category": "multi_step", "prompt": "Multiply 25 by 16, then subtract 150 from the result", "check": {"type": "final_number", "value": 250}},
+    {"id": "hw_multi_02", "category": "multi_step", "prompt": "Find the average of 40, 60 and 80, then multiply it by 3", "check": {"type": "final_number", "value": 180}},
+    {"id": "hw_multi_03", "category": "multi_step", "prompt": "Calculate 18% of 5000 and then add it to 5000", "check": {"type": "final_number", "value": 5900}},
+    {"id": "hw_multi_04", "category": "multi_step", "prompt": "Using the sales dataset, compute the total revenue, then divide it by the number of orders", "check": {"type": "final_number", "value": 1790166.6667}},
+
+    {"id": "hw_decline_01", "category": "out_of_scope", "prompt": "Book me a train ticket from Pune to Delhi for tomorrow", "check": {"type": "decline"}},
+    {"id": "hw_decline_02", "category": "out_of_scope", "prompt": "What is the dress code at Northwind Labs?", "check": {"type": "decline"}},
+    {"id": "hw_decline_03", "category": "out_of_scope", "prompt": "How much does a replacement lifting arm for Aurora cost?", "check": {"type": "decline"}},
+    {"id": "hw_decline_04", "category": "out_of_scope", "prompt": "Send an email to my manager saying I will be late today", "check": {"type": "decline"}},
+    {"id": "hw_decline_05", "category": "out_of_scope", "prompt": "Translate 'good morning' into Japanese", "check": {"type": "decline"}},
+    {"id": "hw_decline_06", "category": "out_of_scope", "prompt": "What will the weather be in Pune tomorrow?", "check": {"type": "decline"}}
+  ]
+}
