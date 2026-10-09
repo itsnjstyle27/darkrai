@@ -107,8 +107,9 @@ sequenceDiagram
 | Contextual bandit with an informative prior | Starts as good as the zero-shot heuristic, then learns from verified outcomes; Bayesian ridge regression is cheap, data-efficient, and has calibrated uncertainty for exploration. |
 | Affordance features and feasibility masking | The policy knows whether a valid input can be built for each tool; without an LLM, infeasible tools are never tried. |
 | Propensity logging | Recording the probability of each choice enables IPS/SNIPS/DM/DR evaluation of new policies from old logs. |
-| Evidence-based evaluator separate from the actor | A tool reporting "success" is not enough: outputs must pass type, relevance, and intent checks. Two reward-hacking cases found by the harness are encoded as checks. |
+| Evidence-based evaluator separate from the actor | A tool reporting "success" is not enough: outputs must pass type, relevance, and intent checks. Two reward-hacking cases found by the harness are encoded as checks. Retrieved passages must pass a calibrated answerability check (passage similarity, best-sentence similarity, question-term coverage; `backend/documents/relevance.py`). |
 | Rules first, LLM second for arguments | Deterministic inputs are exact, free, and testable; the LLM covers what rules cannot. The report writer is the exception (prose benefits most). |
+| Account for the whole request, or decline | Each template must use every number, named column, and follow-up step in its task; otherwise it returns no input and the failure is honest. This removed the false successes that hand-written prompts exposed (see [EVALUATION.md](EVALUATION.md)). |
 | Deny-by-default side effects | Side-effecting tools need explicit approval in the UI; MCP and CI deny or auto-approve explicitly by configuration. |
 
 ## Data model

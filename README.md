@@ -13,13 +13,15 @@ It runs fully offline with deterministic components, and can optionally use an
 LLM (Claude through the Anthropic SDK, or a local model through Ollama) for
 planning, tool arguments, code generation with self-repair, and answers.
 
-![Learning curves](docs/assets/learning_curve.svg)
+![A run: a dataset question, a document question, and an approval-gated report, each verified](docs/assets/screenshots/run-answer.png)
 
 ## Results
 
 All numbers below are measured by scripts in `experiments/` and stored in
 `experiments/reports/`. Success is judged by ground-truth checkers, never by
-the agent itself.
+the agent itself. Methodology and caveats: [docs/EVALUATION.md](docs/EVALUATION.md).
+
+![Learning curves](docs/assets/learning_curve.svg)
 
 **Tool policy learning** (`experiments/learning_curve.py`, 5 seeds, 55 training
 and 39 disjoint test tasks per seed, first-attempt accuracy on test tasks):
@@ -34,9 +36,35 @@ and 39 disjoint test tasks per seed, first-attempt accuracy on test tasks):
 
 **End-to-end agent** (`experiments/e2e_harness.py`, 36 generated goals across
 arithmetic, list statistics, sequences, CSV-dataset questions, document
-questions, and multi-step goals): **100% task success** both with a fresh
-policy and after 30 training goals; 97.2% first-attempt success; median
-latency about 0.35 s per goal on a laptop CPU.
+questions, and multi-step goals): **100% task success** with a fresh policy and
+after 30 training goals, with no false successes and 97.2% first-attempt
+success. Median latency is 0.35–0.5 s per goal on a laptop CPU, depending on
+machine load; most of it is starting the sandboxed Python process.
+
+**Hand-written prompts.** These are free-form prompts the argument templates
+were not written against, including requests the agent should decline. Each set
+was committed to git before its first run. A *false success* is a goal the agent
+reported as fully verified although the answer was wrong.
+
+| Prompts | Code measured | Blind | Success | False success |
+|---|---|---|---|---|
+| Set 1 (41) | Before fixes | yes | 51.2% | 31.7% |
+| Set 2 (41) | Before fixes (control) | yes | 65.8% | 24.4% |
+| Set 2 (41) | After fixes | yes | **82.9%** | **2.4%** |
+| Set 1 / Set 2 | Current, tuned after seeing them | no | 80.5% / 92.7% | 0% / 0% |
+
+The generated suite had hidden a serious problem. On free phrasing, the agent
+often answered a different question than the one asked, and still reported
+success:
+* it dropped qualifiers such as "from the North region";
+* it ignored "then …" steps;
+* it accepted on-topic passages that did not answer the question.
+
+The fix is a rule, not per-prompt patches. A template must account for every
+number, column, and step in the request, or decline. Retrieved passages now pass
+a calibrated answerability check. Every remaining failure on these sets is an
+honest one, mostly word problems ("7 notebooks at 45 rupees each"), which is
+what the optional LLM mode is for.
 
 **Off-policy evaluation:** from uniformly random logs, doubly-robust and
 self-normalized IPS estimate the trained policy's value within 0.04–0.05 of
@@ -44,10 +72,19 @@ its true value (0.986); plain IPS is off by 0.29. With only about 4 effective
 samples per seed these estimates illustrate the method rather than measure it
 precisely.
 
-The evaluation harness also found two reward-hacking behaviours (answering
-follow-up steps by saving reports; accepting irrelevant retrieved passages)
-and a train/test leakage bug in the first version of the experiment; all three
-are fixed and covered by regression tests.
+The evaluation harness also found:
+* two reward-hacking behaviours: answering follow-up steps by saving reports, and accepting irrelevant retrieved passages;
+* a train/test leakage bug in the first version of the experiment.
+
+All of these are fixed and covered by regression tests.
+
+## Screenshots
+
+| Human approval before a side effect | Evaluation: blind vs. tuned results |
+|---|---|
+| ![Approval gate](docs/assets/screenshots/run-approval.png) | ![Evaluation page](docs/assets/screenshots/evaluation.png) |
+| **Learning curves with 95% CIs** | **Documents, datasets, and retrieval** |
+| ![Learning page](docs/assets/screenshots/learning.png) | ![Documents and data page](docs/assets/screenshots/data.png) |
 
 ## What it can do
 
@@ -134,14 +171,20 @@ Tools: `run_goal`, `calculate`, `run_python`, `search_documents`,
 ## Reproduce the results
 
 ```powershell
-pytest -m "not slow"                       # 120 fast tests (6 more load flan-t5)
+pytest -m "not slow"                       # 151 fast tests (6 more load flan-t5)
 python experiments/learning_curve.py       # ~7 min on a laptop CPU
 python experiments/e2e_harness.py          # ~1 min; add --online for web tasks
+python experiments/e2e_harness.py --suite handwritten                                              # set 1
+python experiments/e2e_harness.py --suite handwritten --tasks experiments/tasks/handwritten_v2.json  # set 2
+cd frontend; npm test                      # frontend unit tests (Node's built-in runner)
 ```
 
-CI runs linting (ruff), type checking (mypy), the tests with coverage, a
-smoke run of the end-to-end harness as a regression gate, and the frontend
-lint and build.
+`scripts/capture_screenshots.py` regenerates the screenshots with headless Edge
+or Chrome.
+
+CI runs:
+* backend: ruff lint and format checks, mypy, the tests with coverage, and a smoke run of the end-to-end harness as a regression gate;
+* frontend: lint, unit tests, type check, and build.
 
 ## Project layout
 
@@ -165,11 +208,11 @@ docs/           architecture, audit and roadmap, portfolio notes
 
 ## Honest limitations
 
-* Without an LLM, Python inputs come from vetted templates; open-ended requests outside them fail explicitly rather than guessing.
-* The LLM integrations are exercised by tests with fake providers; they have not been benchmarked against a live model in this repository.
+* Without an LLM, tool inputs come from a rule-based compiler and vetted templates. Word problems and phrasings outside them fail explicitly rather than guessing (7–20% of the hand-written prompts).
+* The LLM integrations are exercised by tests with fake providers; they have not been benchmarked against a live model in this repository. The hand-written sets are ready for that (`--llm`).
 * Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily.
 * The Python sandbox is process-level isolation, suitable for a local demo, not for hostile multi-tenant code.
-* Results come from generated tasks and two sample documents. They show the mechanisms work and that learning helps; they are not a broad benchmark.
+* Results come from generated tasks and 82 hand-written prompts, all written by the author of the rules, about two sample documents and two CSV files. They show the mechanisms work, that learning helps, and that the false-success fixes held on unseen prompts. They are not a broad benchmark.
 * The fine-tuned flan-t5 goal parser never produced valid JSON on held-out data and is not used by default; its failed runs remain in the model registry.
 
-More detail: [architecture](docs/ARCHITECTURE.md) · [audit and roadmap](docs/AUDIT_AND_ROADMAP.md) · [portfolio notes](docs/PORTFOLIO.md)
+More detail: [architecture](docs/ARCHITECTURE.md) · [evaluation](docs/EVALUATION.md) · [audit and roadmap](docs/AUDIT_AND_ROADMAP.md) · [portfolio notes](docs/PORTFOLIO.md)
