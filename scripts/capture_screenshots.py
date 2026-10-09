@@ -31,6 +31,7 @@ HERO_GOAL = (
     "What is the total revenue by region in the sales dataset; "
     "how many days of paid annual leave do employees get; then save a report of the results"
 )
+CLARIFY_GOAL = "What is the average revenu per region in the sales dataset?"
 
 
 class Page:
@@ -135,6 +136,19 @@ async def capture(browser: str) -> None:
             await page.wait_for(click_button("Approve"))
             await page.wait_for(text_present("Run complete") + " || " + text_present("tasks verified"), timeout=120)
             await page.shot("run-answer")
+
+            # Ask instead of failing: a misspelled column becomes a question.
+            await page.goto("run")
+            await page.evaluate(
+                "(() => { const t = document.getElementById('goal');"
+                " Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(t, "
+                f"{json.dumps(CLARIFY_GOAL)}); t.dispatchEvent(new Event('input', {{ bubbles: true }})); }})()"
+            )
+            await page.wait_for(click_button("Run agent"))
+            await page.wait_for(text_present("None of these"), timeout=120)
+            await page.shot("run-clarification")
+            await page.wait_for(click_button("revenue"))
+            await page.wait_for(text_present("Run complete"), timeout=120)
 
             for route, ready in (
                 ("evaluation", "Hand-written prompts"),

@@ -34,8 +34,11 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       TAVILY_API_KEY: ${TAVILY_API_KEY:-}
       DARKRAI_HTTP_USER_AGENT: ${DARKRAI_HTTP_USER_AGENT:-}
+      DARKRAI_LANGUAGE_MODE: ${DARKRAI_LANGUAGE_MODE:-hybrid}
     volumes:
       - darkrai_data:/data
+      # A model trained on the host (python -m ml.nlu.train); empty means rules-only.
+      - ./ml/models/checkpoints:/app/ml/models/checkpoints:ro
     depends_on:
       db:
         condition: service_healthy

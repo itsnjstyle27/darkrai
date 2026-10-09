@@ -52,8 +52,16 @@ jobs:
       - name: Tests
         run: pytest -m "not slow" --cov --cov-report=term-missing:skip-covered
 
-      - name: End-to-end regression gate
+      - name: End-to-end regression gate (rules)
         run: python experiments/e2e_harness.py --suite smoke --warmup 6 --min-success 0.9 --report "$RUNNER_TEMP/e2e_report.json"
+
+      # The fine-tuned model takes ~45 min on a CPU; CI trains the TF-IDF baseline (~30 s)
+      # to exercise the same model -> frame compiler -> tool path end to end.
+      - name: Train the baseline language model
+        run: python -m ml.nlu.train --quick --report "$RUNNER_TEMP/nlu_report.json"
+
+      - name: End-to-end regression gate (trained model, hybrid mode)
+        run: python experiments/e2e_harness.py --suite smoke --warmup 6 --language hybrid --nlu-model baseline --min-success 0.9 --report "$RUNNER_TEMP/e2e_hybrid.json"
 
   frontend:
     name: Frontend (lint, tests, types, build)

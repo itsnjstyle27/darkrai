@@ -197,6 +197,8 @@ def get_llm_provider() -> Optional[LLMProvider]:
     if choice == "anthropic":
         return AnthropicProvider(model=model)
     if choice == "ollama":
-        return OllamaProvider(model=model, base_url=os.getenv("DARKRAI_LLM_BASE_URL"))
+        # Local models on a CPU can need minutes for one long answer.
+        timeout = float(os.getenv("DARKRAI_LLM_TIMEOUT_S") or 180)
+        return OllamaProvider(model=model, base_url=os.getenv("DARKRAI_LLM_BASE_URL"), timeout_s=timeout)
     logger.warning("Unknown DARKRAI_LLM_PROVIDER %r; continuing without an LLM", choice)
     return None

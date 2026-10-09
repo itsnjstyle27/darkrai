@@ -28,6 +28,7 @@ numpy>=1.26
 torch>=2.3
 transformers>=4.44
 sentence-transformers>=3.0
+scikit-learn>=1.5  # TF-IDF baseline of the Darkrai language model (ml/nlu)
 
 # Optional LLM provider (Claude); Ollama needs no extra package
 anthropic>=1.0,<2
