@@ -39,7 +39,10 @@ def run(arguments: list, env: dict) -> None:
     phases = "both" if "standard" in arguments and "--llm" not in arguments else "cold"
     command = [sys.executable, str(PROJECT_ROOT / "experiments" / "e2e_harness.py"), "--phases", phases, *arguments]
     started = time.time()
-    result = subprocess.run(command, env=env, capture_output=True, text=True, check=False)
+    # The harness writes UTF-8 (LLM answers can hold any character); the console code page may not decode it.
+    result = subprocess.run(
+        command, env=env, capture_output=True, encoding="utf-8", errors="replace", check=False
+    )
     summary = next(
         (line for line in result.stdout.splitlines() if line.startswith("cold")), result.stderr[-300:].strip()
     )
@@ -53,7 +56,7 @@ def main() -> int:
     parser.add_argument("--llm-only", action="store_true", help="only the LLM rows (needs DARKRAI_LLM_PROVIDER)")
     parser.add_argument("--suites", nargs="*", default=list(SUITES), choices=list(SUITES))
     args = parser.parse_args()
-    env = {**os.environ, "PYTHONWARNINGS": "ignore"}
+    env = {**os.environ, "PYTHONWARNINGS": "ignore", "PYTHONIOENCODING": "utf-8"}
     if args.llm_only:
         env.setdefault("DARKRAI_LLM_PROVIDER", "ollama")
         env.setdefault("DARKRAI_LLM_MODEL", "qwen2.5:7b-instruct")
