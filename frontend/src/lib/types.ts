@@ -170,11 +170,43 @@ export interface LearningCurveReport {
 export interface E2ESummary {
   tasks: number;
   success_rate: number;
+  /** Share of goals the agent reported as fully verified although the answer was wrong. */
+  false_success_rate?: number;
   first_attempt_rate: number;
   avg_attempts_per_goal: number;
   latency_ms: { p50: number; p95: number; mean: number };
   llm_calls: number;
-  by_category: Record<string, { tasks: number; success_rate: number; first_attempt_rate: number; avg_attempts: number }>;
+  by_category: Record<
+    string,
+    { tasks: number; success_rate: number; first_attempt_rate: number; avg_attempts: number; false_success_rate?: number }
+  >;
+}
+
+export interface E2ETaskRow {
+  task_id: string;
+  category: string;
+  prompt: string;
+  tools_tried: string[];
+  attempts: number;
+  latency_ms: number;
+  correct: boolean;
+  claimed_success?: boolean;
+  false_success?: boolean;
+  answer?: string;
+}
+
+export interface HandwrittenRun {
+  set: 'set_1' | 'set_2';
+  stage: 'before_fixes' | 'after_fixes' | 'current';
+  blind: boolean;
+  generated_at?: string;
+  summary: E2ESummary;
+}
+
+export interface HandwrittenReport {
+  status: string;
+  runs: HandwrittenRun[];
+  current_tasks: Partial<Record<HandwrittenRun['set'], E2ETaskRow[]>>;
 }
 
 export interface E2EReport {
@@ -183,7 +215,7 @@ export interface E2EReport {
   config?: Record<string, any>;
   cold?: E2ESummary;
   warm?: E2ESummary;
-  tasks?: { cold: any[]; warm: any[] };
+  tasks?: { cold: E2ETaskRow[]; warm: E2ETaskRow[] };
 }
 
 export interface SystemStatus {

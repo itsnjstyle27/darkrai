@@ -57,9 +57,22 @@ const tones: Record<Tone, string> = {
   info: 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20',
 };
 
-export function Badge({ children, tone = 'neutral', className = '' }: { children: ReactNode; tone?: Tone; className?: string }) {
+export function Badge({
+  children,
+  tone = 'neutral',
+  className = '',
+  title,
+}: {
+  children: ReactNode;
+  tone?: Tone;
+  className?: string;
+  title?: string;
+}) {
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium leading-4', tones[tone], className)}>
+    <span
+      title={title}
+      className={cx('inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium leading-4', tones[tone], className)}
+    >
       {children}
     </span>
   );
@@ -234,7 +247,8 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
         onClick={() => onChange(!checked)}
         className={cx('relative h-5 w-9 rounded-full transition-colors', checked ? 'bg-accent' : 'bg-line-strong')}
       >
-        <span className={cx('absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4' : 'translate-x-0.5')} />
+        {/* left-0 anchors the knob; without it the button's centred content put it on the right while off. */}
+        <span className={cx('absolute left-0 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4' : 'translate-x-0.5')} />
       </button>
       <span className="text-xs text-ink-2">{label}</span>
     </label>

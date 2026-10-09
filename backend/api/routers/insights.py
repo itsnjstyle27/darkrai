@@ -134,6 +134,40 @@ def get_e2e_report():
     return _read_report("e2e_report.json")
 
 
+# (prompt set, stage, report file, blind). A run is blind when the code it
+# measured had not been changed in response to that prompt set.
+HANDWRITTEN_RUNS = [
+    ("set_1", "before_fixes", "e2e_handwritten_before_fixes.json", True),
+    ("set_1", "current", "e2e_handwritten.json", False),
+    ("set_2", "before_fixes", "e2e_handwritten_v2_before_fixes.json", True),
+    ("set_2", "after_fixes", "e2e_handwritten_v2_blind.json", True),
+    ("set_2", "current", "e2e_handwritten_v2.json", False),
+]
+
+
+@router.get("/experiments/e2e/handwritten", tags=["experiments"])
+def get_handwritten_reports():
+    """Hand-written prompt sets: success and false-success rates before and after fixes."""
+    runs = []
+    current_tasks: Dict[str, Any] = {}
+    for prompt_set, stage, filename, blind in HANDWRITTEN_RUNS:
+        report = _read_report(filename)
+        if report.get("status") != "completed":
+            continue
+        runs.append(
+            {
+                "set": prompt_set,
+                "stage": stage,
+                "blind": blind,
+                "generated_at": report.get("generated_at"),
+                "summary": report.get("cold"),
+            }
+        )
+        if stage == "current":
+            current_tasks[prompt_set] = report.get("tasks", {}).get("cold", [])
+    return {"status": "completed" if runs else "not_run", "runs": runs, "current_tasks": current_tasks}
+
+
 # ── System ───────────────────────────────────────────────────────────────────
 @router.get("/system/status", tags=["system"])
 def system_status():

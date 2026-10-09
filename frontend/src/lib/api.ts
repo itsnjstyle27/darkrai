@@ -1,6 +1,7 @@
 import type {
   DocumentRecord,
   E2EReport,
+  HandwrittenReport,
   LearningCurveReport,
   PassageMatch,
   PolicyState,
@@ -113,6 +114,7 @@ export const api = {
   models: () => request<Record<string, any[]>>('/models/registry'),
   learningCurve: () => request<LearningCurveReport>('/experiments/learning-curve/latest'),
   e2e: () => request<E2EReport>('/experiments/e2e/latest'),
+  handwritten: () => request<HandwrittenReport>('/experiments/e2e/handwritten'),
   benchmark: () => request<any>('/experiments/benchmark/latest'),
   system: () => request<SystemStatus>('/system/status'),
 };

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { CheckCircle2, Clock, FlaskConical, Gauge, Target, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, FlaskConical, Gauge, ShieldAlert, Target, XCircle } from 'lucide-react';
+import { HandwrittenResults } from '../components/evaluation/HandwrittenResults';
 import { Badge, Card, CardHeader, EmptyState, PageHeader, Stat, Tabs } from '../components/ui';
 import { usePolling } from '../hooks/usePolling';
 import { api } from '../lib/api';
@@ -9,6 +10,7 @@ import { ms, pct, relativeTime, titleCase } from '../lib/format';
 
 export function EvaluationPage() {
   const { data: report } = usePolling(api.e2e, 0);
+  const { data: handwritten } = usePolling(api.handwritten, 0);
   const { data: benchmark } = usePolling(api.benchmark, 0);
   const [phase, setPhase] = useState<'warm' | 'cold'>('warm');
   const [onlyFailures, setOnlyFailures] = useState(false);
@@ -25,14 +27,15 @@ export function EvaluationPage() {
     }));
   }, [report, ready]);
 
-  const rows = (report?.tasks?.[phase] ?? []).filter((row: any) => !onlyFailures || !row.correct);
+  const rows = (report?.tasks?.[phase] ?? []).filter((row) => !onlyFailures || !row.correct);
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Evaluation"
-        description="End-to-end runs of the full agent on generated tasks, scored by ground-truth checkers — not by the agent's own judgement. The same harness gates CI."
+        description="End-to-end runs of the full agent, scored by ground-truth checkers — not by the agent's own judgement. Generated tasks gate CI; hand-written prompts measure generalization."
       />
+      {handwritten?.status === 'completed' && <HandwrittenResults report={handwritten} />}
       {!ready ? (
         <Card>
           <EmptyState icon={FlaskConical} title="No end-to-end report yet">
@@ -41,8 +44,16 @@ export function EvaluationPage() {
         </Card>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <h2 className="pt-2 text-sm font-semibold text-ink">Generated task suite</h2>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <Stat label="Task success (warm)" value={pct(report!.warm!.success_rate)} hint={`cold ${pct(report!.cold!.success_rate)} · ${report!.warm!.tasks} test goals`} icon={Target} tone="success" />
+            <Stat
+              label="False success (warm)"
+              value={pct(report!.warm!.false_success_rate ?? 0)}
+              hint="claimed verified, answer wrong"
+              icon={ShieldAlert}
+              tone={(report!.warm!.false_success_rate ?? 0) > 0 ? 'danger' : 'success'}
+            />
             <Stat label="First-attempt success" value={pct(report!.warm!.first_attempt_rate)} hint={`cold ${pct(report!.cold!.first_attempt_rate)}`} icon={CheckCircle2} />
             <Stat label="Attempts per goal" value={report!.warm!.avg_attempts_per_goal.toFixed(2)} hint={`cold ${report!.cold!.avg_attempts_per_goal.toFixed(2)}`} icon={Gauge} tone="info" />
             <Stat label="Latency p50 / p95" value={ms(report!.warm!.latency_ms.p50)} hint={`p95 ${ms(report!.warm!.latency_ms.p95)} · full pipeline`} icon={Clock} tone="neutral" />
@@ -91,7 +102,7 @@ export function EvaluationPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
-                  {rows.map((row: any) => (
+                  {rows.map((row) => (
                     <tr key={row.task_id}>
                       <td className="max-w-[380px] px-5 py-2 text-ink"><div className="truncate" title={row.prompt}>{row.prompt}</div></td>
                       <td className="px-3 py-2"><Badge>{titleCase(row.category)}</Badge></td>
@@ -99,7 +110,13 @@ export function EvaluationPage() {
                       <td className="px-3 py-2 tabular-nums text-ink-2">{row.attempts}</td>
                       <td className="px-3 py-2 tabular-nums text-ink-2">{ms(row.latency_ms)}</td>
                       <td className="px-3 py-2">
-                        {row.correct ? <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-label="correct" /> : <XCircle className="h-4 w-4 text-rose-500" aria-label="wrong" />}
+                        {row.correct ? (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-label="correct" />
+                        ) : row.false_success ? (
+                          <AlertTriangle className="h-4 w-4 text-rose-500" aria-label="claimed success with a wrong answer" />
+                        ) : (
+                          <XCircle className="h-4 w-4 text-ink-3" aria-label="failed honestly" />
+                        )}
                       </td>
                     </tr>
                   ))}

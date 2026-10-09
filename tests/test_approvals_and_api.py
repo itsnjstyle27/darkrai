@@ -86,6 +86,17 @@ def test_system_status_and_policy_endpoints():
     assert client.get("/health").json() == {"status": "ok"}
 
 
+def test_handwritten_evaluation_endpoint_labels_blind_runs():
+    report = client.get("/api/v1/experiments/e2e/handwritten").json()
+    assert report["status"] == "completed"
+    stages = {(run["set"], run["stage"]): run for run in report["runs"]}
+    # Only runs of code that was not changed in response to the prompt set count as blind.
+    assert stages[("set_2", "after_fixes")]["blind"] is True
+    assert stages[("set_2", "current")]["blind"] is False
+    assert "false_success_rate" in stages[("set_1", "before_fixes")]["summary"]
+    assert set(report["current_tasks"]) == {"set_1", "set_2"}
+
+
 def test_run_request_validation():
     assert client.post("/api/v1/agent/run", json={"goal_prompt": ""}).status_code == 422
     assert client.post("/api/v1/agent/approvals", json={}).status_code in (404, 405)

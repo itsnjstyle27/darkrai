@@ -51,7 +51,13 @@ export function formatOutput(output: any): string {
     return output.results.slice(0, 3).map((r: any) => `${r.title}: ${r.snippet}`).join('\n');
   }
   if (Array.isArray(output.matches)) {
-    return output.matches.slice(0, 2).map((m: any) => `${m.document} — ${m.text}`).join('\n\n');
+    const top = output.matches.slice(0, 2);
+    const passages = top.map((m: any) => `${m.document} — ${m.text}`).join('\n\n');
+    // Lead with the sentence that best supports the answer, as the backend does.
+    const supported = top.filter((m: any) => m.sentence);
+    if (!supported.length) return passages;
+    const best = supported.reduce((a: any, b: any) => ((b.sentence_score ?? 0) > (a.sentence_score ?? 0) ? b : a));
+    return `${best.sentence}\n\n${passages}`;
   }
   if ('text' in output) return `${output.title ?? ''}\n${String(output.text).slice(0, 600)}`;
   if ('path' in output) return `Saved ${output.filename} (${output.bytes} bytes)`;
