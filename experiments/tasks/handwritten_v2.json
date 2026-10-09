@@ -1,0 +1,53 @@
+{
+  "description": "Second hand-written set, written after the fixes prompted by the first set and committed before its first run, to measure whether those fixes generalize to prompts they were not developed against. Same rules as handwritten.json: answers computed independently of the agent; never edit existing prompts or tune rules against this file.",
+  "frozen": "2026-10-09",
+  "tasks": [
+    {"id": "hw2_arith_01", "category": "arithmetic", "prompt": "A shop sells pens at 12 rupees each. What do 15 pens cost?", "check": {"type": "number", "value": 180}},
+    {"id": "hw2_arith_02", "category": "arithmetic", "prompt": "What is 25 percent of 840?", "check": {"type": "number", "value": 210}},
+    {"id": "hw2_arith_03", "category": "arithmetic", "prompt": "Find the sum of 345, 655 and 1000", "check": {"type": "number", "value": 2000}},
+    {"id": "hw2_arith_04", "category": "arithmetic", "prompt": "What do you get when 9 is multiplied by 13?", "check": {"type": "number", "value": 117}},
+    {"id": "hw2_arith_05", "category": "arithmetic", "prompt": "If an hour has 3600 seconds, how many seconds are in 7 hours?", "check": {"type": "number", "value": 25200}},
+    {"id": "hw2_arith_06", "category": "arithmetic", "prompt": "What is 1000 divided by 8?", "check": {"type": "number", "value": 125}},
+    {"id": "hw2_arith_07", "category": "arithmetic", "prompt": "Calculate 17 squared", "check": {"type": "number", "value": 289}},
+    {"id": "hw2_arith_08", "category": "arithmetic", "prompt": "How much is 4,500 minus 1,275?", "check": {"type": "number", "value": 3225}},
+
+    {"id": "hw2_list_01", "category": "list_stats", "prompt": "Find the median of 13, 2, 8, 21, 5", "check": {"type": "number", "value": 8}},
+    {"id": "hw2_list_02", "category": "list_stats", "prompt": "What is the smallest of 44, 17, 93, 8, 61?", "check": {"type": "number", "value": 8}},
+    {"id": "hw2_list_03", "category": "list_stats", "prompt": "How many numbers in 5, 18, 22, 9, 31, 40 are greater than 20?", "check": {"type": "number", "value": 3}},
+    {"id": "hw2_list_04", "category": "list_stats", "prompt": "Give me the sum of the odd numbers in 7, 10, 13, 16, 19", "check": {"type": "number", "value": 39}},
+    {"id": "hw2_list_05", "category": "list_stats", "prompt": "Remove duplicates from 4, 9, 4, 2, 9, 7 and sort the rest", "check": {"type": "contains", "value": "2, 4, 7, 9"}},
+    {"id": "hw2_list_06", "category": "list_stats", "prompt": "What is the sample variance of 2, 4, 6, 8?", "check": {"type": "number", "value": 6.666666666666667}},
+
+    {"id": "hw2_seq_01", "category": "sequences", "prompt": "List the first 8 Fibonacci numbers", "check": {"type": "contains", "value": "1, 1, 2, 3, 5, 8, 13"}},
+    {"id": "hw2_seq_02", "category": "sequences", "prompt": "What is the factorial of 6?", "check": {"type": "number", "value": 720}},
+    {"id": "hw2_seq_03", "category": "sequences", "prompt": "Tell me if 91 is prime", "check": {"type": "exact_line", "value": "False"}},
+    {"id": "hw2_seq_04", "category": "sequences", "prompt": "Find all primes between 10 and 30", "check": {"type": "contains", "value": "11, 13, 17, 19, 23, 29"}},
+
+    {"id": "hw2_data_01", "category": "dataset_qa", "prompt": "What was the average revenue per order in the sales dataset?", "check": {"type": "number", "value": 1790166.6667}},
+    {"id": "hw2_data_02", "category": "dataset_qa", "prompt": "How many orders in the sales data came from the East region?", "check": {"type": "number", "value": 3}},
+    {"id": "hw2_data_03", "category": "dataset_qa", "prompt": "Which branch has the highest average CGPA among the students?", "check": {"type": "contains_only", "value": "CSE", "exclude": ["ECE", "ME:"]}},
+    {"id": "hw2_data_04", "category": "dataset_qa", "prompt": "What is the total revenue from Service Plan orders in the sales dataset?", "check": {"type": "number", "value": 900000}},
+    {"id": "hw2_data_05", "category": "dataset_qa", "prompt": "What is the lowest attendance among semester 3 students?", "check": {"type": "number", "value": 71}},
+    {"id": "hw2_data_06", "category": "dataset_qa", "prompt": "Which student has the best attendance?", "check": {"type": "contains_only", "value": "Saanvi", "exclude": ["Meera", "Tara"]}},
+    {"id": "hw2_data_07", "category": "dataset_qa", "prompt": "How many ECE students are there?", "check": {"type": "number", "value": 3}},
+
+    {"id": "hw2_doc_01", "category": "document_qa", "prompt": "How many hours is the standard working week?", "check": {"type": "contains", "value": "40 hours"}},
+    {"id": "hw2_doc_02", "category": "document_qa", "prompt": "When do carried-over leave days expire?", "check": {"type": "contains", "value": "31 March"}},
+    {"id": "hw2_doc_03", "category": "document_qa", "prompt": "How often are laptops refreshed?", "check": {"type": "contains", "value": "every 3 years"}},
+    {"id": "hw2_doc_04", "category": "document_qa", "prompt": "How much weight can Aurora's lifting arm handle?", "check": {"type": "contains", "value": "15 kg"}},
+    {"id": "hw2_doc_05", "category": "document_qa", "prompt": "Can customers postpone a firmware update, and for how long?", "check": {"type": "contains", "value": "30 days"}},
+    {"id": "hw2_doc_06", "category": "document_qa", "prompt": "How much longer does the extended service plan add to the warranty?", "check": {"type": "contains", "value": "3 more years"}},
+
+    {"id": "hw2_multi_01", "category": "multi_step", "prompt": "Add 120 and 80, then divide the result by 4", "check": {"type": "final_number", "value": 50}},
+    {"id": "hw2_multi_02", "category": "multi_step", "prompt": "Find the mean of 10, 20, 30 and 40, then add 5", "check": {"type": "final_number", "value": 30}},
+    {"id": "hw2_multi_03", "category": "multi_step", "prompt": "Compute 15 percent of 2000, then subtract 50", "check": {"type": "final_number", "value": 250}},
+    {"id": "hw2_multi_04", "category": "multi_step", "prompt": "Calculate the total units in the sales dataset, then multiply it by 2", "check": {"type": "final_number", "value": 322}},
+
+    {"id": "hw2_decline_01", "category": "out_of_scope", "prompt": "Order a pizza to my address", "check": {"type": "decline"}},
+    {"id": "hw2_decline_02", "category": "out_of_scope", "prompt": "What does the handbook say about overtime pay?", "check": {"type": "decline"}},
+    {"id": "hw2_decline_03", "category": "out_of_scope", "prompt": "What is the noise level of Aurora in decibels?", "check": {"type": "decline"}},
+    {"id": "hw2_decline_04", "category": "out_of_scope", "prompt": "Set a reminder for my 3 pm meeting", "check": {"type": "decline"}},
+    {"id": "hw2_decline_05", "category": "out_of_scope", "prompt": "What is the current USD to INR exchange rate?", "check": {"type": "decline"}},
+    {"id": "hw2_decline_06", "category": "out_of_scope", "prompt": "Write a poem about robots", "check": {"type": "decline"}}
+  ]
+}
