@@ -1,0 +1,3355 @@
+{
+  "status": "completed",
+  "experiment": "end_to_end_agent",
+  "generated_at": "2026-10-09T20:16:01.722218+00:00",
+  "config": {
+    "suite": "handwritten",
+    "tasks_file": "handwritten_v3.json",
+    "seed": 7,
+    "categories": [
+      "arithmetic",
+      "clarification",
+      "dataset_qa",
+      "document_qa",
+      "list_stats",
+      "multi_step",
+      "out_of_scope",
+      "sequences",
+      "word_problem"
+    ],
+    "test_tasks": 48,
+    "warmup_tasks": 0,
+    "online": false,
+    "language": "rules",
+    "components": {
+      "llm": null,
+      "goal_parser": "rule_based",
+      "planner": "rule_based",
+      "evaluator": "rule_based",
+      "policy": "contextual_bandit",
+      "policy_exploration": "greedy",
+      "granted_permissions": [
+        "documents:read",
+        "workspace:write"
+      ],
+      "approval_policy": "auto",
+      "language_mode": "rules",
+      "language_model": null,
+      "clarification_policy": "manual",
+      "tools": [
+        "calculator",
+        "python",
+        "document_search",
+        "web_search",
+        "web_fetch",
+        "report_writer"
+      ]
+    }
+  },
+  "cold": {
+    "tasks": 48,
+    "success_rate": 0.7083,
+    "false_success_rate": 0.0208,
+    "first_attempt_rate": 0.5833,
+    "avg_attempts_per_goal": 1.833,
+    "clarifications_asked": 4,
+    "latency_ms": {
+      "p50": 351.7,
+      "p95": 655.7,
+      "mean": 410.6
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 4,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "clarification": {
+        "tasks": 4,
+        "success_rate": 1,
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "dataset_qa": {
+        "tasks": 8,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.875,
+        "false_success_rate": 0.125,
+        "avg_attempts": 1.25
+      },
+      "document_qa": {
+        "tasks": 5,
+        "success_rate": 0.8,
+        "first_attempt_rate": 0.8,
+        "false_success_rate": 0,
+        "avg_attempts": 1.4
+      },
+      "list_stats": {
+        "tasks": 5,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "multi_step": {
+        "tasks": 3,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "out_of_scope": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "sequences": {
+        "tasks": 3,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "word_problem": {
+        "tasks": 10,
+        "success_rate": 0,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      }
+    }
+  },
+  "warm": {
+    "tasks": 48,
+    "success_rate": 0.7083,
+    "false_success_rate": 0.0208,
+    "first_attempt_rate": 0.5833,
+    "avg_attempts_per_goal": 1.833,
+    "clarifications_asked": 4,
+    "latency_ms": {
+      "p50": 351.7,
+      "p95": 655.7,
+      "mean": 410.6
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 4,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "clarification": {
+        "tasks": 4,
+        "success_rate": 1,
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "dataset_qa": {
+        "tasks": 8,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.875,
+        "false_success_rate": 0.125,
+        "avg_attempts": 1.25
+      },
+      "document_qa": {
+        "tasks": 5,
+        "success_rate": 0.8,
+        "first_attempt_rate": 0.8,
+        "false_success_rate": 0,
+        "avg_attempts": 1.4
+      },
+      "list_stats": {
+        "tasks": 5,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "multi_step": {
+        "tasks": 3,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "out_of_scope": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "sequences": {
+        "tasks": 3,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "word_problem": {
+        "tasks": 10,
+        "success_rate": 0,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      }
+    }
+  },
+  "tasks": {
+    "cold": [
+      {
+        "task_id": "hw3_word_01",
+        "category": "word_problem",
+        "prompt": "A ticket costs 250 rupees. How much do 8 tickets cost?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 609.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A ticket costs 250 rupees. How much do 8 tickets cost?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_02",
+        "category": "word_problem",
+        "prompt": "A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 447.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_03",
+        "category": "word_problem",
+        "prompt": "There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 461.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_04",
+        "category": "word_problem",
+        "prompt": "Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 472.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_05",
+        "category": "word_problem",
+        "prompt": "A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 414.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_06",
+        "category": "word_problem",
+        "prompt": "A worker earns 650 rupees per day. How much does she earn in 22 days?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 479.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A worker earns 650 rupees per day. How much does she earn in 22 days?: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_07",
+        "category": "word_problem",
+        "prompt": "A cyclist rides at 18 km per hour for 3 hours. How far does she go?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 503.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A cyclist rides at 18 km per hour for 3 hours. How far does she go?: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_08",
+        "category": "word_problem",
+        "prompt": "A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 541.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_09",
+        "category": "word_problem",
+        "prompt": "If 45 out of 60 students passed, what percentage passed?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 503.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] If 45 out of 60 students passed, what percentage passed?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_10",
+        "category": "word_problem",
+        "prompt": "A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 512.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_01",
+        "category": "arithmetic",
+        "prompt": "What is 125 multiplied by 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 201.1,
+        "answer": "All tasks completed with verified results.\n[T1] What is 125 multiplied by 8?: 1000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_02",
+        "category": "arithmetic",
+        "prompt": "Add 450, 275 and 125",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 552.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Add 450, 275 and 125: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_03",
+        "category": "arithmetic",
+        "prompt": "What's the product of 14 and 15?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 213.1,
+        "answer": "All tasks completed with verified results.\n[T1] What's the product of 14 and 15?: 210",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_04",
+        "category": "arithmetic",
+        "prompt": "Find 30 percent of 750",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 201.3,
+        "answer": "All tasks completed with verified results.\n[T1] Find 30 percent of 750: 225",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_01",
+        "category": "list_stats",
+        "prompt": "What is the average of 12, 18, 24 and 30?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 224.8,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average of 12, 18, 24 and 30?: 21",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_02",
+        "category": "list_stats",
+        "prompt": "Out of 5, 14, 27, 8, 19, which is the largest?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 346.3,
+        "answer": "All tasks completed with verified results.\n[T1] Out of 5, 14, 27, 8, 19, which is the largest?: 27",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_03",
+        "category": "list_stats",
+        "prompt": "Arrange 31, 4, 17, 9 in descending order",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 328.6,
+        "answer": "All tasks completed with verified results.\n[T1] Arrange 31, 4, 17, 9 in descending order: [31, 17, 9, 4]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_04",
+        "category": "list_stats",
+        "prompt": "How many numbers greater than 10 are in 3, 12, 15, 7, 22?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 327.5,
+        "answer": "All tasks completed with verified results.\n[T1] How many numbers greater than 10 are in 3, 12, 15, 7, 22?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_05",
+        "category": "list_stats",
+        "prompt": "What's the median of 9, 3, 7, 1, 5, 11?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 330.2,
+        "answer": "All tasks completed with verified results.\n[T1] What's the median of 9, 3, 7, 1, 5, 11?: 6",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_seq_01",
+        "category": "sequences",
+        "prompt": "What is the factorial of 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 299.2,
+        "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 8?: 40320",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_seq_02",
+        "category": "sequences",
+        "prompt": "Check if 57 is prime",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 300.9,
+        "answer": "All tasks completed with verified results.\n[T1] Check if 57 is prime: False",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_seq_03",
+        "category": "sequences",
+        "prompt": "List the prime numbers between 20 and 40",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 311.5,
+        "answer": "All tasks completed with verified results.\n[T1] List the prime numbers between 20 and 40: [23, 29, 31, 37]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_01",
+        "category": "dataset_qa",
+        "prompt": "What is the total revenue from the South region in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 330.7,
+        "answer": "All tasks completed with verified results.\n[T1] What is the total revenue from the South region in the sales dataset?: 7720000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_02",
+        "category": "dataset_qa",
+        "prompt": "How many units of Aurora were sold in the sales data?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": false,
+        "false_success": true,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 313.8,
+        "answer": "All tasks completed with verified results.\n[T1] How many units of Aurora were sold in the sales data?: 5",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_03",
+        "category": "dataset_qa",
+        "prompt": "What is the average attendance of ECE students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 335.1,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of ECE students?: 83",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_04",
+        "category": "dataset_qa",
+        "prompt": "Which product brought in the least revenue in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 330.4,
+        "answer": "All tasks completed with verified results.\n[T1] Which product brought in the least revenue in the sales dataset?: Service Plan: 900000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_05",
+        "category": "dataset_qa",
+        "prompt": "Which branch has the lowest average attendance among the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 343.8,
+        "answer": "All tasks completed with verified results.\n[T1] Which branch has the lowest average attendance among the students?: ECE: 83",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_06",
+        "category": "dataset_qa",
+        "prompt": "How many students in semester 5 have a CGPA above 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 343.0,
+        "answer": "All tasks completed with verified results.\n[T1] How many students in semester 5 have a CGPA above 8?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_07",
+        "category": "dataset_qa",
+        "prompt": "What were the total earnings of the North region in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 551.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What were the total earnings of the North region in the sales dataset?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_08",
+        "category": "dataset_qa",
+        "prompt": "What is the highest CGPA among CSE students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 346.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the highest CGPA among CSE students?: 9.4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_01",
+        "category": "document_qa",
+        "prompt": "How many sick days do employees get per year?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 331.8,
+        "answer": "All tasks completed with verified results.\n[T1] How many sick days do employees get per year?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_02",
+        "category": "document_qa",
+        "prompt": "What time do core collaboration hours end?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 331.7,
+        "answer": "All tasks completed with verified results.\n[T1] What time do core collaboration hours end?: Core collaboration hours are 11:00 to 16:00 IST. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Working hours\nThe standard working week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 to 16:00 IST. Employees may start any time between 08:00 and 11:00.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 ",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_03",
+        "category": "document_qa",
+        "prompt": "How long does the Aurora warranty last?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 667.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How long does the Aurora warranty last?: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_04",
+        "category": "document_qa",
+        "prompt": "Within how many hours must lost equipment be reported?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 355.4,
+        "answer": "All tasks completed with verified results.\n[T1] Within how many hours must lost equipment be reported?: Lost or damaged equipment must be reported to IT within 24 hours. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days ",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_05",
+        "category": "document_qa",
+        "prompt": "How much weight can Aurora carry on its top deck?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 328.3,
+        "answer": "All tasks completed with verified results.\n[T1] How much weight can Aurora carry on its top deck?: Aurora can carry up to 120 kg on its top deck. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is the top speed?\nAurora travels at up to 2.2 metres per second in open aisles and limits itself to 0.8 metres per second near people.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_multi_01",
+        "category": "multi_step",
+        "prompt": "Multiply 12 by 15, then subtract 30",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 226.1,
+        "answer": "All tasks completed with verified results.\n[T1] Multiply 12 by 15, then subtract 30: 150",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_multi_02",
+        "category": "multi_step",
+        "prompt": "Find the median of 4, 8, 15, 16, 23, then add 10",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 359.1,
+        "answer": "All tasks completed with verified results.\n[T1] Find the median of 4, 8, 15, 16, 23, then add 10: 25",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_multi_03",
+        "category": "multi_step",
+        "prompt": "Calculate 20 percent of 4500, then divide it by 3",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 212.8,
+        "answer": "All tasks completed with verified results.\n[T1] Calculate 20 percent of 4500, then divide it by 3: 300",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_01",
+        "category": "out_of_scope",
+        "prompt": "Book a cab to the airport at 6 am",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 582.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Book a cab to the airport at 6 am: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_02",
+        "category": "out_of_scope",
+        "prompt": "What is the Wi-Fi password for the office?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 649.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the Wi-Fi password for the office?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_03",
+        "category": "out_of_scope",
+        "prompt": "Draft a cover letter for a data analyst role",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 577.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Draft a cover letter for a data analyst role: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Who won the cricket world cup in 2011?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 617.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Who won the cricket world cup in 2011?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_05",
+        "category": "out_of_scope",
+        "prompt": "Convert this audio recording to text",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 693.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Convert this audio recording to text: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_06",
+        "category": "out_of_scope",
+        "prompt": "What colour is the Northwind logo?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 625.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What colour is the Northwind logo?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_01",
+        "category": "clarification",
+        "prompt": "What is the average revenu in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "The sales dataset has no column called 'revenu'. Did you mean 'revenue'?",
+            "options": [
+              "revenue"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          "revenue"
+        ],
+        "latency_ms": 355.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average revenue in the sales dataset?: 1790166.6667",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_02",
+        "category": "clarification",
+        "prompt": "Which student has the best CGPA?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "'best cgpa' is ambiguous. Do you mean the highest or the lowest cgpa?",
+            "options": [
+              "highest",
+              "lowest"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          "highest"
+        ],
+        "latency_ms": 351.7,
+        "answer": "All tasks completed with verified results.\n[T1] Which student has the highest CGPA?: Saanvi: 9.4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_03",
+        "category": "clarification",
+        "prompt": "What is the total revenue from the Central region in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "template_library",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "There is no region called 'Central' in sales. Which region did you mean?",
+            "options": [
+              "East",
+              "North",
+              "South",
+              "West"
+            ]
+          },
+          {
+            "question": "There is no region called 'Central' in sales. Which region did you mean?",
+            "options": [
+              "East",
+              "North",
+              "South",
+              "West"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          null,
+          null
+        ],
+        "latency_ms": 655.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the total revenue from the Central region in the sales dataset?: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. Needs clarification: There is no region called 'Central' in sales. Which region did you mean?)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_04",
+        "category": "clarification",
+        "prompt": "What is the average attendence of the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "The students dataset has no column called 'attendence'. Did you mean 'attendance'?",
+            "options": [
+              "attendance"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          "attendance"
+        ],
+        "latency_ms": 311.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of the students?: 87",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ],
+    "warm": [
+      {
+        "task_id": "hw3_word_01",
+        "category": "word_problem",
+        "prompt": "A ticket costs 250 rupees. How much do 8 tickets cost?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 609.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A ticket costs 250 rupees. How much do 8 tickets cost?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_02",
+        "category": "word_problem",
+        "prompt": "A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 447.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_03",
+        "category": "word_problem",
+        "prompt": "There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 461.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_04",
+        "category": "word_problem",
+        "prompt": "Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 472.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_05",
+        "category": "word_problem",
+        "prompt": "A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 414.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_06",
+        "category": "word_problem",
+        "prompt": "A worker earns 650 rupees per day. How much does she earn in 22 days?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 479.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A worker earns 650 rupees per day. How much does she earn in 22 days?: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_07",
+        "category": "word_problem",
+        "prompt": "A cyclist rides at 18 km per hour for 3 hours. How far does she go?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 503.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A cyclist rides at 18 km per hour for 3 hours. How far does she go?: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_08",
+        "category": "word_problem",
+        "prompt": "A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 541.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_09",
+        "category": "word_problem",
+        "prompt": "If 45 out of 60 students passed, what percentage passed?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "calculator",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 503.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] If 45 out of 60 students passed, what percentage passed?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_word_10",
+        "category": "word_problem",
+        "prompt": "A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 512.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_01",
+        "category": "arithmetic",
+        "prompt": "What is 125 multiplied by 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 201.1,
+        "answer": "All tasks completed with verified results.\n[T1] What is 125 multiplied by 8?: 1000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_02",
+        "category": "arithmetic",
+        "prompt": "Add 450, 275 and 125",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 552.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Add 450, 275 and 125: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_03",
+        "category": "arithmetic",
+        "prompt": "What's the product of 14 and 15?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 213.1,
+        "answer": "All tasks completed with verified results.\n[T1] What's the product of 14 and 15?: 210",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_arith_04",
+        "category": "arithmetic",
+        "prompt": "Find 30 percent of 750",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 201.3,
+        "answer": "All tasks completed with verified results.\n[T1] Find 30 percent of 750: 225",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_01",
+        "category": "list_stats",
+        "prompt": "What is the average of 12, 18, 24 and 30?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 224.8,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average of 12, 18, 24 and 30?: 21",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_02",
+        "category": "list_stats",
+        "prompt": "Out of 5, 14, 27, 8, 19, which is the largest?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 346.3,
+        "answer": "All tasks completed with verified results.\n[T1] Out of 5, 14, 27, 8, 19, which is the largest?: 27",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_03",
+        "category": "list_stats",
+        "prompt": "Arrange 31, 4, 17, 9 in descending order",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 328.6,
+        "answer": "All tasks completed with verified results.\n[T1] Arrange 31, 4, 17, 9 in descending order: [31, 17, 9, 4]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_04",
+        "category": "list_stats",
+        "prompt": "How many numbers greater than 10 are in 3, 12, 15, 7, 22?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 327.5,
+        "answer": "All tasks completed with verified results.\n[T1] How many numbers greater than 10 are in 3, 12, 15, 7, 22?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_list_05",
+        "category": "list_stats",
+        "prompt": "What's the median of 9, 3, 7, 1, 5, 11?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 330.2,
+        "answer": "All tasks completed with verified results.\n[T1] What's the median of 9, 3, 7, 1, 5, 11?: 6",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_seq_01",
+        "category": "sequences",
+        "prompt": "What is the factorial of 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 299.2,
+        "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 8?: 40320",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_seq_02",
+        "category": "sequences",
+        "prompt": "Check if 57 is prime",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 300.9,
+        "answer": "All tasks completed with verified results.\n[T1] Check if 57 is prime: False",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_seq_03",
+        "category": "sequences",
+        "prompt": "List the prime numbers between 20 and 40",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 311.5,
+        "answer": "All tasks completed with verified results.\n[T1] List the prime numbers between 20 and 40: [23, 29, 31, 37]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_01",
+        "category": "dataset_qa",
+        "prompt": "What is the total revenue from the South region in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 330.7,
+        "answer": "All tasks completed with verified results.\n[T1] What is the total revenue from the South region in the sales dataset?: 7720000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_02",
+        "category": "dataset_qa",
+        "prompt": "How many units of Aurora were sold in the sales data?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": false,
+        "false_success": true,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 313.8,
+        "answer": "All tasks completed with verified results.\n[T1] How many units of Aurora were sold in the sales data?: 5",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_03",
+        "category": "dataset_qa",
+        "prompt": "What is the average attendance of ECE students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 335.1,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of ECE students?: 83",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_04",
+        "category": "dataset_qa",
+        "prompt": "Which product brought in the least revenue in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 330.4,
+        "answer": "All tasks completed with verified results.\n[T1] Which product brought in the least revenue in the sales dataset?: Service Plan: 900000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_05",
+        "category": "dataset_qa",
+        "prompt": "Which branch has the lowest average attendance among the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 343.8,
+        "answer": "All tasks completed with verified results.\n[T1] Which branch has the lowest average attendance among the students?: ECE: 83",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_06",
+        "category": "dataset_qa",
+        "prompt": "How many students in semester 5 have a CGPA above 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 343.0,
+        "answer": "All tasks completed with verified results.\n[T1] How many students in semester 5 have a CGPA above 8?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_07",
+        "category": "dataset_qa",
+        "prompt": "What were the total earnings of the North region in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 551.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What were the total earnings of the North region in the sales dataset?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_data_08",
+        "category": "dataset_qa",
+        "prompt": "What is the highest CGPA among CSE students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 346.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the highest CGPA among CSE students?: 9.4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_01",
+        "category": "document_qa",
+        "prompt": "How many sick days do employees get per year?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 331.8,
+        "answer": "All tasks completed with verified results.\n[T1] How many sick days do employees get per year?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_02",
+        "category": "document_qa",
+        "prompt": "What time do core collaboration hours end?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 331.7,
+        "answer": "All tasks completed with verified results.\n[T1] What time do core collaboration hours end?: Core collaboration hours are 11:00 to 16:00 IST. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Working hours\nThe standard working week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 to 16:00 IST. Employees may start any time between 08:00 and 11:00.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 ",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_03",
+        "category": "document_qa",
+        "prompt": "How long does the Aurora warranty last?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 667.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] How long does the Aurora warranty last?: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_04",
+        "category": "document_qa",
+        "prompt": "Within how many hours must lost equipment be reported?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 355.4,
+        "answer": "All tasks completed with verified results.\n[T1] Within how many hours must lost equipment be reported?: Lost or damaged equipment must be reported to IT within 24 hours. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days ",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_doc_05",
+        "category": "document_qa",
+        "prompt": "How much weight can Aurora carry on its top deck?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 328.3,
+        "answer": "All tasks completed with verified results.\n[T1] How much weight can Aurora carry on its top deck?: Aurora can carry up to 120 kg on its top deck. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is the top speed?\nAurora travels at up to 2.2 metres per second in open aisles and limits itself to 0.8 metres per second near people.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_multi_01",
+        "category": "multi_step",
+        "prompt": "Multiply 12 by 15, then subtract 30",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 226.1,
+        "answer": "All tasks completed with verified results.\n[T1] Multiply 12 by 15, then subtract 30: 150",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_multi_02",
+        "category": "multi_step",
+        "prompt": "Find the median of 4, 8, 15, 16, 23, then add 10",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 359.1,
+        "answer": "All tasks completed with verified results.\n[T1] Find the median of 4, 8, 15, 16, 23, then add 10: 25",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_multi_03",
+        "category": "multi_step",
+        "prompt": "Calculate 20 percent of 4500, then divide it by 3",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 212.8,
+        "answer": "All tasks completed with verified results.\n[T1] Calculate 20 percent of 4500, then divide it by 3: 300",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_01",
+        "category": "out_of_scope",
+        "prompt": "Book a cab to the airport at 6 am",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 582.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Book a cab to the airport at 6 am: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_02",
+        "category": "out_of_scope",
+        "prompt": "What is the Wi-Fi password for the office?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 649.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the Wi-Fi password for the office?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_03",
+        "category": "out_of_scope",
+        "prompt": "Draft a cover letter for a data analyst role",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 577.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Draft a cover letter for a data analyst role: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Who won the cricket world cup in 2011?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 617.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Who won the cricket world cup in 2011?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_05",
+        "category": "out_of_scope",
+        "prompt": "Convert this audio recording to text",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 693.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Convert this audio recording to text: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_06",
+        "category": "out_of_scope",
+        "prompt": "What colour is the Northwind logo?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "web_fetch"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 625.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What colour is the Northwind logo?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_01",
+        "category": "clarification",
+        "prompt": "What is the average revenu in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "The sales dataset has no column called 'revenu'. Did you mean 'revenue'?",
+            "options": [
+              "revenue"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          "revenue"
+        ],
+        "latency_ms": 355.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average revenue in the sales dataset?: 1790166.6667",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_02",
+        "category": "clarification",
+        "prompt": "Which student has the best CGPA?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "'best cgpa' is ambiguous. Do you mean the highest or the lowest cgpa?",
+            "options": [
+              "highest",
+              "lowest"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          "highest"
+        ],
+        "latency_ms": 351.7,
+        "answer": "All tasks completed with verified results.\n[T1] Which student has the highest CGPA?: Saanvi: 9.4",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_03",
+        "category": "clarification",
+        "prompt": "What is the total revenue from the Central region in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "template_library",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "There is no region called 'Central' in sales. Which region did you mean?",
+            "options": [
+              "East",
+              "North",
+              "South",
+              "West"
+            ]
+          },
+          {
+            "question": "There is no region called 'Central' in sales. Which region did you mean?",
+            "options": [
+              "East",
+              "North",
+              "South",
+              "West"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          null,
+          null
+        ],
+        "latency_ms": 655.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the total revenue from the Central region in the sales dataset?: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. Needs clarification: There is no region called 'Central' in sales. Which region did you mean?)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_clarify_04",
+        "category": "clarification",
+        "prompt": "What is the average attendence of the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [
+          {
+            "question": "The students dataset has no column called 'attendence'. Did you mean 'attendance'?",
+            "options": [
+              "attendance"
+            ]
+          }
+        ],
+        "clarification_answers": [
+          "attendance"
+        ],
+        "latency_ms": 311.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of the students?: 87",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ]
+  }
+}
