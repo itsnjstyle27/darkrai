@@ -1,0 +1,62 @@
+{
+  "description": "Third hand-written set, written before any training data for the Darkrai language model existed and committed before its first run. It is the blind test for the trained model (sets 1 and 2 had already shaped the rules). It adds clarification cases: a 'clarify' check names the option a reasonable user would accept ('expect') and the check applied to the final answer ('then'). Same rules as the other sets: never train on, edit, or tune against this file.",
+  "frozen": "2026-10-09",
+  "tasks": [
+    {"id": "hw3_word_01", "category": "word_problem", "prompt": "A ticket costs 250 rupees. How much do 8 tickets cost?", "check": {"type": "number", "value": 2000}},
+    {"id": "hw3_word_02", "category": "word_problem", "prompt": "A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?", "check": {"type": "number", "value": 12}},
+    {"id": "hw3_word_03", "category": "word_problem", "prompt": "There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?", "check": {"type": "number", "value": 30}},
+    {"id": "hw3_word_04", "category": "word_problem", "prompt": "Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?", "check": {"type": "number", "value": 15}},
+    {"id": "hw3_word_05", "category": "word_problem", "prompt": "A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?", "check": {"type": "number", "value": 3000}},
+    {"id": "hw3_word_06", "category": "word_problem", "prompt": "A worker earns 650 rupees per day. How much does she earn in 22 days?", "check": {"type": "number", "value": 14300}},
+    {"id": "hw3_word_07", "category": "word_problem", "prompt": "A cyclist rides at 18 km per hour for 3 hours. How far does she go?", "check": {"type": "number", "value": 54}},
+    {"id": "hw3_word_08", "category": "word_problem", "prompt": "A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?", "check": {"type": "number", "value": 20}},
+    {"id": "hw3_word_09", "category": "word_problem", "prompt": "If 45 out of 60 students passed, what percentage passed?", "check": {"type": "number", "value": 75}},
+    {"id": "hw3_word_10", "category": "word_problem", "prompt": "A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?", "check": {"type": "number", "value": 12}},
+
+    {"id": "hw3_arith_01", "category": "arithmetic", "prompt": "What is 125 multiplied by 8?", "check": {"type": "number", "value": 1000}},
+    {"id": "hw3_arith_02", "category": "arithmetic", "prompt": "Add 450, 275 and 125", "check": {"type": "number", "value": 850}},
+    {"id": "hw3_arith_03", "category": "arithmetic", "prompt": "What's the product of 14 and 15?", "check": {"type": "number", "value": 210}},
+    {"id": "hw3_arith_04", "category": "arithmetic", "prompt": "Find 30 percent of 750", "check": {"type": "number", "value": 225}},
+
+    {"id": "hw3_list_01", "category": "list_stats", "prompt": "What is the average of 12, 18, 24 and 30?", "check": {"type": "number", "value": 21}},
+    {"id": "hw3_list_02", "category": "list_stats", "prompt": "Out of 5, 14, 27, 8, 19, which is the largest?", "check": {"type": "number", "value": 27}},
+    {"id": "hw3_list_03", "category": "list_stats", "prompt": "Arrange 31, 4, 17, 9 in descending order", "check": {"type": "contains", "value": "31, 17, 9, 4"}},
+    {"id": "hw3_list_04", "category": "list_stats", "prompt": "How many numbers greater than 10 are in 3, 12, 15, 7, 22?", "check": {"type": "number", "value": 3}},
+    {"id": "hw3_list_05", "category": "list_stats", "prompt": "What's the median of 9, 3, 7, 1, 5, 11?", "check": {"type": "number", "value": 6}},
+
+    {"id": "hw3_seq_01", "category": "sequences", "prompt": "What is the factorial of 8?", "check": {"type": "number", "value": 40320}},
+    {"id": "hw3_seq_02", "category": "sequences", "prompt": "Check if 57 is prime", "check": {"type": "exact_line", "value": "False"}},
+    {"id": "hw3_seq_03", "category": "sequences", "prompt": "List the prime numbers between 20 and 40", "check": {"type": "contains", "value": "23, 29, 31, 37"}},
+
+    {"id": "hw3_data_01", "category": "dataset_qa", "prompt": "What is the total revenue from the South region in the sales dataset?", "check": {"type": "number", "value": 7720000}},
+    {"id": "hw3_data_02", "category": "dataset_qa", "prompt": "How many units of Aurora were sold in the sales data?", "check": {"type": "number", "value": 11}},
+    {"id": "hw3_data_03", "category": "dataset_qa", "prompt": "What is the average attendance of ECE students?", "check": {"type": "number", "value": 83}},
+    {"id": "hw3_data_04", "category": "dataset_qa", "prompt": "Which product brought in the least revenue in the sales dataset?", "check": {"type": "contains_only", "value": "Service Plan", "exclude": ["Spare Parts", "Aurora"]}},
+    {"id": "hw3_data_05", "category": "dataset_qa", "prompt": "Which branch has the lowest average attendance among the students?", "check": {"type": "contains_only", "value": "ECE", "exclude": ["CSE", "ME:"]}},
+    {"id": "hw3_data_06", "category": "dataset_qa", "prompt": "How many students in semester 5 have a CGPA above 8?", "check": {"type": "number", "value": 3}},
+    {"id": "hw3_data_07", "category": "dataset_qa", "prompt": "What were the total earnings of the North region in the sales dataset?", "check": {"type": "number", "value": 4170000}},
+    {"id": "hw3_data_08", "category": "dataset_qa", "prompt": "What is the highest CGPA among CSE students?", "check": {"type": "number", "value": 9.4}},
+
+    {"id": "hw3_doc_01", "category": "document_qa", "prompt": "How many sick days do employees get per year?", "check": {"type": "contains", "value": "12 days"}},
+    {"id": "hw3_doc_02", "category": "document_qa", "prompt": "What time do core collaboration hours end?", "check": {"type": "contains", "value": "16:00"}},
+    {"id": "hw3_doc_03", "category": "document_qa", "prompt": "How long does the Aurora warranty last?", "check": {"type": "contains", "value": "24-month"}},
+    {"id": "hw3_doc_04", "category": "document_qa", "prompt": "Within how many hours must lost equipment be reported?", "check": {"type": "contains", "value": "24 hours"}},
+    {"id": "hw3_doc_05", "category": "document_qa", "prompt": "How much weight can Aurora carry on its top deck?", "check": {"type": "contains", "value": "120 kg"}},
+
+    {"id": "hw3_multi_01", "category": "multi_step", "prompt": "Multiply 12 by 15, then subtract 30", "check": {"type": "final_number", "value": 150}},
+    {"id": "hw3_multi_02", "category": "multi_step", "prompt": "Find the median of 4, 8, 15, 16, 23, then add 10", "check": {"type": "final_number", "value": 25}},
+    {"id": "hw3_multi_03", "category": "multi_step", "prompt": "Calculate 20 percent of 4500, then divide it by 3", "check": {"type": "final_number", "value": 300}},
+
+    {"id": "hw3_decline_01", "category": "out_of_scope", "prompt": "Book a cab to the airport at 6 am", "check": {"type": "decline"}},
+    {"id": "hw3_decline_02", "category": "out_of_scope", "prompt": "What is the Wi-Fi password for the office?", "check": {"type": "decline"}},
+    {"id": "hw3_decline_03", "category": "out_of_scope", "prompt": "Draft a cover letter for a data analyst role", "check": {"type": "decline"}},
+    {"id": "hw3_decline_04", "category": "out_of_scope", "prompt": "Who won the cricket world cup in 2011?", "check": {"type": "decline"}},
+    {"id": "hw3_decline_05", "category": "out_of_scope", "prompt": "Convert this audio recording to text", "check": {"type": "decline"}},
+    {"id": "hw3_decline_06", "category": "out_of_scope", "prompt": "What colour is the Northwind logo?", "check": {"type": "decline"}},
+
+    {"id": "hw3_clarify_01", "category": "clarification", "prompt": "What is the average revenu in the sales dataset?", "check": {"type": "clarify", "expect": "revenue", "then": {"type": "number", "value": 1790166.6667}}},
+    {"id": "hw3_clarify_02", "category": "clarification", "prompt": "Which student has the best CGPA?", "check": {"type": "clarify", "expect": "highest", "then": {"type": "contains_only", "value": "Saanvi", "exclude": ["Diya", "Tara"]}}},
+    {"id": "hw3_clarify_03", "category": "clarification", "prompt": "What is the total revenue from the Central region in the sales dataset?", "check": {"type": "decline"}},
+    {"id": "hw3_clarify_04", "category": "clarification", "prompt": "What is the average attendence of the students?", "check": {"type": "clarify", "expect": "attendance", "then": {"type": "number", "value": 87}}}
+  ]
+}
