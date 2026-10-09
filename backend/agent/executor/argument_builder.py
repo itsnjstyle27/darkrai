@@ -554,6 +554,10 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Option
     op = next((op for op, pattern in _DATASET_OPS if re.search(pattern, s)), None)
     if target is None and re.search(_COUNT_PHRASE, s):
         op = "count"
+    # "How many units of Aurora were sold" asks for the total of a quantity column, not a count of rows.
+    quantity = re.escape(target.lower().replace("_", " ")) if target else None
+    if op == "count" and quantity and re.search(rf"\bhow\s+many\s+{quantity}s?\b", s):
+        op = "sum"
     # "Which branch has the highest average CGPA" is an arg-max even though "average" matches first.
     extreme = next((name for name, pattern in _DATASET_OPS if name in ("max", "min") and re.search(pattern, s)), None)
     which = bool(extreme and re.search(r"\b(?:which|who)\b", s))

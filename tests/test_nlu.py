@@ -141,6 +141,9 @@ def test_frames_decline_when_anything_is_unaccounted_for(context, fr, text, reas
         ("arith.sub", "Subtract 389 from 1000", "order"),  # model read 389 - 1000
         ("arith.pct_of", "How long does it take to charge Aurora from 10 to 90 percent?", "range"),  # read 90% of 10
         ("arith.add", "Give me the sum of the odd numbers in 7, 10, 13, 16, 19", "condition"),  # dropped "odd"
+        # Post-hoc, after the blind set-3 run (prompts differ from set 3):
+        ("arith.mul", "A van covers 240 km on 20 litres. How many km does it cover per litre?", "per unit"),
+        ("arith.div_rev", "900 seeds are sown equally in 30 trays. How many seeds go in each tray?", "How many"),
     ],
 )
 def test_arithmetic_frames_respect_syntax_ranges_and_conditions(context, name, text, reason):

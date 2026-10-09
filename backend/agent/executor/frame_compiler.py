@@ -46,6 +46,7 @@ from backend.agent.text_rules import (
     longest_number_list,
     normalize,
 )
+from backend.tools.calculator import safe_arithmetic_eval
 from ml.nlu.schema import Frame, Span, format_context, words
 
 FRAME_TOOLS = {
@@ -109,6 +110,12 @@ _ORDER_SYNTAX = [
     (r"\bdivided by\b", "div"),
     (r"\bout of\b", "ratio_pct"),  # A out of B = A / B
 ]
+# A question that asks for a rate ("how many km per litre", "how many in each box",
+# "how much does each pay"); "if each costs 12" in a condition does not count.
+_RATE_QUESTION = (
+    r"\b(?:how many|how much|what)\b[^.?!]*"
+    r"\b(?:per\s+[a-z]+|in each|each (?:get|gets|pay|pays|receive|receives|have|has)|for each|apiece|for one)\b"
+)
 # Words that filter numbers; arithmetic frames have no condition slot to hold them.
 _CONDITION_WORDS = r"\b(?:odd|even|primes?|greater than|less than|above|below|unique|duplicates?|distinct)\b"
 _LIST_CUES = {
@@ -267,6 +274,12 @@ class FrameCompiler:
             if step is None:
                 raise FrameDecline(f"Could not apply the follow-up step '{clause.strip()}'.")
             expression = f"({expression}) {step}"
+        if re.search(r"\bhow many\b", head):
+            # "How many apples are in each box?" expects a count of at least one; 40 / 1200 or a
+            # negative difference means the numbers were combined the wrong way round.
+            value = safe_arithmetic_eval(expression)
+            if value < 1:
+                raise FrameDecline(f"'How many' cannot be {value:g}; the numbers were probably combined the wrong way.")
         return expression
 
     # ── Lists ────────────────────────────────────────────────────────────────
@@ -606,6 +619,10 @@ def _check_cues(frame: Frame, head: str) -> None:
             raise FrameDecline("These numbers describe a range, not two values to combine.")
         if re.search(_CONDITION_WORDS, head):
             raise FrameDecline("The request filters numbers (a condition), which an arithmetic frame cannot express.")
+        if family == "mul" and re.search(_RATE_QUESTION, head):
+            raise FrameDecline(
+                "The question asks for an amount per unit or per person, which multiplication cannot give."
+            )
     elif intent == "list":
         cued = {name for name, pattern in _LIST_CUES.items() if re.search(pattern, head)}
         allowed = _LIST_ALLOWED.get(op, {op})

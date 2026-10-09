@@ -90,6 +90,8 @@ def test_dataset_ingest_and_template_analysis(store):
         ("Which region has the lowest average units per order in the sales data?", "East: 7"),
         # A numeric column followed by one of its observed values is an equality filter.
         ("What is the average cgpa of semester 5 students?", "8.26"),
+        # "How many <quantity> ..." totals the column (was: counted the matching rows).
+        ("How many units of Spare Parts were sold in the sales data?", "140"),
     ],
 )
 def test_dataset_templates_answer_the_question_asked(store, question, stdout):
