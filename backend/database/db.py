@@ -12,7 +12,7 @@ from sqlalchemy import case, create_engine, func, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from backend.config.paths import data_path
-from backend.config.settings import settings
+from backend.config.settings import settings, sqlalchemy_url
 from backend.database.models import (
     Base,
     DBAction,
@@ -37,7 +37,7 @@ DB_PATH = data_path("darkrai.db")
 DATABASE_URL = os.getenv("DATABASE_URL") or settings.DATABASE_URL or f"sqlite:///{DB_PATH}"
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, connect_args=connect_args, echo=False)
+engine = create_engine(sqlalchemy_url(DATABASE_URL), connect_args=connect_args, echo=False)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
@@ -66,9 +66,10 @@ def init_db():
             connection.execute(
                 text("CREATE UNIQUE INDEX IF NOT EXISTS uq_strategies_runtime_key ON strategies (runtime_key)")
             )
-        logger.info(f"Database initialized successfully at {DATABASE_URL}")
+        # engine.url renders with the password masked; DATABASE_URL would log it.
+        logger.info(f"Database initialized successfully at {engine.url}")
     except Exception as e:
-        logger.exception(f"Failed to initialize database at {DATABASE_URL}: {e}")
+        logger.exception(f"Failed to initialize database at {engine.url}: {e}")
         raise
 
 

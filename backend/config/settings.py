@@ -62,3 +62,17 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+def sqlalchemy_url(url: str) -> str:
+    """Name the PostgreSQL driver explicitly: psycopg2, the one requirements.txt installs.
+
+    SQLAlchemy 2.1 changed the driver a bare ``postgresql://`` URL selects from
+    psycopg2 to psycopg 3, which broke the Docker image while local installs
+    (SQLAlchemy 2.0) kept working. URLs that name a driver, and other databases,
+    pass through unchanged.
+    """
+    for scheme in ("postgresql://", "postgres://"):
+        if url.startswith(scheme):
+            return "postgresql+psycopg2://" + url[len(scheme) :]
+    return url

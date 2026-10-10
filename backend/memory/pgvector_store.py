@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Any, Dict, List
 
@@ -23,6 +24,7 @@ from sqlalchemy import (
     text,
 )
 
+from backend.config.settings import sqlalchemy_url
 from backend.memory.memory import _get_sentence_encoder
 
 
@@ -32,7 +34,7 @@ class PostgresVectorStore:
     def __init__(self, namespace: str, database_url: str, model_name: str = "all-MiniLM-L6-v2"):
         self.namespace = namespace
         self.encoder = _get_sentence_encoder(model_name, device="cpu")
-        self.engine = create_engine(database_url, pool_pre_ping=True)
+        self.engine = create_engine(sqlalchemy_url(database_url), pool_pre_ping=True)
         self.metadata = MetaData()
         self.table = Table(
             "darkrai_memory_vectors",
@@ -46,13 +48,21 @@ class PostgresVectorStore:
             Column("created_at", DateTime, nullable=False, default=datetime.utcnow),
             UniqueConstraint("namespace", "runtime_key", name="uq_darkrai_memory_runtime_key"),
         )
+        if not re.fullmatch(r"[a-z_]+", namespace):
+            raise ValueError(f"Invalid vector namespace: {namespace!r}")
         with self.engine.begin() as connection:
             connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
             self.metadata.create_all(connection)
+            # The first version built an IVFFlat index here, on an empty table: its
+            # cluster centres came from no data, so recall drops once the table grows.
+            # HNSW needs no training data. One partial index per namespace, because
+            # every query filters on it and post-filtering a shared index loses results.
+            connection.execute(text("DROP INDEX IF EXISTS ix_darkrai_memory_vectors_embedding"))
             connection.execute(
                 text(
-                    "CREATE INDEX IF NOT EXISTS ix_darkrai_memory_vectors_embedding "
-                    "ON darkrai_memory_vectors USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)"
+                    f"CREATE INDEX IF NOT EXISTS ix_darkrai_memory_vectors_{namespace}_hnsw "
+                    "ON darkrai_memory_vectors USING hnsw (embedding vector_cosine_ops) "
+                    f"WHERE namespace = '{namespace}'"
                 )
             )
 
