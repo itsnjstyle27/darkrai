@@ -80,15 +80,33 @@ def _rewrite_phrases(clause: str) -> str:
     return s
 
 
+# Words a follow-up step may hold besides its operation ("then add 35 to the result").
+# Anything else is part of the request that the step would silently drop.
+_STEP_FILLER_TEXT = """
+it that this the a result answer value total number sum product difference quotient
+to by from with of please again get
+"""
+_STEP_FILLER = frozenset(_STEP_FILLER_TEXT.split())
+
+
+def _only_filler(text: str) -> bool:
+    return all(token in _STEP_FILLER for token in re.findall(rf"[a-z]+|{NUM}|%", text))
+
+
 def _continuation(clause: str) -> Optional[str]:
-    """Translate a chained clause ("then add 35") into a trailing operation."""
+    """Translate a chained clause ("then add 35") into a trailing operation.
+
+    The whole clause must be accounted for. Matching only its start once
+    answered "then add 35 and 40" as + 35, "then subtract 10%" as - 10, and
+    "then square root it" as a square, each verified as a success.
+    """
     s = clause.strip()
     patterns = [
-        (rf"^(?:add|plus)\s+({NUM})", "+ {0}"),
-        (rf"^(?:subtract|minus|take\s+away|deduct)\s+({NUM})", "- {0}"),
-        (rf"^multiply\b.*?\bby\s+({NUM})", "* {0}"),
-        (rf"^divide\b.*?\bby\s+({NUM})", "/ {0}"),
-        (rf"^raise\b.*?\bto\s+(?:the\s+power\s+of\s+)?({NUM})", "** {0}"),
+        (rf"^(?:add|plus)\s+(?P<n>{NUM})", "+ {n}"),
+        (rf"^(?:subtract|minus|take\s+away|deduct)\s+(?P<n>{NUM})", "- {n}"),
+        (rf"^multiply\b(?P<mid>.*?)\bby\s+(?P<n>{NUM})", "* {n}"),
+        (rf"^divide\b(?P<mid>.*?)\bby\s+(?P<n>{NUM})", "/ {n}"),
+        (rf"^raise\b(?P<mid>.*?)\bto\s+(?:the\s+power\s+of\s+)?(?P<n>{NUM})", "** {n}"),
         (r"^double\b", "* 2"),
         (r"^(?:halve|half)\b", "/ 2"),
         (r"^square\b", "** 2"),
@@ -97,8 +115,13 @@ def _continuation(clause: str) -> Optional[str]:
     for pattern, template in patterns:
         match = re.search(pattern, s)
         if match:
-            return template.format(*match.groups())
-    rewritten = _tokens_to_expression(_rewrite_phrases(s), allow_leading_operator=True)
+            if not _only_filler(f"{match.groupdict().get('mid') or ''} {s[match.end() :]}"):
+                return None
+            return template.format(**match.groupdict())
+    phrased = _rewrite_phrases(s)
+    if not _only_filler(re.sub(rf"{NUM}", " ", phrased)):
+        return None  # words the operator rewrite did not consume ("times 3 and find the median")
+    rewritten = _tokens_to_expression(phrased, allow_leading_operator=True)
     if rewritten and rewritten[0] in "+-*/":
         return rewritten
     return None

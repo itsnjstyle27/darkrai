@@ -23,6 +23,8 @@ from backend.tools.python_executor import PythonExecutorTool
         ("Find the quotient when nine hundred forty five is divided by seven", 135),
         ("Calculate the mathematical average of laptop prices: 50000 and 60000", 55000),
         ("What is 2 to the power of 10?", 1024),
+        ("Calculate 40 + 2, then multiply the result by 3", 126),
+        ("Calculate 20 - 5, then subtract 3 from it.", 12),
     ],
 )
 def test_calculator_expressions_compute_the_requested_value(text, expected):
@@ -38,6 +40,13 @@ def test_calculator_expressions_compute_the_requested_value(text, expected):
         "Determine the median round-trip time from these samples: 31, 12, 18, 7, 24",
         "Evaluate Fibonacci series up to 20th term and compute sum",
         "Calculate 50",
+        # A follow-up step must be accounted for in full. Found by typing into the Docker
+        # dashboard: each of these once returned only the first part, verified as a success.
+        "Compute 72 times 6, then add 35 and find the median of 31, 12, 18, 7, 24",
+        "Calculate 10 + 10, then add 35 and 40",
+        "Calculate 200 + 300, then subtract 10%",
+        "Calculate 8 * 2, then square root it",
+        "Calculate 7 * 3, then times 3 and find the median",
     ],
 )
 def test_calculator_declines_text_that_is_not_one_expression(text):
