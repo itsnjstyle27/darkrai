@@ -177,8 +177,16 @@ docker compose up --build
 ```
 
 This starts PostgreSQL with pgvector, the API (migrations run on start), and
-the dashboard behind nginx at http://localhost:8080. Add `--profile llm` to
-also start Ollama.
+the dashboard behind nginx at http://localhost:8080. A language model trained
+on the host (`ml/models/checkpoints`) is mounted read-only; without one the API
+runs in rules mode. Tested end to end with Docker Desktop 29.8 and Compose 5.5
+([what that found](docs/EVALUATION.md#8-what-running-the-docker-deployment-found)).
+
+For an LLM, add `--profile llm` to start Ollama in a container, then pull a
+model into it. That profile has not been tested here. To use an Ollama already
+running on the host instead, set `DARKRAI_LLM_PROVIDER=ollama`,
+`DARKRAI_LLM_MODEL=qwen2.5:7b-instruct`, and
+`DARKRAI_LLM_BASE_URL=http://host.docker.internal:11434`; this was tested.
 
 Locally, the app creates its SQLite tables on first start. For a PostgreSQL
 deployment, apply the schema with Alembic before starting the API
@@ -221,7 +229,7 @@ Tools: `run_goal`, `calculate`, `run_python`, `search_documents`,
 ## Reproduce the results
 
 ```powershell
-pytest -m "not slow"                       # 188 fast tests (6 more load flan-t5)
+pytest -m "not slow"                       # 192 fast tests (6 more load flan-t5)
 python experiments/learning_curve.py       # ~7 min on a laptop CPU
 python experiments/e2e_harness.py          # ~1 min; add --online for web tasks
 python experiments/e2e_harness.py --suite handwritten                                              # set 1
@@ -264,9 +272,9 @@ docs/           architecture, audit and roadmap, portfolio notes
 * Darkrai's language model understands a closed set of 49 frames: single-operation arithmetic and word problems, list statistics, sequences, and dataset questions. Anything outside them, or anything it reads with doubt, is declined rather than guessed (8% of set 3 in the default mode). It is English-only and was trained on synthetic data, so its phrasing coverage is narrower than an LLM's.
 * The trained model is not in git (about 90 MB). Train it with `python -m ml.nlu.train`; without it the agent runs in rules mode.
 * The LLM path was measured with one small local model (qwen2.5 7B, 4-bit, CPU), one run per suite. With grounding checks it still makes false claims on about 5–6% of hand-written prompts (reasoning errors and answers that leave out the asked-for part). Larger hosted models were not measured.
-* Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily.
+* Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily. Its keyword search is weak for questions, and the evaluator's web check (the top result must cover the question's terms) stops off-topic results but not on-topic wrong ones. The reported evaluations run offline, so web answers are not part of them.
 * The Python sandbox is process-level isolation, suitable for a local demo, not for hostile multi-tenant code.
-* Results come from generated tasks and 82 hand-written prompts, all written by the author of the rules, about two sample documents and two CSV files. They show the mechanisms work, that learning helps, and that the false-success fixes held on unseen prompts. They are not a broad benchmark.
+* Results come from generated tasks and 130 hand-written prompts in three sets, all written by the author of the rules, about two sample documents and two CSV files. They show the mechanisms work, that learning helps, and that the false-success fixes held on unseen prompts. They are not a broad benchmark.
 * The fine-tuned flan-t5 goal parser never produced valid JSON on held-out data and is not used by default; its failed runs remain in the model registry.
 
 More detail: [architecture](docs/ARCHITECTURE.md) · [evaluation](docs/EVALUATION.md) · [audit and roadmap](docs/AUDIT_AND_ROADMAP.md) · [portfolio notes](docs/PORTFOLIO.md)

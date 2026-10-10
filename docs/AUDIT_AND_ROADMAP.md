@@ -12,8 +12,8 @@
 > | 2 — Real tools, safety, MCP | ✅ web search/fetch (SSRF-protected), document RAG, CSV datasets, approval-gated report writer, permissions, injection guards, MCP server |
 > | 3 — Real learning | ✅ LinUCB contextual bandit with prior, propensity logging, IPS/SNIPS/DM/DR, learning curves with ablations and CIs |
 > | 3b — Own language model | ✅ fine-tuned MiniLM frame classifier + slot tagger, trained on decontaminated synthetic and hand-written data; deterministic frame compiler; clarifying questions ([LANGUAGE_MODEL.md](LANGUAGE_MODEL.md)) |
-> | 4 — Evaluation harness | ✅ generated task suite with checkers, end-to-end harness as CI gate, two hand-written prompt sets frozen before first run, false-success metric ([EVALUATION.md](EVALUATION.md)); ⏳ learned evaluator model and goal-parser retraining not done |
-> | 5 — Production engineering | ✅ API-key auth, rate limiting, CORS, security headers, Alembic, OpenTelemetry spans, Docker (untested here); ⏳ container sandbox, job queue, metrics backend |
+> | 4 — Evaluation harness | ✅ generated task suite with checkers, end-to-end harness as CI gate, three hand-written prompt sets frozen before first run, false-success metric ([EVALUATION.md](EVALUATION.md)); ⏳ learned evaluator model and goal-parser retraining not done |
+> | 5 — Production engineering | ✅ API-key auth, rate limiting, CORS, security headers, Alembic, OpenTelemetry spans, Docker Compose (Postgres + pgvector, API, nginx dashboard) tested end to end, which found and fixed four bugs ([EVALUATION.md](EVALUATION.md) §8); ⏳ container sandbox, job queue, metrics backend |
 > | 6 — Portfolio polish | ✅ new dashboard with frontend unit tests, README with screenshots, architecture, evaluation, and portfolio docs; ⏳ deployed demo and video |
 >
 > Current measured results are in the README and `experiments/reports/`; the

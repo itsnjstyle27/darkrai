@@ -363,7 +363,63 @@ python experiments/language_comparison.py               # rules, both models, hy
 python experiments/language_comparison.py --llm-only    # needs Ollama + qwen2.5:7b-instruct
 ```
 
-## 8. Limits of these measurements
+## 8. What running the Docker deployment found
+
+The first `docker compose up` (Docker Desktop 29.8, Compose 5.5) exercised
+paths that the offline harness never does: PostgreSQL with pgvector, the
+nginx proxy, the newest dependency versions inside the ranges in
+`requirements.txt`, and web search with network access on, which is the
+deployment default. Four problems came out of it, all now fixed with
+regression tests.
+
+1. **The API did not start.** SQLAlchemy 2.1, which the image installed,
+   maps a bare `postgresql://` URL to psycopg 3, while the requirements install
+   psycopg2. Local installs used SQLAlchemy 2.0 and worked. Every engine now
+   names the driver (`sqlalchemy_url` in `backend/config/settings.py`). The
+   same module also stopped logging the database URL with its password.
+2. **Wrong answers verified from the web.** With network access on, three
+   questions were answered from unrelated Wikipedia articles and marked
+   verified:
+   * "How long does Aurora's battery last?" was answered with *Formula E*;
+   * "Who has the highest CGPA among the students?" with *Grading systems by
+     country*;
+   * "What is the Wi-Fi password for the office?" with *Wi-Fi Protected
+     Access*.
+
+   The evaluator only checked that search returned text. It now also requires
+   the top result to cover the question's content words, the same 0.6
+   threshold that document passages use. All three scored 0.00. After the fix
+   the same questions were answered from the FAQ ("9 hours"), from the dataset
+   ("Saanvi: 9.4"), and honestly not at all (the Wi-Fi password).
+
+   The check stops off-topic results, not on-topic wrong ones. Of five
+   Wikipedia results for answerable questions:
+   * two useful ones scored 0.67 and 0.75;
+   * an unhelpful one (*Question*, for "What is the capital of Australia?")
+     scored 0.00;
+   * two wrong but on-topic ones would pass: *Planet Nine* for "Which planet
+     is known as the Red Planet?" (0.67), and *Pride and Prejudice and Zombies*
+     for "Who wrote Pride and Prejudice?" (0.80).
+
+   That is eight results in all; Wikipedia rate-limits unidentified automated
+   queries, so the threshold was not calibrated further. Wikipedia keyword
+   search is weak for questions; Tavily (`TAVILY_API_KEY`) is the better
+   backend.
+3. **Follow-up steps were matched only at their start.** A goal typed into
+   the dashboard showed that "…then add 35 and find the median of 31, 12, 18,
+   7, 24" was answered as 72 × 6 + 35. The same flaw turned "then add 35 and 40"
+   into + 35, "then subtract 10%" into − 10, and "then square root it" into a
+   square. A follow-up step must now consist of its operation plus filler words
+   ("to it", "the result"); anything else makes it decline.
+4. **A vector index that degrades with data.** pgvector's IVFFlat index was
+   built on an empty table, so its cluster centres came from no data and
+   recall would drop as the table grew. It is now one HNSW index per namespace;
+   `EXPLAIN` confirms that queries use it.
+
+The deterministic results in §7 were rerun after fix 3 (fix 2 does not apply
+offline). The LLM rows were measured before it.
+
+## 9. Limits of these measurements
 
 * The hand-written prompts were written by the author of the rules, about two
   small sample documents and two small CSV files. They are evidence
