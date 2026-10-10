@@ -9,7 +9,7 @@ const SET_LABEL: Record<HandwrittenRun['set'], string> = { set_1: 'Set 1', set_2
 function stageLabel(run: HandwrittenRun): string {
   if (run.stage === 'before_fixes') return run.set === 'set_2' ? 'Pre-fix code (control)' : 'Before fixes';
   if (run.stage === 'after_fixes') return 'After fixes';
-  return 'Current code';
+  return 'Current rules';
 }
 
 export function HandwrittenResults({ report }: { report: HandwrittenReport }) {
@@ -21,7 +21,7 @@ export function HandwrittenResults({ report }: { report: HandwrittenReport }) {
       <div className="p-5 pb-3">
         <CardHeader
           icon={PenLine}
-          title="Hand-written prompts"
+          title="Hand-written prompts: the false-success fixes (rules)"
           subtitle="Free-form prompts the argument templates were not written against, including requests the agent should decline. Each set was committed before its first run. A false success is a goal the agent reported as fully verified although the answer was wrong."
         />
       </div>
@@ -65,7 +65,7 @@ export function HandwrittenResults({ report }: { report: HandwrittenReport }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-        <h3 className="text-xs font-semibold text-ink">Remaining failures on the current code</h3>
+        <h3 className="text-xs font-semibold text-ink">Remaining failures of the rules alone (the trained model handles most of them; see above)</h3>
         <Tabs<HandwrittenRun['set']>
           tabs={[
             { id: 'set_1', label: 'Set 1', count: (report.current_tasks.set_1 ?? []).filter((row) => !row.correct).length },

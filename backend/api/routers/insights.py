@@ -185,8 +185,8 @@ LANGUAGE_SYSTEMS = [
     ("model_baseline", "TF-IDF baseline model", "_model_baseline"),
     ("model", "Trained model", "_model"),
     ("hybrid", "Trained model + rules", "_hybrid"),
-    ("llm_unguarded", "Rules + LLM, no grounding checks (qwen2.5 7B)", "_llm_unguarded"),
-    ("llm", "Rules + LLM + grounding checks (qwen2.5 7B)", "_llm"),
+    ("llm_unguarded", "Rules + 7B LLM, unchecked", "_llm_unguarded"),
+    ("llm", "Rules + 7B LLM + grounding checks", "_llm"),
 ]
 
 

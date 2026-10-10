@@ -9,9 +9,12 @@ and composes a final answer that cites the verified results. Every decision is
 logged with its probability, so the policy's learning can be measured and new
 policies can be evaluated offline.
 
-It runs fully offline with deterministic components, and can optionally use an
-LLM (Claude through the Anthropic SDK, or a local model through Ollama) for
-planning, tool arguments, code generation with self-repair, and answers.
+It understands requests with **its own trained language model**, a 22M-parameter
+MiniLM fine-tuned in this repository, with deterministic checks around everything
+the model produces. It runs fully offline without any external LLM. It can
+optionally use one (Claude through the Anthropic SDK, or a local model through
+Ollama) for planning, tool arguments, code generation with self-repair, and answers,
+with deterministic grounding checks on everything the LLM produces.
 
 ![A run: a dataset question, a document question, and an approval-gated report, each verified](docs/assets/screenshots/run-answer.png)
 
@@ -62,9 +65,48 @@ success:
 
 The fix is a rule, not per-prompt patches. A template must account for every
 number, column, and step in the request, or decline. Retrieved passages now pass
-a calibrated answerability check. Every remaining failure on these sets is an
+a calibrated answerability check. Every remaining failure on these sets was an
 honest one, mostly word problems ("7 notebooks at 45 rupees each"), which is
-what the optional LLM mode is for.
+what the trained language model below was built for.
+
+**Darkrai's own language model** ([how it works](docs/LANGUAGE_MODEL.md)). A
+fine-tuned MiniLM reads a request into a frame, and deterministic code builds
+and checks the tool input.
+* Training uses synthetic schemas only: no bundled dataset or column names, and
+  near-copies of evaluation prompts are removed.
+* Offline, on templates and schemas it never saw, it reaches 88.0% frame accuracy:
+  * vs 73.2% for TF-IDF + logistic regression;
+  * vs 63.4% with the encoder frozen.
+
+End to end, on set 3 (48 prompts written *before the model existed*, including
+word problems and clarification cases):
+
+| System | Success | False success |
+|---|---|---|
+| Rules, before this work | 64.6% | 2.1% |
+| Rules + clarifying questions | 70.8% | 2.1% |
+| Trained model alone | 79.2% | 2.1% |
+| **Trained model first, rules as fallback (default)** | **89.6%** | 4.2% |
+
+Those are the blind numbers. Their two false successes (one from the rules, one
+from the model) led to general fixes. After them, every system has **0% false
+success** on all four suites, and the default reaches **91.7%** on set 3, 92.7% on
+set 1, and 100% on set 2 and the generated suite.
+
+**Against a local 7B LLM** (qwen2.5 through Ollama, same agent, same frozen
+prompts, same laptop CPU):
+
+| Set 3 | Success | False success | Median per goal |
+|---|---|---|---|
+| Darkrai's trained model + rules (default) | **91.7%** | **0%** | **0.37 s** |
+| Rules + 7B LLM, unchecked | 60.4% | 20.8% | 35 s |
+| Rules + 7B LLM + grounding checks | 70.8% | 6.3% | 30 s |
+
+The LLM solves word problems the rules cannot, but its plans split simple data
+questions into steps that cannot be verified, and unchecked it made a wrong
+claim one time in five. Deterministic grounding checks on its plans, inputs,
+and answers cut that to about one in sixteen. Details, all four suites, and
+what the checks still miss: [EVALUATION.md §7](docs/EVALUATION.md#7-language-understanding-rules-vs-darkrais-trained-model-vs-an-llm).
 
 **Off-policy evaluation:** from uniformly random logs, doubly-robust and
 self-normalized IPS estimate the trained policy's value within 0.04–0.05 of
@@ -80,15 +122,18 @@ All of these are fixed and covered by regression tests.
 
 ## Screenshots
 
-| Human approval before a side effect | Evaluation: blind vs. tuned results |
+| Human approval before a side effect | Asking instead of guessing |
 |---|---|
-| ![Approval gate](docs/assets/screenshots/run-approval.png) | ![Evaluation page](docs/assets/screenshots/evaluation.png) |
-| **Learning curves with 95% CIs** | **Documents, datasets, and retrieval** |
-| ![Learning page](docs/assets/screenshots/learning.png) | ![Documents and data page](docs/assets/screenshots/data.png) |
+| ![Approval gate](docs/assets/screenshots/run-approval.png) | ![Clarifying question](docs/assets/screenshots/run-clarification.png) |
+| **Evaluation: rules vs trained model vs LLM** | **Learning curves with 95% CIs** |
+| ![Evaluation page](docs/assets/screenshots/evaluation.png) | ![Learning page](docs/assets/screenshots/learning.png) |
 
 ## What it can do
 
+* **Understand** requests with its own trained language model, a 22M-parameter MiniLM fine-tuned in this repository. It reads a request into a frame (operation plus tagged columns, values, and conditions), and deterministic code turns the frame into a tool input and rejects anything it cannot account for. No external LLM is needed ([how it works](docs/LANGUAGE_MODEL.md)).
+* **Ask instead of failing** when one answer would fix a request: "There is no column called 'revenu'. Did you mean 'revenue'?", or "Do you mean the highest or the lowest CGPA?".
 * **Plan** goals into a task DAG; dependent steps receive upstream results ("calculate 100 + 200; then double it").
+* **Use an LLM safely, if one is configured** (Claude, or a local model through Ollama): schema-validated plans and tool calls, error-driven code repair, cited answers. Grounding checks reject plans that drop the goal's numbers, inputs with invented numbers or no computation, and answers stating numbers no verified output contains; the deterministic path takes over.
 * **Use six tools:** calculator (plain-English arithmetic), sandboxed Python (with uploaded CSV datasets), document search over uploaded `.txt/.md/.pdf` files with cited passages, web search (Wikipedia or Tavily), SSRF-protected page fetching, and a report writer that requires human approval.
 * **Verify** every attempt with an evidence-based evaluator; replan with a different tool on task-specific failures and retry the same tool on transient ones.
 * **Learn** tool choice with a LinUCB contextual bandit whose posterior updates from verified outcomes; log propensities for off-policy evaluation.
@@ -105,8 +150,13 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
+python -m ml.nlu.train          # optional: trains Darkrai's language model (~45 min on a laptop CPU;
+                                #   --quick trains only the TF-IDF baseline in ~30 s)
 uvicorn backend.api.main:app --reload
 ```
+
+Without a trained model the agent runs in rules mode; with one it uses the
+model first and the rules as a fallback (`DARKRAI_LANGUAGE_MODE=hybrid`).
 
 In a second terminal:
 
@@ -171,11 +221,14 @@ Tools: `run_goal`, `calculate`, `run_python`, `search_documents`,
 ## Reproduce the results
 
 ```powershell
-pytest -m "not slow"                       # 151 fast tests (6 more load flan-t5)
+pytest -m "not slow"                       # 188 fast tests (6 more load flan-t5)
 python experiments/learning_curve.py       # ~7 min on a laptop CPU
 python experiments/e2e_harness.py          # ~1 min; add --online for web tasks
 python experiments/e2e_harness.py --suite handwritten                                              # set 1
 python experiments/e2e_harness.py --suite handwritten --tasks experiments/tasks/handwritten_v2.json  # set 2
+python -m ml.nlu.train                     # language model: baseline, ablation, fine-tune (~45 min)
+python experiments/language_comparison.py  # rules vs models vs hybrid on every suite (~30 min)
+python experiments/language_comparison.py --llm-only   # the local-LLM rows (Ollama; hours on a CPU)
 cd frontend; npm test                      # frontend unit tests (Node's built-in runner)
 ```
 
@@ -183,7 +236,7 @@ cd frontend; npm test                      # frontend unit tests (Node's built-i
 or Chrome.
 
 CI runs:
-* backend: ruff lint and format checks, mypy, the tests with coverage, and a smoke run of the end-to-end harness as a regression gate;
+* backend: ruff lint and format checks, mypy, the tests with coverage, and smoke runs of the end-to-end harness as regression gates, once with rules and once with a freshly trained baseline language model in hybrid mode;
 * frontend: lint, unit tests, type check, and build.
 
 ## Project layout
@@ -208,8 +261,9 @@ docs/           architecture, audit and roadmap, portfolio notes
 
 ## Honest limitations
 
-* Without an LLM, tool inputs come from a rule-based compiler and vetted templates. Word problems and phrasings outside them fail explicitly rather than guessing (7–20% of the hand-written prompts).
-* The LLM integrations are exercised by tests with fake providers; they have not been benchmarked against a live model in this repository. The hand-written sets are ready for that (`--llm`).
+* Darkrai's language model understands a closed set of 49 frames: single-operation arithmetic and word problems, list statistics, sequences, and dataset questions. Anything outside them, or anything it reads with doubt, is declined rather than guessed (8% of set 3 in the default mode). It is English-only and was trained on synthetic data, so its phrasing coverage is narrower than an LLM's.
+* The trained model is not in git (about 90 MB). Train it with `python -m ml.nlu.train`; without it the agent runs in rules mode.
+* The LLM path was measured with one small local model (qwen2.5 7B, 4-bit, CPU), one run per suite. With grounding checks it still makes false claims on about 5–6% of hand-written prompts (reasoning errors and answers that leave out the asked-for part). Larger hosted models were not measured.
 * Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily.
 * The Python sandbox is process-level isolation, suitable for a local demo, not for hostile multi-tenant code.
 * Results come from generated tasks and 82 hand-written prompts, all written by the author of the rules, about two sample documents and two CSV files. They show the mechanisms work, that learning helps, and that the false-success fixes held on unseen prompts. They are not a broad benchmark.

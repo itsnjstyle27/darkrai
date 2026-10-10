@@ -12,8 +12,16 @@ Pick three or four; keep the numbers.
 * Designed a **contextual-bandit tool policy** (Bayesian LinUCB over task embeddings, input-feasibility, planner-hint, and reliability features, with an informative prior); raised first-attempt tool accuracy on unseen tasks from **46%** (semantic baseline) and **90%** (prior) to **100%** across 5 seeds, with ablations and 95% confidence intervals.
 * Built an **evaluation harness** of procedurally generated tasks with ground-truth checkers that gates CI; it exposed two **reward-hacking** behaviours and a train/test leakage bug, all fixed with regression tests; the agent reaches **100%** end-to-end success on 36 held-out goals across 6 categories.
 * Measured **false success** (the agent reports a verified answer that is wrong) on hand-written prompt sets frozen in git before their first run. This exposed a **24–32%** rate that the generated suite had missed. I traced it to three root causes and, on a blind set, cut it to **2.4%** while raising success from **66% to 83%**, confirmed against a control run of the old code.
+* Trained the agent's **own language model**: a MiniLM encoder fine-tuned with a 49-way frame classifier and a BIO slot tagger on 7k generated and hand-written examples. Training used synthetic schemas only and was decontaminated against the evaluation prompts.
+  * Offline, on unseen templates and schemas: **88% frame accuracy**, vs 73% for TF-IDF and 63% with the encoder frozen.
+  * End to end, on prompts frozen before the model existed: success rose from **65% to 90%**, and to 92% with **0% false success** after fixes.
+  * Deterministic checks validate every model output before any tool runs.
 * Implemented **off-policy evaluation** (IPS, SNIPS, direct method, doubly robust) on propensity-logged decisions; DR and SNIPS estimated a new policy's value within 0.05 of ground truth from random logs.
 * Integrated optional **LLM reasoning** (Claude via the Anthropic SDK, or local Ollama) for planning, structured tool arguments, code generation with error-driven self-repair, and cited answer synthesis, with deterministic fallbacks and prompt-injection delimiting; exposed the system as an **MCP server**.
+* **Benchmarked my model against a 7B LLM** (qwen2.5, local Ollama) through the same agent on the same frozen prompts.
+  * Unchecked, the LLM made a **wrong verified claim 21%** of the time.
+  * I added **deterministic grounding checks** on its plans, tool inputs, and answers, which cut that to **6%**.
+  * My 22M model still answered more (**92% vs 71%**) with **0%** false success, about **80 times faster** on a laptop CPU.
 
 ## Thirty-second pitch
 
@@ -25,7 +33,11 @@ learning properly — disjoint test tasks, five seeds, confidence intervals,
 ablations. Then I wrote prompts in my own words and froze them in git before
 running them. The agent claimed a verified answer that was wrong almost a third
 of the time. I traced that to three root causes and got it to near zero on a
-blind set."
+blind set. Then I trained my own small language model so the agent understands
+word problems and paraphrases without calling an LLM. It reads the request, and
+deterministic code checks everything it produces. Against a local 7B LLM on the
+same prompts, it answered more, made no false claims, and was about 80 times
+faster; the LLM needed grounding checks just to get its false claims down to 6%."
 
 ## Demo script (5 minutes)
 
@@ -34,6 +46,7 @@ blind set."
 3. **Data:** upload `examples/datasets/sales.csv`; ask "What is the total revenue by region in the sales dataset?" and show the generated Python.
 4. **Safety:** run "Calculate 2400 * 0.18 and save a report of the result"; the run pauses for approval. Approve it.
 5. **Recovery:** enable *Failure injection* and rerun a math goal; show the replan and that the injected failure did not train the policy.
+6. **Language model:** ask "A crate holds 36 jars. How many jars are in 15 crates?" The rules cannot parse it; the trained model reads it as a multiplication, and the task inspector shows the frame and its confidence. Then ask "What is the average revenu per region in the sales dataset?" and answer the agent's question.
 6. **Learning page:** walk through the curves, the ablation, and the OPE card.
 7. **Evaluation page:** the hand-written table. Explain blind versus tuned-after runs, and why the set-2 control run matters.
 
@@ -58,11 +71,36 @@ The fix was a principle, not a pile of patches: a template must account for ever
 
 **How do you defend against prompt injection?** Tool output reaches an LLM only inside untrusted-data delimiters with an instruction never to follow it, spoofed delimiters are neutralized, injection phrasing is flagged, side-effecting tools need human approval, and network fetching blocks private addresses. None of this is perfect, which is why the approval gate exists.
 
-**What would you do next?** Benchmark the LLM path on the same hand-written sets, with token and cost tracking, since the remaining failures are word problems an LLM should handle. Have someone else write a prompt set. Move the Python sandbox into a container. Compare LinUCB against Thompson sampling under exploration.
+**Why frames and tags instead of having a model generate JSON or code?** My first attempt fine-tuned flan-t5 to emit JSON from 42 examples and never produced valid JSON: T5's vocabulary maps `{` to `<unk>`. Classifying the request into one of 49 frames and tagging which words name a column, a value, or a condition is a far easier learning problem. Numbers, column links, and code stay deterministic, so a misreading is caught before it runs instead of executing.
+
+**How do you know the model didn't memorize the test?**
+* The generated test split uses templates and schemas held out of training.
+* No bundled dataset, column, or person name appears in training at all.
+* Near-copies of every evaluation prompt are removed, and a unit test fails if one sneaks into the hand-written data.
+* Set 3 was committed before any training data existed.
+* The frozen-encoder ablation shows the gain comes from fine-tuning: 63% vs 88%.
+
+**What happens when the model is wrong?** Six checks run before any tool:
+* confidence;
+* a margin against the opposite direction;
+* consistency with explicit words like "subtract … from";
+* exact links to real columns;
+* every number and named value used;
+* the frame suiting the tool.
+
+The blind run still found one model false success ("360 km on 30 litres, km per litre" read as 360 × 30). I added a check that a "per unit" question can't be a multiplication, and recorded the blind number before the fix.
+
+**Why is the model alone worse on the generated suite?** That suite's phrasing was written for the rules (66.7% model-only vs 100% rules), while on free-form set 3 the model wins (79.2% vs 72.9%). They fail on different things, so model first and rules second beats both everywhere.
+
+**Why not just use an LLM?** I measured it. With qwen2.5 7B in the loop, the agent solved every word problem in set 3, but it made a wrong verified claim on 21% of prompts. Its plans dropped the goal's numbers. It invented inputs ("6 am" became `6 * 3600`), and it wrote programs that printed "Cab booked". Its plans also split simple data questions into steps that cannot be verified. Grounding checks over numbers and program shape cut false success to 6%, and the remaining cases are reasoning errors no structural check can see. The LLM stays optional: it is useful where my model and the rules both decline, but every output has to be checked.
+
+**What would you do next?** Have someone else write a prompt set. Grow the frame inventory to two-step arithmetic. Move the Python sandbox into a container. Compare LinUCB against Thompson sampling under exploration.
 
 ## What not to claim
 
-* That the LLM path is benchmarked — it is tested with fakes only.
-* That the hand-written sets are a benchmark. They are 82 prompts written by the author of the rules, about two small documents and two CSV files. They show generalization within that scope, and they show the false-success fixes held on unseen prompts.
+* That the trained model "understands language" in general. It reads 49 kinds of request, English only, trained on synthetic data, and it declines what falls outside them.
+* That set 3's 91.7% is blind. The blind number is 89.6%; 91.7% comes after fixes made in response to it.
+* That the hand-written sets are a benchmark. They are 130 prompts written by the author of the rules, about two small documents and two CSV files. They show generalization within that scope, and they show the false-success fixes held on unseen prompts.
 * That the sandbox is hardened against hostile code.
 * That the fine-tuned goal parser works — it did not, and the registry says so.
+* That the grounding checks make an LLM safe. They cut false success from 21% to 6% on set 3, the set they were designed from; on sets 1 and 2 it is still about 5%. And it is one small local model, not LLMs in general.

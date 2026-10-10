@@ -24,7 +24,10 @@ flowchart LR
         GP[Goal parser]
         PL[Planner → task DAG]
         POL[Contextual-bandit policy]
-        AB[Argument builder]
+        NLU[Darkrai language model<br/>frames + slot tags]
+        FC[Frame compiler<br/>deterministic checks]
+        AB[Argument builder<br/>rules / model / hybrid]
+        CQ[Clarifying questions]
         EX[Executor<br/>schemas, permissions, sandbox]
         EV[Evaluator]
         RP[Replanner]
@@ -52,6 +55,9 @@ flowchart LR
     CLI --> Runtime
     API --> Runtime
     GP --> PL --> POL --> AB --> EX --> EV
+    AB <--> NLU
+    NLU --> FC --> AB
+    AB -.->|cannot build| CQ -.->|answer rewrites task| AB
     EV -->|fail| RP --> POL
     EV -->|done| SY
     EX --> Tools
@@ -81,7 +87,11 @@ sequenceDiagram
     P-->>RT: tool, distribution, propensity
     RT->>L: tool_selected (with propensity)
     RT->>B: build input for tool
-    B-->>RT: arguments (rules first, LLM fallback) or "cannot build"
+    B-->>RT: arguments (trained model and/or rules, then LLM) or "cannot build"
+    opt one answer would fix it (typo, vague "best", unknown value)
+        RT->>L: clarification_required
+        H-->>RT: choose an option (task text is rewritten, input rebuilt)
+    end
     opt tool requires approval
         RT->>L: approval_required
         H-->>RT: approve / reject
@@ -108,7 +118,10 @@ sequenceDiagram
 | Affordance features and feasibility masking | The policy knows whether a valid input can be built for each tool; without an LLM, infeasible tools are never tried. |
 | Propensity logging | Recording the probability of each choice enables IPS/SNIPS/DM/DR evaluation of new policies from old logs. |
 | Evidence-based evaluator separate from the actor | A tool reporting "success" is not enough: outputs must pass type, relevance, and intent checks. Two reward-hacking cases found by the harness are encoded as checks. Retrieved passages must pass a calibrated answerability check (passage similarity, best-sentence similarity, question-term coverage; `backend/documents/relevance.py`). |
-| Rules first, LLM second for arguments | Deterministic inputs are exact, free, and testable; the LLM covers what rules cannot. The report writer is the exception (prose benefits most). |
+| A trained model that only *reads* | Darkrai's own 22M-parameter model maps a request to a frame (intent + operation) and tags the words that name columns, values, and conditions. Numbers, column links, and code generation stay deterministic in `frame_compiler.py`, so a misread is caught (decline) rather than executed. See [LANGUAGE_MODEL.md](LANGUAGE_MODEL.md). |
+| Model first, rules second, LLM last | In the default `hybrid` mode the trained model handles paraphrases and word problems, the rule compiler catches what the model declines, and an optional LLM covers the rest. The report writer asks the LLM first (prose benefits most). |
+| Grounding checks on LLM output | Measured live, a local 7B model produced confident wrong answers: plans that dropped the goal's numbers, inputs with invented numbers ("6 am" became `6 * 3600`), programs that only printed a claim ("Cab booked …"), and answers no verified output supported. Plans, generated inputs, and answers are now checked for numbers that are missing or appear from nowhere, and generated inputs must compute something (`backend/llm/grounding.py`); a failed check falls back to the deterministic path. On set 3 this cut the LLM's false success from 20.8% to 6.3%. |
+| Ask instead of failing | When no input can be built but one answer would fix it (a misspelled column, a vague "best", a value the data does not contain), the run pauses with a multiple-choice question. The answer rewrites the task text and the exact builders run again; nothing is guessed. |
 | Account for the whole request, or decline | Each template must use every number, named column, and follow-up step in its task; otherwise it returns no input and the failure is honest. This removed the false successes that hand-written prompts exposed (see [EVALUATION.md](EVALUATION.md)). |
 | Deny-by-default side effects | Side-effecting tools need explicit approval in the UI; MCP and CI deny or auto-approve explicitly by configuration. |
 

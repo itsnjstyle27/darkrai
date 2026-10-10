@@ -8,9 +8,10 @@
 > | Roadmap phase | Status |
 > |---|---|
 > | 0 — Hygiene | ✅ git with conventional commits, ruff + mypy clean, pinned and locked dependencies, pre-commit, GitHub Actions CI, polluted data archived |
-> | 1 — LLM reasoning layer | ✅ Anthropic (official SDK) and Ollama providers, schema-validated planning, tool arguments, code repair, answer synthesis; tested with fake providers only |
+> | 1 — LLM reasoning layer | ✅ Anthropic (official SDK) and Ollama providers, schema-validated planning, tool arguments, code repair, answer synthesis; measured live with a local qwen2.5 7B (Ollama) on all four prompt suites, with deterministic grounding checks on its output ([EVALUATION.md](EVALUATION.md) §7) |
 > | 2 — Real tools, safety, MCP | ✅ web search/fetch (SSRF-protected), document RAG, CSV datasets, approval-gated report writer, permissions, injection guards, MCP server |
 > | 3 — Real learning | ✅ LinUCB contextual bandit with prior, propensity logging, IPS/SNIPS/DM/DR, learning curves with ablations and CIs |
+> | 3b — Own language model | ✅ fine-tuned MiniLM frame classifier + slot tagger, trained on decontaminated synthetic and hand-written data; deterministic frame compiler; clarifying questions ([LANGUAGE_MODEL.md](LANGUAGE_MODEL.md)) |
 > | 4 — Evaluation harness | ✅ generated task suite with checkers, end-to-end harness as CI gate, two hand-written prompt sets frozen before first run, false-success metric ([EVALUATION.md](EVALUATION.md)); ⏳ learned evaluator model and goal-parser retraining not done |
 > | 5 — Production engineering | ✅ API-key auth, rate limiting, CORS, security headers, Alembic, OpenTelemetry spans, Docker (untested here); ⏳ container sandbox, job queue, metrics backend |
 > | 6 — Portfolio polish | ✅ new dashboard with frontend unit tests, README with screenshots, architecture, evaluation, and portfolio docs; ⏳ deployed demo and video |

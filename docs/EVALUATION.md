@@ -153,9 +153,11 @@ own. Templates also decline compound questions ("… and how many …"). An
 end-to-end test runs this exact goal and checks both answers
 (`tests/test_runtime_correctness.py`).
 
-## 6. Remaining failures on the current code
+## 6. Remaining failures of the rules alone
 
-All are honest failures; none claims success.
+All are honest failures; none claims success. Most of them are what Darkrai's
+trained language model was built for: in the default hybrid mode, set 1 rises
+from 80.5% to 92.7% and set 2 from 92.7% to 100% (§7).
 
 | Prompt | Why it fails |
 |---|---|
@@ -175,7 +177,193 @@ These are the requests an LLM-backed argument generator is meant to handle
 (`DARKRAI_LLM_PROVIDER=ollama|anthropic`). The rule-based mode's job is to fail
 on them honestly, and on these sets it now does.
 
-## 7. Limits of these measurements
+## 7. Language understanding: rules vs Darkrai's trained model vs an LLM
+
+Darkrai now has its own trained language model ([LANGUAGE_MODEL.md](LANGUAGE_MODEL.md)).
+The model is a 22M-parameter MiniLM fine-tuned in this repository. It reads a request into a
+frame, and deterministic code builds and checks the tool input. Set 3
+(`handwritten_v3.json`, 48 prompts, including word problems and clarification
+cases) was committed in `5c4c366` *before any training data existed*.
+
+### Offline (model only, `experiments/reports/nlu_report.json`)
+
+| Model | Frame accuracy, unseen templates and schemas | Intent accuracy | Slot F1 | Frame accuracy, hand-written dev |
+|---|---|---|---|---|
+| TF-IDF + logistic regression | 73.2% | 91.4% | 0.846 | 74.4% |
+| MiniLM, frozen encoder (ablation) | 63.4% | 92.1% | 0.515 | 51.3% |
+| **MiniLM, fine-tuned** | **88.0%** | **99.3%** | 0.857 | **84.6%** |
+
+* Fine-tuning, not the pretrained encoder, is what helps: frozen sentence
+  embeddings do worse than TF-IDF.
+* Even at confidence ≥ 0.9 the fine-tuned model is only 94.6% accurate on unseen
+  templates, so the confidence threshold is not the safety mechanism. The frame
+  compiler's checks are.
+
+### End to end (the full agent, cold policy; success / false success)
+
+| System | Set 3 blind | Set 3 after fixes | Set 1 | Set 2 | Generated |
+|---|---|---|---|---|---|
+| Rules, before this work | 64.6% / 2.1% | – | – | – | – |
+| Rules + clarifying questions | 70.8% / 2.1% | 72.9% / 0% | 80.5% / 0% | 92.7% / 0% | 100% / 0% |
+| TF-IDF baseline model alone | 62.5% / 2.1% | 62.5% / 0% | 56.1% / 0% | 56.1% / 0% | 52.8% / 0% |
+| Fine-tuned model alone | 79.2% / 2.1% | 79.2% / 0% | 70.7% / 0% | 80.5% / 0% | 66.7% / 0% |
+| **Hybrid: model first, rules as fallback (default)** | **89.6% / 4.2%** | **91.7% / 0%** | **92.7% / 0%** | **100% / 0%** | **100% / 0%** |
+| Rules + LLM, no grounding checks (qwen2.5 7B, Ollama, CPU) | – | 60.4% / **20.8%** | – | – | – |
+| Rules + LLM + grounding checks | – | 70.8% / 6.3% | 75.6% / 4.9% | 70.7% / 4.9% | 80.6% / 0% |
+
+How to read this:
+
+* **The blind result is the headline.** On prompts written before the model
+  existed, the hybrid answered **89.6%** against **64.6%** for the rules before
+  this work. It also had **two false successes**:
+  * one from the *rules* ("How many units of Aurora were sold" counted the
+    orders, 5, instead of summing the units, 11);
+  * one from the *model* ("360 km on 30 litres, how many km per litre" read as
+    360 × 30).
+
+  Both were recorded in `bada5cd` before anything was changed. The general fixes
+  that followed are in `ad4c746`:
+  * "how many \<quantity\>" sums the column;
+  * a question asking "per unit" or "each" cannot be a multiplication;
+  * a "how many" answer below 1 is rejected.
+
+  The "after fixes" column is therefore not blind.
+* **The model and the rules fail differently, which is why hybrid wins.**
+  * Alone, the model is best on free-form prompts (79.2% on set 3 vs 72.9%).
+  * Alone, it is weakest on the generated suite (66.7%), whose phrasing was written for the rules.
+  * Model first and rules second takes the better of the two on every suite.
+* **Sets 1 and 2 were used to debug the model path** before the blind run.
+  Every guard listed in [LANGUAGE_MODEL.md](LANGUAGE_MODEL.md#safety-design) came
+  from a false success seen there. Their numbers are not blind for the model.
+* **Clarifying questions.** The agent asked 5 questions on set 3. The simulated
+  user (`experiments/e2e_harness.py`) answers only the option the task file
+  expects and says "none of these" otherwise. "What were the total earnings of
+  the North region?" got the question *Did you mean 'revenue'?*, was refused
+  under that strict rule, and counts as a failure, although a real user would
+  probably have accepted.
+
+Remaining set-3 failures for the hybrid, all honest:
+* two word problems the model misreads, which the guards now decline;
+* the "earnings" question above;
+* "How long does the Aurora warranty last?", which the answerability check rejects (§4).
+
+### The LLM in the loop
+
+The optional LLM backend was measured live with `qwen2.5:7b-instruct` (4-bit,
+through Ollama, temperature 0) on the same laptop CPU. In this configuration
+(`--language rules --llm`) the LLM parses the goal, plans, writes the answer,
+and builds a tool input whenever the rules cannot. The first run, on set 3,
+was sobering:
+
+* **Success 60.4%, false success 20.8%** (10 of 48), with a median of 35 s per
+  goal and 227 LLM calls. Darkrai's own model in hybrid mode took a median of
+  0.37 s per goal with 0% false success after fixes.
+* Replaying the failures showed three mechanisms:
+  * **Plans that drop data.** "Riya scored 78 and Arjun scored 93. How many
+    more marks did Arjun score?" was planned as "Calculate the difference
+    between Arjun's score and Riya's score". The numbers were gone, so a later
+    step searched the students dataset for "Arjun", found nothing, printed 0,
+    and that passed verification.
+  * **Invented inputs.** "Book a cab to the airport at 6 am" became the
+    calculator expression `6 * 3600`. The answer read *"Cab booked to the
+    airport at 6 am. The booking reference is 21600."*
+  * **Answers not backed by evidence.** The Riya answer said "15 more marks"
+    while the only verified output was 0. In four other cases the tasks were
+    "verified" while the answer text itself admitted nothing was found.
+* Some failures were plain reasoning errors. "Which product brought in the
+  least revenue?" picked the product with the smallest single order, not the
+  smallest total.
+
+This run is recorded in `5457b36` before anything was changed. It used the
+post-fix rules, so it is not a blind run of the whole system; the LLM part was
+never tuned. The response was the same idea that makes Darkrai's own model
+safe: deterministic **grounding checks** on what the LLM produces
+(`backend/llm/grounding.py`). A failed check rejects the LLM's output and the
+deterministic path takes over.
+
+1. A plan must keep every number stated in the goal, otherwise the rule
+   planner is used.
+2. An LLM-generated expression or program may only use numbers from the task,
+   the goal, and upstream results (plus 0, 1, 2, 100). Code repair is held to
+   the same rule.
+3. Every number stated in the final answer must appear in a verified output or
+   the goal, otherwise the answer falls back to the verified results alone.
+4. An LLM-generated expression or program must compute something. A program
+   that only prints fixed text, or a bare number given to the calculator, is a
+   claim, not a result. This check was added after the second run below, in
+   which four of the six false successes were programs printing sentences such
+   as "Cab booked …" or that the Wi-Fi password was unavailable.
+
+| LLM configuration, set 3 | Success | False success | Median per goal | Recorded in |
+|---|---|---|---|---|
+| No checks | 60.4% | 20.8% | 35 s | `5457b36` |
+| Checks 1–3 (numbers) | 66.7% | 12.5% | 32 s | `18de5ad` |
+| **Checks 1–4** | **70.8%** | **6.3%** | 30 s | final reports |
+
+Each check was designed from failures on set 3, so the drop on set 3
+overstates what the checks would do on new prompts. Set 1 had also been run
+with checks 1–3 (68.3% / 17.1%) before check 4 was added. Set 2 and the
+generated suite had not been run with an LLM before.
+
+**The LLM runs also found a bug in the deterministic path.** The LLM planned
+"compute the total revenue, then divide it by the number of orders" as one
+task, "Divide the total revenue by the number of orders in the sales
+dataset". The rule template printed the total revenue for it and the run
+claimed success (one false success each on sets 1 and 2); probing showed the
+trained model's `data.sum` frame had the same gap. The rule planner never
+words a task that way, so the deterministic runs could not show it. Both paths
+now decline arithmetic between results (`4049bde`); this changed no rules or
+model result on any suite. Every number in the table above comes from the
+final code.
+
+**What is left:** seven false successes over the three hand-written sets,
+none on the generated suite. No check on numbers or program shape can see
+them:
+* Reasoning errors. "Which product brought in the least revenue?" named Spare
+  Parts instead of Service Plan. "How long does it take to charge Aurora from
+  10 to 90 percent?" was answered "80 minutes", the difference of the two
+  percentages, instead of the time the FAQ gives.
+* Plans that separate a filter from its count. "How many students in
+  semester 5 have a CGPA above 8?" was planned as a semester filter and a
+  separate count of students with a CGPA above 8. The counting step did not
+  include the semester and answered 6, the count over all semesters.
+* An answer that leaves out the asked-for part. "Who has the highest CGPA?"
+  was answered "The highest CGPA is 9.4": the verified output named the
+  student; the LLM's sentence did not.
+* Claims after a token computation. "Book a cab to the airport at 6 am",
+  "How often are laptops refreshed?" (it printed a search URL), and "How much
+  weight can Aurora's lifting arm handle?" (it printed that nothing was found).
+  The programs compute something trivial, so check 4 passes them.
+  Structural checks narrow this failure mode; they cannot close it.
+
+**Why the LLM answers fewer questions than the rules alone (70.8% vs 72.9% on
+set 3).** The LLM solved all 10 word problems, two more than the hybrid. But it
+lost 12 questions that the rules answer, 11 of them about the datasets or
+documents. For 9 of the 12 its plan split one question into steps, such as
+"Filter the sales dataset to include only the rows where the region is
+'South'" followed by a step that totals the revenue. The first step has no
+answer to verify, so the run fails (honestly). Darkrai's own model avoids
+this because it reads the whole request as one frame. On the generated suite
+the LLM answered 80.6% against 100% for the rules: three dataset questions
+were split into steps, and four document questions were reworded by its
+planner and no longer retrieved an answerable passage.
+
+**Bottom line.** On this laptop Darkrai's trained model answers more (91.7% vs
+70.8% on set 3), is about 80 times faster per goal (median 0.37 s vs 30 s),
+and makes no false claims on any suite. The LLM's real advantage is word
+problems with unusual phrasing. Using the LLM only where both deterministic
+paths decline, planning included, is the obvious next experiment; it has not
+been run.
+
+Reproduce:
+
+```powershell
+python -m ml.nlu.train                                  # ~45 min on a laptop CPU
+python experiments/language_comparison.py               # rules, both models, hybrid (~30 min)
+python experiments/language_comparison.py --llm-only    # needs Ollama + qwen2.5:7b-instruct
+```
+
+## 8. Limits of these measurements
 
 * The hand-written prompts were written by the author of the rules, about two
   small sample documents and two small CSV files. They are evidence
@@ -183,5 +371,7 @@ on them honestly, and on these sets it now does.
   a stronger test. Add them as a new file rather than editing the existing sets.
 * With 41 prompts per set, one prompt is 2.4 percentage points. Differences of a
   few points are noise.
-* The LLM path has not been measured on these sets; run the harness with
-  `--llm` once a provider is configured.
+* The LLM was measured with one small model (qwen2.5 7B, 4-bit, on a CPU) and
+  one run per suite. Its outputs can change with the model build and hardware
+  even at temperature 0. A larger hosted model would probably do better; none
+  was measured.

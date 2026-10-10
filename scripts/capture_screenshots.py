@@ -64,6 +64,12 @@ class Page:
             await asyncio.sleep(0.5)
         raise TimeoutError(expression)
 
+    async def viewport(self, height: int = 800) -> None:
+        await self.send(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 1280, "height": height, "deviceScaleFactor": 1.5, "mobile": False},
+        )
+
     async def goto(self, route: str) -> None:
         await self.send("Page.navigate", {"url": f"{APP}/#/{route}"})
         await self.wait_for("document.readyState === 'complete' && !!document.querySelector('main')")
@@ -112,10 +118,7 @@ async def capture(browser: str) -> None:
         target = next(t for t in targets if t["type"] == "page")
         async with websockets.connect(target["webSocketDebuggerUrl"], max_size=64 * 1024 * 1024) as socket:
             page = Page(socket)
-            await page.send(
-                "Emulation.setDeviceMetricsOverride",
-                {"width": 1280, "height": 800, "deviceScaleFactor": 1.5, "mobile": False},
-            )
+            await page.viewport()
             await page.send(
                 "Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": "dark"}]}
             )
@@ -150,11 +153,12 @@ async def capture(browser: str) -> None:
             await page.wait_for(click_button("revenue"))
             await page.wait_for(text_present("Run complete"), timeout=120)
 
-            for route, ready in (
-                ("evaluation", "Hand-written prompts"),
-                ("learning", "Contextual bandit"),
-                ("data", "Datasets"),
+            for route, ready, height in (
+                ("evaluation", "Hand-written prompts", 1000),  # the whole language comparison table
+                ("learning", "Contextual bandit", 800),
+                ("data", "Datasets", 800),
             ):
+                await page.viewport(height)
                 await page.goto(route)
                 await page.wait_for(text_present(ready), timeout=60)
                 await page.shot(route)

@@ -9,6 +9,9 @@ const MODEL_LABELS: Record<string, string> = {
   minilm_finetuned: 'MiniLM, fine-tuned (Darkrai model)',
 };
 
+const trainTime = (seconds?: number) =>
+  seconds == null ? '—' : seconds < 90 ? `${Math.round(seconds)} s` : `${Math.round(seconds / 60)} min`;
+
 /** End-to-end comparison of language understanding, plus the model's offline metrics. */
 export function LanguageComparisonCard({ report }: { report: LanguageComparison }) {
   const suites = report.suites.filter((suite) => report.results[suite.id]);
@@ -19,7 +22,7 @@ export function LanguageComparisonCard({ report }: { report: LanguageComparison 
         <CardHeader
           icon={BrainCircuit}
           title="Language understanding: rules vs trained model vs LLM"
-          subtitle="The same frozen prompts through the full agent. Darkrai's model is a 22M-parameter MiniLM fine-tuned on generated and hand-written examples; it reads the request into a frame, and deterministic code builds and checks the tool input. Set 3 was written before the model existed."
+          subtitle="The same frozen prompts through the full agent. Darkrai's model is a 22M-parameter MiniLM fine-tuned on generated and hand-written examples; it reads the request into a frame, and deterministic code builds and checks the tool input. The LLM rows use qwen2.5 7B through Ollama on the same laptop CPU. Set 3 was written before the model existed."
         />
       </div>
       <div className="overflow-x-auto">
@@ -37,7 +40,7 @@ export function LanguageComparisonCard({ report }: { report: LanguageComparison 
           <tbody className="divide-y divide-line">
             {systems.map((system) => (
               <tr key={system.id}>
-                <td className="px-5 py-2.5 text-ink">{system.label}</td>
+                <td className="min-w-44 px-5 py-2.5 text-ink">{system.label}</td>
                 {suites.map((suite) => {
                   const cell = report.results[suite.id]?.[system.id];
                   if (!cell) return <td key={suite.id} className="px-3 py-2.5 text-ink-3">—</td>;
@@ -54,7 +57,7 @@ export function LanguageComparisonCard({ report }: { report: LanguageComparison 
                       <div className="mt-1 text-[10px] text-ink-3">
                         p50 {ms(s.latency_ms.p50)}
                         {s.llm_calls ? ` · ${s.llm_calls} LLM calls` : ''}
-                        {s.clarifications_asked ? ` · ${s.clarifications_asked} questions` : ''}
+                        {s.clarifications_asked ? ` · ${s.clarifications_asked} ${s.clarifications_asked === 1 ? 'question' : 'questions'}` : ''}
                       </div>
                     </td>
                   );
@@ -93,7 +96,7 @@ export function LanguageComparisonCard({ report }: { report: LanguageComparison 
                     <td className="px-3 py-1.5 tabular-nums text-ink-2">{pct(m.test_generated.frame_accuracy)}</td>
                     <td className="px-3 py-1.5 tabular-nums text-ink-2">{m.test_generated.slot_f1.toFixed(3)}</td>
                     <td className="px-3 py-1.5 tabular-nums text-ink-2">{pct(m.dev_handwritten.frame_accuracy)}</td>
-                    <td className="px-3 py-1.5 tabular-nums text-ink-2">{m.train_seconds ? `${Math.round(m.train_seconds / 60)} min` : '—'}</td>
+                    <td className="px-3 py-1.5 tabular-nums text-ink-2">{trainTime(m.train_seconds)}</td>
                   </tr>
                 ))}
               </tbody>
