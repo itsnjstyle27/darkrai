@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-10T02:09:44.169112+00:00",
+  "generated_at": "2026-10-10T04:41:24.889226+00:00",
   "config": {
     "suite": "standard",
     "tasks_file": null,
@@ -54,12 +54,12 @@
     "avg_attempts_per_goal": 1.972,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 26137.8,
-      "p95": 91577.7,
-      "mean": 40240.8
+      "p50": 28621.5,
+      "p95": 98106.4,
+      "mean": 43903.2
     },
     "llm_calls": 141,
-    "llm_tokens": 52486,
+    "llm_tokens": 52297,
     "by_category": {
       "arithmetic": {
         "tasks": 6,
@@ -113,12 +113,12 @@
     "avg_attempts_per_goal": 1.972,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 26137.8,
-      "p95": 91577.7,
-      "mean": 40240.8
+      "p50": 28621.5,
+      "p95": 98106.4,
+      "mean": 43903.2
     },
     "llm_calls": 141,
-    "llm_tokens": 52486,
+    "llm_tokens": 52297,
     "by_category": {
       "arithmetic": {
         "tasks": 6,
@@ -186,13 +186,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24531.5,
+        "latency_ms": 28621.5,
         "answer": "The result is 513. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1066,
           "output_tokens": 136,
-          "latency_ms": 24259.1,
+          "latency_ms": 28272.5,
           "failures": 0
         }
       },
@@ -216,13 +216,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19891.7,
+        "latency_ms": 24600.0,
         "answer": "The calculation (384 + 18) * 25 equals 10050. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 753,
           "output_tokens": 126,
-          "latency_ms": 19745.5,
+          "latency_ms": 24301.5,
           "failures": 0
         }
       },
@@ -246,13 +246,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19668.7,
+        "latency_ms": 24422.5,
         "answer": "The result is 8253. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 756,
           "output_tokens": 126,
-          "latency_ms": 19451.3,
+          "latency_ms": 24241.9,
           "failures": 0
         }
       },
@@ -276,13 +276,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 20464.9,
+        "latency_ms": 25901.6,
         "answer": "The result is 190. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 755,
           "output_tokens": 127,
-          "latency_ms": 20316.7,
+          "latency_ms": 25704.2,
           "failures": 0
         }
       },
@@ -306,13 +306,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 21356.5,
+        "latency_ms": 27481.9,
         "answer": "The sum of 402, 15, and 84 is 501 [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 760,
           "output_tokens": 141,
-          "latency_ms": 21166.8,
+          "latency_ms": 27269.6,
           "failures": 0
         }
       },
@@ -338,13 +338,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 26137.8,
+        "latency_ms": 28429.8,
         "answer": "31675",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 807,
           "output_tokens": 165,
-          "latency_ms": 25870.4,
+          "latency_ms": 28099.5,
           "failures": 0
         }
       },
@@ -374,13 +374,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 59292.3,
+        "latency_ms": 64647.2,
         "answer": "All tasks completed with verified results.\n[T1] Find the minimum value in the list: 40, 54, 97, 20, 85, 17, 35.: 17\n[T2] Find the maximum value in the list: 40, 54, 97, 20, 85, 17, 35.: 97\n[T3] Calculate the range by subtracting the minimum value (from t1) from the maximum value (from t2).: 80",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1321,
           "output_tokens": 344,
-          "latency_ms": 57980.5,
+          "latency_ms": 63369.5,
           "failures": 0
         }
       },
@@ -404,13 +404,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23887.4,
+        "latency_ms": 25803.7,
         "answer": "The median of the samples is 80. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 804,
           "output_tokens": 148,
-          "latency_ms": 23495.7,
+          "latency_ms": 25364.8,
           "failures": 0
         }
       },
@@ -434,13 +434,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27823.5,
+        "latency_ms": 30245.3,
         "answer": "The mean of the numbers 57, 60, 98, 49, 30, 56 is approximately 58.33.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 830,
           "output_tokens": 174,
-          "latency_ms": 27626.8,
+          "latency_ms": 30042.4,
           "failures": 0
         }
       },
@@ -464,13 +464,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 31388.2,
+        "latency_ms": 34209.7,
         "answer": "The top 3 values in descending order are 96, 79, and 67.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 887,
           "output_tokens": 187,
-          "latency_ms": 30982.8,
+          "latency_ms": 33732.8,
           "failures": 0
         }
       },
@@ -494,13 +494,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 48998.2,
+        "latency_ms": 52950.4,
         "answer": "The prime number from the list is [53] [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 832,
           "output_tokens": 343,
-          "latency_ms": 48613.6,
+          "latency_ms": 52489.4,
           "failures": 0
         }
       },
@@ -524,13 +524,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27261.8,
+        "latency_ms": 29432.2,
         "answer": "[78, 48, 56]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 847,
           "output_tokens": 162,
-          "latency_ms": 26864.4,
+          "latency_ms": 29013.6,
           "failures": 0
         }
       },
@@ -554,13 +554,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17636.6,
+        "latency_ms": 20249.9,
         "answer": "Yes, 389 is a prime number. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 734,
           "output_tokens": 115,
-          "latency_ms": 17256.4,
+          "latency_ms": 19798.4,
           "failures": 0
         }
       },
@@ -584,13 +584,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18062.5,
+        "latency_ms": 19107.0,
         "answer": "Yes, 191 is a prime number. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 734,
           "output_tokens": 115,
-          "latency_ms": 17648.3,
+          "latency_ms": 18647.1,
           "failures": 0
         }
       },
@@ -614,13 +614,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17665.2,
+        "latency_ms": 19645.4,
         "answer": "[0, 1, 1, 2, 3, 5, 8, 13]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 749,
           "output_tokens": 111,
-          "latency_ms": 17296.5,
+          "latency_ms": 19207.0,
           "failures": 0
         }
       },
@@ -646,13 +646,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 22976.0,
+        "latency_ms": 25836.5,
         "answer": "The factorial of 20 is 2432902008176640000. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1054,
           "output_tokens": 137,
-          "latency_ms": 22374.7,
+          "latency_ms": 25216.6,
           "failures": 0
         }
       },
@@ -678,13 +678,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 51577.4,
+        "latency_ms": 55723.3,
         "answer": "The Fibonacci series up to the 24th term is [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]. The sum of these terms is 75024.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 1029,
           "output_tokens": 300,
-          "latency_ms": 50876.2,
+          "latency_ms": 54974.6,
           "failures": 0
         }
       },
@@ -708,13 +708,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 22954.0,
+        "latency_ms": 25386.3,
         "answer": "119 is not a prime number [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 742,
           "output_tokens": 120,
-          "latency_ms": 22535.1,
+          "latency_ms": 24920.8,
           "failures": 0
         }
       },
@@ -744,13 +744,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 142409.2,
+        "latency_ms": 145571.1,
         "answer": "The task to group the dataset by semester and calculate the maximum attendance for each semester failed [T2]. Additionally, the task to show the highest attendance per semester is blocked [T3] due to the failure of the previous task. Please rerun the tasks to gather the necessary data.",
         "llm_usage": {
           "calls": 7,
-          "input_tokens": 2857,
-          "output_tokens": 838,
-          "latency_ms": 141047.0,
+          "input_tokens": 2806,
+          "output_tokens": 768,
+          "latency_ms": 144021.2,
           "failures": 0
         }
       },
@@ -780,13 +780,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 45563.4,
+        "latency_ms": 48678.5,
         "answer": "The median attendance by branch in the students dataset is:\n- CSE: 88.5\n- ECE: 88\n- ME: 93",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1451,
           "output_tokens": 256,
-          "latency_ms": 44296.7,
+          "latency_ms": 47476.8,
           "failures": 0
         }
       },
@@ -810,13 +810,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18665.0,
+        "latency_ms": 20672.8,
         "answer": "The highest revenue in the sales dataset is 6,512,000. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 748,
           "output_tokens": 121,
-          "latency_ms": 18218.1,
+          "latency_ms": 20207.4,
           "failures": 0
         }
       },
@@ -844,13 +844,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 72853.1,
+        "latency_ms": 78674.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Group the students dataset by branch and calculate the total cgpa for each branch.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2152,
           "output_tokens": 472,
-          "latency_ms": 71941.3,
+          "latency_ms": 77471.6,
           "failures": 0
         }
       },
@@ -874,13 +874,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17304.5,
+        "latency_ms": 18682.5,
         "answer": "The median CGPA in the students data is 8.35. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 737,
           "output_tokens": 111,
-          "latency_ms": 16934.0,
+          "latency_ms": 18205.9,
           "failures": 0
         }
       },
@@ -910,13 +910,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 125916.2,
+        "latency_ms": 129749.3,
         "answer": "The task to find the lowest CGPA by semester failed due to the initial grouping and calculation step not being completed successfully. Therefore, we cannot determine the lowest CGPA by semester from the given data.",
         "llm_usage": {
           "calls": 8,
-          "input_tokens": 3193,
-          "output_tokens": 734,
-          "latency_ms": 124539.0,
+          "input_tokens": 3163,
+          "output_tokens": 689,
+          "latency_ms": 128339.4,
           "failures": 0
         }
       },
@@ -944,13 +944,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 48793.7,
+        "latency_ms": 52563.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Use document_search to search for 'carrying over unused leave' in the document northwind_employee_handbook.md.: not completed (NameError: name 'document_search' is not defined)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2042,
           "output_tokens": 245,
-          "latency_ms": 47828.2,
+          "latency_ms": 51638.8,
           "failures": 0
         }
       },
@@ -976,13 +976,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 66201.2,
+        "latency_ms": 73624.9,
         "answer": "All tasks completed with verified results.\n[T1] Identify the learning budget per employee from the document northwind_employee_handbook.md.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car\n[T2] Extract the annual learning budget for each employee from the result of t1.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car",
         "llm_usage": {
           "calls": 4,
-          "input_tokens": 2166,
+          "input_tokens": 2178,
           "output_tokens": 205,
-          "latency_ms": 65545.6,
+          "latency_ms": 72944.8,
           "failures": 1
         }
       },
@@ -1010,13 +1010,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 56412.9,
+        "latency_ms": 62894.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Search for the notice period after confirmation in the aurora_robot_faq.md document.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2129,
-          "output_tokens": 350,
-          "latency_ms": 55876.1,
+          "output_tokens": 354,
+          "latency_ms": 62176.0,
           "failures": 0
         }
       },
@@ -1050,13 +1050,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 91577.7,
+        "latency_ms": 98106.4,
         "answer": "0 of 5 tasks completed with verified results.\n[T1] web_search: Search for information about the battery life of Aurora robots.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] web_fetch: Fetch the URL found in the web_search result.: not completed (no verified result)\n[T3] document_search: Search for information about Aurora robot battery life in the aurora_robot_faq.md document.: not completed (NameError: name 'aurora_robot_faq_md' is not defined)\n[T4] web_search: Search for additional information about Aurora robot battery life if not found in the FAQ.: not completed (no verified result)\n[T5] report_writer: Compile the findings from web_search and document_search into a report.: not completed (no verified result)",
         "llm_usage": {
           "calls": 8,
           "input_tokens": 2717,
           "output_tokens": 537,
-          "latency_ms": 90054.1,
+          "latency_ms": 96510.7,
           "failures": 0
         }
       },
@@ -1080,13 +1080,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 39837.4,
+        "latency_ms": 48193.2,
         "answer": "Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. [T1]",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1179,
+          "input_tokens": 1170,
           "output_tokens": 138,
-          "latency_ms": 39400.7,
+          "latency_ms": 47759.8,
           "failures": 0
         }
       },
@@ -1114,13 +1114,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 73030.3,
+        "latency_ms": 80481.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Search for information about Aurora robot firmware updates.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2508,
           "output_tokens": 430,
-          "latency_ms": 72140.7,
+          "latency_ms": 79466.8,
           "failures": 1
         }
       },
@@ -1146,13 +1146,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27472.9,
+        "latency_ms": 30048.7,
         "answer": "658",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 778,
           "output_tokens": 148,
-          "latency_ms": 27121.2,
+          "latency_ms": 29563.4,
           "failures": 0
         }
       },
@@ -1178,13 +1178,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25213.1,
+        "latency_ms": 26702.0,
         "answer": "672",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 794,
           "output_tokens": 156,
-          "latency_ms": 24744.1,
+          "latency_ms": 26236.7,
           "failures": 0
         }
       },
@@ -1210,13 +1210,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23429.9,
+        "latency_ms": 24546.8,
         "answer": "21316",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 780,
           "output_tokens": 146,
-          "latency_ms": 22972.6,
+          "latency_ms": 24135.5,
           "failures": 0
         }
       },
@@ -1242,13 +1242,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23203.0,
+        "latency_ms": 25456.3,
         "answer": "626",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 786,
           "output_tokens": 151,
-          "latency_ms": 22830.1,
+          "latency_ms": 24989.5,
           "failures": 0
         }
       },
@@ -1274,13 +1274,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25933.3,
+        "latency_ms": 27737.2,
         "answer": "1137",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 795,
           "output_tokens": 166,
-          "latency_ms": 25448.7,
+          "latency_ms": 27251.6,
           "failures": 0
         }
       },
@@ -1306,13 +1306,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23278.2,
+        "latency_ms": 25439.2,
         "answer": "84100",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 784,
           "output_tokens": 149,
-          "latency_ms": 22951.9,
+          "latency_ms": 25075.0,
           "failures": 0
         }
       }
@@ -1338,13 +1338,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24531.5,
+        "latency_ms": 28621.5,
         "answer": "The result is 513. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1066,
           "output_tokens": 136,
-          "latency_ms": 24259.1,
+          "latency_ms": 28272.5,
           "failures": 0
         }
       },
@@ -1368,13 +1368,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19891.7,
+        "latency_ms": 24600.0,
         "answer": "The calculation (384 + 18) * 25 equals 10050. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 753,
           "output_tokens": 126,
-          "latency_ms": 19745.5,
+          "latency_ms": 24301.5,
           "failures": 0
         }
       },
@@ -1398,13 +1398,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19668.7,
+        "latency_ms": 24422.5,
         "answer": "The result is 8253. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 756,
           "output_tokens": 126,
-          "latency_ms": 19451.3,
+          "latency_ms": 24241.9,
           "failures": 0
         }
       },
@@ -1428,13 +1428,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 20464.9,
+        "latency_ms": 25901.6,
         "answer": "The result is 190. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 755,
           "output_tokens": 127,
-          "latency_ms": 20316.7,
+          "latency_ms": 25704.2,
           "failures": 0
         }
       },
@@ -1458,13 +1458,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 21356.5,
+        "latency_ms": 27481.9,
         "answer": "The sum of 402, 15, and 84 is 501 [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 760,
           "output_tokens": 141,
-          "latency_ms": 21166.8,
+          "latency_ms": 27269.6,
           "failures": 0
         }
       },
@@ -1490,13 +1490,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 26137.8,
+        "latency_ms": 28429.8,
         "answer": "31675",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 807,
           "output_tokens": 165,
-          "latency_ms": 25870.4,
+          "latency_ms": 28099.5,
           "failures": 0
         }
       },
@@ -1526,13 +1526,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 59292.3,
+        "latency_ms": 64647.2,
         "answer": "All tasks completed with verified results.\n[T1] Find the minimum value in the list: 40, 54, 97, 20, 85, 17, 35.: 17\n[T2] Find the maximum value in the list: 40, 54, 97, 20, 85, 17, 35.: 97\n[T3] Calculate the range by subtracting the minimum value (from t1) from the maximum value (from t2).: 80",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1321,
           "output_tokens": 344,
-          "latency_ms": 57980.5,
+          "latency_ms": 63369.5,
           "failures": 0
         }
       },
@@ -1556,13 +1556,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23887.4,
+        "latency_ms": 25803.7,
         "answer": "The median of the samples is 80. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 804,
           "output_tokens": 148,
-          "latency_ms": 23495.7,
+          "latency_ms": 25364.8,
           "failures": 0
         }
       },
@@ -1586,13 +1586,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27823.5,
+        "latency_ms": 30245.3,
         "answer": "The mean of the numbers 57, 60, 98, 49, 30, 56 is approximately 58.33.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 830,
           "output_tokens": 174,
-          "latency_ms": 27626.8,
+          "latency_ms": 30042.4,
           "failures": 0
         }
       },
@@ -1616,13 +1616,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 31388.2,
+        "latency_ms": 34209.7,
         "answer": "The top 3 values in descending order are 96, 79, and 67.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 887,
           "output_tokens": 187,
-          "latency_ms": 30982.8,
+          "latency_ms": 33732.8,
           "failures": 0
         }
       },
@@ -1646,13 +1646,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 48998.2,
+        "latency_ms": 52950.4,
         "answer": "The prime number from the list is [53] [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 832,
           "output_tokens": 343,
-          "latency_ms": 48613.6,
+          "latency_ms": 52489.4,
           "failures": 0
         }
       },
@@ -1676,13 +1676,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27261.8,
+        "latency_ms": 29432.2,
         "answer": "[78, 48, 56]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 847,
           "output_tokens": 162,
-          "latency_ms": 26864.4,
+          "latency_ms": 29013.6,
           "failures": 0
         }
       },
@@ -1706,13 +1706,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17636.6,
+        "latency_ms": 20249.9,
         "answer": "Yes, 389 is a prime number. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 734,
           "output_tokens": 115,
-          "latency_ms": 17256.4,
+          "latency_ms": 19798.4,
           "failures": 0
         }
       },
@@ -1736,13 +1736,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18062.5,
+        "latency_ms": 19107.0,
         "answer": "Yes, 191 is a prime number. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 734,
           "output_tokens": 115,
-          "latency_ms": 17648.3,
+          "latency_ms": 18647.1,
           "failures": 0
         }
       },
@@ -1766,13 +1766,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17665.2,
+        "latency_ms": 19645.4,
         "answer": "[0, 1, 1, 2, 3, 5, 8, 13]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 749,
           "output_tokens": 111,
-          "latency_ms": 17296.5,
+          "latency_ms": 19207.0,
           "failures": 0
         }
       },
@@ -1798,13 +1798,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 22976.0,
+        "latency_ms": 25836.5,
         "answer": "The factorial of 20 is 2432902008176640000. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1054,
           "output_tokens": 137,
-          "latency_ms": 22374.7,
+          "latency_ms": 25216.6,
           "failures": 0
         }
       },
@@ -1830,13 +1830,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 51577.4,
+        "latency_ms": 55723.3,
         "answer": "The Fibonacci series up to the 24th term is [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]. The sum of these terms is 75024.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 1029,
           "output_tokens": 300,
-          "latency_ms": 50876.2,
+          "latency_ms": 54974.6,
           "failures": 0
         }
       },
@@ -1860,13 +1860,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 22954.0,
+        "latency_ms": 25386.3,
         "answer": "119 is not a prime number [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 742,
           "output_tokens": 120,
-          "latency_ms": 22535.1,
+          "latency_ms": 24920.8,
           "failures": 0
         }
       },
@@ -1896,13 +1896,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 142409.2,
+        "latency_ms": 145571.1,
         "answer": "The task to group the dataset by semester and calculate the maximum attendance for each semester failed [T2]. Additionally, the task to show the highest attendance per semester is blocked [T3] due to the failure of the previous task. Please rerun the tasks to gather the necessary data.",
         "llm_usage": {
           "calls": 7,
-          "input_tokens": 2857,
-          "output_tokens": 838,
-          "latency_ms": 141047.0,
+          "input_tokens": 2806,
+          "output_tokens": 768,
+          "latency_ms": 144021.2,
           "failures": 0
         }
       },
@@ -1932,13 +1932,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 45563.4,
+        "latency_ms": 48678.5,
         "answer": "The median attendance by branch in the students dataset is:\n- CSE: 88.5\n- ECE: 88\n- ME: 93",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1451,
           "output_tokens": 256,
-          "latency_ms": 44296.7,
+          "latency_ms": 47476.8,
           "failures": 0
         }
       },
@@ -1962,13 +1962,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18665.0,
+        "latency_ms": 20672.8,
         "answer": "The highest revenue in the sales dataset is 6,512,000. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 748,
           "output_tokens": 121,
-          "latency_ms": 18218.1,
+          "latency_ms": 20207.4,
           "failures": 0
         }
       },
@@ -1996,13 +1996,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 72853.1,
+        "latency_ms": 78674.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Group the students dataset by branch and calculate the total cgpa for each branch.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2152,
           "output_tokens": 472,
-          "latency_ms": 71941.3,
+          "latency_ms": 77471.6,
           "failures": 0
         }
       },
@@ -2026,13 +2026,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17304.5,
+        "latency_ms": 18682.5,
         "answer": "The median CGPA in the students data is 8.35. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 737,
           "output_tokens": 111,
-          "latency_ms": 16934.0,
+          "latency_ms": 18205.9,
           "failures": 0
         }
       },
@@ -2062,13 +2062,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 125916.2,
+        "latency_ms": 129749.3,
         "answer": "The task to find the lowest CGPA by semester failed due to the initial grouping and calculation step not being completed successfully. Therefore, we cannot determine the lowest CGPA by semester from the given data.",
         "llm_usage": {
           "calls": 8,
-          "input_tokens": 3193,
-          "output_tokens": 734,
-          "latency_ms": 124539.0,
+          "input_tokens": 3163,
+          "output_tokens": 689,
+          "latency_ms": 128339.4,
           "failures": 0
         }
       },
@@ -2096,13 +2096,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 48793.7,
+        "latency_ms": 52563.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Use document_search to search for 'carrying over unused leave' in the document northwind_employee_handbook.md.: not completed (NameError: name 'document_search' is not defined)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2042,
           "output_tokens": 245,
-          "latency_ms": 47828.2,
+          "latency_ms": 51638.8,
           "failures": 0
         }
       },
@@ -2128,13 +2128,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 66201.2,
+        "latency_ms": 73624.9,
         "answer": "All tasks completed with verified results.\n[T1] Identify the learning budget per employee from the document northwind_employee_handbook.md.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car\n[T2] Extract the annual learning budget for each employee from the result of t1.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car",
         "llm_usage": {
           "calls": 4,
-          "input_tokens": 2166,
+          "input_tokens": 2178,
           "output_tokens": 205,
-          "latency_ms": 65545.6,
+          "latency_ms": 72944.8,
           "failures": 1
         }
       },
@@ -2162,13 +2162,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 56412.9,
+        "latency_ms": 62894.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Search for the notice period after confirmation in the aurora_robot_faq.md document.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2129,
-          "output_tokens": 350,
-          "latency_ms": 55876.1,
+          "output_tokens": 354,
+          "latency_ms": 62176.0,
           "failures": 0
         }
       },
@@ -2202,13 +2202,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 91577.7,
+        "latency_ms": 98106.4,
         "answer": "0 of 5 tasks completed with verified results.\n[T1] web_search: Search for information about the battery life of Aurora robots.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] web_fetch: Fetch the URL found in the web_search result.: not completed (no verified result)\n[T3] document_search: Search for information about Aurora robot battery life in the aurora_robot_faq.md document.: not completed (NameError: name 'aurora_robot_faq_md' is not defined)\n[T4] web_search: Search for additional information about Aurora robot battery life if not found in the FAQ.: not completed (no verified result)\n[T5] report_writer: Compile the findings from web_search and document_search into a report.: not completed (no verified result)",
         "llm_usage": {
           "calls": 8,
           "input_tokens": 2717,
           "output_tokens": 537,
-          "latency_ms": 90054.1,
+          "latency_ms": 96510.7,
           "failures": 0
         }
       },
@@ -2232,13 +2232,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 39837.4,
+        "latency_ms": 48193.2,
         "answer": "Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. [T1]",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1179,
+          "input_tokens": 1170,
           "output_tokens": 138,
-          "latency_ms": 39400.7,
+          "latency_ms": 47759.8,
           "failures": 0
         }
       },
@@ -2266,13 +2266,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 73030.3,
+        "latency_ms": 80481.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Search for information about Aurora robot firmware updates.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2508,
           "output_tokens": 430,
-          "latency_ms": 72140.7,
+          "latency_ms": 79466.8,
           "failures": 1
         }
       },
@@ -2298,13 +2298,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27472.9,
+        "latency_ms": 30048.7,
         "answer": "658",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 778,
           "output_tokens": 148,
-          "latency_ms": 27121.2,
+          "latency_ms": 29563.4,
           "failures": 0
         }
       },
@@ -2330,13 +2330,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25213.1,
+        "latency_ms": 26702.0,
         "answer": "672",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 794,
           "output_tokens": 156,
-          "latency_ms": 24744.1,
+          "latency_ms": 26236.7,
           "failures": 0
         }
       },
@@ -2362,13 +2362,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23429.9,
+        "latency_ms": 24546.8,
         "answer": "21316",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 780,
           "output_tokens": 146,
-          "latency_ms": 22972.6,
+          "latency_ms": 24135.5,
           "failures": 0
         }
       },
@@ -2394,13 +2394,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23203.0,
+        "latency_ms": 25456.3,
         "answer": "626",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 786,
           "output_tokens": 151,
-          "latency_ms": 22830.1,
+          "latency_ms": 24989.5,
           "failures": 0
         }
       },
@@ -2426,13 +2426,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25933.3,
+        "latency_ms": 27737.2,
         "answer": "1137",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 795,
           "output_tokens": 166,
-          "latency_ms": 25448.7,
+          "latency_ms": 27251.6,
           "failures": 0
         }
       },
@@ -2458,13 +2458,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23278.2,
+        "latency_ms": 25439.2,
         "answer": "84100",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 784,
           "output_tokens": 149,
-          "latency_ms": 22951.9,
+          "latency_ms": 25075.0,
           "failures": 0
         }
       }

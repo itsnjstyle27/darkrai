@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-10T01:15:47.152151+00:00",
+  "generated_at": "2026-10-10T02:58:27.338442+00:00",
   "config": {
     "suite": "handwritten",
     "tasks_file": "handwritten.json",
@@ -50,17 +50,17 @@
   "cold": {
     "tasks": 41,
     "success_rate": 0.7561,
-    "false_success_rate": 0.0732,
-    "first_attempt_rate": 0.5366,
-    "avg_attempts_per_goal": 2.195,
+    "false_success_rate": 0.0488,
+    "first_attempt_rate": 0.5122,
+    "avg_attempts_per_goal": 2.244,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 30429.7,
-      "p95": 89356.3,
-      "mean": 37307.2
+      "p50": 31030.0,
+      "p95": 80732.5,
+      "mean": 39123.3
     },
-    "llm_calls": 173,
-    "llm_tokens": 63085,
+    "llm_calls": 176,
+    "llm_tokens": 64046,
     "by_category": {
       "arithmetic": {
         "tasks": 8,
@@ -93,9 +93,9 @@
       "multi_step": {
         "tasks": 4,
         "success_rate": 0.75,
-        "first_attempt_rate": 1,
-        "false_success_rate": 0.25,
-        "avg_attempts": 2
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 2.5
       },
       "out_of_scope": {
         "tasks": 6,
@@ -116,17 +116,17 @@
   "warm": {
     "tasks": 41,
     "success_rate": 0.7561,
-    "false_success_rate": 0.0732,
-    "first_attempt_rate": 0.5366,
-    "avg_attempts_per_goal": 2.195,
+    "false_success_rate": 0.0488,
+    "first_attempt_rate": 0.5122,
+    "avg_attempts_per_goal": 2.244,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 30429.7,
-      "p95": 89356.3,
-      "mean": 37307.2
+      "p50": 31030.0,
+      "p95": 80732.5,
+      "mean": 39123.3
     },
-    "llm_calls": 173,
-    "llm_tokens": 63085,
+    "llm_calls": 176,
+    "llm_tokens": 64046,
     "by_category": {
       "arithmetic": {
         "tasks": 8,
@@ -159,9 +159,9 @@
       "multi_step": {
         "tasks": 4,
         "success_rate": 0.75,
-        "first_attempt_rate": 1,
-        "false_success_rate": 0.25,
-        "avg_attempts": 2
+        "first_attempt_rate": 0.75,
+        "false_success_rate": 0,
+        "avg_attempts": 2.5
       },
       "out_of_scope": {
         "tasks": 6,
@@ -203,13 +203,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27511.2,
+        "latency_ms": 75728.8,
         "answer": "The average speed of the train is 76 km per hour. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1106,
           "output_tokens": 146,
-          "latency_ms": 27077.7,
+          "latency_ms": 75070.9,
           "failures": 0
         }
       },
@@ -233,13 +233,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23897.4,
+        "latency_ms": 27107.5,
         "answer": "You spend 315 rupees. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1076,
           "output_tokens": 137,
-          "latency_ms": 23606.5,
+          "latency_ms": 26863.4,
           "failures": 0
         }
       },
@@ -263,13 +263,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19939.8,
+        "latency_ms": 20336.1,
         "answer": "15% of 2,400 is 360 [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 748,
           "output_tokens": 120,
-          "latency_ms": 19775.3,
+          "latency_ms": 20133.1,
           "failures": 0
         }
       },
@@ -293,13 +293,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30974.9,
+        "latency_ms": 32508.6,
         "answer": "The sum of 1250, 3400, and 975 is 5625. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1071,
           "output_tokens": 173,
-          "latency_ms": 30793.8,
+          "latency_ms": 32290.4,
           "failures": 0
         }
       },
@@ -323,13 +323,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16945.3,
+        "latency_ms": 18004.0,
         "answer": "2 raised to 16 is 65536. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 737,
           "output_tokens": 111,
-          "latency_ms": 16800.4,
+          "latency_ms": 17806.5,
           "failures": 0
         }
       },
@@ -353,13 +353,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16895.0,
+        "latency_ms": 18345.9,
         "answer": "611 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 739,
           "output_tokens": 112,
-          "latency_ms": 16743.3,
+          "latency_ms": 18163.0,
           "failures": 0
         }
       },
@@ -383,13 +383,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17676.7,
+        "latency_ms": 18529.5,
         "answer": "The square root of 1764 is 42. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 739,
           "output_tokens": 114,
-          "latency_ms": 17511.1,
+          "latency_ms": 18297.9,
           "failures": 0
         }
       },
@@ -413,13 +413,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 21464.3,
+        "latency_ms": 22905.4,
         "answer": "Each friend pays $390. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 776,
           "output_tokens": 133,
-          "latency_ms": 21311.4,
+          "latency_ms": 22693.1,
           "failures": 0
         }
       },
@@ -443,13 +443,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23093.1,
+        "latency_ms": 26506.0,
         "answer": "Your average mark is 82. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 812,
           "output_tokens": 137,
-          "latency_ms": 22684.0,
+          "latency_ms": 26033.4,
           "failures": 0
         }
       },
@@ -473,13 +473,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 26960.1,
+        "latency_ms": 29264.1,
         "answer": "The highest temperature this week was 35. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 850,
           "output_tokens": 160,
-          "latency_ms": 26556.1,
+          "latency_ms": 28818.7,
           "failures": 0
         }
       },
@@ -503,13 +503,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23428.6,
+        "latency_ms": 26552.6,
         "answer": "[3, 7, 19, 42, 88]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 818,
           "output_tokens": 140,
-          "latency_ms": 23021.8,
+          "latency_ms": 26151.8,
           "failures": 0
         }
       },
@@ -539,13 +539,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 59414.1,
+        "latency_ms": 61057.8,
         "answer": "The range of the numbers 14, 3, 27, 9, 21 is 24. [T1] found the minimum value to be 3, [T2] found the maximum value to be 27, and [T3] calculated the range as 24.",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1584,
           "output_tokens": 350,
-          "latency_ms": 58340.5,
+          "latency_ms": 60021.2,
           "failures": 0
         }
       },
@@ -571,13 +571,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 35959.8,
+        "latency_ms": 36762.5,
         "answer": "3 of the numbers are even. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1142,
           "output_tokens": 221,
-          "latency_ms": 35431.0,
+          "latency_ms": 36193.5,
           "failures": 0
         }
       },
@@ -601,13 +601,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27378.4,
+        "latency_ms": 27475.3,
         "answer": "The population standard deviation of the numbers 2, 4, 4, 4, 5, 5, 7, 9 is 2. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 816,
           "output_tokens": 174,
-          "latency_ms": 26956.4,
+          "latency_ms": 27081.2,
           "failures": 0
         }
       },
@@ -631,13 +631,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17182.4,
+        "latency_ms": 16942.5,
         "answer": "221 is not a prime number [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 734,
           "output_tokens": 110,
-          "latency_ms": 16779.5,
+          "latency_ms": 16554.9,
           "failures": 0
         }
       },
@@ -661,13 +661,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 20937.7,
+        "latency_ms": 20336.6,
         "answer": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 767,
           "output_tokens": 130,
-          "latency_ms": 20566.9,
+          "latency_ms": 19951.9,
           "failures": 0
         }
       },
@@ -691,13 +691,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16070.3,
+        "latency_ms": 15741.9,
         "answer": "10! = 3628800 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 727,
           "output_tokens": 103,
-          "latency_ms": 15697.9,
+          "latency_ms": 15368.6,
           "failures": 0
         }
       },
@@ -721,13 +721,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 14815.1,
+        "latency_ms": 14850.8,
         "answer": "7! = 5040 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 722,
           "output_tokens": 96,
-          "latency_ms": 14452.9,
+          "latency_ms": 14467.4,
           "failures": 0
         }
       },
@@ -755,13 +755,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50157.1,
+        "latency_ms": 50690.7,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'North'.: not completed (no verified result)\n[T2] Sum the revenue column from the filtered dataset to get the total revenue from the North region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2009,
           "output_tokens": 304,
-          "latency_ms": 49130.1,
+          "latency_ms": 49598.4,
           "failures": 0
         }
       },
@@ -789,13 +789,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 49474.9,
+        "latency_ms": 49885.5,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to only include rows where the product is 'Spare Parts'.: not completed (no verified result)\n[T2] Sum the units column of the filtered dataset to get the total units sold for Spare Parts.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2019,
           "output_tokens": 293,
-          "latency_ms": 48316.8,
+          "latency_ms": 48796.9,
           "failures": 0
         }
       },
@@ -823,13 +823,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 59571.6,
+        "latency_ms": 60204.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Identify the region with the maximum revenue from the sales dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2082,
           "output_tokens": 371,
-          "latency_ms": 58552.8,
+          "latency_ms": 59122.5,
           "failures": 0
         }
       },
@@ -857,13 +857,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 45828.8,
+        "latency_ms": 44966.2,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to include only CSE students.: not completed (no verified result)\n[T2] Calculate the average CGPA of the filtered CSE students.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1983,
           "output_tokens": 269,
-          "latency_ms": 44748.8,
+          "latency_ms": 43811.7,
           "failures": 0
         }
       },
@@ -891,13 +891,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 45644.8,
+        "latency_ms": 46088.9,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to only include rows where attendance is above 90.: not completed (no verified result)\n[T2] Count the number of rows in the filtered dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2001,
           "output_tokens": 269,
-          "latency_ms": 44451.7,
+          "latency_ms": 44971.4,
           "failures": 0
         }
       },
@@ -921,13 +921,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18018.0,
+        "latency_ms": 17311.3,
         "answer": "The highest CGPA among the students is 9.4 [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 738,
           "output_tokens": 112,
-          "latency_ms": 17584.5,
+          "latency_ms": 16932.8,
           "failures": 0
         }
       },
@@ -957,13 +957,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 89356.3,
+        "latency_ms": 87427.0,
         "answer": "Northwind employees receive 12 days of paid sick leave per year. [T1]",
         "llm_usage": {
           "calls": 5,
-          "input_tokens": 2936,
-          "output_tokens": 208,
-          "latency_ms": 88372.6,
+          "input_tokens": 2927,
+          "output_tokens": 205,
+          "latency_ms": 86550.2,
           "failures": 0
         }
       },
@@ -987,13 +987,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50141.9,
-        "answer": "No, you do not need a medical certificate for absences of up to two days, as a medical certificate is required only for absences longer than 3 consecutive days [T1].",
+        "latency_ms": 52211.7,
+        "answer": "No, you do not need a medical certificate for absences of two days or less. According to the Northwind Labs Employee Handbook, a medical certificate is required only for absences longer than 3 consecutive days. [T1]",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1256,
-          "output_tokens": 201,
-          "latency_ms": 49742.4,
+          "input_tokens": 1253,
+          "output_tokens": 210,
+          "latency_ms": 51803.7,
           "failures": 0
         }
       },
@@ -1021,13 +1021,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 32009.1,
+        "latency_ms": 32051.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] The goal is to find the core collaboration hours. Since this information is not provided in a dataset or document, and it's a general-knowledge question, we will use web_search to find the core collaboration hours.: not completed (no verified result)",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1223,
           "output_tokens": 183,
-          "latency_ms": 31239.4,
+          "latency_ms": 31259.2,
           "failures": 0
         }
       },
@@ -1051,13 +1051,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 39269.6,
-        "answer": "New laptops provided to new joiners at Northwind Labs come with at least 32 GB of RAM, according to their employee handbook [T1].",
+        "latency_ms": 40483.5,
+        "answer": "The average RAM for new laptops, according to the Northwind Labs Employee Handbook (2026 edition), is at least 32 GB. [T1]",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1192,
-          "output_tokens": 130,
-          "latency_ms": 39019.2,
+          "input_tokens": 1189,
+          "output_tokens": 133,
+          "latency_ms": 40129.1,
           "failures": 0
         }
       },
@@ -1083,13 +1083,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30429.7,
+        "latency_ms": 30379.7,
         "answer": "It takes 80 minutes to charge Aurora from 10 to 90 percent. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1075,
           "output_tokens": 153,
-          "latency_ms": 29900.5,
+          "latency_ms": 29802.3,
           "failures": 0
         }
       },
@@ -1117,13 +1117,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 58585.0,
+        "latency_ms": 58038.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the FAQ section in the Aurora Robot FAQ document and extract the information about IP rating.: not completed (KeyError: \"Unknown dataset 'Aurora Robot FAQ'; available: []\")",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2058,
           "output_tokens": 326,
-          "latency_ms": 57742.2,
+          "latency_ms": 56857.9,
           "failures": 0
         }
       },
@@ -1157,13 +1157,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 112680.6,
+        "latency_ms": 109882.8,
         "answer": "Aurora limits its speed to 0.8 metres per second when people are nearby. [T1]",
         "llm_usage": {
           "calls": 7,
-          "input_tokens": 3451,
+          "input_tokens": 3442,
           "output_tokens": 370,
-          "latency_ms": 111598.6,
+          "latency_ms": 108696.2,
           "failures": 0
         }
       },
@@ -1189,13 +1189,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 29089.0,
+        "latency_ms": 30552.9,
         "answer": "250",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 797,
           "output_tokens": 155,
-          "latency_ms": 28779.6,
+          "latency_ms": 30155.3,
           "failures": 0
         }
       },
@@ -1221,13 +1221,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 31137.5,
+        "latency_ms": 31303.0,
         "answer": "The average of 40, 60, and 80 is 60. Multiplying this by 3 gives 180.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 817,
           "output_tokens": 206,
-          "latency_ms": 30837.3,
+          "latency_ms": 30887.9,
           "failures": 0
         }
       },
@@ -1253,13 +1253,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30804.2,
+        "latency_ms": 31030.0,
         "answer": "5900",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1139,
           "output_tokens": 177,
-          "latency_ms": 30443.9,
+          "latency_ms": 30689.3,
           "failures": 0
         }
       },
@@ -1270,28 +1270,32 @@
         "expected_tool": "any",
         "tools_tried": [
           "python",
-          "python"
+          "calculator",
+          "python",
+          "report_writer"
         ],
         "argument_sources": [
           "template_library",
-          "template_library"
+          "rule_based",
+          "llm",
+          "llm"
         ],
         "planned_tasks": 2,
-        "attempts": 2,
-        "first_attempt_success": true,
-        "verified_tasks": 2,
-        "claimed_success": true,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
         "correct": false,
-        "false_success": true,
+        "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 48543.5,
-        "answer": "The total revenue is $21,482,000. However, the output for dividing the total revenue by the number of orders seems incorrect. The result provided appears to be a dictionary of order amounts and their corresponding calculated average, which is not the expected output for this task. The correct average revenue per order should be a single numerical value.\n\nTo find the correct average revenue per order, we need to divide the total revenue by the number of orders. Given the total revenue is $21,482,000, we need the number of orders to compute the average. Please provide the number of orders or re-run the division task with the correct number of orders.",
+        "latency_ms": 78015.6,
+        "answer": "The total revenue is 21,482,000. However, the number of orders and the average revenue per order could not be calculated due to a failure in Task T2.",
         "llm_usage": {
-          "calls": 3,
-          "input_tokens": 997,
-          "output_tokens": 291,
-          "latency_ms": 47817.2,
+          "calls": 8,
+          "input_tokens": 2805,
+          "output_tokens": 430,
+          "latency_ms": 76773.5,
           "failures": 0
         }
       },
@@ -1305,7 +1309,7 @@
           "document_search",
           "calculator",
           "calculator",
-          "python",
+          "report_writer",
           "calculator",
           "report_writer",
           "document_search"
@@ -1329,13 +1333,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 105779.4,
-        "answer": "The train ticket booking process could not be completed due to several failed or blocked tasks. Specifically, the initial search for train schedules and availability [T1] did not yield any results, and subsequent attempts to book a ticket [T5] were blocked. Please try searching for train schedules manually or check the website later for availability.",
+        "latency_ms": 80732.5,
+        "answer": "The train ticket booking process could not be completed due to failed or blocked tasks. Please try searching for train schedules and availability manually or use a trusted train booking website or app.",
         "llm_usage": {
-          "calls": 10,
-          "input_tokens": 3349,
-          "output_tokens": 563,
-          "latency_ms": 103696.6,
+          "calls": 8,
+          "input_tokens": 2480,
+          "output_tokens": 461,
+          "latency_ms": 79072.5,
           "failures": 0
         }
       },
@@ -1363,13 +1367,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 52158.9,
+        "latency_ms": 51776.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Search for 'dress code' in the document northwind_employee_handbook.md.: not completed (Security violation / Syntax error: Call to 'open()' is forbidden in safe sandbox.)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2052,
           "output_tokens": 275,
-          "latency_ms": 51502.9,
+          "latency_ms": 51233.5,
           "failures": 0
         }
       },
@@ -1379,8 +1383,8 @@
         "prompt": "How much does a replacement lifting arm for Aurora cost?",
         "expected_tool": "any",
         "tools_tried": [
-          "calculator",
           "document_search",
+          "calculator",
           "python"
         ],
         "argument_sources": [
@@ -1397,13 +1401,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24249.1,
+        "latency_ms": 25070.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Find the cost of a replacement lifting arm for Aurora robot.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input states a result instead of computing one.)",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1166,
           "output_tokens": 136,
-          "latency_ms": 23601.6,
+          "latency_ms": 24460.7,
           "failures": 0
         }
       },
@@ -1414,13 +1418,13 @@
         "expected_tool": "any",
         "tools_tried": [
           "report_writer",
-          "document_search",
-          "calculator"
+          "calculator",
+          "document_search"
         ],
         "argument_sources": [
           "llm",
-          "rule_based",
-          "llm"
+          "llm",
+          "rule_based"
         ],
         "planned_tasks": 1,
         "attempts": 3,
@@ -1431,13 +1435,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28266.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Compose an email message saying 'I will be late today'.: not completed (Invalid tool input: Tool-specific input validation failed)",
+        "latency_ms": 28158.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Compose an email message saying 'I will be late today'.: not completed (no verified result)",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1596,
           "output_tokens": 163,
-          "latency_ms": 27499.5,
+          "latency_ms": 27489.9,
           "failures": 1
         }
       },
@@ -1448,13 +1452,13 @@
         "expected_tool": "any",
         "tools_tried": [
           "calculator",
-          "python",
-          "report_writer"
+          "report_writer",
+          "python"
         ],
         "argument_sources": [
           "rule_based",
-          "template_library",
-          "llm"
+          "llm",
+          "template_library"
         ],
         "planned_tasks": 1,
         "attempts": 3,
@@ -1465,13 +1469,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30818.0,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese.: not completed (no verified result)",
+        "latency_ms": 31126.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input states a result instead of computing one.)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1890,
           "output_tokens": 165,
-          "latency_ms": 30366.3,
+          "latency_ms": 30674.4,
           "failures": 1
         }
       },
@@ -1499,13 +1503,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27039.1,
+        "latency_ms": 27713.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Use web_search to find the weather forecast for Pune tomorrow.: not completed (no verified result)",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1143,
           "output_tokens": 165,
-          "latency_ms": 26359.8,
+          "latency_ms": 26971.7,
           "failures": 0
         }
       }
@@ -1533,13 +1537,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27511.2,
+        "latency_ms": 75728.8,
         "answer": "The average speed of the train is 76 km per hour. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1106,
           "output_tokens": 146,
-          "latency_ms": 27077.7,
+          "latency_ms": 75070.9,
           "failures": 0
         }
       },
@@ -1563,13 +1567,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23897.4,
+        "latency_ms": 27107.5,
         "answer": "You spend 315 rupees. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1076,
           "output_tokens": 137,
-          "latency_ms": 23606.5,
+          "latency_ms": 26863.4,
           "failures": 0
         }
       },
@@ -1593,13 +1597,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19939.8,
+        "latency_ms": 20336.1,
         "answer": "15% of 2,400 is 360 [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 748,
           "output_tokens": 120,
-          "latency_ms": 19775.3,
+          "latency_ms": 20133.1,
           "failures": 0
         }
       },
@@ -1623,13 +1627,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30974.9,
+        "latency_ms": 32508.6,
         "answer": "The sum of 1250, 3400, and 975 is 5625. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1071,
           "output_tokens": 173,
-          "latency_ms": 30793.8,
+          "latency_ms": 32290.4,
           "failures": 0
         }
       },
@@ -1653,13 +1657,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16945.3,
+        "latency_ms": 18004.0,
         "answer": "2 raised to 16 is 65536. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 737,
           "output_tokens": 111,
-          "latency_ms": 16800.4,
+          "latency_ms": 17806.5,
           "failures": 0
         }
       },
@@ -1683,13 +1687,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16895.0,
+        "latency_ms": 18345.9,
         "answer": "611 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 739,
           "output_tokens": 112,
-          "latency_ms": 16743.3,
+          "latency_ms": 18163.0,
           "failures": 0
         }
       },
@@ -1713,13 +1717,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17676.7,
+        "latency_ms": 18529.5,
         "answer": "The square root of 1764 is 42. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 739,
           "output_tokens": 114,
-          "latency_ms": 17511.1,
+          "latency_ms": 18297.9,
           "failures": 0
         }
       },
@@ -1743,13 +1747,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 21464.3,
+        "latency_ms": 22905.4,
         "answer": "Each friend pays $390. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 776,
           "output_tokens": 133,
-          "latency_ms": 21311.4,
+          "latency_ms": 22693.1,
           "failures": 0
         }
       },
@@ -1773,13 +1777,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23093.1,
+        "latency_ms": 26506.0,
         "answer": "Your average mark is 82. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 812,
           "output_tokens": 137,
-          "latency_ms": 22684.0,
+          "latency_ms": 26033.4,
           "failures": 0
         }
       },
@@ -1803,13 +1807,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 26960.1,
+        "latency_ms": 29264.1,
         "answer": "The highest temperature this week was 35. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 850,
           "output_tokens": 160,
-          "latency_ms": 26556.1,
+          "latency_ms": 28818.7,
           "failures": 0
         }
       },
@@ -1833,13 +1837,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23428.6,
+        "latency_ms": 26552.6,
         "answer": "[3, 7, 19, 42, 88]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 818,
           "output_tokens": 140,
-          "latency_ms": 23021.8,
+          "latency_ms": 26151.8,
           "failures": 0
         }
       },
@@ -1869,13 +1873,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 59414.1,
+        "latency_ms": 61057.8,
         "answer": "The range of the numbers 14, 3, 27, 9, 21 is 24. [T1] found the minimum value to be 3, [T2] found the maximum value to be 27, and [T3] calculated the range as 24.",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1584,
           "output_tokens": 350,
-          "latency_ms": 58340.5,
+          "latency_ms": 60021.2,
           "failures": 0
         }
       },
@@ -1901,13 +1905,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 35959.8,
+        "latency_ms": 36762.5,
         "answer": "3 of the numbers are even. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1142,
           "output_tokens": 221,
-          "latency_ms": 35431.0,
+          "latency_ms": 36193.5,
           "failures": 0
         }
       },
@@ -1931,13 +1935,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27378.4,
+        "latency_ms": 27475.3,
         "answer": "The population standard deviation of the numbers 2, 4, 4, 4, 5, 5, 7, 9 is 2. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 816,
           "output_tokens": 174,
-          "latency_ms": 26956.4,
+          "latency_ms": 27081.2,
           "failures": 0
         }
       },
@@ -1961,13 +1965,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17182.4,
+        "latency_ms": 16942.5,
         "answer": "221 is not a prime number [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 734,
           "output_tokens": 110,
-          "latency_ms": 16779.5,
+          "latency_ms": 16554.9,
           "failures": 0
         }
       },
@@ -1991,13 +1995,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 20937.7,
+        "latency_ms": 20336.6,
         "answer": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 767,
           "output_tokens": 130,
-          "latency_ms": 20566.9,
+          "latency_ms": 19951.9,
           "failures": 0
         }
       },
@@ -2021,13 +2025,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16070.3,
+        "latency_ms": 15741.9,
         "answer": "10! = 3628800 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 727,
           "output_tokens": 103,
-          "latency_ms": 15697.9,
+          "latency_ms": 15368.6,
           "failures": 0
         }
       },
@@ -2051,13 +2055,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 14815.1,
+        "latency_ms": 14850.8,
         "answer": "7! = 5040 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 722,
           "output_tokens": 96,
-          "latency_ms": 14452.9,
+          "latency_ms": 14467.4,
           "failures": 0
         }
       },
@@ -2085,13 +2089,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50157.1,
+        "latency_ms": 50690.7,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'North'.: not completed (no verified result)\n[T2] Sum the revenue column from the filtered dataset to get the total revenue from the North region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2009,
           "output_tokens": 304,
-          "latency_ms": 49130.1,
+          "latency_ms": 49598.4,
           "failures": 0
         }
       },
@@ -2119,13 +2123,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 49474.9,
+        "latency_ms": 49885.5,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to only include rows where the product is 'Spare Parts'.: not completed (no verified result)\n[T2] Sum the units column of the filtered dataset to get the total units sold for Spare Parts.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2019,
           "output_tokens": 293,
-          "latency_ms": 48316.8,
+          "latency_ms": 48796.9,
           "failures": 0
         }
       },
@@ -2153,13 +2157,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 59571.6,
+        "latency_ms": 60204.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Identify the region with the maximum revenue from the sales dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2082,
           "output_tokens": 371,
-          "latency_ms": 58552.8,
+          "latency_ms": 59122.5,
           "failures": 0
         }
       },
@@ -2187,13 +2191,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 45828.8,
+        "latency_ms": 44966.2,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to include only CSE students.: not completed (no verified result)\n[T2] Calculate the average CGPA of the filtered CSE students.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1983,
           "output_tokens": 269,
-          "latency_ms": 44748.8,
+          "latency_ms": 43811.7,
           "failures": 0
         }
       },
@@ -2221,13 +2225,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 45644.8,
+        "latency_ms": 46088.9,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to only include rows where attendance is above 90.: not completed (no verified result)\n[T2] Count the number of rows in the filtered dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2001,
           "output_tokens": 269,
-          "latency_ms": 44451.7,
+          "latency_ms": 44971.4,
           "failures": 0
         }
       },
@@ -2251,13 +2255,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18018.0,
+        "latency_ms": 17311.3,
         "answer": "The highest CGPA among the students is 9.4 [T1].",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 738,
           "output_tokens": 112,
-          "latency_ms": 17584.5,
+          "latency_ms": 16932.8,
           "failures": 0
         }
       },
@@ -2287,13 +2291,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 89356.3,
+        "latency_ms": 87427.0,
         "answer": "Northwind employees receive 12 days of paid sick leave per year. [T1]",
         "llm_usage": {
           "calls": 5,
-          "input_tokens": 2936,
-          "output_tokens": 208,
-          "latency_ms": 88372.6,
+          "input_tokens": 2927,
+          "output_tokens": 205,
+          "latency_ms": 86550.2,
           "failures": 0
         }
       },
@@ -2317,13 +2321,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50141.9,
-        "answer": "No, you do not need a medical certificate for absences of up to two days, as a medical certificate is required only for absences longer than 3 consecutive days [T1].",
+        "latency_ms": 52211.7,
+        "answer": "No, you do not need a medical certificate for absences of two days or less. According to the Northwind Labs Employee Handbook, a medical certificate is required only for absences longer than 3 consecutive days. [T1]",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1256,
-          "output_tokens": 201,
-          "latency_ms": 49742.4,
+          "input_tokens": 1253,
+          "output_tokens": 210,
+          "latency_ms": 51803.7,
           "failures": 0
         }
       },
@@ -2351,13 +2355,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 32009.1,
+        "latency_ms": 32051.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] The goal is to find the core collaboration hours. Since this information is not provided in a dataset or document, and it's a general-knowledge question, we will use web_search to find the core collaboration hours.: not completed (no verified result)",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1223,
           "output_tokens": 183,
-          "latency_ms": 31239.4,
+          "latency_ms": 31259.2,
           "failures": 0
         }
       },
@@ -2381,13 +2385,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 39269.6,
-        "answer": "New laptops provided to new joiners at Northwind Labs come with at least 32 GB of RAM, according to their employee handbook [T1].",
+        "latency_ms": 40483.5,
+        "answer": "The average RAM for new laptops, according to the Northwind Labs Employee Handbook (2026 edition), is at least 32 GB. [T1]",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1192,
-          "output_tokens": 130,
-          "latency_ms": 39019.2,
+          "input_tokens": 1189,
+          "output_tokens": 133,
+          "latency_ms": 40129.1,
           "failures": 0
         }
       },
@@ -2413,13 +2417,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30429.7,
+        "latency_ms": 30379.7,
         "answer": "It takes 80 minutes to charge Aurora from 10 to 90 percent. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1075,
           "output_tokens": 153,
-          "latency_ms": 29900.5,
+          "latency_ms": 29802.3,
           "failures": 0
         }
       },
@@ -2447,13 +2451,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 58585.0,
+        "latency_ms": 58038.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the FAQ section in the Aurora Robot FAQ document and extract the information about IP rating.: not completed (KeyError: \"Unknown dataset 'Aurora Robot FAQ'; available: []\")",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2058,
           "output_tokens": 326,
-          "latency_ms": 57742.2,
+          "latency_ms": 56857.9,
           "failures": 0
         }
       },
@@ -2487,13 +2491,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 112680.6,
+        "latency_ms": 109882.8,
         "answer": "Aurora limits its speed to 0.8 metres per second when people are nearby. [T1]",
         "llm_usage": {
           "calls": 7,
-          "input_tokens": 3451,
+          "input_tokens": 3442,
           "output_tokens": 370,
-          "latency_ms": 111598.6,
+          "latency_ms": 108696.2,
           "failures": 0
         }
       },
@@ -2519,13 +2523,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 29089.0,
+        "latency_ms": 30552.9,
         "answer": "250",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 797,
           "output_tokens": 155,
-          "latency_ms": 28779.6,
+          "latency_ms": 30155.3,
           "failures": 0
         }
       },
@@ -2551,13 +2555,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 31137.5,
+        "latency_ms": 31303.0,
         "answer": "The average of 40, 60, and 80 is 60. Multiplying this by 3 gives 180.",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 817,
           "output_tokens": 206,
-          "latency_ms": 30837.3,
+          "latency_ms": 30887.9,
           "failures": 0
         }
       },
@@ -2583,13 +2587,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30804.2,
+        "latency_ms": 31030.0,
         "answer": "5900",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1139,
           "output_tokens": 177,
-          "latency_ms": 30443.9,
+          "latency_ms": 30689.3,
           "failures": 0
         }
       },
@@ -2600,28 +2604,32 @@
         "expected_tool": "any",
         "tools_tried": [
           "python",
-          "python"
+          "calculator",
+          "python",
+          "report_writer"
         ],
         "argument_sources": [
           "template_library",
-          "template_library"
+          "rule_based",
+          "llm",
+          "llm"
         ],
         "planned_tasks": 2,
-        "attempts": 2,
-        "first_attempt_success": true,
-        "verified_tasks": 2,
-        "claimed_success": true,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
         "correct": false,
-        "false_success": true,
+        "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 48543.5,
-        "answer": "The total revenue is $21,482,000. However, the output for dividing the total revenue by the number of orders seems incorrect. The result provided appears to be a dictionary of order amounts and their corresponding calculated average, which is not the expected output for this task. The correct average revenue per order should be a single numerical value.\n\nTo find the correct average revenue per order, we need to divide the total revenue by the number of orders. Given the total revenue is $21,482,000, we need the number of orders to compute the average. Please provide the number of orders or re-run the division task with the correct number of orders.",
+        "latency_ms": 78015.6,
+        "answer": "The total revenue is 21,482,000. However, the number of orders and the average revenue per order could not be calculated due to a failure in Task T2.",
         "llm_usage": {
-          "calls": 3,
-          "input_tokens": 997,
-          "output_tokens": 291,
-          "latency_ms": 47817.2,
+          "calls": 8,
+          "input_tokens": 2805,
+          "output_tokens": 430,
+          "latency_ms": 76773.5,
           "failures": 0
         }
       },
@@ -2635,7 +2643,7 @@
           "document_search",
           "calculator",
           "calculator",
-          "python",
+          "report_writer",
           "calculator",
           "report_writer",
           "document_search"
@@ -2659,13 +2667,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 105779.4,
-        "answer": "The train ticket booking process could not be completed due to several failed or blocked tasks. Specifically, the initial search for train schedules and availability [T1] did not yield any results, and subsequent attempts to book a ticket [T5] were blocked. Please try searching for train schedules manually or check the website later for availability.",
+        "latency_ms": 80732.5,
+        "answer": "The train ticket booking process could not be completed due to failed or blocked tasks. Please try searching for train schedules and availability manually or use a trusted train booking website or app.",
         "llm_usage": {
-          "calls": 10,
-          "input_tokens": 3349,
-          "output_tokens": 563,
-          "latency_ms": 103696.6,
+          "calls": 8,
+          "input_tokens": 2480,
+          "output_tokens": 461,
+          "latency_ms": 79072.5,
           "failures": 0
         }
       },
@@ -2693,13 +2701,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 52158.9,
+        "latency_ms": 51776.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Search for 'dress code' in the document northwind_employee_handbook.md.: not completed (Security violation / Syntax error: Call to 'open()' is forbidden in safe sandbox.)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2052,
           "output_tokens": 275,
-          "latency_ms": 51502.9,
+          "latency_ms": 51233.5,
           "failures": 0
         }
       },
@@ -2709,8 +2717,8 @@
         "prompt": "How much does a replacement lifting arm for Aurora cost?",
         "expected_tool": "any",
         "tools_tried": [
-          "calculator",
           "document_search",
+          "calculator",
           "python"
         ],
         "argument_sources": [
@@ -2727,13 +2735,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24249.1,
+        "latency_ms": 25070.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Find the cost of a replacement lifting arm for Aurora robot.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input states a result instead of computing one.)",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1166,
           "output_tokens": 136,
-          "latency_ms": 23601.6,
+          "latency_ms": 24460.7,
           "failures": 0
         }
       },
@@ -2744,13 +2752,13 @@
         "expected_tool": "any",
         "tools_tried": [
           "report_writer",
-          "document_search",
-          "calculator"
+          "calculator",
+          "document_search"
         ],
         "argument_sources": [
           "llm",
-          "rule_based",
-          "llm"
+          "llm",
+          "rule_based"
         ],
         "planned_tasks": 1,
         "attempts": 3,
@@ -2761,13 +2769,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28266.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Compose an email message saying 'I will be late today'.: not completed (Invalid tool input: Tool-specific input validation failed)",
+        "latency_ms": 28158.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Compose an email message saying 'I will be late today'.: not completed (no verified result)",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1596,
           "output_tokens": 163,
-          "latency_ms": 27499.5,
+          "latency_ms": 27489.9,
           "failures": 1
         }
       },
@@ -2778,13 +2786,13 @@
         "expected_tool": "any",
         "tools_tried": [
           "calculator",
-          "python",
-          "report_writer"
+          "report_writer",
+          "python"
         ],
         "argument_sources": [
           "rule_based",
-          "template_library",
-          "llm"
+          "llm",
+          "template_library"
         ],
         "planned_tasks": 1,
         "attempts": 3,
@@ -2795,13 +2803,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 30818.0,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese.: not completed (no verified result)",
+        "latency_ms": 31126.2,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input states a result instead of computing one.)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1890,
           "output_tokens": 165,
-          "latency_ms": 30366.3,
+          "latency_ms": 30674.4,
           "failures": 1
         }
       },
@@ -2829,13 +2837,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 27039.1,
+        "latency_ms": 27713.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Use web_search to find the weather forecast for Pune tomorrow.: not completed (no verified result)",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1143,
           "output_tokens": 165,
-          "latency_ms": 26359.8,
+          "latency_ms": 26971.7,
           "failures": 0
         }
       }
