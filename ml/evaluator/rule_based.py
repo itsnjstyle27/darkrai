@@ -8,7 +8,13 @@ import math
 from typing import Any, Dict
 
 from backend.agent.executor.argument_builder import requests_report
-from backend.documents.relevance import COVERAGE_THRESHOLD, PASSAGE_THRESHOLD, SENTENCE_THRESHOLD, question_coverage
+from backend.documents.relevance import (
+    COVERAGE_THRESHOLD,
+    PASSAGE_THRESHOLD,
+    SENTENCE_THRESHOLD,
+    question_coverage,
+    text_coverage,
+)
 
 
 class RuleBasedEvaluator:
@@ -46,6 +52,15 @@ class RuleBasedEvaluator:
             results = output.get("results", []) if isinstance(output, dict) else []
             checks["has_results"] = bool(results)
             checks["results_have_text"] = any(str(item.get("snippet", "")).strip() for item in results)
+            # Search, like retrieval, always returns something. With network access on, "What is
+            # the Wi-Fi password for the office?" was "verified" by the Wikipedia article on
+            # Wi-Fi Protected Access (coverage 0.00). The top result, which the answer reports,
+            # must mention the question's content words, as passages must (relevance.py).
+            top = results[0] if results else {}
+            question = getattr(task, "description", "") or ""
+            checks["covers_question_terms"] = bool(results) and (
+                text_coverage(question, f"{top.get('title', '')} {top.get('snippet', '')}") >= COVERAGE_THRESHOLD
+            )
         elif action == "document_search":
             matches = output.get("matches", []) if isinstance(output, dict) else []
             checks["has_passages"] = bool(matches)

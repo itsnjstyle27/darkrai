@@ -69,13 +69,20 @@ def _same_term(a: str, b: str) -> bool:
     return shared >= max(4, min(len(a), len(b)) - 2)
 
 
+def _coverage(wanted: Set[str], available: Set[str]) -> float:
+    if not wanted:
+        return 1.0
+    covered = {term for term in wanted if any(_same_term(term, other) for other in available)}
+    return len(covered) / len(wanted)
+
+
 def question_coverage(question: str, passage_text: str) -> float:
     """Fraction of the question's content words that the passage covers."""
     title, head, body = passage_parts(passage_text)
-    wanted = content_terms(question) - content_terms(title)
-    if not wanted:
-        return 1.0
     section = head.split(" > ", 1)[1] if " > " in head else ""
-    available = content_terms(body) | content_terms(section)
-    covered = {term for term in wanted if any(_same_term(term, other) for other in available)}
-    return len(covered) / len(wanted)
+    return _coverage(content_terms(question) - content_terms(title), content_terms(body) | content_terms(section))
+
+
+def text_coverage(question: str, text: str) -> float:
+    """Fraction of the question's content words found anywhere in a text, such as a web result's title and snippet."""
+    return _coverage(content_terms(question), content_terms(text))

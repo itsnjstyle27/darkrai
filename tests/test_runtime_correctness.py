@@ -183,3 +183,26 @@ def test_unrelated_retrieval_is_not_accepted_as_an_answer():
     task = Task(description="What is the annual learning budget for each employee?")
     related = {**unrelated, "output": {"matches": [{**unrelated["output"]["matches"][0], "score": 0.62}]}}
     assert evaluator.evaluate(task, "document_search", related)["complete"] is True
+
+
+def test_unrelated_web_results_are_not_accepted_as_an_answer():
+    """Regression: in Docker (network on) the office Wi-Fi password was "verified" by a Wikipedia article."""
+    evaluator = RuleBasedEvaluator()
+
+    def search(title, snippet):
+        return {
+            "status": "success",
+            "evidence": {},
+            "output": {"backend": "wikipedia", "results": [{"title": title, "url": "u", "snippet": snippet}]},
+        }
+
+    unrelated = search(
+        "Wi-Fi Protected Access",
+        "Wi-Fi Protected Access (WPA) is a security certification programme for wireless computer networks.",
+    )
+    verdict = evaluator.evaluate(
+        Task(description="What is the Wi-Fi password for the office?"), "web_search", unrelated
+    )
+    assert verdict["complete"] is False and "covers_question_terms" in verdict["failure_reason"]
+    related = search("Canberra", "Canberra is the capital city of Australia.")
+    assert evaluator.evaluate(Task(description="What is the capital of Australia?"), "web_search", related)["complete"]
