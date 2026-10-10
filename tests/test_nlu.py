@@ -200,6 +200,10 @@ def test_near_miss_links_become_questions_and_misses_decline(context):
     text = "What is the total revenue in 2025 in the sales dataset?"
     fr = frame("data.sum", text, spans=[span_of(text, "revenue", "TARGET")])
     assert "not used" in FrameCompiler().compile(fr, "python", text, ctx).note
+    # An LLM planner's wording, read as data.sum (was: printed the total revenue as the answer).
+    text = "Divide the total revenue by the number of orders in the sales dataset"
+    fr = frame("data.sum", text, spans=[span_of(text, "revenue", "TARGET")])
+    assert "arithmetic" in FrameCompiler().compile(fr, "python", text, ctx).note
 
 
 # ── Model mode end to end (a small baseline trained in the test) ─────────────

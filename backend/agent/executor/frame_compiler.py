@@ -21,6 +21,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
 from backend.agent.executor.argument_builder import (
+    _ARITHMETIC_INSTRUCTION,
     _BETWEEN,
     _UP_TO,
     ArgumentProposal,
@@ -632,6 +633,9 @@ def _check_cues(frame: Frame, head: str) -> None:
             )
         if op == "sort_desc" and re.search(_ASCENDING, head) or op == "sort_asc" and re.search(_DESCENDING, head):
             raise FrameDecline(f"The request's sort order contradicts the language model's reading ({frame.frame}).")
+    elif intent == "data" and _ARITHMETIC_INSTRUCTION.search(head):
+        # "Divide the total revenue by the number of orders" was read as data.sum and printed the total.
+        raise FrameDecline("The request does arithmetic between results, which one dataset frame cannot express.")
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────

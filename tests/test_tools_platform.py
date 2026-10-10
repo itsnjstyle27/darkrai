@@ -108,6 +108,8 @@ def test_dataset_templates_answer_the_question_asked(store, question, stdout):
     [
         "What is the total revenue from the Central region in the sales dataset?",  # unknown value, unused column
         "What is the total revenue in the sales dataset, then divide it by the number of orders",
+        # An LLM planner's wording of the same request (was: printed the total revenue as the answer).
+        "Divide the total revenue by the number of orders in the sales dataset",
         "What is the average revenue of orders in 2025 in the sales dataset?",  # unattributed number
         # Two questions in one task: answering only the first used to count as success.
         "What is the total revenue by region in the sales dataset and how many days of leave do employees get",

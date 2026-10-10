@@ -219,6 +219,9 @@ def _split_steps(s: str) -> List[str]:
 # "What is the total revenue ... and how many days of leave ...": two questions in one
 # task. A template answers at most one of them, so it declines instead.
 _COMPOUND_QUESTION = re.compile(r"\band\s+(?:how|what|which|who|when|where|why)\b")
+# "Divide the total revenue by the number of orders": arithmetic between aggregates,
+# which a template (one aggregate) cannot express. An LLM planner words tasks this way.
+_ARITHMETIC_INSTRUCTION = re.compile(r"\b(?:divide[ds]?|multipl(?:y|ied|ies)|subtract(?:s|ed)?|minus|plus)\b")
 
 
 def _all_numbers_consumed(text: str, consumed: List[float]) -> bool:
@@ -545,6 +548,8 @@ def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Option
         unexplained = _blank(unexplained, start, end)  # digits inside a column name such as "q1_sales"
     if re.findall(NUMBER_PATTERN, unexplained):
         return None  # a number the template would silently ignore
+    if _ARITHMETIC_INSTRUCTION.search(unexplained):
+        return None  # arithmetic the template would skip, printing the bare aggregate
     mentioned = _column_mentions(remaining, columns)
     targets = [column for column in mentioned if column in numeric]
     labels = [column for column in mentioned if column not in numeric and column not in filters]
