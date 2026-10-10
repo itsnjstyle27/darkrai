@@ -210,6 +210,24 @@ def test_llm_tool_input_with_invented_numbers_is_rejected():
     assert proposal.args == {"expression": "(81 - 64) / 100"}  # 100 is an allowed constant
 
 
+def test_llm_tool_input_that_only_states_a_result_is_rejected():
+    """With number checks in place, qwen2.5-7b answered "Book a cab ..." with Python that only printed a claim."""
+    from backend.agent.executor.argument_builder import BuildContext, ToolArgumentBuilder
+    from backend.agent.runtime.services import build_registry
+    from backend.llm.arguments import LLMArgumentGenerator
+    from backend.llm.grounding import computes_nothing
+
+    claim = {"code": 'message = "Taxi reserved for 6 am"\nprint(message)'}
+    generator = LLMArgumentGenerator(FakeLLM({ARGS_SYSTEM_MARKER: claim}))
+    builder = ToolArgumentBuilder(llm_generator=generator, registry=build_registry(None))
+    proposal = builder.build("python", "Reserve a taxi to the station at 6 am", [], BuildContext())
+    assert proposal.args is None and "instead of computing" in proposal.note
+    assert computes_nothing("calculator", {"expression": "42"})
+    assert not computes_nothing("calculator", {"expression": "81 - 64"})
+    assert not computes_nothing("python", {"code": "print(sum([3, 4]))"})
+    assert not computes_nothing("python", {"code": "rows = datasets['sales']\nprint(rows)"})
+
+
 def test_llm_answer_with_unverified_numbers_falls_back_to_the_template():
     """The answer said "15 more marks" while the only verified output was 0."""
     results = [

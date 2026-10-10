@@ -1,0 +1,2473 @@
+{
+  "status": "completed",
+  "experiment": "end_to_end_agent",
+  "generated_at": "2026-10-10T02:09:44.169112+00:00",
+  "config": {
+    "suite": "standard",
+    "tasks_file": null,
+    "seed": 7,
+    "categories": [
+      "arithmetic",
+      "list_stats",
+      "sequences",
+      "dataset_qa",
+      "document_qa",
+      "multi_step"
+    ],
+    "test_tasks": 36,
+    "warmup_tasks": 0,
+    "online": false,
+    "language": "rules",
+    "components": {
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b-instruct"
+      },
+      "goal_parser": "llm",
+      "planner": "llm",
+      "evaluator": "rule_based",
+      "policy": "contextual_bandit",
+      "policy_exploration": "greedy",
+      "granted_permissions": [
+        "documents:read",
+        "workspace:write"
+      ],
+      "approval_policy": "auto",
+      "language_mode": "rules",
+      "language_model": null,
+      "clarification_policy": "manual",
+      "tools": [
+        "calculator",
+        "python",
+        "document_search",
+        "web_search",
+        "web_fetch",
+        "report_writer"
+      ]
+    }
+  },
+  "cold": {
+    "tasks": 36,
+    "success_rate": 0.8056,
+    "false_success_rate": 0,
+    "first_attempt_rate": 0.7222,
+    "avg_attempts_per_goal": 1.972,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 26137.8,
+      "p95": 91577.7,
+      "mean": 40240.8
+    },
+    "llm_calls": 141,
+    "llm_tokens": 52486,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1.167
+      },
+      "dataset_qa": {
+        "tasks": 6,
+        "success_rate": 0.5,
+        "first_attempt_rate": 0.3333,
+        "false_success_rate": 0,
+        "avg_attempts": 2.833
+      },
+      "document_qa": {
+        "tasks": 6,
+        "success_rate": 0.3333,
+        "first_attempt_rate": 0.3333,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "multi_step": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 2
+      },
+      "sequences": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.333
+      }
+    }
+  },
+  "warm": {
+    "tasks": 36,
+    "success_rate": 0.8056,
+    "false_success_rate": 0,
+    "first_attempt_rate": 0.7222,
+    "avg_attempts_per_goal": 1.972,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 26137.8,
+      "p95": 91577.7,
+      "mean": 40240.8
+    },
+    "llm_calls": 141,
+    "llm_tokens": 52486,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1.167
+      },
+      "dataset_qa": {
+        "tasks": 6,
+        "success_rate": 0.5,
+        "first_attempt_rate": 0.3333,
+        "false_success_rate": 0,
+        "avg_attempts": 2.833
+      },
+      "document_qa": {
+        "tasks": 6,
+        "success_rate": 0.3333,
+        "first_attempt_rate": 0.3333,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "multi_step": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 2
+      },
+      "sequences": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.333
+      }
+    }
+  },
+  "tasks": {
+    "cold": [
+      {
+        "task_id": "arith_6_test_s7",
+        "category": "arithmetic",
+        "prompt": "How much is 15 to the power of 2 plus 288?",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 24531.5,
+        "answer": "The result is 513. [T1]",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1066,
+          "output_tokens": 136,
+          "latency_ms": 24259.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_7_test_s7",
+        "category": "arithmetic",
+        "prompt": "Calculate (384 + 18) * 25",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 19891.7,
+        "answer": "The calculation (384 + 18) * 25 equals 10050. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 753,
+          "output_tokens": 126,
+          "latency_ms": 19745.5,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_8_test_s7",
+        "category": "arithmetic",
+        "prompt": "Compute 222 times 37, then add 39",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 19668.7,
+        "answer": "The result is 8253. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 756,
+          "output_tokens": 126,
+          "latency_ms": 19451.3,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_9_test_s7",
+        "category": "arithmetic",
+        "prompt": "What is 226 plus 34 minus 70?",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 20464.9,
+        "answer": "The result is 190. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 755,
+          "output_tokens": 127,
+          "latency_ms": 20316.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_10_test_s7",
+        "category": "arithmetic",
+        "prompt": "Calculate the sum of 402, 15 and 84",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 21356.5,
+        "answer": "The sum of 402, 15, and 84 is 501 [T1].",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 760,
+          "output_tokens": 141,
+          "latency_ms": 21166.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_11_test_s7",
+        "category": "arithmetic",
+        "prompt": "Divide 3077 by 17, then multiply the quotient by 175",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 26137.8,
+        "answer": "31675",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 807,
+          "output_tokens": 165,
+          "latency_ms": 25870.4,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_6_test_s7",
+        "category": "list_stats",
+        "prompt": "What is the range of 40, 54, 97, 20, 85, 17, 35?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "template_library",
+          "template_library",
+          "rule_based",
+          "llm"
+        ],
+        "planned_tasks": 3,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 3,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 59292.3,
+        "answer": "All tasks completed with verified results.\n[T1] Find the minimum value in the list: 40, 54, 97, 20, 85, 17, 35.: 17\n[T2] Find the maximum value in the list: 40, 54, 97, 20, 85, 17, 35.: 97\n[T3] Calculate the range by subtracting the minimum value (from t1) from the maximum value (from t2).: 80",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1321,
+          "output_tokens": 344,
+          "latency_ms": 57980.5,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_7_test_s7",
+        "category": "list_stats",
+        "prompt": "Find the median of these samples: 58, 83, 96, 80, 6",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23887.4,
+        "answer": "The median of the samples is 80. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 804,
+          "output_tokens": 148,
+          "latency_ms": 23495.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_8_test_s7",
+        "category": "list_stats",
+        "prompt": "What is the mean of 57, 60, 98, 49, 30, 56?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 27823.5,
+        "answer": "The mean of the numbers 57, 60, 98, 49, 30, 56 is approximately 58.33.",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 830,
+          "output_tokens": 174,
+          "latency_ms": 27626.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_9_test_s7",
+        "category": "list_stats",
+        "prompt": "Return the top 3 values from these scores in descending order: 96, 79, 46, 27, 66, 37, 67, 44",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 31388.2,
+        "answer": "The top 3 values in descending order are 96, 79, and 67.",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 887,
+          "output_tokens": 187,
+          "latency_ms": 30982.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_10_test_s7",
+        "category": "list_stats",
+        "prompt": "Which of these numbers are prime? 88, 53, 38, 8, 60, 39, 22",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 48998.2,
+        "answer": "The prime number from the list is [53] [T1].",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 832,
+          "output_tokens": 343,
+          "latency_ms": 48613.6,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_11_test_s7",
+        "category": "list_stats",
+        "prompt": "List the values above 39 from 78, 39, 14, 48, 3, 16, 56",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 27261.8,
+        "answer": "[78, 48, 56]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 847,
+          "output_tokens": 162,
+          "latency_ms": 26864.4,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_265_test_s7",
+        "category": "sequences",
+        "prompt": "Is 389 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 17636.6,
+        "answer": "Yes, 389 is a prime number. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 734,
+          "output_tokens": 115,
+          "latency_ms": 17256.4,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_266_test_s7",
+        "category": "sequences",
+        "prompt": "Is 191 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 18062.5,
+        "answer": "Yes, 191 is a prime number. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 734,
+          "output_tokens": 115,
+          "latency_ms": 17648.3,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_267_test_s7",
+        "category": "sequences",
+        "prompt": "List the first 8 Fibonacci numbers",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 17665.2,
+        "answer": "[0, 1, 1, 2, 3, 5, 8, 13]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 749,
+          "output_tokens": 111,
+          "latency_ms": 17296.5,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_268_test_s7",
+        "category": "sequences",
+        "prompt": "What is the factorial of 20?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "calculator",
+          "python"
+        ],
+        "argument_sources": [
+          "llm",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 2,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 22976.0,
+        "answer": "The factorial of 20 is 2432902008176640000. [T1]",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1054,
+          "output_tokens": 137,
+          "latency_ms": 22374.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_269_test_s7",
+        "category": "sequences",
+        "prompt": "Evaluate the Fibonacci series up to the 24th term and compute the sum",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python"
+        ],
+        "argument_sources": [
+          "template_library",
+          "template_library"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 51577.4,
+        "answer": "The Fibonacci series up to the 24th term is [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]. The sum of these terms is 75024.",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 1029,
+          "output_tokens": 300,
+          "latency_ms": 50876.2,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_270_test_s7",
+        "category": "sequences",
+        "prompt": "Is 119 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 22954.0,
+        "answer": "119 is not a prime number [T1].",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 742,
+          "output_tokens": 120,
+          "latency_ms": 22535.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_265_test_s7",
+        "category": "dataset_qa",
+        "prompt": "Show the highest attendance per semester in students",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python",
+          "report_writer",
+          "document_search"
+        ],
+        "argument_sources": [
+          "template_library",
+          "llm",
+          "llm",
+          "rule_based"
+        ],
+        "planned_tasks": 3,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 142409.2,
+        "answer": "The task to group the dataset by semester and calculate the maximum attendance for each semester failed [T2]. Additionally, the task to show the highest attendance per semester is blocked [T3] due to the failure of the previous task. Please rerun the tasks to gather the necessary data.",
+        "llm_usage": {
+          "calls": 7,
+          "input_tokens": 2857,
+          "output_tokens": 838,
+          "latency_ms": 141047.0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_266_test_s7",
+        "category": "dataset_qa",
+        "prompt": "What is the median attendance by branch in the students dataset?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm",
+          "template_library"
+        ],
+        "planned_tasks": 2,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 45563.4,
+        "answer": "The median attendance by branch in the students dataset is:\n- CSE: 88.5\n- ECE: 88\n- ME: 93",
+        "llm_usage": {
+          "calls": 5,
+          "input_tokens": 1451,
+          "output_tokens": 256,
+          "latency_ms": 44296.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_267_test_s7",
+        "category": "dataset_qa",
+        "prompt": "What is the highest revenue in the sales dataset?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 18665.0,
+        "answer": "The highest revenue in the sales dataset is 6,512,000. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 748,
+          "output_tokens": 121,
+          "latency_ms": 18218.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_268_test_s7",
+        "category": "dataset_qa",
+        "prompt": "Show the total cgpa per branch in students",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "calculator",
+          "document_search"
+        ],
+        "argument_sources": [
+          "llm",
+          "llm",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 72853.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Group the students dataset by branch and calculate the total cgpa for each branch.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2152,
+          "output_tokens": 472,
+          "latency_ms": 71941.3,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_269_test_s7",
+        "category": "dataset_qa",
+        "prompt": "Find the median cgpa in the students data",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 17304.5,
+        "answer": "The median CGPA in the students data is 8.35. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 737,
+          "output_tokens": 111,
+          "latency_ms": 16934.0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_270_test_s7",
+        "category": "dataset_qa",
+        "prompt": "What is the lowest cgpa by semester in the students dataset?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python",
+          "calculator",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "template_library",
+          "llm",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 4,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 125916.2,
+        "answer": "The task to find the lowest CGPA by semester failed due to the initial grouping and calculation step not being completed successfully. Therefore, we cannot determine the lowest CGPA by semester from the given data.",
+        "llm_usage": {
+          "calls": 8,
+          "input_tokens": 3193,
+          "output_tokens": 734,
+          "latency_ms": 124539.0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_1_test_s7",
+        "category": "document_qa",
+        "prompt": "What does the handbook say about carrying over unused leave?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 48793.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Use document_search to search for 'carrying over unused leave' in the document northwind_employee_handbook.md.: not completed (NameError: name 'document_search' is not defined)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2042,
+          "output_tokens": 245,
+          "latency_ms": 47828.2,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_3_test_s7",
+        "category": "document_qa",
+        "prompt": "What is the annual learning budget for each employee?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 66201.2,
+        "answer": "All tasks completed with verified results.\n[T1] Identify the learning budget per employee from the document northwind_employee_handbook.md.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car\n[T2] Extract the annual learning budget for each employee from the result of t1.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 2166,
+          "output_tokens": 205,
+          "latency_ms": 65545.6,
+          "failures": 1
+        }
+      },
+      {
+        "task_id": "doc_5_test_s7",
+        "category": "document_qa",
+        "prompt": "What is the notice period after confirmation?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 56412.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Search for the notice period after confirmation in the aurora_robot_faq.md document.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2129,
+          "output_tokens": 350,
+          "latency_ms": 55876.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_7_test_s7",
+        "category": "document_qa",
+        "prompt": "How long does Aurora's battery last on a full charge?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "python",
+          "calculator",
+          "calculator",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library",
+          "rule_based",
+          "rule_based",
+          "llm"
+        ],
+        "planned_tasks": 5,
+        "attempts": 6,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 91577.7,
+        "answer": "0 of 5 tasks completed with verified results.\n[T1] web_search: Search for information about the battery life of Aurora robots.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] web_fetch: Fetch the URL found in the web_search result.: not completed (no verified result)\n[T3] document_search: Search for information about Aurora robot battery life in the aurora_robot_faq.md document.: not completed (NameError: name 'aurora_robot_faq_md' is not defined)\n[T4] web_search: Search for additional information about Aurora robot battery life if not found in the FAQ.: not completed (no verified result)\n[T5] report_writer: Compile the findings from web_search and document_search into a report.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 8,
+          "input_tokens": 2717,
+          "output_tokens": 537,
+          "latency_ms": 90054.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_9_test_s7",
+        "category": "document_qa",
+        "prompt": "Which safety certification does Aurora have?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 39837.4,
+        "answer": "Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 1179,
+          "output_tokens": 138,
+          "latency_ms": 39400.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_11_test_s7",
+        "category": "document_qa",
+        "prompt": "How often does Aurora receive firmware updates?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 73030.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Search for information about Aurora robot firmware updates.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 7,
+          "input_tokens": 2508,
+          "output_tokens": 430,
+          "latency_ms": 72140.7,
+          "failures": 1
+        }
+      },
+      {
+        "task_id": "multi_6_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 65 + 264; then double it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 27472.9,
+        "answer": "658",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 778,
+          "output_tokens": 148,
+          "latency_ms": 27121.2,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_7_test_s7",
+        "category": "multi_step",
+        "prompt": "Compute 118 times 4; then add 200 to it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 25213.1,
+        "answer": "672",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 794,
+          "output_tokens": 156,
+          "latency_ms": 24744.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_8_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 584 divided by 4; then square it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23429.9,
+        "answer": "21316",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 780,
+          "output_tokens": 146,
+          "latency_ms": 22972.6,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_9_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 93 + 220; then double it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23203.0,
+        "answer": "626",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 786,
+          "output_tokens": 151,
+          "latency_ms": 22830.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_10_test_s7",
+        "category": "multi_step",
+        "prompt": "Compute 163 times 6; then add 159 to it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 25933.3,
+        "answer": "1137",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 795,
+          "output_tokens": 166,
+          "latency_ms": 25448.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_11_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 2320 divided by 8; then square it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23278.2,
+        "answer": "84100",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 784,
+          "output_tokens": 149,
+          "latency_ms": 22951.9,
+          "failures": 0
+        }
+      }
+    ],
+    "warm": [
+      {
+        "task_id": "arith_6_test_s7",
+        "category": "arithmetic",
+        "prompt": "How much is 15 to the power of 2 plus 288?",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 24531.5,
+        "answer": "The result is 513. [T1]",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1066,
+          "output_tokens": 136,
+          "latency_ms": 24259.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_7_test_s7",
+        "category": "arithmetic",
+        "prompt": "Calculate (384 + 18) * 25",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 19891.7,
+        "answer": "The calculation (384 + 18) * 25 equals 10050. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 753,
+          "output_tokens": 126,
+          "latency_ms": 19745.5,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_8_test_s7",
+        "category": "arithmetic",
+        "prompt": "Compute 222 times 37, then add 39",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 19668.7,
+        "answer": "The result is 8253. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 756,
+          "output_tokens": 126,
+          "latency_ms": 19451.3,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_9_test_s7",
+        "category": "arithmetic",
+        "prompt": "What is 226 plus 34 minus 70?",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 20464.9,
+        "answer": "The result is 190. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 755,
+          "output_tokens": 127,
+          "latency_ms": 20316.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_10_test_s7",
+        "category": "arithmetic",
+        "prompt": "Calculate the sum of 402, 15 and 84",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 21356.5,
+        "answer": "The sum of 402, 15, and 84 is 501 [T1].",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 760,
+          "output_tokens": 141,
+          "latency_ms": 21166.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "arith_11_test_s7",
+        "category": "arithmetic",
+        "prompt": "Divide 3077 by 17, then multiply the quotient by 175",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 26137.8,
+        "answer": "31675",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 807,
+          "output_tokens": 165,
+          "latency_ms": 25870.4,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_6_test_s7",
+        "category": "list_stats",
+        "prompt": "What is the range of 40, 54, 97, 20, 85, 17, 35?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "template_library",
+          "template_library",
+          "rule_based",
+          "llm"
+        ],
+        "planned_tasks": 3,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 3,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 59292.3,
+        "answer": "All tasks completed with verified results.\n[T1] Find the minimum value in the list: 40, 54, 97, 20, 85, 17, 35.: 17\n[T2] Find the maximum value in the list: 40, 54, 97, 20, 85, 17, 35.: 97\n[T3] Calculate the range by subtracting the minimum value (from t1) from the maximum value (from t2).: 80",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1321,
+          "output_tokens": 344,
+          "latency_ms": 57980.5,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_7_test_s7",
+        "category": "list_stats",
+        "prompt": "Find the median of these samples: 58, 83, 96, 80, 6",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23887.4,
+        "answer": "The median of the samples is 80. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 804,
+          "output_tokens": 148,
+          "latency_ms": 23495.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_8_test_s7",
+        "category": "list_stats",
+        "prompt": "What is the mean of 57, 60, 98, 49, 30, 56?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 27823.5,
+        "answer": "The mean of the numbers 57, 60, 98, 49, 30, 56 is approximately 58.33.",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 830,
+          "output_tokens": 174,
+          "latency_ms": 27626.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_9_test_s7",
+        "category": "list_stats",
+        "prompt": "Return the top 3 values from these scores in descending order: 96, 79, 46, 27, 66, 37, 67, 44",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 31388.2,
+        "answer": "The top 3 values in descending order are 96, 79, and 67.",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 887,
+          "output_tokens": 187,
+          "latency_ms": 30982.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_10_test_s7",
+        "category": "list_stats",
+        "prompt": "Which of these numbers are prime? 88, 53, 38, 8, 60, 39, 22",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 48998.2,
+        "answer": "The prime number from the list is [53] [T1].",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 832,
+          "output_tokens": 343,
+          "latency_ms": 48613.6,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "list_11_test_s7",
+        "category": "list_stats",
+        "prompt": "List the values above 39 from 78, 39, 14, 48, 3, 16, 56",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 27261.8,
+        "answer": "[78, 48, 56]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 847,
+          "output_tokens": 162,
+          "latency_ms": 26864.4,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_265_test_s7",
+        "category": "sequences",
+        "prompt": "Is 389 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 17636.6,
+        "answer": "Yes, 389 is a prime number. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 734,
+          "output_tokens": 115,
+          "latency_ms": 17256.4,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_266_test_s7",
+        "category": "sequences",
+        "prompt": "Is 191 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 18062.5,
+        "answer": "Yes, 191 is a prime number. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 734,
+          "output_tokens": 115,
+          "latency_ms": 17648.3,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_267_test_s7",
+        "category": "sequences",
+        "prompt": "List the first 8 Fibonacci numbers",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 17665.2,
+        "answer": "[0, 1, 1, 2, 3, 5, 8, 13]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 749,
+          "output_tokens": 111,
+          "latency_ms": 17296.5,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_268_test_s7",
+        "category": "sequences",
+        "prompt": "What is the factorial of 20?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "calculator",
+          "python"
+        ],
+        "argument_sources": [
+          "llm",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 2,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 22976.0,
+        "answer": "The factorial of 20 is 2432902008176640000. [T1]",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1054,
+          "output_tokens": 137,
+          "latency_ms": 22374.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_269_test_s7",
+        "category": "sequences",
+        "prompt": "Evaluate the Fibonacci series up to the 24th term and compute the sum",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python"
+        ],
+        "argument_sources": [
+          "template_library",
+          "template_library"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 51577.4,
+        "answer": "The Fibonacci series up to the 24th term is [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]. The sum of these terms is 75024.",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 1029,
+          "output_tokens": 300,
+          "latency_ms": 50876.2,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_270_test_s7",
+        "category": "sequences",
+        "prompt": "Is 119 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 22954.0,
+        "answer": "119 is not a prime number [T1].",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 742,
+          "output_tokens": 120,
+          "latency_ms": 22535.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_265_test_s7",
+        "category": "dataset_qa",
+        "prompt": "Show the highest attendance per semester in students",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python",
+          "report_writer",
+          "document_search"
+        ],
+        "argument_sources": [
+          "template_library",
+          "llm",
+          "llm",
+          "rule_based"
+        ],
+        "planned_tasks": 3,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 142409.2,
+        "answer": "The task to group the dataset by semester and calculate the maximum attendance for each semester failed [T2]. Additionally, the task to show the highest attendance per semester is blocked [T3] due to the failure of the previous task. Please rerun the tasks to gather the necessary data.",
+        "llm_usage": {
+          "calls": 7,
+          "input_tokens": 2857,
+          "output_tokens": 838,
+          "latency_ms": 141047.0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_266_test_s7",
+        "category": "dataset_qa",
+        "prompt": "What is the median attendance by branch in the students dataset?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm",
+          "template_library"
+        ],
+        "planned_tasks": 2,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 45563.4,
+        "answer": "The median attendance by branch in the students dataset is:\n- CSE: 88.5\n- ECE: 88\n- ME: 93",
+        "llm_usage": {
+          "calls": 5,
+          "input_tokens": 1451,
+          "output_tokens": 256,
+          "latency_ms": 44296.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_267_test_s7",
+        "category": "dataset_qa",
+        "prompt": "What is the highest revenue in the sales dataset?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 18665.0,
+        "answer": "The highest revenue in the sales dataset is 6,512,000. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 748,
+          "output_tokens": 121,
+          "latency_ms": 18218.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_268_test_s7",
+        "category": "dataset_qa",
+        "prompt": "Show the total cgpa per branch in students",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "calculator",
+          "document_search"
+        ],
+        "argument_sources": [
+          "llm",
+          "llm",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 72853.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Group the students dataset by branch and calculate the total cgpa for each branch.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2152,
+          "output_tokens": 472,
+          "latency_ms": 71941.3,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_269_test_s7",
+        "category": "dataset_qa",
+        "prompt": "Find the median cgpa in the students data",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 17304.5,
+        "answer": "The median CGPA in the students data is 8.35. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 737,
+          "output_tokens": 111,
+          "latency_ms": 16934.0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "data_270_test_s7",
+        "category": "dataset_qa",
+        "prompt": "What is the lowest cgpa by semester in the students dataset?",
+        "expected_tool": "python",
+        "tools_tried": [
+          "python",
+          "python",
+          "calculator",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "template_library",
+          "llm",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 4,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 125916.2,
+        "answer": "The task to find the lowest CGPA by semester failed due to the initial grouping and calculation step not being completed successfully. Therefore, we cannot determine the lowest CGPA by semester from the given data.",
+        "llm_usage": {
+          "calls": 8,
+          "input_tokens": 3193,
+          "output_tokens": 734,
+          "latency_ms": 124539.0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_1_test_s7",
+        "category": "document_qa",
+        "prompt": "What does the handbook say about carrying over unused leave?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 48793.7,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Use document_search to search for 'carrying over unused leave' in the document northwind_employee_handbook.md.: not completed (NameError: name 'document_search' is not defined)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2042,
+          "output_tokens": 245,
+          "latency_ms": 47828.2,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_3_test_s7",
+        "category": "document_qa",
+        "prompt": "What is the annual learning budget for each employee?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 66201.2,
+        "answer": "All tasks completed with verified results.\n[T1] Identify the learning budget per employee from the document northwind_employee_handbook.md.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car\n[T2] Extract the annual learning budget for each employee from the result of t1.: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 2166,
+          "output_tokens": 205,
+          "latency_ms": 65545.6,
+          "failures": 1
+        }
+      },
+      {
+        "task_id": "doc_5_test_s7",
+        "category": "document_qa",
+        "prompt": "What is the notice period after confirmation?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 56412.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Search for the notice period after confirmation in the aurora_robot_faq.md document.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2129,
+          "output_tokens": 350,
+          "latency_ms": 55876.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_7_test_s7",
+        "category": "document_qa",
+        "prompt": "How long does Aurora's battery last on a full charge?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "python",
+          "calculator",
+          "calculator",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library",
+          "rule_based",
+          "rule_based",
+          "llm"
+        ],
+        "planned_tasks": 5,
+        "attempts": 6,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 91577.7,
+        "answer": "0 of 5 tasks completed with verified results.\n[T1] web_search: Search for information about the battery life of Aurora robots.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] web_fetch: Fetch the URL found in the web_search result.: not completed (no verified result)\n[T3] document_search: Search for information about Aurora robot battery life in the aurora_robot_faq.md document.: not completed (NameError: name 'aurora_robot_faq_md' is not defined)\n[T4] web_search: Search for additional information about Aurora robot battery life if not found in the FAQ.: not completed (no verified result)\n[T5] report_writer: Compile the findings from web_search and document_search into a report.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 8,
+          "input_tokens": 2717,
+          "output_tokens": 537,
+          "latency_ms": 90054.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_9_test_s7",
+        "category": "document_qa",
+        "prompt": "Which safety certification does Aurora have?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 39837.4,
+        "answer": "Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. [T1]",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 1179,
+          "output_tokens": 138,
+          "latency_ms": 39400.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "doc_11_test_s7",
+        "category": "document_qa",
+        "prompt": "How often does Aurora receive firmware updates?",
+        "expected_tool": "document_search",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 73030.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Search for information about Aurora robot firmware updates.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 7,
+          "input_tokens": 2508,
+          "output_tokens": 430,
+          "latency_ms": 72140.7,
+          "failures": 1
+        }
+      },
+      {
+        "task_id": "multi_6_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 65 + 264; then double it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 27472.9,
+        "answer": "658",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 778,
+          "output_tokens": 148,
+          "latency_ms": 27121.2,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_7_test_s7",
+        "category": "multi_step",
+        "prompt": "Compute 118 times 4; then add 200 to it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 25213.1,
+        "answer": "672",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 794,
+          "output_tokens": 156,
+          "latency_ms": 24744.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_8_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 584 divided by 4; then square it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23429.9,
+        "answer": "21316",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 780,
+          "output_tokens": 146,
+          "latency_ms": 22972.6,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_9_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 93 + 220; then double it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23203.0,
+        "answer": "626",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 786,
+          "output_tokens": 151,
+          "latency_ms": 22830.1,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_10_test_s7",
+        "category": "multi_step",
+        "prompt": "Compute 163 times 6; then add 159 to it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 25933.3,
+        "answer": "1137",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 795,
+          "output_tokens": 166,
+          "latency_ms": 25448.7,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "multi_11_test_s7",
+        "category": "multi_step",
+        "prompt": "Calculate 2320 divided by 8; then square it",
+        "expected_tool": "calculator",
+        "tools_tried": [
+          "calculator",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 2,
+        "attempts": 2,
+        "first_attempt_success": true,
+        "verified_tasks": 2,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 23278.2,
+        "answer": "84100",
+        "llm_usage": {
+          "calls": 3,
+          "input_tokens": 784,
+          "output_tokens": 149,
+          "latency_ms": 22951.9,
+          "failures": 0
+        }
+      }
+    ]
+  }
+}

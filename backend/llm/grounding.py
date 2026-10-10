@@ -11,9 +11,16 @@ into a confident wrong answer that still looks verified:
 * **Answers not backed by evidence.** The answer said "15 more marks" while the
   only verified output was 0.
 
-Each check is a small, explicit rule over numbers, the one kind of content an
-agent must never make up. A failed check rejects the LLM output; the caller
-falls back to the deterministic path (rule planner, no input, template answer).
+With those checks in place, the most common remaining failure was a fourth:
+
+* **Programs that state instead of compute.** Asked for the office Wi-Fi
+  password or to book a cab, the model wrote Python that only printed a
+  sentence ("Cab booked ..."), which ran and was accepted as evidence.
+
+Each check is a small, explicit rule over numbers or program structure, the
+content an agent must never make up. A failed check rejects the LLM output; the
+caller falls back to the deterministic path (rule planner, no input, template
+answer).
 """
 
 from __future__ import annotations
@@ -29,6 +36,19 @@ from backend.agent.text_rules import NUMBER_PATTERN, normalize
 # identities, doubling/halving, and percent scaling.
 ALLOWED_CONSTANTS = {0.0, 1.0, 2.0, 100.0}
 _CITATION = re.compile(r"\[T\d+\]")
+# Nodes that mean an input computes something rather than restating fixed values.
+_COMPUTATION = (
+    ast.BinOp,
+    ast.UnaryOp,
+    ast.Compare,
+    ast.BoolOp,
+    ast.comprehension,
+    ast.For,
+    ast.While,
+    ast.Subscript,
+    ast.IfExp,
+    ast.Lambda,
+)
 
 
 def numbers_in(text: str) -> List[float]:
@@ -74,6 +94,45 @@ def invented_numbers(tool_id: str, args: Any, sources: List[str], upstream: List
     for source in sources:
         allowed |= set(numbers_in(source))
     return sorted({n for n in used if not _close(n, allowed)})
+
+
+def computes_nothing(tool_id: str, args: Any) -> bool:
+    """True for a calculator expression or program that only restates fixed values.
+
+    ``print("Cab booked for 6 am")`` runs and prints, so it would pass every check
+    on its output; it is a claim, not a computation. A bare number given to the
+    calculator is the same thing.
+    """
+    if tool_id == "calculator":
+        source, mode = str((args or {}).get("expression", "")), "eval"
+    elif tool_id == "python":
+        source, mode = str((args or {}).get("code", "")), "exec"
+    else:
+        return False
+    try:
+        tree = ast.parse(source, mode=mode)
+    except SyntaxError:
+        return False  # the tool's own validation reports it
+    for node in ast.walk(tree):
+        if isinstance(node, _COMPUTATION):
+            return False
+        if isinstance(node, ast.Call):
+            func = node.func
+            name = func.id if isinstance(func, ast.Name) else getattr(func, "attr", "")
+            if name != "print":
+                return False
+    return True
+
+
+def ungrounded_input(tool_id: str, args: Any, sources: List[str], upstream: List[float]) -> Optional[str]:
+    """Why an LLM-generated tool input cannot be trusted, or None when it passes."""
+    if computes_nothing(tool_id, args):
+        return "The LLM's input states a result instead of computing one."
+    invented = invented_numbers(tool_id, args, sources, upstream)
+    if invented:
+        listed = ", ".join(f"{n:g}" for n in invented)
+        return f"The LLM's input used number(s) {listed} that the task never mentions."
+    return None
 
 
 def ungrounded_answer_numbers(answer: str, evidence: List[str], goal: str) -> List[float]:

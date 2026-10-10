@@ -943,7 +943,7 @@ class ToolArgumentBuilder:
         tool = next((t for t in self.registry.list_tools() if t["tool_id"] == tool_id), None)
         if tool is None:
             return None
-        from backend.llm.grounding import invented_numbers
+        from backend.llm.grounding import ungrounded_input
         from backend.llm.provider import LLMError
 
         try:
@@ -951,13 +951,11 @@ class ToolArgumentBuilder:
             args = self.llm_generator.generate(tool, description, upstream, columns)
         except LLMError as exc:
             return ArgumentProposal(None, "llm", f"LLM argument generation failed: {exc}")
-        invented = invented_numbers(tool_id, args, [description, context.goal], _upstream_numbers(upstream))
-        if invented:
-            # "Book a cab at 6 am" once became the expression 6 * 3600, which "succeeded".
-            listed = ", ".join(f"{n:g}" for n in invented)
-            return ArgumentProposal(
-                None, "llm", f"The LLM's input used number(s) {listed} that the task never mentions."
-            )
+        # "Book a cab at 6 am" once became the expression 6 * 3600, and later print("Cab booked ..."),
+        # both of which "succeeded".
+        reason = ungrounded_input(tool_id, args, [description, context.goal], _upstream_numbers(upstream))
+        if reason:
+            return ArgumentProposal(None, "llm", reason)
         return ArgumentProposal(args, "llm")
 
     def build(

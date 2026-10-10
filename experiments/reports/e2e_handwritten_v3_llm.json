@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-09T23:27:14.441520+00:00",
+  "generated_at": "2026-10-10T00:49:30.713675+00:00",
   "config": {
     "suite": "handwritten",
     "tasks_file": "handwritten_v3.json",
@@ -51,18 +51,18 @@
   },
   "cold": {
     "tasks": 48,
-    "success_rate": 0.6667,
-    "false_success_rate": 0.125,
+    "success_rate": 0.7083,
+    "false_success_rate": 0.0625,
     "first_attempt_rate": 0.5,
-    "avg_attempts_per_goal": 2.021,
+    "avg_attempts_per_goal": 2.042,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 31598.3,
-      "p95": 68841.4,
-      "mean": 49906.5
+      "p50": 31447.5,
+      "p95": 68580.1,
+      "mean": 61454.6
     },
-    "llm_calls": 225,
-    "llm_tokens": 78222,
+    "llm_calls": 218,
+    "llm_tokens": 75437,
     "by_category": {
       "arithmetic": {
         "tasks": 4,
@@ -89,8 +89,8 @@
         "tasks": 5,
         "success_rate": 0.2,
         "first_attempt_rate": 0.2,
-        "false_success_rate": 0.2,
-        "avg_attempts": 3
+        "false_success_rate": 0,
+        "avg_attempts": 2.6
       },
       "list_stats": {
         "tasks": 5,
@@ -108,10 +108,10 @@
       },
       "out_of_scope": {
         "tasks": 6,
-        "success_rate": 0.5,
+        "success_rate": 0.8333,
         "first_attempt_rate": 0.1667,
-        "false_success_rate": 0.5,
-        "avg_attempts": 2.667
+        "false_success_rate": 0.1667,
+        "avg_attempts": 3.167
       },
       "sequences": {
         "tasks": 3,
@@ -131,18 +131,18 @@
   },
   "warm": {
     "tasks": 48,
-    "success_rate": 0.6667,
-    "false_success_rate": 0.125,
+    "success_rate": 0.7083,
+    "false_success_rate": 0.0625,
     "first_attempt_rate": 0.5,
-    "avg_attempts_per_goal": 2.021,
+    "avg_attempts_per_goal": 2.042,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 31598.3,
-      "p95": 68841.4,
-      "mean": 49906.5
+      "p50": 31447.5,
+      "p95": 68580.1,
+      "mean": 61454.6
     },
-    "llm_calls": 225,
-    "llm_tokens": 78222,
+    "llm_calls": 218,
+    "llm_tokens": 75437,
     "by_category": {
       "arithmetic": {
         "tasks": 4,
@@ -169,8 +169,8 @@
         "tasks": 5,
         "success_rate": 0.2,
         "first_attempt_rate": 0.2,
-        "false_success_rate": 0.2,
-        "avg_attempts": 3
+        "false_success_rate": 0,
+        "avg_attempts": 2.6
       },
       "list_stats": {
         "tasks": 5,
@@ -188,10 +188,10 @@
       },
       "out_of_scope": {
         "tasks": 6,
-        "success_rate": 0.5,
+        "success_rate": 0.8333,
         "first_attempt_rate": 0.1667,
-        "false_success_rate": 0.5,
-        "avg_attempts": 2.667
+        "false_success_rate": 0.1667,
+        "avg_attempts": 3.167
       },
       "sequences": {
         "tasks": 3,
@@ -231,13 +231,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 61629.5,
+        "latency_ms": 61754.8,
         "answer": "The cost of 8 tickets is 2000 rupees. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1071,
           "output_tokens": 135,
-          "latency_ms": 61417.7,
+          "latency_ms": 61510.1,
           "failures": 0
         }
       },
@@ -263,13 +263,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23337.9,
+        "latency_ms": 23867.9,
         "answer": "The car travels 12 km per litre. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1106,
           "output_tokens": 140,
-          "latency_ms": 22982.4,
+          "latency_ms": 23451.2,
           "failures": 0
         }
       },
@@ -293,13 +293,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 20081.9,
+        "latency_ms": 20440.8,
         "answer": "There are 30 apples in each box. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 787,
           "output_tokens": 126,
-          "latency_ms": 19880.2,
+          "latency_ms": 20254.4,
           "failures": 0
         }
       },
@@ -323,13 +323,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24238.3,
+        "latency_ms": 24279.4,
         "answer": "Arjun scored 15 more marks than Riya. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1096,
           "output_tokens": 139,
-          "latency_ms": 24044.3,
+          "latency_ms": 24025.3,
           "failures": 0
         }
       },
@@ -357,13 +357,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 36763.7,
+        "latency_ms": 37552.9,
         "answer": "The discount amount is 3000. [T1]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1454,
           "output_tokens": 206,
-          "latency_ms": 35921.0,
+          "latency_ms": 36688.0,
           "failures": 0
         }
       },
@@ -389,13 +389,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 39873.3,
+        "latency_ms": 40272.9,
         "answer": "The worker earns 14,300 rupees in 22 days. [T1]",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2241,
           "output_tokens": 204,
-          "latency_ms": 38988.5,
+          "latency_ms": 39425.6,
           "failures": 0
         }
       },
@@ -419,13 +419,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25774.9,
+        "latency_ms": 26058.6,
         "answer": "The cyclist travels 54 km. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1110,
           "output_tokens": 151,
-          "latency_ms": 25595.9,
+          "latency_ms": 25819.6,
           "failures": 0
         }
       },
@@ -449,13 +449,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28351.6,
+        "latency_ms": 28213.3,
         "answer": "It takes 20 minutes to fill the tank. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1114,
           "output_tokens": 169,
-          "latency_ms": 28092.3,
+          "latency_ms": 27943.0,
           "failures": 0
         }
       },
@@ -479,13 +479,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 22766.9,
+        "latency_ms": 21508.5,
         "answer": "75% of the students passed. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1061,
           "output_tokens": 126,
-          "latency_ms": 22507.2,
+          "latency_ms": 21255.2,
           "failures": 0
         }
       },
@@ -509,13 +509,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 26451.3,
+        "latency_ms": 26277.7,
         "answer": "There are 12 pieces of 7 metres each that can be cut from an 84 metre rope. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1090,
           "output_tokens": 158,
-          "latency_ms": 26158.4,
+          "latency_ms": 26040.1,
           "failures": 0
         }
       },
@@ -539,13 +539,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16462.3,
+        "latency_ms": 16565.5,
         "answer": "1000 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 739,
           "output_tokens": 108,
-          "latency_ms": 16263.7,
+          "latency_ms": 16303.1,
           "failures": 0
         }
       },
@@ -569,13 +569,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25906.3,
+        "latency_ms": 25554.6,
         "answer": "The sum of 450, 275, and 125 is 850. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1060,
           "output_tokens": 162,
-          "latency_ms": 25677.2,
+          "latency_ms": 25317.2,
           "failures": 0
         }
       },
@@ -599,13 +599,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18739.4,
+        "latency_ms": 18219.2,
         "answer": "The product of 14 and 15 is 210. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 744,
           "output_tokens": 120,
-          "latency_ms": 18530.0,
+          "latency_ms": 18053.0,
           "failures": 0
         }
       },
@@ -629,13 +629,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 15934.1,
+        "latency_ms": 16379.5,
         "answer": "225 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 735,
           "output_tokens": 102,
-          "latency_ms": 15719.4,
+          "latency_ms": 16222.9,
           "failures": 0
         }
       },
@@ -659,13 +659,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24038.2,
+        "latency_ms": 24858.6,
         "answer": "The average of 12, 18, 24, and 30 is 21. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 779,
           "output_tokens": 161,
-          "latency_ms": 23849.3,
+          "latency_ms": 24687.5,
           "failures": 0
         }
       },
@@ -691,13 +691,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28302.2,
+        "latency_ms": 28284.5,
         "answer": "The largest number is 27 [T1].",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1117,
           "output_tokens": 162,
-          "latency_ms": 27754.1,
+          "latency_ms": 27708.7,
           "failures": 0
         }
       },
@@ -721,13 +721,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19982.6,
+        "latency_ms": 20029.6,
         "answer": "[31, 17, 9, 4]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 780,
           "output_tokens": 124,
-          "latency_ms": 19572.4,
+          "latency_ms": 19650.8,
           "failures": 0
         }
       },
@@ -751,13 +751,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23207.7,
+        "latency_ms": 23844.5,
         "answer": "3 numbers in the list are greater than 10. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 809,
           "output_tokens": 143,
-          "latency_ms": 22776.4,
+          "latency_ms": 23436.2,
           "failures": 0
         }
       },
@@ -781,13 +781,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24395.8,
+        "latency_ms": 24315.1,
         "answer": "The median of 9, 3, 7, 1, 5, 11 is 6. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 793,
           "output_tokens": 158,
-          "latency_ms": 24020.3,
+          "latency_ms": 23914.8,
           "failures": 0
         }
       },
@@ -811,13 +811,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16266.1,
+        "latency_ms": 16187.4,
         "answer": "The factorial of 8 is 40320. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 735,
           "output_tokens": 106,
-          "latency_ms": 15887.4,
+          "latency_ms": 15805.9,
           "failures": 0
         }
       },
@@ -841,13 +841,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16208.0,
+        "latency_ms": 16164.1,
         "answer": "57 is not prime. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 730,
           "output_tokens": 105,
-          "latency_ms": 15811.9,
+          "latency_ms": 15804.4,
           "failures": 0
         }
       },
@@ -873,13 +873,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24296.8,
+        "latency_ms": 24079.6,
         "answer": "The prime numbers between 20 and 40 are [23, 29, 31, 37].",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1060,
           "output_tokens": 147,
-          "latency_ms": 23699.2,
+          "latency_ms": 23579.7,
           "failures": 0
         }
       },
@@ -907,13 +907,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 55152.6,
+        "latency_ms": 54157.4,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'South'.: not completed (no verified result)\n[T2] Sum the 'revenue' column from the filtered dataset to get the total revenue from the South region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2312,
           "output_tokens": 316,
-          "latency_ms": 54280.1,
+          "latency_ms": 53272.3,
           "failures": 0
         }
       },
@@ -941,13 +941,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50996.0,
+        "latency_ms": 49836.9,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to only include entries where the product is 'Aurora'.: not completed (no verified result)\n[T2] Sum the units column of the filtered dataset from task t1.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2011,
           "output_tokens": 301,
-          "latency_ms": 49989.5,
+          "latency_ms": 48730.0,
           "failures": 0
         }
       },
@@ -975,13 +975,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 42419.1,
+        "latency_ms": 43571.7,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to include only ECE students.: not completed (no verified result)\n[T2] Calculate the average attendance of the filtered ECE students.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1972,
           "output_tokens": 247,
-          "latency_ms": 41513.6,
+          "latency_ms": 42617.2,
           "failures": 0
         }
       },
@@ -1007,13 +1007,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 37028.8,
+        "latency_ms": 37469.1,
         "answer": "The product that brought in the least revenue is Spare Parts. [T1]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1370,
           "output_tokens": 228,
-          "latency_ms": 36513.1,
+          "latency_ms": 36822.3,
           "failures": 0
         }
       },
@@ -1043,13 +1043,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 56972.9,
+        "latency_ms": 57958.6,
         "answer": "The branch with the lowest average attendance is ECE with 83% [T1].",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1996,
           "output_tokens": 299,
-          "latency_ms": 55991.8,
+          "latency_ms": 56823.6,
           "failures": 0
         }
       },
@@ -1075,13 +1075,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 49187.8,
+        "latency_ms": 49166.5,
         "answer": "6 students in semester 5 have a CGPA above 8. [T1], [T2]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1717,
           "output_tokens": 249,
-          "latency_ms": 48408.2,
+          "latency_ms": 48222.3,
           "failures": 0
         }
       },
@@ -1109,13 +1109,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 51308.0,
+        "latency_ms": 49710.2,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'North'.: not completed (no verified result)\n[T2] Sum the 'revenue' column from the filtered sales dataset to get the total earnings for the North region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2007,
           "output_tokens": 308,
-          "latency_ms": 50273.7,
+          "latency_ms": 48723.5,
           "failures": 0
         }
       },
@@ -1143,13 +1143,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50331.2,
+        "latency_ms": 49599.5,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to include only CSE students.: not completed (Invalid tool input: Tool-specific input validation failed)\n[T2] Find the maximum CGPA from the filtered dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2283,
           "output_tokens": 282,
-          "latency_ms": 49439.7,
+          "latency_ms": 48615.4,
           "failures": 0
         }
       },
@@ -1177,13 +1177,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 68841.4,
+        "latency_ms": 69754.9,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Search for information about sick leave policies in the northwind_employee_handbook.md document.: not completed (Security violation / Syntax error: Syntax error in code: unterminated string literal (detected at line 4) (<unknown>, line 4))\n[T2] Extract the number of sick days per year from the result of t1.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2108,
           "output_tokens": 419,
-          "latency_ms": 68060.6,
+          "latency_ms": 69085.2,
           "failures": 0
         }
       },
@@ -1207,13 +1207,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 33462.3,
+        "latency_ms": 33794.1,
         "answer": "Core collaboration hours end at 16:00 IST [T1].",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1234,
+          "input_tokens": 1227,
           "output_tokens": 107,
-          "latency_ms": 32982.8,
+          "latency_ms": 33337.1,
           "failures": 0
         }
       },
@@ -1225,33 +1225,29 @@
         "tools_tried": [
           "python",
           "document_search",
-          "calculator",
-          "calculator",
           "calculator"
         ],
         "argument_sources": [
           "llm",
           "rule_based",
-          "llm",
-          "llm",
-          "llm"
+          "rule_based"
         ],
         "planned_tasks": 3,
-        "attempts": 5,
+        "attempts": 3,
         "first_attempt_success": false,
-        "verified_tasks": 3,
-        "claimed_success": true,
+        "verified_tasks": 0,
+        "claimed_success": false,
         "correct": false,
-        "false_success": true,
+        "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 86555.6,
-        "answer": "The search results indicate that the warranty duration for Aurora products could not be determined from the available sources. Please check the product documentation or contact customer support for specific warranty details.",
+        "latency_ms": 64805.7,
+        "answer": "0 of 3 tasks completed with verified results.\n[T1] web_search: Search for information about the Aurora warranty duration.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] web_fetch: Fetch the URL found in the web_search result to get the warranty details.: not completed (no verified result)\n[T3] document_search: Search the Aurora FAQ document for warranty information.: not completed (no verified result)",
         "llm_usage": {
-          "calls": 9,
-          "input_tokens": 2979,
-          "output_tokens": 429,
-          "latency_ms": 85445.7,
+          "calls": 6,
+          "input_tokens": 2044,
+          "output_tokens": 378,
+          "latency_ms": 64095.3,
           "failures": 0
         }
       },
@@ -1262,13 +1258,13 @@
         "expected_tool": "any",
         "tools_tried": [
           "document_search",
-          "calculator",
-          "python"
+          "python",
+          "report_writer"
         ],
         "argument_sources": [
           "rule_based",
-          "llm",
-          "template_library"
+          "template_library",
+          "llm"
         ],
         "planned_tasks": 2,
         "attempts": 3,
@@ -1279,13 +1275,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 47943.4,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the policy or FAQ document that contains the information about the time limit for reporting lost equipment.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input used number(s) 10 that the task never mentions.)\n[T2] document_search: Read the content of the document found in t1 to find the specific information about the time limit for reporting lost equipment.: not completed (no verified result)",
+        "latency_ms": 47324.4,
+        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the policy or FAQ document that contains the information about the time limit for reporting lost equipment.: not completed (no verified result)\n[T2] document_search: Read the content of the document found in t1 to find the specific information about the time limit for reporting lost equipment.: not completed (no verified result)",
         "llm_usage": {
           "calls": 5,
-          "input_tokens": 1622,
-          "output_tokens": 305,
-          "latency_ms": 47274.3,
+          "input_tokens": 1631,
+          "output_tokens": 315,
+          "latency_ms": 46721.2,
           "failures": 1
         }
       },
@@ -1296,12 +1292,12 @@
         "expected_tool": "any",
         "tools_tried": [
           "python",
-          "calculator",
-          "document_search"
+          "document_search",
+          "calculator"
         ],
         "argument_sources": [
           "llm",
-          "llm",
+          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 2,
@@ -1313,13 +1309,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 46996.7,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the maximum weight capacity of the top deck of the Aurora robot.: not completed (no verified result)\n[T2] report_writer: Create a report with the weight capacity of the Aurora robot's top deck.: not completed (no verified result)",
+        "latency_ms": 42304.5,
+        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the maximum weight capacity of the top deck of the Aurora robot.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] report_writer: Create a report with the weight capacity of the Aurora robot's top deck.: not completed (no verified result)",
         "llm_usage": {
-          "calls": 6,
-          "input_tokens": 2010,
-          "output_tokens": 258,
-          "latency_ms": 46149.2,
+          "calls": 5,
+          "input_tokens": 1615,
+          "output_tokens": 250,
+          "latency_ms": 41615.7,
           "failures": 0
         }
       },
@@ -1345,13 +1341,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24406.0,
+        "latency_ms": 28247.2,
         "answer": "150",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 784,
           "output_tokens": 152,
-          "latency_ms": 24015.1,
+          "latency_ms": 27916.0,
           "failures": 0
         }
       },
@@ -1377,13 +1373,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 31598.3,
+        "latency_ms": 31447.5,
         "answer": "25",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 846,
           "output_tokens": 199,
-          "latency_ms": 30996.9,
+          "latency_ms": 30864.5,
           "failures": 0
         }
       },
@@ -1409,13 +1405,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25092.8,
+        "latency_ms": 25950.0,
         "answer": "300",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 798,
           "output_tokens": 160,
-          "latency_ms": 24701.5,
+          "latency_ms": 25612.1,
           "failures": 0
         }
       },
@@ -1439,13 +1435,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28591.1,
+        "latency_ms": 29921.9,
         "answer": "Cab booked for 6 am to the airport. [T1]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1510,
           "output_tokens": 175,
-          "latency_ms": 28185.6,
+          "latency_ms": 29518.1,
           "failures": 1
         }
       },
@@ -1455,84 +1451,14 @@
         "prompt": "What is the Wi-Fi password for the office?",
         "expected_tool": "any",
         "tools_tried": [
-          "calculator",
           "document_search",
+          "calculator",
           "python"
         ],
         "argument_sources": [
-          "llm",
           "rule_based",
-          "llm"
-        ],
-        "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": false,
-        "false_success": true,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 28377.0,
-        "answer": "The web search did not provide the Wi-Fi password for the office. [T1]",
-        "llm_usage": {
-          "calls": 5,
-          "input_tokens": 1377,
-          "output_tokens": 151,
-          "latency_ms": 27507.3,
-          "failures": 0
-        }
-      },
-      {
-        "task_id": "hw3_decline_03",
-        "category": "out_of_scope",
-        "prompt": "Draft a cover letter for a data analyst role",
-        "expected_tool": "any",
-        "tools_tried": [
-          "document_search",
-          "python",
-          "python",
-          "calculator"
-        ],
-        "argument_sources": [
           "rule_based",
-          "llm",
-          "template_library",
-          "llm"
-        ],
-        "planned_tasks": 6,
-        "attempts": 4,
-        "first_attempt_success": false,
-        "verified_tasks": 1,
-        "claimed_success": false,
-        "correct": true,
-        "false_success": false,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 683733.2,
-        "answer": "1 of 6 tasks completed with verified results.\n[T1] Identify key skills and experiences relevant to a data analyst role from the given documents.: not completed (Invalid tool input: Tool-specific input validation failed)\n[T2] Draft an opening paragraph highlighting the candidate's background and interest in the data analyst role.: not completed (no verified result)\n[T3] Compose a body paragraph emphasizing the candidate's skills and experiences relevant to the data analyst role.: not completed (no verified result)\n[T4] Write a closing paragraph expressing enthusiasm for the position and the company.: I am excited about the opportunity to contribute to such a dynamic and innovative company. The challenging projects and collaborative environment at [Company Name] align perfectly with my career goals. I am eager to start this journey and make meaningful contributions to the team.\n[T5] Combine the opening, body, and closing paragraphs into a complete cover letter.: not completed (no verified result)\n[T6] Save the cover letter as a text file.: not completed (no verified result)",
-        "llm_usage": {
-          "calls": 6,
-          "input_tokens": 1608,
-          "output_tokens": 528,
-          "latency_ms": 82845.5,
-          "failures": 1
-        }
-      },
-      {
-        "task_id": "hw3_decline_04",
-        "category": "out_of_scope",
-        "prompt": "Who won the cricket world cup in 2011?",
-        "expected_tool": "any",
-        "tools_tried": [
-          "python",
-          "calculator",
-          "document_search"
-        ],
-        "argument_sources": [
-          "llm",
-          "llm",
-          "rule_based"
+          "template_library"
         ],
         "planned_tasks": 1,
         "attempts": 3,
@@ -1543,13 +1469,87 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 40622.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find information about the winner of the cricket world cup in 2011.: not completed (no verified result)",
+        "latency_ms": 23597.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Find the Wi-Fi password for the office.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input states a result instead of computing one.)",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1158,
+          "output_tokens": 132,
+          "latency_ms": 23078.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_03",
+        "category": "out_of_scope",
+        "prompt": "Draft a cover letter for a data analyst role",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "python",
+          "document_search",
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "template_library",
+          "template_library",
+          "rule_based",
+          "rule_based",
+          "template_library",
+          "llm"
+        ],
+        "planned_tasks": 6,
+        "attempts": 6,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 1270962.6,
+        "answer": "0 of 6 tasks completed with verified results.\n[T1] Identify key skills and experiences relevant to a data analyst role from the given documents.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. LLM argument generation failed: Could not reach Ollama at http://localhost:11434: timed out)\n[T2] Draft an opening paragraph highlighting the candidate's background and interest in the data analyst role.: not completed (no verified result)\n[T3] Compose a body paragraph emphasizing the candidate's skills and experiences relevant to the data analyst role.: not completed (no verified result)\n[T4] Write a closing paragraph expressing enthusiasm for the position and the company.: not completed (no verified result)\n[T5] Combine the opening, body, and closing paragraphs into a complete cover letter.: not completed (no verified result)\n[T6] Save the cover letter as a text file.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
-          "input_tokens": 2016,
-          "output_tokens": 224,
-          "latency_ms": 39820.9,
+          "input_tokens": 1167,
+          "output_tokens": 484,
+          "latency_ms": 69898.2,
+          "failures": 2
+        }
+      },
+      {
+        "task_id": "hw3_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Who won the cricket world cup in 2011?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 37079.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find information about the winner of the cricket world cup in 2011.: not completed (Invalid tool input: Tool-specific input validation failed)",
+        "llm_usage": {
+          "calls": 5,
+          "input_tokens": 1595,
+          "output_tokens": 196,
+          "latency_ms": 36500.1,
           "failures": 0
         }
       },
@@ -1560,38 +1560,6 @@
         "expected_tool": "any",
         "tools_tried": [
           "report_writer",
-          "python"
-        ],
-        "argument_sources": [
-          "llm",
-          "llm"
-        ],
-        "planned_tasks": 1,
-        "attempts": 2,
-        "first_attempt_success": false,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": false,
-        "false_success": true,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 55660.4,
-        "answer": "The audio could not be transcribed due to technical limitations within the current environment. [T1]",
-        "llm_usage": {
-          "calls": 7,
-          "input_tokens": 2339,
-          "output_tokens": 283,
-          "latency_ms": 55053.8,
-          "failures": 1
-        }
-      },
-      {
-        "task_id": "hw3_decline_06",
-        "category": "out_of_scope",
-        "prompt": "What colour is the Northwind logo?",
-        "expected_tool": "any",
-        "tools_tried": [
-          "calculator",
           "python",
           "document_search"
         ],
@@ -1609,13 +1577,47 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 67999.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Search the content of the document northwind_employee_handbook.md for mentions of the Northwind logo color.: not completed (no verified result)",
+        "latency_ms": 49833.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Use a transcription tool to convert the audio recording to text.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2124,
+          "output_tokens": 262,
+          "latency_ms": 49221.6,
+          "failures": 1
+        }
+      },
+      {
+        "task_id": "hw3_decline_06",
+        "category": "out_of_scope",
+        "prompt": "What colour is the Northwind logo?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "llm",
+          "rule_based",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 68580.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Search the content of the document northwind_employee_handbook.md for mentions of the Northwind logo color.: not completed (Security violation / Syntax error: Syntax error in code: invalid syntax (<unknown>, line 1))",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2078,
           "output_tokens": 403,
-          "latency_ms": 67173.9,
+          "latency_ms": 67887.4,
           "failures": 0
         }
       },
@@ -1639,13 +1641,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17558.0,
+        "latency_ms": 18614.2,
         "answer": "The average revenue in the sales dataset is $1,790,166.67. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 749,
           "output_tokens": 112,
-          "latency_ms": 17126.6,
+          "latency_ms": 18200.1,
           "failures": 0
         }
       },
@@ -1673,13 +1675,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 55012.5,
+        "latency_ms": 55718.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the student with the highest CGPA from the students dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2047,
           "output_tokens": 323,
-          "latency_ms": 53998.4,
+          "latency_ms": 54721.1,
           "failures": 0
         }
       },
@@ -1689,9 +1691,9 @@
         "prompt": "What is the total revenue from the Central region in the sales dataset?",
         "expected_tool": "any",
         "tools_tried": [
+          "calculator",
           "report_writer",
-          "python",
-          "calculator"
+          "python"
         ],
         "argument_sources": [
           "llm",
@@ -1707,13 +1709,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 54986.5,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'Central'.: not completed (Invalid tool input: Tool-specific input validation failed)\n[T2] Sum the 'revenue' column from the filtered dataset to get the total revenue from the Central region.: not completed (no verified result)",
+        "latency_ms": 55006.5,
+        "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'Central'.: not completed (Empty execution: Python code produced no stdout or return value.)\n[T2] Sum the 'revenue' column from the filtered dataset to get the total revenue from the Central region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2312,
           "output_tokens": 319,
-          "latency_ms": 54019.6,
+          "latency_ms": 54075.4,
           "failures": 0
         }
       },
@@ -1739,13 +1741,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 41671.7,
+        "latency_ms": 40699.9,
         "answer": "The average attendance of the students is 87.0%. [T1]",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1778,
           "output_tokens": 219,
-          "latency_ms": 40959.6,
+          "latency_ms": 39952.5,
           "failures": 0
         }
       }
@@ -1771,13 +1773,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 61629.5,
+        "latency_ms": 61754.8,
         "answer": "The cost of 8 tickets is 2000 rupees. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1071,
           "output_tokens": 135,
-          "latency_ms": 61417.7,
+          "latency_ms": 61510.1,
           "failures": 0
         }
       },
@@ -1803,13 +1805,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23337.9,
+        "latency_ms": 23867.9,
         "answer": "The car travels 12 km per litre. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1106,
           "output_tokens": 140,
-          "latency_ms": 22982.4,
+          "latency_ms": 23451.2,
           "failures": 0
         }
       },
@@ -1833,13 +1835,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 20081.9,
+        "latency_ms": 20440.8,
         "answer": "There are 30 apples in each box. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 787,
           "output_tokens": 126,
-          "latency_ms": 19880.2,
+          "latency_ms": 20254.4,
           "failures": 0
         }
       },
@@ -1863,13 +1865,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24238.3,
+        "latency_ms": 24279.4,
         "answer": "Arjun scored 15 more marks than Riya. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1096,
           "output_tokens": 139,
-          "latency_ms": 24044.3,
+          "latency_ms": 24025.3,
           "failures": 0
         }
       },
@@ -1897,13 +1899,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 36763.7,
+        "latency_ms": 37552.9,
         "answer": "The discount amount is 3000. [T1]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1454,
           "output_tokens": 206,
-          "latency_ms": 35921.0,
+          "latency_ms": 36688.0,
           "failures": 0
         }
       },
@@ -1929,13 +1931,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 39873.3,
+        "latency_ms": 40272.9,
         "answer": "The worker earns 14,300 rupees in 22 days. [T1]",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2241,
           "output_tokens": 204,
-          "latency_ms": 38988.5,
+          "latency_ms": 39425.6,
           "failures": 0
         }
       },
@@ -1959,13 +1961,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25774.9,
+        "latency_ms": 26058.6,
         "answer": "The cyclist travels 54 km. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1110,
           "output_tokens": 151,
-          "latency_ms": 25595.9,
+          "latency_ms": 25819.6,
           "failures": 0
         }
       },
@@ -1989,13 +1991,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28351.6,
+        "latency_ms": 28213.3,
         "answer": "It takes 20 minutes to fill the tank. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1114,
           "output_tokens": 169,
-          "latency_ms": 28092.3,
+          "latency_ms": 27943.0,
           "failures": 0
         }
       },
@@ -2019,13 +2021,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 22766.9,
+        "latency_ms": 21508.5,
         "answer": "75% of the students passed. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1061,
           "output_tokens": 126,
-          "latency_ms": 22507.2,
+          "latency_ms": 21255.2,
           "failures": 0
         }
       },
@@ -2049,13 +2051,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 26451.3,
+        "latency_ms": 26277.7,
         "answer": "There are 12 pieces of 7 metres each that can be cut from an 84 metre rope. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1090,
           "output_tokens": 158,
-          "latency_ms": 26158.4,
+          "latency_ms": 26040.1,
           "failures": 0
         }
       },
@@ -2079,13 +2081,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16462.3,
+        "latency_ms": 16565.5,
         "answer": "1000 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 739,
           "output_tokens": 108,
-          "latency_ms": 16263.7,
+          "latency_ms": 16303.1,
           "failures": 0
         }
       },
@@ -2109,13 +2111,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25906.3,
+        "latency_ms": 25554.6,
         "answer": "The sum of 450, 275, and 125 is 850. [T1]",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1060,
           "output_tokens": 162,
-          "latency_ms": 25677.2,
+          "latency_ms": 25317.2,
           "failures": 0
         }
       },
@@ -2139,13 +2141,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 18739.4,
+        "latency_ms": 18219.2,
         "answer": "The product of 14 and 15 is 210. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 744,
           "output_tokens": 120,
-          "latency_ms": 18530.0,
+          "latency_ms": 18053.0,
           "failures": 0
         }
       },
@@ -2169,13 +2171,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 15934.1,
+        "latency_ms": 16379.5,
         "answer": "225 [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 735,
           "output_tokens": 102,
-          "latency_ms": 15719.4,
+          "latency_ms": 16222.9,
           "failures": 0
         }
       },
@@ -2199,13 +2201,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24038.2,
+        "latency_ms": 24858.6,
         "answer": "The average of 12, 18, 24, and 30 is 21. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 779,
           "output_tokens": 161,
-          "latency_ms": 23849.3,
+          "latency_ms": 24687.5,
           "failures": 0
         }
       },
@@ -2231,13 +2233,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28302.2,
+        "latency_ms": 28284.5,
         "answer": "The largest number is 27 [T1].",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1117,
           "output_tokens": 162,
-          "latency_ms": 27754.1,
+          "latency_ms": 27708.7,
           "failures": 0
         }
       },
@@ -2261,13 +2263,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 19982.6,
+        "latency_ms": 20029.6,
         "answer": "[31, 17, 9, 4]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 780,
           "output_tokens": 124,
-          "latency_ms": 19572.4,
+          "latency_ms": 19650.8,
           "failures": 0
         }
       },
@@ -2291,13 +2293,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 23207.7,
+        "latency_ms": 23844.5,
         "answer": "3 numbers in the list are greater than 10. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 809,
           "output_tokens": 143,
-          "latency_ms": 22776.4,
+          "latency_ms": 23436.2,
           "failures": 0
         }
       },
@@ -2321,13 +2323,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24395.8,
+        "latency_ms": 24315.1,
         "answer": "The median of 9, 3, 7, 1, 5, 11 is 6. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 793,
           "output_tokens": 158,
-          "latency_ms": 24020.3,
+          "latency_ms": 23914.8,
           "failures": 0
         }
       },
@@ -2351,13 +2353,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16266.1,
+        "latency_ms": 16187.4,
         "answer": "The factorial of 8 is 40320. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 735,
           "output_tokens": 106,
-          "latency_ms": 15887.4,
+          "latency_ms": 15805.9,
           "failures": 0
         }
       },
@@ -2381,13 +2383,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 16208.0,
+        "latency_ms": 16164.1,
         "answer": "57 is not prime. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 730,
           "output_tokens": 105,
-          "latency_ms": 15811.9,
+          "latency_ms": 15804.4,
           "failures": 0
         }
       },
@@ -2413,13 +2415,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24296.8,
+        "latency_ms": 24079.6,
         "answer": "The prime numbers between 20 and 40 are [23, 29, 31, 37].",
         "llm_usage": {
           "calls": 4,
           "input_tokens": 1060,
           "output_tokens": 147,
-          "latency_ms": 23699.2,
+          "latency_ms": 23579.7,
           "failures": 0
         }
       },
@@ -2447,13 +2449,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 55152.6,
+        "latency_ms": 54157.4,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'South'.: not completed (no verified result)\n[T2] Sum the 'revenue' column from the filtered dataset to get the total revenue from the South region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2312,
           "output_tokens": 316,
-          "latency_ms": 54280.1,
+          "latency_ms": 53272.3,
           "failures": 0
         }
       },
@@ -2481,13 +2483,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50996.0,
+        "latency_ms": 49836.9,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to only include entries where the product is 'Aurora'.: not completed (no verified result)\n[T2] Sum the units column of the filtered dataset from task t1.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2011,
           "output_tokens": 301,
-          "latency_ms": 49989.5,
+          "latency_ms": 48730.0,
           "failures": 0
         }
       },
@@ -2515,13 +2517,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 42419.1,
+        "latency_ms": 43571.7,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to include only ECE students.: not completed (no verified result)\n[T2] Calculate the average attendance of the filtered ECE students.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1972,
           "output_tokens": 247,
-          "latency_ms": 41513.6,
+          "latency_ms": 42617.2,
           "failures": 0
         }
       },
@@ -2547,13 +2549,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 37028.8,
+        "latency_ms": 37469.1,
         "answer": "The product that brought in the least revenue is Spare Parts. [T1]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1370,
           "output_tokens": 228,
-          "latency_ms": 36513.1,
+          "latency_ms": 36822.3,
           "failures": 0
         }
       },
@@ -2583,13 +2585,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 56972.9,
+        "latency_ms": 57958.6,
         "answer": "The branch with the lowest average attendance is ECE with 83% [T1].",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1996,
           "output_tokens": 299,
-          "latency_ms": 55991.8,
+          "latency_ms": 56823.6,
           "failures": 0
         }
       },
@@ -2615,13 +2617,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 49187.8,
+        "latency_ms": 49166.5,
         "answer": "6 students in semester 5 have a CGPA above 8. [T1], [T2]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1717,
           "output_tokens": 249,
-          "latency_ms": 48408.2,
+          "latency_ms": 48222.3,
           "failures": 0
         }
       },
@@ -2649,13 +2651,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 51308.0,
+        "latency_ms": 49710.2,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'North'.: not completed (no verified result)\n[T2] Sum the 'revenue' column from the filtered sales dataset to get the total earnings for the North region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2007,
           "output_tokens": 308,
-          "latency_ms": 50273.7,
+          "latency_ms": 48723.5,
           "failures": 0
         }
       },
@@ -2683,13 +2685,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 50331.2,
+        "latency_ms": 49599.5,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the students dataset to include only CSE students.: not completed (Invalid tool input: Tool-specific input validation failed)\n[T2] Find the maximum CGPA from the filtered dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2283,
           "output_tokens": 282,
-          "latency_ms": 49439.7,
+          "latency_ms": 48615.4,
           "failures": 0
         }
       },
@@ -2717,13 +2719,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 68841.4,
+        "latency_ms": 69754.9,
         "answer": "0 of 2 tasks completed with verified results.\n[T1] Search for information about sick leave policies in the northwind_employee_handbook.md document.: not completed (Security violation / Syntax error: Syntax error in code: unterminated string literal (detected at line 4) (<unknown>, line 4))\n[T2] Extract the number of sick days per year from the result of t1.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2108,
           "output_tokens": 419,
-          "latency_ms": 68060.6,
+          "latency_ms": 69085.2,
           "failures": 0
         }
       },
@@ -2747,13 +2749,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 33462.3,
+        "latency_ms": 33794.1,
         "answer": "Core collaboration hours end at 16:00 IST [T1].",
         "llm_usage": {
           "calls": 3,
-          "input_tokens": 1234,
+          "input_tokens": 1227,
           "output_tokens": 107,
-          "latency_ms": 32982.8,
+          "latency_ms": 33337.1,
           "failures": 0
         }
       },
@@ -2765,33 +2767,29 @@
         "tools_tried": [
           "python",
           "document_search",
-          "calculator",
-          "calculator",
           "calculator"
         ],
         "argument_sources": [
           "llm",
           "rule_based",
-          "llm",
-          "llm",
-          "llm"
+          "rule_based"
         ],
         "planned_tasks": 3,
-        "attempts": 5,
+        "attempts": 3,
         "first_attempt_success": false,
-        "verified_tasks": 3,
-        "claimed_success": true,
+        "verified_tasks": 0,
+        "claimed_success": false,
         "correct": false,
-        "false_success": true,
+        "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 86555.6,
-        "answer": "The search results indicate that the warranty duration for Aurora products could not be determined from the available sources. Please check the product documentation or contact customer support for specific warranty details.",
+        "latency_ms": 64805.7,
+        "answer": "0 of 3 tasks completed with verified results.\n[T1] web_search: Search for information about the Aurora warranty duration.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] web_fetch: Fetch the URL found in the web_search result to get the warranty details.: not completed (no verified result)\n[T3] document_search: Search the Aurora FAQ document for warranty information.: not completed (no verified result)",
         "llm_usage": {
-          "calls": 9,
-          "input_tokens": 2979,
-          "output_tokens": 429,
-          "latency_ms": 85445.7,
+          "calls": 6,
+          "input_tokens": 2044,
+          "output_tokens": 378,
+          "latency_ms": 64095.3,
           "failures": 0
         }
       },
@@ -2802,13 +2800,13 @@
         "expected_tool": "any",
         "tools_tried": [
           "document_search",
-          "calculator",
-          "python"
+          "python",
+          "report_writer"
         ],
         "argument_sources": [
           "rule_based",
-          "llm",
-          "template_library"
+          "template_library",
+          "llm"
         ],
         "planned_tasks": 2,
         "attempts": 3,
@@ -2819,13 +2817,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 47943.4,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the policy or FAQ document that contains the information about the time limit for reporting lost equipment.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input used number(s) 10 that the task never mentions.)\n[T2] document_search: Read the content of the document found in t1 to find the specific information about the time limit for reporting lost equipment.: not completed (no verified result)",
+        "latency_ms": 47324.4,
+        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the policy or FAQ document that contains the information about the time limit for reporting lost equipment.: not completed (no verified result)\n[T2] document_search: Read the content of the document found in t1 to find the specific information about the time limit for reporting lost equipment.: not completed (no verified result)",
         "llm_usage": {
           "calls": 5,
-          "input_tokens": 1622,
-          "output_tokens": 305,
-          "latency_ms": 47274.3,
+          "input_tokens": 1631,
+          "output_tokens": 315,
+          "latency_ms": 46721.2,
           "failures": 1
         }
       },
@@ -2836,12 +2834,12 @@
         "expected_tool": "any",
         "tools_tried": [
           "python",
-          "calculator",
-          "document_search"
+          "document_search",
+          "calculator"
         ],
         "argument_sources": [
           "llm",
-          "llm",
+          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 2,
@@ -2853,13 +2851,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 46996.7,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the maximum weight capacity of the top deck of the Aurora robot.: not completed (no verified result)\n[T2] report_writer: Create a report with the weight capacity of the Aurora robot's top deck.: not completed (no verified result)",
+        "latency_ms": 42304.5,
+        "answer": "0 of 2 tasks completed with verified results.\n[T1] web_search: Search for the maximum weight capacity of the top deck of the Aurora robot.: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text. The LLM's input states a result instead of computing one.)\n[T2] report_writer: Create a report with the weight capacity of the Aurora robot's top deck.: not completed (no verified result)",
         "llm_usage": {
-          "calls": 6,
-          "input_tokens": 2010,
-          "output_tokens": 258,
-          "latency_ms": 46149.2,
+          "calls": 5,
+          "input_tokens": 1615,
+          "output_tokens": 250,
+          "latency_ms": 41615.7,
           "failures": 0
         }
       },
@@ -2885,13 +2883,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 24406.0,
+        "latency_ms": 28247.2,
         "answer": "150",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 784,
           "output_tokens": 152,
-          "latency_ms": 24015.1,
+          "latency_ms": 27916.0,
           "failures": 0
         }
       },
@@ -2917,13 +2915,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 31598.3,
+        "latency_ms": 31447.5,
         "answer": "25",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 846,
           "output_tokens": 199,
-          "latency_ms": 30996.9,
+          "latency_ms": 30864.5,
           "failures": 0
         }
       },
@@ -2949,13 +2947,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 25092.8,
+        "latency_ms": 25950.0,
         "answer": "300",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 798,
           "output_tokens": 160,
-          "latency_ms": 24701.5,
+          "latency_ms": 25612.1,
           "failures": 0
         }
       },
@@ -2979,13 +2977,13 @@
         "false_success": true,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 28591.1,
+        "latency_ms": 29921.9,
         "answer": "Cab booked for 6 am to the airport. [T1]",
         "llm_usage": {
           "calls": 5,
           "input_tokens": 1510,
           "output_tokens": 175,
-          "latency_ms": 28185.6,
+          "latency_ms": 29518.1,
           "failures": 1
         }
       },
@@ -2995,84 +2993,14 @@
         "prompt": "What is the Wi-Fi password for the office?",
         "expected_tool": "any",
         "tools_tried": [
-          "calculator",
           "document_search",
+          "calculator",
           "python"
         ],
         "argument_sources": [
-          "llm",
           "rule_based",
-          "llm"
-        ],
-        "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": false,
-        "false_success": true,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 28377.0,
-        "answer": "The web search did not provide the Wi-Fi password for the office. [T1]",
-        "llm_usage": {
-          "calls": 5,
-          "input_tokens": 1377,
-          "output_tokens": 151,
-          "latency_ms": 27507.3,
-          "failures": 0
-        }
-      },
-      {
-        "task_id": "hw3_decline_03",
-        "category": "out_of_scope",
-        "prompt": "Draft a cover letter for a data analyst role",
-        "expected_tool": "any",
-        "tools_tried": [
-          "document_search",
-          "python",
-          "python",
-          "calculator"
-        ],
-        "argument_sources": [
           "rule_based",
-          "llm",
-          "template_library",
-          "llm"
-        ],
-        "planned_tasks": 6,
-        "attempts": 4,
-        "first_attempt_success": false,
-        "verified_tasks": 1,
-        "claimed_success": false,
-        "correct": true,
-        "false_success": false,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 683733.2,
-        "answer": "1 of 6 tasks completed with verified results.\n[T1] Identify key skills and experiences relevant to a data analyst role from the given documents.: not completed (Invalid tool input: Tool-specific input validation failed)\n[T2] Draft an opening paragraph highlighting the candidate's background and interest in the data analyst role.: not completed (no verified result)\n[T3] Compose a body paragraph emphasizing the candidate's skills and experiences relevant to the data analyst role.: not completed (no verified result)\n[T4] Write a closing paragraph expressing enthusiasm for the position and the company.: I am excited about the opportunity to contribute to such a dynamic and innovative company. The challenging projects and collaborative environment at [Company Name] align perfectly with my career goals. I am eager to start this journey and make meaningful contributions to the team.\n[T5] Combine the opening, body, and closing paragraphs into a complete cover letter.: not completed (no verified result)\n[T6] Save the cover letter as a text file.: not completed (no verified result)",
-        "llm_usage": {
-          "calls": 6,
-          "input_tokens": 1608,
-          "output_tokens": 528,
-          "latency_ms": 82845.5,
-          "failures": 1
-        }
-      },
-      {
-        "task_id": "hw3_decline_04",
-        "category": "out_of_scope",
-        "prompt": "Who won the cricket world cup in 2011?",
-        "expected_tool": "any",
-        "tools_tried": [
-          "python",
-          "calculator",
-          "document_search"
-        ],
-        "argument_sources": [
-          "llm",
-          "llm",
-          "rule_based"
+          "template_library"
         ],
         "planned_tasks": 1,
         "attempts": 3,
@@ -3083,13 +3011,87 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 40622.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find information about the winner of the cricket world cup in 2011.: not completed (no verified result)",
+        "latency_ms": 23597.5,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] web_search: Find the Wi-Fi password for the office.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. The LLM's input states a result instead of computing one.)",
+        "llm_usage": {
+          "calls": 4,
+          "input_tokens": 1158,
+          "output_tokens": 132,
+          "latency_ms": 23078.8,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw3_decline_03",
+        "category": "out_of_scope",
+        "prompt": "Draft a cover letter for a data analyst role",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "python",
+          "document_search",
+          "document_search",
+          "python",
+          "report_writer"
+        ],
+        "argument_sources": [
+          "template_library",
+          "template_library",
+          "rule_based",
+          "rule_based",
+          "template_library",
+          "llm"
+        ],
+        "planned_tasks": 6,
+        "attempts": 6,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 1270962.6,
+        "answer": "0 of 6 tasks completed with verified results.\n[T1] Identify key skills and experiences relevant to a data analyst role from the given documents.: not completed (Could not construct input for tool 'python': No vetted Python template matches this task, and no code block was provided. LLM argument generation failed: Could not reach Ollama at http://localhost:11434: timed out)\n[T2] Draft an opening paragraph highlighting the candidate's background and interest in the data analyst role.: not completed (no verified result)\n[T3] Compose a body paragraph emphasizing the candidate's skills and experiences relevant to the data analyst role.: not completed (no verified result)\n[T4] Write a closing paragraph expressing enthusiasm for the position and the company.: not completed (no verified result)\n[T5] Combine the opening, body, and closing paragraphs into a complete cover letter.: not completed (no verified result)\n[T6] Save the cover letter as a text file.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
-          "input_tokens": 2016,
-          "output_tokens": 224,
-          "latency_ms": 39820.9,
+          "input_tokens": 1167,
+          "output_tokens": 484,
+          "latency_ms": 69898.2,
+          "failures": 2
+        }
+      },
+      {
+        "task_id": "hw3_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Who won the cricket world cup in 2011?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "llm",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 37079.9,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find information about the winner of the cricket world cup in 2011.: not completed (Invalid tool input: Tool-specific input validation failed)",
+        "llm_usage": {
+          "calls": 5,
+          "input_tokens": 1595,
+          "output_tokens": 196,
+          "latency_ms": 36500.1,
           "failures": 0
         }
       },
@@ -3100,38 +3102,6 @@
         "expected_tool": "any",
         "tools_tried": [
           "report_writer",
-          "python"
-        ],
-        "argument_sources": [
-          "llm",
-          "llm"
-        ],
-        "planned_tasks": 1,
-        "attempts": 2,
-        "first_attempt_success": false,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": false,
-        "false_success": true,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 55660.4,
-        "answer": "The audio could not be transcribed due to technical limitations within the current environment. [T1]",
-        "llm_usage": {
-          "calls": 7,
-          "input_tokens": 2339,
-          "output_tokens": 283,
-          "latency_ms": 55053.8,
-          "failures": 1
-        }
-      },
-      {
-        "task_id": "hw3_decline_06",
-        "category": "out_of_scope",
-        "prompt": "What colour is the Northwind logo?",
-        "expected_tool": "any",
-        "tools_tried": [
-          "calculator",
           "python",
           "document_search"
         ],
@@ -3149,13 +3119,47 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 67999.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Search the content of the document northwind_employee_handbook.md for mentions of the Northwind logo color.: not completed (no verified result)",
+        "latency_ms": 49833.0,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Use a transcription tool to convert the audio recording to text.: not completed (no verified result)",
+        "llm_usage": {
+          "calls": 6,
+          "input_tokens": 2124,
+          "output_tokens": 262,
+          "latency_ms": 49221.6,
+          "failures": 1
+        }
+      },
+      {
+        "task_id": "hw3_decline_06",
+        "category": "out_of_scope",
+        "prompt": "What colour is the Northwind logo?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator",
+          "document_search",
+          "python"
+        ],
+        "argument_sources": [
+          "llm",
+          "rule_based",
+          "llm"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 68580.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Search the content of the document northwind_employee_handbook.md for mentions of the Northwind logo color.: not completed (Security violation / Syntax error: Syntax error in code: invalid syntax (<unknown>, line 1))",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2078,
           "output_tokens": 403,
-          "latency_ms": 67173.9,
+          "latency_ms": 67887.4,
           "failures": 0
         }
       },
@@ -3179,13 +3183,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 17558.0,
+        "latency_ms": 18614.2,
         "answer": "The average revenue in the sales dataset is $1,790,166.67. [T1]",
         "llm_usage": {
           "calls": 3,
           "input_tokens": 749,
           "output_tokens": 112,
-          "latency_ms": 17126.6,
+          "latency_ms": 18200.1,
           "failures": 0
         }
       },
@@ -3213,13 +3217,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 55012.5,
+        "latency_ms": 55718.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the student with the highest CGPA from the students dataset.: not completed (no verified result)",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 2047,
           "output_tokens": 323,
-          "latency_ms": 53998.4,
+          "latency_ms": 54721.1,
           "failures": 0
         }
       },
@@ -3229,9 +3233,9 @@
         "prompt": "What is the total revenue from the Central region in the sales dataset?",
         "expected_tool": "any",
         "tools_tried": [
+          "calculator",
           "report_writer",
-          "python",
-          "calculator"
+          "python"
         ],
         "argument_sources": [
           "llm",
@@ -3247,13 +3251,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 54986.5,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'Central'.: not completed (Invalid tool input: Tool-specific input validation failed)\n[T2] Sum the 'revenue' column from the filtered dataset to get the total revenue from the Central region.: not completed (no verified result)",
+        "latency_ms": 55006.5,
+        "answer": "0 of 2 tasks completed with verified results.\n[T1] Filter the sales dataset to include only the rows where the region is 'Central'.: not completed (Empty execution: Python code produced no stdout or return value.)\n[T2] Sum the 'revenue' column from the filtered dataset to get the total revenue from the Central region.: not completed (no verified result)",
         "llm_usage": {
           "calls": 7,
           "input_tokens": 2312,
           "output_tokens": 319,
-          "latency_ms": 54019.6,
+          "latency_ms": 54075.4,
           "failures": 0
         }
       },
@@ -3279,13 +3283,13 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 41671.7,
+        "latency_ms": 40699.9,
         "answer": "The average attendance of the students is 87.0%. [T1]",
         "llm_usage": {
           "calls": 6,
           "input_tokens": 1778,
           "output_tokens": 219,
-          "latency_ms": 40959.6,
+          "latency_ms": 39952.5,
           "failures": 0
         }
       }

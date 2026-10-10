@@ -40,9 +40,7 @@ def run(arguments: list, env: dict) -> None:
     command = [sys.executable, str(PROJECT_ROOT / "experiments" / "e2e_harness.py"), "--phases", phases, *arguments]
     started = time.time()
     # The harness writes UTF-8 (LLM answers can hold any character); the console code page may not decode it.
-    result = subprocess.run(
-        command, env=env, capture_output=True, encoding="utf-8", errors="replace", check=False
-    )
+    result = subprocess.run(command, env=env, capture_output=True, encoding="utf-8", errors="replace", check=False)
     summary = next(
         (line for line in result.stdout.splitlines() if line.startswith("cold")), result.stderr[-300:].strip()
     )
