@@ -195,7 +195,10 @@ and a test fails if the models drift from the migrations.
 
 ## Configuration
 
-Everything is optional; see `.env.example` for the full list.
+Everything is optional; see `.env.example` for the full list. Set these as
+environment variables, or copy `.env.example` to `.env` and start the API with
+`uvicorn backend.api.main:app --reload --env-file .env` (without `--env-file`,
+settings read from the process environment, such as the LLM provider, are ignored).
 
 | Variable | Effect |
 |---|---|
