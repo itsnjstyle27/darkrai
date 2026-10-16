@@ -81,7 +81,7 @@ OPPOSITES.update({value: key for key, value in list(OPPOSITES.items())})
 _ARITH_CUES = {
     "add": r"^\s*(?:add|sum)\b|\bplus\b",
     "sub": r"^\s*(?:subtract|deduct)\b|\bminus\b",
-    "mul": r"^\s*multiply\b|\btimes\b|\bmultiplied by\b|\bproduct of\b",
+    "mul": r"^\s*multiply\b|\btimes\b|\bmultiplied by\b|\bproduct of\b|\bmultiplication of\b",
     "div": r"^\s*divide\b|\bdivided by\b|\bquotient\b",
     "pct": r"%|\bpercent(?:age)?\b|\bper cent\b",
     "pow": r"\bto the power\b|\braised to\b",

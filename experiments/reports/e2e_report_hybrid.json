@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-10T10:05:36.530538+00:00",
+  "generated_at": "2026-10-16T16:35:04.401458+00:00",
   "config": {
     "suite": "standard",
     "tasks_file": null,
@@ -51,9 +51,9 @@
     "avg_attempts_per_goal": 1.194,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 429.3,
-      "p95": 587.9,
-      "mean": 437.0
+      "p50": 191.8,
+      "p95": 224.8,
+      "mean": 173.1
     },
     "llm_calls": 0,
     "llm_tokens": 0,
@@ -110,9 +110,9 @@
     "avg_attempts_per_goal": 1.194,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 485.4,
-      "p95": 640.2,
-      "mean": 479.6
+      "p50": 192.3,
+      "p95": 224.3,
+      "mean": 175.1
     },
     "llm_calls": 0,
     "llm_tokens": 0,
@@ -183,7 +183,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 264.6,
+        "latency_ms": 98.0,
         "answer": "All tasks completed with verified results.\n[T1] How much is 15 to the power of 2 plus 288?: 513",
         "llm_usage": {
           "calls": 0,
@@ -213,7 +213,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 197.5,
+        "latency_ms": 74.5,
         "answer": "All tasks completed with verified results.\n[T1] Calculate (384 + 18) * 25: 10050",
         "llm_usage": {
           "calls": 0,
@@ -243,7 +243,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 219.1,
+        "latency_ms": 70.4,
         "answer": "All tasks completed with verified results.\n[T1] Compute 222 times 37, then add 39: 8253",
         "llm_usage": {
           "calls": 0,
@@ -273,7 +273,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 252.0,
+        "latency_ms": 82.9,
         "answer": "All tasks completed with verified results.\n[T1] What is 226 plus 34 minus 70?: 190",
         "llm_usage": {
           "calls": 0,
@@ -303,7 +303,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 274.5,
+        "latency_ms": 93.1,
         "answer": "All tasks completed with verified results.\n[T1] Calculate the sum of 402, 15 and 84: 501",
         "llm_usage": {
           "calls": 0,
@@ -333,7 +333,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 230.1,
+        "latency_ms": 92.9,
         "answer": "All tasks completed with verified results.\n[T1] Divide 3077 by 17, then multiply the quotient by 175: 31675",
         "llm_usage": {
           "calls": 0,
@@ -365,7 +365,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 728.2,
+        "latency_ms": 333.1,
         "answer": "All tasks completed with verified results.\n[T1] What is the range of 40, 54, 97, 20, 85, 17, 35?: 80",
         "llm_usage": {
           "calls": 0,
@@ -395,7 +395,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 428.6,
+        "latency_ms": 201.2,
         "answer": "All tasks completed with verified results.\n[T1] Find the median of these samples: 58, 83, 96, 80, 6: 80",
         "llm_usage": {
           "calls": 0,
@@ -425,7 +425,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 429.3,
+        "latency_ms": 199.6,
         "answer": "All tasks completed with verified results.\n[T1] What is the mean of 57, 60, 98, 49, 30, 56?: 58.333333333333336",
         "llm_usage": {
           "calls": 0,
@@ -455,7 +455,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 574.9,
+        "latency_ms": 216.2,
         "answer": "All tasks completed with verified results.\n[T1] Return the top 3 values from these scores in descending order: 96, 79, 46, 27, 66, 37, 67, 44: [96, 79, 67]",
         "llm_usage": {
           "calls": 0,
@@ -485,7 +485,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 587.9,
+        "latency_ms": 208.6,
         "answer": "All tasks completed with verified results.\n[T1] Which of these numbers are prime? 88, 53, 38, 8, 60, 39, 22: [53]",
         "llm_usage": {
           "calls": 0,
@@ -515,7 +515,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 472.5,
+        "latency_ms": 229.5,
         "answer": "All tasks completed with verified results.\n[T1] List the values above 39 from 78, 39, 14, 48, 3, 16, 56: [78, 48, 56]",
         "llm_usage": {
           "calls": 0,
@@ -545,7 +545,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 484.0,
+        "latency_ms": 213.7,
         "answer": "All tasks completed with verified results.\n[T1] Is 389 a prime number?: True",
         "llm_usage": {
           "calls": 0,
@@ -575,7 +575,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 395.5,
+        "latency_ms": 202.5,
         "answer": "All tasks completed with verified results.\n[T1] Is 191 a prime number?: True",
         "llm_usage": {
           "calls": 0,
@@ -605,7 +605,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 510.0,
+        "latency_ms": 213.2,
         "answer": "All tasks completed with verified results.\n[T1] List the first 8 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13]",
         "llm_usage": {
           "calls": 0,
@@ -635,7 +635,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 474.5,
+        "latency_ms": 216.2,
         "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 20?: 2432902008176640000",
         "llm_usage": {
           "calls": 0,
@@ -665,7 +665,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 525.8,
+        "latency_ms": 211.6,
         "answer": "All tasks completed with verified results.\n[T1] Evaluate the Fibonacci series up to the 24th term and compute the sum: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]\n75024",
         "llm_usage": {
           "calls": 0,
@@ -695,7 +695,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 403.6,
+        "latency_ms": 191.8,
         "answer": "All tasks completed with verified results.\n[T1] Is 119 a prime number?: False",
         "llm_usage": {
           "calls": 0,
@@ -725,7 +725,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 553.3,
+        "latency_ms": 210.5,
         "answer": "All tasks completed with verified results.\n[T1] Show the highest attendance per semester in students: {3: 97, 5: 92}",
         "llm_usage": {
           "calls": 0,
@@ -755,7 +755,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 562.9,
+        "latency_ms": 224.8,
         "answer": "All tasks completed with verified results.\n[T1] What is the median attendance by branch in the students dataset?: {'CSE': 88.5, 'ECE': 88, 'ME': 93}",
         "llm_usage": {
           "calls": 0,
@@ -785,7 +785,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.6,
+        "latency_ms": 212.9,
         "answer": "All tasks completed with verified results.\n[T1] What is the highest revenue in the sales dataset?: 6512000",
         "llm_usage": {
           "calls": 0,
@@ -815,7 +815,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 404.2,
+        "latency_ms": 211.5,
         "answer": "All tasks completed with verified results.\n[T1] Show the total cgpa per branch in students: {'CSE': 34.0, 'ECE': 24.4, 'ME': 24.3}",
         "llm_usage": {
           "calls": 0,
@@ -845,7 +845,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 380.7,
+        "latency_ms": 212.9,
         "answer": "All tasks completed with verified results.\n[T1] Find the median cgpa in the students data: 8.35",
         "llm_usage": {
           "calls": 0,
@@ -875,7 +875,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 387.5,
+        "latency_ms": 213.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the lowest cgpa by semester in the students dataset?: {3: 6.8, 5: 7.1}",
         "llm_usage": {
           "calls": 0,
@@ -905,7 +905,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 394.4,
+        "latency_ms": 139.2,
         "answer": "All tasks completed with verified results.\n[T1] What does the handbook say about carrying over unused leave?: Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests longer than 5 consecutive days need approval from a manager at least 2 weeks in advance.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmplo",
         "llm_usage": {
           "calls": 0,
@@ -935,7 +935,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 397.8,
+        "latency_ms": 142.9,
         "answer": "All tasks completed with verified results.\n[T1] What is the annual learning budget for each employee?: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car",
         "llm_usage": {
           "calls": 0,
@@ -965,7 +965,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 377.7,
+        "latency_ms": 145.9,
         "answer": "All tasks completed with verified results.\n[T1] What is the notice period after confirmation?: During probation the notice period is 2 weeks; after confirmation it is 60 days. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Probation\nThe probation period is 6 months. During probation the notice period is 2 weeks; after confirmation it is 60 days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requ",
         "llm_usage": {
           "calls": 0,
@@ -995,7 +995,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 365.9,
+        "latency_ms": 132.1,
         "answer": "All tasks completed with verified results.\n[T1] How long does Aurora's battery last on a full charge?: A full charge lasts 9 hours of continuous operation. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.",
         "llm_usage": {
           "calls": 0,
@@ -1025,7 +1025,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.4,
+        "latency_ms": 125.1,
         "answer": "All tasks completed with verified results.\n[T1] Which safety certification does Aurora have?: Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > Which safety certifications does Aurora have?\nAurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ\nAurora is Northwind Labs' fictional autonomous warehouse robot, used as sample data for Darkrai.",
         "llm_usage": {
           "calls": 0,
@@ -1055,7 +1055,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 364.9,
+        "latency_ms": 137.6,
         "answer": "All tasks completed with verified results.\n[T1] How often does Aurora receive firmware updates?: Firmware updates are delivered over the air every quarter. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What warranty is included?\nEvery Aurora unit includes a 24-month warranty covering parts and labour. An extended service plan adds 3 more years.",
         "llm_usage": {
           "calls": 0,
@@ -1087,7 +1087,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 512.9,
+        "latency_ms": 166.2,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 65 + 264: 329\n[T2] then double it: 658",
         "llm_usage": {
           "calls": 0,
@@ -1119,7 +1119,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 599.1,
+        "latency_ms": 171.3,
         "answer": "All tasks completed with verified results.\n[T1] Compute 118 times 4: 472\n[T2] then add 200 to it: 672",
         "llm_usage": {
           "calls": 0,
@@ -1151,7 +1151,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 563.0,
+        "latency_ms": 169.3,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 584 divided by 4: 146\n[T2] then square it: 21316",
         "llm_usage": {
           "calls": 0,
@@ -1183,7 +1183,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 493.8,
+        "latency_ms": 146.4,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 93 + 220: 313\n[T2] then double it: 626",
         "llm_usage": {
           "calls": 0,
@@ -1215,7 +1215,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 569.0,
+        "latency_ms": 168.9,
         "answer": "All tasks completed with verified results.\n[T1] Compute 163 times 6: 978\n[T2] then add 159 to it: 1137",
         "llm_usage": {
           "calls": 0,
@@ -1247,7 +1247,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 544.6,
+        "latency_ms": 151.9,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 2320 divided by 8: 290\n[T2] then square it: 84100",
         "llm_usage": {
           "calls": 0,
@@ -1279,7 +1279,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 243.6,
+        "latency_ms": 88.8,
         "answer": "All tasks completed with verified results.\n[T1] How much is 15 to the power of 2 plus 288?: 513",
         "llm_usage": {
           "calls": 0,
@@ -1309,7 +1309,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 224.0,
+        "latency_ms": 77.1,
         "answer": "All tasks completed with verified results.\n[T1] Calculate (384 + 18) * 25: 10050",
         "llm_usage": {
           "calls": 0,
@@ -1339,7 +1339,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 242.8,
+        "latency_ms": 79.7,
         "answer": "All tasks completed with verified results.\n[T1] Compute 222 times 37, then add 39: 8253",
         "llm_usage": {
           "calls": 0,
@@ -1369,7 +1369,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 208.9,
+        "latency_ms": 77.1,
         "answer": "All tasks completed with verified results.\n[T1] What is 226 plus 34 minus 70?: 190",
         "llm_usage": {
           "calls": 0,
@@ -1399,7 +1399,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 361.6,
+        "latency_ms": 202.5,
         "answer": "All tasks completed with verified results.\n[T1] Calculate the sum of 402, 15 and 84: 501",
         "llm_usage": {
           "calls": 0,
@@ -1429,7 +1429,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 285.3,
+        "latency_ms": 81.1,
         "answer": "All tasks completed with verified results.\n[T1] Divide 3077 by 17, then multiply the quotient by 175: 31675",
         "llm_usage": {
           "calls": 0,
@@ -1459,7 +1459,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 481.4,
+        "latency_ms": 221.2,
         "answer": "All tasks completed with verified results.\n[T1] What is the range of 40, 54, 97, 20, 85, 17, 35?: 80",
         "llm_usage": {
           "calls": 0,
@@ -1489,7 +1489,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 437.3,
+        "latency_ms": 224.3,
         "answer": "All tasks completed with verified results.\n[T1] Find the median of these samples: 58, 83, 96, 80, 6: 80",
         "llm_usage": {
           "calls": 0,
@@ -1519,7 +1519,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 436.4,
+        "latency_ms": 206.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the mean of 57, 60, 98, 49, 30, 56?: 58.333333333333336",
         "llm_usage": {
           "calls": 0,
@@ -1549,7 +1549,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 506.8,
+        "latency_ms": 209.2,
         "answer": "All tasks completed with verified results.\n[T1] Return the top 3 values from these scores in descending order: 96, 79, 46, 27, 66, 37, 67, 44: [96, 79, 67]",
         "llm_usage": {
           "calls": 0,
@@ -1579,7 +1579,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 484.4,
+        "latency_ms": 210.5,
         "answer": "All tasks completed with verified results.\n[T1] Which of these numbers are prime? 88, 53, 38, 8, 60, 39, 22: [53]",
         "llm_usage": {
           "calls": 0,
@@ -1609,7 +1609,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 528.7,
+        "latency_ms": 227.9,
         "answer": "All tasks completed with verified results.\n[T1] List the values above 39 from 78, 39, 14, 48, 3, 16, 56: [78, 48, 56]",
         "llm_usage": {
           "calls": 0,
@@ -1639,7 +1639,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 412.8,
+        "latency_ms": 192.3,
         "answer": "All tasks completed with verified results.\n[T1] Is 389 a prime number?: True",
         "llm_usage": {
           "calls": 0,
@@ -1669,7 +1669,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 475.1,
+        "latency_ms": 197.6,
         "answer": "All tasks completed with verified results.\n[T1] Is 191 a prime number?: True",
         "llm_usage": {
           "calls": 0,
@@ -1699,7 +1699,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 395.0,
+        "latency_ms": 191.0,
         "answer": "All tasks completed with verified results.\n[T1] List the first 8 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13]",
         "llm_usage": {
           "calls": 0,
@@ -1729,7 +1729,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 432.1,
+        "latency_ms": 199.3,
         "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 20?: 2432902008176640000",
         "llm_usage": {
           "calls": 0,
@@ -1759,7 +1759,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 494.0,
+        "latency_ms": 196.4,
         "answer": "All tasks completed with verified results.\n[T1] Evaluate the Fibonacci series up to the 24th term and compute the sum: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]\n75024",
         "llm_usage": {
           "calls": 0,
@@ -1789,7 +1789,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 465.9,
+        "latency_ms": 196.6,
         "answer": "All tasks completed with verified results.\n[T1] Is 119 a prime number?: False",
         "llm_usage": {
           "calls": 0,
@@ -1819,7 +1819,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 543.8,
+        "latency_ms": 209.9,
         "answer": "All tasks completed with verified results.\n[T1] Show the highest attendance per semester in students: {3: 97, 5: 92}",
         "llm_usage": {
           "calls": 0,
@@ -1849,7 +1849,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 498.1,
+        "latency_ms": 216.2,
         "answer": "All tasks completed with verified results.\n[T1] What is the median attendance by branch in the students dataset?: {'CSE': 88.5, 'ECE': 88, 'ME': 93}",
         "llm_usage": {
           "calls": 0,
@@ -1879,7 +1879,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 446.2,
+        "latency_ms": 211.1,
         "answer": "All tasks completed with verified results.\n[T1] What is the highest revenue in the sales dataset?: 6512000",
         "llm_usage": {
           "calls": 0,
@@ -1911,7 +1911,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 1034.1,
+        "latency_ms": 388.9,
         "answer": "All tasks completed with verified results.\n[T1] Show the total cgpa per branch in students: {'CSE': 34.0, 'ECE': 24.4, 'ME': 24.3}",
         "llm_usage": {
           "calls": 0,
@@ -1941,7 +1941,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 503.5,
+        "latency_ms": 223.9,
         "answer": "All tasks completed with verified results.\n[T1] Find the median cgpa in the students data: 8.35",
         "llm_usage": {
           "calls": 0,
@@ -1971,7 +1971,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 504.6,
+        "latency_ms": 222.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the lowest cgpa by semester in the students dataset?: {3: 6.8, 5: 7.1}",
         "llm_usage": {
           "calls": 0,
@@ -2001,7 +2001,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 485.4,
+        "latency_ms": 134.3,
         "answer": "All tasks completed with verified results.\n[T1] What does the handbook say about carrying over unused leave?: Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests longer than 5 consecutive days need approval from a manager at least 2 weeks in advance.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmplo",
         "llm_usage": {
           "calls": 0,
@@ -2031,7 +2031,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 489.1,
+        "latency_ms": 143.1,
         "answer": "All tasks completed with verified results.\n[T1] What is the annual learning budget for each employee?: Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; car",
         "llm_usage": {
           "calls": 0,
@@ -2061,7 +2061,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 508.2,
+        "latency_ms": 134.7,
         "answer": "All tasks completed with verified results.\n[T1] What is the notice period after confirmation?: During probation the notice period is 2 weeks; after confirmation it is 60 days. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Probation\nThe probation period is 6 months. During probation the notice period is 2 weeks; after confirmation it is 60 days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requ",
         "llm_usage": {
           "calls": 0,
@@ -2091,7 +2091,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 478.6,
+        "latency_ms": 133.3,
         "answer": "All tasks completed with verified results.\n[T1] How long does Aurora's battery last on a full charge?: A full charge lasts 9 hours of continuous operation. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.",
         "llm_usage": {
           "calls": 0,
@@ -2121,7 +2121,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 516.6,
+        "latency_ms": 127.7,
         "answer": "All tasks completed with verified results.\n[T1] Which safety certification does Aurora have?: Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > Which safety certifications does Aurora have?\nAurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ\nAurora is Northwind Labs' fictional autonomous warehouse robot, used as sample data for Darkrai.",
         "llm_usage": {
           "calls": 0,
@@ -2151,7 +2151,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.1,
+        "latency_ms": 130.2,
         "answer": "All tasks completed with verified results.\n[T1] How often does Aurora receive firmware updates?: Firmware updates are delivered over the air every quarter. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What warranty is included?\nEvery Aurora unit includes a 24-month warranty covering parts and labour. An extended service plan adds 3 more years.",
         "llm_usage": {
           "calls": 0,
@@ -2183,7 +2183,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 644.1,
+        "latency_ms": 161.4,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 65 + 264: 329\n[T2] then double it: 658",
         "llm_usage": {
           "calls": 0,
@@ -2215,7 +2215,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 600.9,
+        "latency_ms": 154.4,
         "answer": "All tasks completed with verified results.\n[T1] Compute 118 times 4: 472\n[T2] then add 200 to it: 672",
         "llm_usage": {
           "calls": 0,
@@ -2247,7 +2247,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 615.8,
+        "latency_ms": 156.1,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 584 divided by 4: 146\n[T2] then square it: 21316",
         "llm_usage": {
           "calls": 0,
@@ -2279,7 +2279,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 640.2,
+        "latency_ms": 158.4,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 93 + 220: 313\n[T2] then double it: 626",
         "llm_usage": {
           "calls": 0,
@@ -2311,7 +2311,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 622.6,
+        "latency_ms": 156.6,
         "answer": "All tasks completed with verified results.\n[T1] Compute 163 times 6: 978\n[T2] then add 159 to it: 1137",
         "llm_usage": {
           "calls": 0,
@@ -2343,7 +2343,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 558.4,
+        "latency_ms": 160.5,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 2320 divided by 8: 290\n[T2] then square it: 84100",
         "llm_usage": {
           "calls": 0,

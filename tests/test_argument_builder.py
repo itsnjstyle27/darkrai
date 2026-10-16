@@ -24,6 +24,10 @@ from backend.tools.python_executor import PythonExecutorTool
         ("Calculate the mathematical average of laptop prices: 50000 and 60000", 55000),
         ("What is 2 to the power of 10?", 1024),
         ("Calculate 40 + 2, then multiply the result by 3", 126),
+        # A grouped operand (was: the model summed all three numbers to 17, verified).
+        ("Add 5 to the multiplication of 6 and 6", 41),
+        ("Add 5 to the product of 6 and 6", 41),
+        ("Subtract 4 from the sum of 10 and 20", 26),
         ("Calculate 20 - 5, then subtract 3 from it.", 12),
     ],
 )

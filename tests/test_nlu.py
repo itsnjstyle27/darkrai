@@ -144,6 +144,8 @@ def test_frames_decline_when_anything_is_unaccounted_for(context, fr, text, reas
         # Post-hoc, after the blind set-3 run (prompts differ from set 3):
         ("arith.mul", "A van covers 240 km on 20 litres. How many km does it cover per litre?", "per unit"),
         ("arith.div_rev", "900 seeds are sown equally in 30 trays. How many seeds go in each tray?", "How many"),
+        # Read as 5 + 6 + 6 = 17 and verified; "multiplication of" contradicts a plain sum.
+        ("arith.add", "Add 5 to the multiplication of 6 and 6", "language model read"),
     ],
 )
 def test_arithmetic_frames_respect_syntax_ranges_and_conditions(context, name, text, reason):

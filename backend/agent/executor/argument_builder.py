@@ -25,6 +25,7 @@ from backend.agent.text_rules import (
 )
 
 NUM = r"\d+(?:\.\d+)?"
+OPERAND = rf"{NUM}|\([^()]*\)"
 NUM_LIST = rf"{NUM}(?:\s*(?:,\s*and|,|\band\b|&|\bplus\b)\s*{NUM})+"
 
 
@@ -47,7 +48,7 @@ def _aggregate(match: re.Match) -> str:
         return match.group(0)
     if kind in ("sum", "total"):
         return f" ({' + '.join(items)}) "
-    if kind == "product":
+    if kind in ("product", "multiplication"):
         return f" ({' * '.join(items)}) "
     return f" (({' + '.join(items)}) / {len(items)}) "
 
@@ -56,7 +57,7 @@ def _rewrite_phrases(clause: str) -> str:
     s = clause
     s = re.sub(rf"({NUM})\s*(?:%|percent)\s+of\s+({NUM})", r" (\1 / 100 * \2) ", s)
     s = re.sub(
-        rf"\b(?P<kind>sum|total|product|average|mean)\b[^0-9]{{0,40}}?(?P<items>{NUM_LIST})",
+        rf"\b(?P<kind>sum|total|product|multiplication|average|mean)\b[^0-9]{{0,40}}?(?P<items>{NUM_LIST})",
         _aggregate,
         s,
     )
@@ -66,10 +67,11 @@ def _rewrite_phrases(clause: str) -> str:
     s = re.sub(rf"({NUM})\s+squared\b", r" (\1 ** 2) ", s)
     s = re.sub(rf"({NUM})\s+cubed\b", r" (\1 ** 3) ", s)
     # Verb-first forms: "add A and B", "subtract A from B", "multiply A by B", "divide A by B".
-    s = re.sub(rf"\badd\s+({NUM})\s+(?:and|to)\s+({NUM})", r" (\1 + \2) ", s)
-    s = re.sub(rf"\bsubtract\s+({NUM})\s+from\s+({NUM})", r" (\2 - \1) ", s)
-    s = re.sub(rf"\bmultiply\s+({NUM})\s+(?:by|and|with)\s+({NUM})", r" (\1 * \2) ", s)
-    s = re.sub(rf"\bdivide\s+({NUM})\s+by\s+({NUM})", r" (\1 / \2) ", s)
+    # An operand may be a number or a group rewritten above ("add 5 to the product of 6 and 6").
+    s = re.sub(rf"\badd\s+({OPERAND})\s+(?:and|to)\s+(?:the\s+)?({OPERAND})", r" (\1 + \2) ", s)
+    s = re.sub(rf"\bsubtract\s+({OPERAND})\s+from\s+(?:the\s+)?({OPERAND})", r" (\2 - \1) ", s)
+    s = re.sub(rf"\bmultiply\s+({OPERAND})\s+(?:by|and|with)\s+(?:the\s+)?({OPERAND})", r" (\1 * \2) ", s)
+    s = re.sub(rf"\bdivide\s+({OPERAND})\s+by\s+(?:the\s+)?({OPERAND})", r" (\1 / \2) ", s)
     # Infix words.
     s = re.sub(r"(?<=\d)\s*x\s*(?=\d)", " * ", s)
     s = re.sub(r"\bmultiplied\s+by\b|\btimes\b", " * ", s)
