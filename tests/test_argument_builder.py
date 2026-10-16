@@ -28,6 +28,10 @@ from backend.tools.python_executor import PythonExecutorTool
         ("Add 5 to the multiplication of 6 and 6", 41),
         ("Add 5 to the product of 6 and 6", 41),
         ("Subtract 4 from the sum of 10 and 20", 26),
+        # Remainders (was: 63 / 8 = 7.875, verified).
+        ("What is the remainder of 63/8", 7),
+        ("What is the remainder when 63 is divided by 8?", 7),
+        ("What is 63 mod 8?", 7),
         ("Calculate 20 - 5, then subtract 3 from it.", 12),
     ],
 )
@@ -51,6 +55,11 @@ def test_calculator_expressions_compute_the_requested_value(text, expected):
         "Calculate 200 + 300, then subtract 10%",
         "Calculate 8 * 2, then square root it",
         "Calculate 7 * 3, then times 3 and find the median",
+        # Operations the compiler cannot express must decline, not become something else.
+        "Is 63 divisible by 8?",
+        "Round 7.875 to 2 decimal places",
+        "What is the gcd of 12 and 18?",
+        "What is the remainder of 63",
     ],
 )
 def test_calculator_declines_text_that_is_not_one_expression(text):

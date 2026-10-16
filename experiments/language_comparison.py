@@ -30,6 +30,7 @@ SYSTEMS = {
     "model_baseline": ["--language", "model", "--nlu-model", "baseline"],
     "model": ["--language", "model", "--nlu-model", "minilm"],
     "hybrid": ["--language", "hybrid", "--nlu-model", "minilm"],
+    "hybrid_math": ["--language", "hybrid", "--nlu-model", "minilm", "--math-model", "minilm"],
 }
 LLM_SYSTEM = ["--language", "rules", "--llm"]
 

@@ -146,6 +146,11 @@ def test_frames_decline_when_anything_is_unaccounted_for(context, fr, text, reas
         ("arith.div_rev", "900 seeds are sown equally in 30 trays. How many seeds go in each tray?", "How many"),
         # Read as 5 + 6 + 6 = 17 and verified; "multiplication of" contradicts a plain sum.
         ("arith.add", "Add 5 to the multiplication of 6 and 6", "language model read"),
+        # Read as 5 + 3 + 4 = 12 at 100% confidence and verified (the answer is 17).
+        ("arith.add", "John has 5 apples. He buys 3 bags with 4 apples each. How many apples now?", "different roles"),
+        # No frame expresses a remainder: "63 mod 8" was read as 63 - 8 = 55 and verified.
+        ("arith.sub", "What is 63 mod 8?", "no arithmetic frame"),
+        ("arith.div", "What is the remainder of 63/8", "no arithmetic frame"),
     ],
 )
 def test_arithmetic_frames_respect_syntax_ranges_and_conditions(context, name, text, reason):

@@ -13,7 +13,7 @@ import ast
 import re
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from backend.agent.executor.clarify import resolve_dataset
 from backend.agent.text_rules import (
@@ -63,6 +63,13 @@ def _rewrite_phrases(clause: str) -> str:
     )
     s = re.sub(rf"\bdifference\s+between\s+({NUM})\s+and\s+({NUM})", r" (\1 - \2) ", s)
     s = re.sub(rf"\b(?:quotient|ratio)\s+of\s+({NUM})\s+(?:and|to)\s+({NUM})", r" (\1 / \2) ", s)
+    # "the remainder of 63/8", "the remainder when 63 is divided by 8", "63 mod 8".
+    s = re.sub(
+        rf"\bremainder\s+(?:of|when|after)\s+(?:dividing\s+)?({NUM})\s*(?:/|(?:is\s+)?divided\s+by|by)\s*({NUM})",
+        r" (\1 % \2) ",
+        s,
+    )
+    s = re.sub(rf"({NUM})\s+(?:mod|modulo)\s+({NUM})", r" (\1 % \2) ", s)
     s = re.sub(rf"\bsquare\s+root\s+of\s+({NUM})", r" (\1 ** 0.5) ", s)
     s = re.sub(rf"({NUM})\s+squared\b", r" (\1 ** 2) ", s)
     s = re.sub(rf"({NUM})\s+cubed\b", r" (\1 ** 3) ", s)
@@ -132,7 +139,7 @@ def _continuation(clause: str) -> Optional[str]:
 def _tokens_to_expression(text: str, allow_leading_operator: bool = False) -> Optional[str]:
     """Keep numbers, operators, and parentheses; reject runs of bare numbers."""
     text = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", text)  # "round-trip" is not subtraction
-    tokens = re.findall(rf"{NUM}|\*\*|[+\-*/()]", text)
+    tokens = re.findall(rf"{NUM}|\*\*|[+\-*/%()]", text)
     while True:  # drop "()" left behind by parenthetical prose
         joined = " ".join(tokens)
         cleaned = re.sub(r"\(\s*\)", "", joined).split()
@@ -164,11 +171,23 @@ def _has_operator(expression: str) -> bool:
     return any(isinstance(node, ast.BinOp) for node in ast.walk(tree))
 
 
+# Operations the expression compiler cannot express. Left in the text after rewriting,
+# they mean the request would be silently answered as something else: "the remainder
+# of 63/8" was once computed as 63 / 8 = 7.875 and verified.
+UNEXPRESSED_OPERATION = re.compile(
+    r"\b(?:remainders?|mod|modulo|modulus|divisible|round(?:ed)?\s+(?:to|off|up|down)|rounding|"
+    r"gcd|lcm|greatest\s+common|least\s+common|highest\s+common|log|logarithm|sine|cosine|tangent|"
+    r"absolute\s+value|factors?|multiples?|integer\s+part|quotient\s+and)\b"
+)
+
+
 def build_calculator_expression(text: str, upstream_numbers: Optional[List[float]] = None) -> Optional[str]:
     s = normalize(text)
     clauses = re.split(r",?\s*(?:\band\s+)?\bthen\b|;\s*|\bafter\s+that\b", s)
     clauses = [clause for clause in clauses if clause.strip()]
     if not clauses:
+        return None
+    if any(UNEXPRESSED_OPERATION.search(_rewrite_phrases(clause)) for clause in clauses):
         return None
 
     expression: Optional[str] = None
@@ -853,14 +872,40 @@ class ToolArgumentBuilder:
 
     LLM_FIRST = {"report_writer"}
 
-    def __init__(self, llm_generator: Any = None, registry: Any = None, nlu: Any = None, mode: str = "rules"):
+    def __init__(
+        self, llm_generator: Any = None, registry: Any = None, nlu: Any = None, mode: str = "rules", math: Any = None
+    ):
         self.llm_generator = llm_generator
         self.registry = registry
         self.nlu = nlu
         if mode not in LANGUAGE_MODES:
             raise ValueError(f"language mode must be one of {LANGUAGE_MODES}")
         self.mode = mode if nlu is not None else "rules"
+        # The maths model (ml/mathwp) handles multi-step word problems after the frames and rules decline.
+        self.math = math if self.mode != "rules" else None
         self._compiler: Any = None
+
+    def math_based(
+        self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
+    ) -> Optional[ArgumentProposal]:
+        """The maths model's template, filled and checked by ``ml.mathwp.solver``; None when not applicable."""
+        if self.math is None or tool_id != "calculator":
+            return None
+        if upstream and REFERENCE_PATTERN.search(description):
+            return None  # "then double it" continues an earlier result; the rules handle that
+        from ml.mathwp.solver import solve
+
+        template, confidence, alternatives = self.math.predict(description)
+        solution = solve(description, template, confidence)
+        details = {
+            "math_template": template,
+            "confidence": round(confidence, 3),
+            "alternatives": [(name, round(p, 3)) for name, p in alternatives],
+            "model": getattr(self.math, "name", "math"),
+        }
+        if solution.expression is None:
+            return ArgumentProposal(None, "math_model", solution.reason, details)
+        return ArgumentProposal({"expression": solution.expression}, "math_model", solution.reason, details)
 
     def model_based(
         self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
@@ -886,16 +931,17 @@ class ToolArgumentBuilder:
 
         clarification = None
         attempts: List[ArgumentProposal] = []
-        order = {"rules": ["rules"], "model": ["model"], "hybrid": ["model", "rules"]}[self.mode]
+        order = {"rules": ["rules"], "model": ["model", "math"], "hybrid": ["model", "rules", "math"]}[self.mode]
         if tool_id not in MODEL_TOOLS or self.nlu is None:
             order = ["rules"]
+        builders: Dict[str, Callable[..., Optional[ArgumentProposal]]] = {
+            "rules": self.rule_based,
+            "model": self.model_based,
+            "math": self.math_based,
+        }
         for strategy in order:
             try:
-                proposal = (
-                    self.rule_based(tool_id, description, upstream, context)
-                    if strategy == "rules"
-                    else self.model_based(tool_id, description, upstream, context)
-                )
+                proposal = builders[strategy](tool_id, description, upstream, context)
             except ClarificationNeeded as needed:
                 clarification = clarification or needed.clarification
                 continue

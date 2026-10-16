@@ -49,6 +49,7 @@ from experiments.task_suite import (
     generate_split,
     load_handwritten,
 )
+from ml.mathwp.predictor import load_math_predictor
 from ml.nlu.predictor import load_predictor
 from ml.policy.bandit import LinUCBPolicy
 
@@ -57,7 +58,12 @@ REPORTS = PROJECT_ROOT / "experiments" / "reports"
 
 
 def build_services(
-    work_dir: str, online: bool, use_llm: bool, language: str = "rules", nlu_model: str = "auto"
+    work_dir: str,
+    online: bool,
+    use_llm: bool,
+    language: str = "rules",
+    nlu_model: str = "auto",
+    math_model: str = "off",
 ) -> AgentServices:
     os.environ["DARKRAI_TOOL_PERMISSIONS"] = (
         "network,documents:read,workspace:write" if online else "documents:read,workspace:write"
@@ -78,6 +84,7 @@ def build_services(
         approval_policy="auto",
         nlu=nlu,
         language_mode=language,
+        math_model=load_math_predictor(kind=math_model) if language != "rules" and math_model != "off" else None,
     )
 
 
@@ -184,7 +191,7 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
         test = load_handwritten(Path(args.tasks))
         categories = sorted({task.category for task in test})
     with tempfile.TemporaryDirectory(prefix="darkrai-e2e-") as work_dir:
-        services = build_services(work_dir, args.online, args.llm, args.language, args.nlu_model)
+        services = build_services(work_dir, args.online, args.llm, args.language, args.nlu_model, args.math_model)
         cold = [await run_task(services, task) for task in test]
         warm = cold
         if args.phases == "both":
@@ -218,6 +225,8 @@ def default_report_name(args: argparse.Namespace) -> str:
     suffix = "" if args.language == "rules" else f"_{args.language}"
     if args.nlu_model == "baseline":
         suffix += "_baseline"
+    if args.math_model != "off":
+        suffix += "_math"
     if args.llm:
         suffix += "_llm"
     return f"{stem}{suffix}.json"
@@ -235,6 +244,12 @@ def main() -> int:
     parser.add_argument("--language", choices=list(LANGUAGE_MODES), default="rules", help="language understanding mode")
     parser.add_argument(
         "--nlu-model", choices=["auto", "minilm", "baseline"], default="auto", help="which trained model"
+    )
+    parser.add_argument(
+        "--math-model",
+        choices=["off", "auto", "minilm", "baseline"],
+        default="off",
+        help="also use the maths model (ml/mathwp) after the frames and rules",
     )
     parser.add_argument("--online", action="store_true", help="grant network access and include knowledge tasks")
     parser.add_argument("--llm", action="store_true", help="use the configured DARKRAI_LLM_PROVIDER")

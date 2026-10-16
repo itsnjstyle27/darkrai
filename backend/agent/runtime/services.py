@@ -134,6 +134,7 @@ class AgentServices:
         nlu: Any = _UNSET,
         language_mode: Optional[str] = None,
         clarification_policy: Optional[str] = None,
+        math_model: Any = _UNSET,
     ):
         from backend.agent.executor.argument_builder import LANGUAGE_MODES, ToolArgumentBuilder
         from backend.llm.arguments import LLMArgumentGenerator
@@ -161,8 +162,13 @@ class AgentServices:
         if nlu is None and mode != "rules":
             logger.info("No trained language model found; language mode falls back to rules.")
         self.nlu = nlu
+        if math_model is _UNSET:
+            from ml.mathwp.predictor import load_math_predictor
+
+            math_model = load_math_predictor() if mode != "rules" else None
+        self.math_model = math_model
         self.argument_builder = ToolArgumentBuilder(
-            llm_generator=self.argument_generator, registry=self.registry, nlu=nlu, mode=mode
+            llm_generator=self.argument_generator, registry=self.registry, nlu=nlu, mode=mode, math=math_model
         )
         self.language_mode = self.argument_builder.mode
         self.synthesizer = AnswerSynthesizer(self.llm)
@@ -186,6 +192,7 @@ class AgentServices:
             "approval_policy": self.approval_policy,
             "language_mode": self.language_mode,
             "language_model": getattr(self.nlu, "name", None),
+            "math_model": getattr(self.argument_builder.math, "name", None),
             "clarification_policy": self.clarification_policy,
             "tools": self.registry.tool_ids(),
         }

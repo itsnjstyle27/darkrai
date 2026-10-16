@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-16T16:21:57.702767+00:00",
+  "generated_at": "2026-10-16T19:49:04.264885+00:00",
   "config": {
     "suite": "handwritten",
     "tasks_file": "handwritten_v3.json",
@@ -35,6 +35,7 @@
       "approval_policy": "auto",
       "language_mode": "model",
       "language_model": "tfidf_logreg",
+      "math_model": null,
       "clarification_policy": "manual",
       "tools": [
         "calculator",
@@ -54,9 +55,9 @@
     "avg_attempts_per_goal": 2.042,
     "clarifications_asked": 4,
     "latency_ms": {
-      "p50": 346.8,
-      "p95": 593.6,
-      "mean": 349.0
+      "p50": 423.1,
+      "p95": 627.2,
+      "mean": 411.4
     },
     "llm_calls": 0,
     "llm_tokens": 0,
@@ -134,9 +135,9 @@
     "avg_attempts_per_goal": 2.042,
     "clarifications_asked": 4,
     "latency_ms": {
-      "p50": 346.8,
-      "p95": 593.6,
-      "mean": 349.0
+      "p50": 423.1,
+      "p95": 627.2,
+      "mean": 411.4
     },
     "llm_calls": 0,
     "llm_tokens": 0,
@@ -228,7 +229,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 295.7,
+        "latency_ms": 296.7,
         "answer": "All tasks completed with verified results.\n[T1] A ticket costs 250 rupees. How much do 8 tickets cost?: 2000",
         "llm_usage": {
           "calls": 0,
@@ -262,7 +263,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 514.1,
+        "latency_ms": 574.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -296,7 +297,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 352.6,
+        "latency_ms": 454.0,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?: not completed (Could not construct input for tool 'document_search': The language model reads this as arith.div_rev, which document_search cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -326,7 +327,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 192.6,
+        "latency_ms": 226.8,
         "answer": "All tasks completed with verified results.\n[T1] Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?: 15",
         "llm_usage": {
           "calls": 0,
@@ -360,7 +361,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.4,
+        "latency_ms": 449.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
         "llm_usage": {
           "calls": 0,
@@ -394,7 +395,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 352.0,
+        "latency_ms": 448.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A worker earns 650 rupees per day. How much does she earn in 22 days?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.mul, 40%).)",
         "llm_usage": {
           "calls": 0,
@@ -424,7 +425,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 185.8,
+        "latency_ms": 221.3,
         "answer": "All tasks completed with verified results.\n[T1] A cyclist rides at 18 km per hour for 3 hours. How far does she go?: 54",
         "llm_usage": {
           "calls": 0,
@@ -458,7 +459,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 432.3,
+        "latency_ms": 471.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.mul, 41%).)",
         "llm_usage": {
           "calls": 0,
@@ -488,7 +489,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 161.1,
+        "latency_ms": 228.2,
         "answer": "All tasks completed with verified results.\n[T1] If 45 out of 60 students passed, what percentage passed?: 75",
         "llm_usage": {
           "calls": 0,
@@ -522,7 +523,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 315.7,
+        "latency_ms": 474.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (data.count, 25%).)",
         "llm_usage": {
           "calls": 0,
@@ -556,7 +557,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.9,
+        "latency_ms": 402.5,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is 125 multiplied by 8?: not completed (Could not construct input for tool 'calculator': The request says mul, but the language model read arith.square.)",
         "llm_usage": {
           "calls": 0,
@@ -586,7 +587,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 296.2,
+        "latency_ms": 334.3,
         "answer": "All tasks completed with verified results.\n[T1] Add 450, 275 and 125: 850",
         "llm_usage": {
           "calls": 0,
@@ -616,7 +617,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 189.2,
+        "latency_ms": 224.9,
         "answer": "All tasks completed with verified results.\n[T1] What's the product of 14 and 15?: 210",
         "llm_usage": {
           "calls": 0,
@@ -646,7 +647,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 178.6,
+        "latency_ms": 221.2,
         "answer": "All tasks completed with verified results.\n[T1] Find 30 percent of 750: 225",
         "llm_usage": {
           "calls": 0,
@@ -680,7 +681,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 299.3,
+        "latency_ms": 476.6,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the average of 12, 18, 24 and 30?: not completed (Could not construct input for tool 'python': Could not tell which dataset the question is about.)",
         "llm_usage": {
           "calls": 0,
@@ -710,7 +711,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 313.2,
+        "latency_ms": 357.0,
         "answer": "All tasks completed with verified results.\n[T1] Out of 5, 14, 27, 8, 19, which is the largest?: 27",
         "llm_usage": {
           "calls": 0,
@@ -744,7 +745,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 348.9,
+        "latency_ms": 478.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Arrange 31, 4, 17, 9 in descending order: not completed (Could not construct input for tool 'python': The request's sort order contradicts the language model's reading (list.sort_asc).)",
         "llm_usage": {
           "calls": 0,
@@ -778,7 +779,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 363.7,
+        "latency_ms": 468.8,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How many numbers greater than 10 are in 3, 12, 15, 7, 22?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (list.count, 43%).)",
         "llm_usage": {
           "calls": 0,
@@ -812,7 +813,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 385.3,
+        "latency_ms": 482.8,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What's the median of 9, 3, 7, 1, 5, 11?: not completed (Could not construct input for tool 'document_search': The language model reads this as data.median, which document_search cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -842,7 +843,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 314.8,
+        "latency_ms": 344.3,
         "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 8?: 40320",
         "llm_usage": {
           "calls": 0,
@@ -872,7 +873,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 346.8,
+        "latency_ms": 359.7,
         "answer": "All tasks completed with verified results.\n[T1] Check if 57 is prime: False",
         "llm_usage": {
           "calls": 0,
@@ -902,7 +903,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 357.3,
+        "latency_ms": 351.1,
         "answer": "All tasks completed with verified results.\n[T1] List the prime numbers between 20 and 40: [23, 29, 31, 37]",
         "llm_usage": {
           "calls": 0,
@@ -936,7 +937,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 593.6,
+        "latency_ms": 627.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the total revenue from the South region in the sales dataset?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -970,7 +971,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 456.7,
+        "latency_ms": 423.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How many units of Aurora were sold in the sales data?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (data.sum, 42%).)",
         "llm_usage": {
           "calls": 0,
@@ -1000,7 +1001,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 346.8,
+        "latency_ms": 368.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of ECE students?: 83",
         "llm_usage": {
           "calls": 0,
@@ -1030,7 +1031,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 366.1,
+        "latency_ms": 372.6,
         "answer": "All tasks completed with verified results.\n[T1] Which product brought in the least revenue in the sales dataset?: Service Plan: 900000",
         "llm_usage": {
           "calls": 0,
@@ -1060,7 +1061,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 373.3,
+        "latency_ms": 392.3,
         "answer": "All tasks completed with verified results.\n[T1] Which branch has the lowest average attendance among the students?: ECE: 83",
         "llm_usage": {
           "calls": 0,
@@ -1094,7 +1095,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.7,
+        "latency_ms": 497.0,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How many students in semester 5 have a CGPA above 8?: not completed (Could not construct input for tool 'python': Could not tell which column the condition 'above 8' applies to.)",
         "llm_usage": {
           "calls": 0,
@@ -1128,7 +1129,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 563.0,
+        "latency_ms": 494.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What were the total earnings of the North region in the sales dataset?: not completed (Could not construct input for tool 'web_search': The language model reads this as data.sum, which web_search cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -1158,7 +1159,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 346.3,
+        "latency_ms": 343.8,
         "answer": "All tasks completed with verified results.\n[T1] What is the highest CGPA among CSE students?: 9.4",
         "llm_usage": {
           "calls": 0,
@@ -1188,7 +1189,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 360.4,
+        "latency_ms": 365.3,
         "answer": "All tasks completed with verified results.\n[T1] How many sick days do employees get per year?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
         "llm_usage": {
           "calls": 0,
@@ -1222,7 +1223,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 461.3,
+        "latency_ms": 474.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What time do core collaboration hours end?: not completed (Could not construct input for tool 'python': The language model reads this as arith.mul, which python cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -1256,7 +1257,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 696.8,
+        "latency_ms": 695.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How long does the Aurora warranty last?: not completed (Could not construct input for tool 'python': The language model reads this as doc.ask, which python cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -1286,7 +1287,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 360.4,
+        "latency_ms": 356.8,
         "answer": "All tasks completed with verified results.\n[T1] Within how many hours must lost equipment be reported?: Lost or damaged equipment must be reported to IT within 24 hours. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days ",
         "llm_usage": {
           "calls": 0,
@@ -1316,7 +1317,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 350.0,
+        "latency_ms": 364.1,
         "answer": "All tasks completed with verified results.\n[T1] How much weight can Aurora carry on its top deck?: Aurora can carry up to 120 kg on its top deck. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is the top speed?\nAurora travels at up to 2.2 metres per second in open aisles and limits itself to 0.8 metres per second near people.",
         "llm_usage": {
           "calls": 0,
@@ -1346,7 +1347,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 239.4,
+        "latency_ms": 235.4,
         "answer": "All tasks completed with verified results.\n[T1] Multiply 12 by 15, then subtract 30: 150",
         "llm_usage": {
           "calls": 0,
@@ -1380,7 +1381,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 467.8,
+        "latency_ms": 459.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the median of 4, 8, 15, 16, 23, then add 10: not completed (Could not construct input for tool 'python': Could not tell which dataset the question is about.)",
         "llm_usage": {
           "calls": 0,
@@ -1410,7 +1411,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 226.4,
+        "latency_ms": 233.3,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 20 percent of 4500, then divide it by 3: 300",
         "llm_usage": {
           "calls": 0,
@@ -1444,7 +1445,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 398.5,
+        "latency_ms": 492.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Book a cab to the airport at 6 am: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -1478,7 +1479,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 251.7,
+        "latency_ms": 473.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the Wi-Fi password for the office?: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (doc.ask, 28%).)",
         "llm_usage": {
           "calls": 0,
@@ -1512,7 +1513,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 229.4,
+        "latency_ms": 498.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Draft a cover letter for a data analyst role: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -1546,7 +1547,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 234.1,
+        "latency_ms": 453.5,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Who won the cricket world cup in 2011?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (web.ask, 42%).)",
         "llm_usage": {
           "calls": 0,
@@ -1580,7 +1581,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 207.5,
+        "latency_ms": 479.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Convert this audio recording to text: not completed (Could not construct input for tool 'document_search': No available tool can do this; the language model reads it as out of scope (89%).)",
         "llm_usage": {
           "calls": 0,
@@ -1614,7 +1615,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 228.1,
+        "latency_ms": 478.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What colour is the Northwind logo?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (data.min, 37%).)",
         "llm_usage": {
           "calls": 0,
@@ -1653,7 +1654,7 @@
         "clarification_answers": [
           "revenue"
         ],
-        "latency_ms": 340.9,
+        "latency_ms": 361.1,
         "answer": "All tasks completed with verified results.\n[T1] What is the average revenue in the sales dataset?: 1790166.6667",
         "llm_usage": {
           "calls": 0,
@@ -1693,7 +1694,7 @@
         "clarification_answers": [
           "highest"
         ],
-        "latency_ms": 375.7,
+        "latency_ms": 371.4,
         "answer": "All tasks completed with verified results.\n[T1] Which student has the highest CGPA?: Saanvi: 9.4",
         "llm_usage": {
           "calls": 0,
@@ -1759,7 +1760,7 @@
           null,
           null
         ],
-        "latency_ms": 595.3,
+        "latency_ms": 718.6,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the total revenue from the Central region in the sales dataset?: not completed (Could not construct input for tool 'python': 'region' does not match any column of sales. Needs clarification: There is no region called 'Central' in sales. Which region did you mean?)",
         "llm_usage": {
           "calls": 0,
@@ -1798,7 +1799,7 @@
         "clarification_answers": [
           "attendance"
         ],
-        "latency_ms": 336.3,
+        "latency_ms": 368.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of the students?: 87",
         "llm_usage": {
           "calls": 0,
@@ -1830,7 +1831,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 295.7,
+        "latency_ms": 296.7,
         "answer": "All tasks completed with verified results.\n[T1] A ticket costs 250 rupees. How much do 8 tickets cost?: 2000",
         "llm_usage": {
           "calls": 0,
@@ -1864,7 +1865,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 514.1,
+        "latency_ms": 574.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -1898,7 +1899,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 352.6,
+        "latency_ms": 454.0,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] There are 1,200 apples packed equally into 40 boxes. How many apples are in each box?: not completed (Could not construct input for tool 'document_search': The language model reads this as arith.div_rev, which document_search cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -1928,7 +1929,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 192.6,
+        "latency_ms": 226.8,
         "answer": "All tasks completed with verified results.\n[T1] Riya scored 78 and Arjun scored 93. How many more marks did Arjun score?: 15",
         "llm_usage": {
           "calls": 0,
@@ -1962,7 +1963,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.4,
+        "latency_ms": 449.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A phone priced at 15,000 is sold at a 20% discount. What is the discount amount?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
         "llm_usage": {
           "calls": 0,
@@ -1996,7 +1997,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 352.0,
+        "latency_ms": 448.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A worker earns 650 rupees per day. How much does she earn in 22 days?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.mul, 40%).)",
         "llm_usage": {
           "calls": 0,
@@ -2026,7 +2027,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 185.8,
+        "latency_ms": 221.3,
         "answer": "All tasks completed with verified results.\n[T1] A cyclist rides at 18 km per hour for 3 hours. How far does she go?: 54",
         "llm_usage": {
           "calls": 0,
@@ -2060,7 +2061,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 432.3,
+        "latency_ms": 471.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A tank holds 500 litres and fills at 25 litres per minute. How many minutes does it take to fill?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.mul, 41%).)",
         "llm_usage": {
           "calls": 0,
@@ -2090,7 +2091,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 161.1,
+        "latency_ms": 228.2,
         "answer": "All tasks completed with verified results.\n[T1] If 45 out of 60 students passed, what percentage passed?: 75",
         "llm_usage": {
           "calls": 0,
@@ -2124,7 +2125,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 315.7,
+        "latency_ms": 474.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] A rope 84 metres long is cut into pieces of 7 metres each. How many pieces are there?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (data.count, 25%).)",
         "llm_usage": {
           "calls": 0,
@@ -2158,7 +2159,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.9,
+        "latency_ms": 402.5,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is 125 multiplied by 8?: not completed (Could not construct input for tool 'calculator': The request says mul, but the language model read arith.square.)",
         "llm_usage": {
           "calls": 0,
@@ -2188,7 +2189,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 296.2,
+        "latency_ms": 334.3,
         "answer": "All tasks completed with verified results.\n[T1] Add 450, 275 and 125: 850",
         "llm_usage": {
           "calls": 0,
@@ -2218,7 +2219,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 189.2,
+        "latency_ms": 224.9,
         "answer": "All tasks completed with verified results.\n[T1] What's the product of 14 and 15?: 210",
         "llm_usage": {
           "calls": 0,
@@ -2248,7 +2249,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 178.6,
+        "latency_ms": 221.2,
         "answer": "All tasks completed with verified results.\n[T1] Find 30 percent of 750: 225",
         "llm_usage": {
           "calls": 0,
@@ -2282,7 +2283,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 299.3,
+        "latency_ms": 476.6,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the average of 12, 18, 24 and 30?: not completed (Could not construct input for tool 'python': Could not tell which dataset the question is about.)",
         "llm_usage": {
           "calls": 0,
@@ -2312,7 +2313,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 313.2,
+        "latency_ms": 357.0,
         "answer": "All tasks completed with verified results.\n[T1] Out of 5, 14, 27, 8, 19, which is the largest?: 27",
         "llm_usage": {
           "calls": 0,
@@ -2346,7 +2347,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 348.9,
+        "latency_ms": 478.4,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Arrange 31, 4, 17, 9 in descending order: not completed (Could not construct input for tool 'python': The request's sort order contradicts the language model's reading (list.sort_asc).)",
         "llm_usage": {
           "calls": 0,
@@ -2380,7 +2381,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 363.7,
+        "latency_ms": 468.8,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How many numbers greater than 10 are in 3, 12, 15, 7, 22?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (list.count, 43%).)",
         "llm_usage": {
           "calls": 0,
@@ -2414,7 +2415,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 385.3,
+        "latency_ms": 482.8,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What's the median of 9, 3, 7, 1, 5, 11?: not completed (Could not construct input for tool 'document_search': The language model reads this as data.median, which document_search cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -2444,7 +2445,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 314.8,
+        "latency_ms": 344.3,
         "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 8?: 40320",
         "llm_usage": {
           "calls": 0,
@@ -2474,7 +2475,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 346.8,
+        "latency_ms": 359.7,
         "answer": "All tasks completed with verified results.\n[T1] Check if 57 is prime: False",
         "llm_usage": {
           "calls": 0,
@@ -2504,7 +2505,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 357.3,
+        "latency_ms": 351.1,
         "answer": "All tasks completed with verified results.\n[T1] List the prime numbers between 20 and 40: [23, 29, 31, 37]",
         "llm_usage": {
           "calls": 0,
@@ -2538,7 +2539,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 593.6,
+        "latency_ms": 627.2,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the total revenue from the South region in the sales dataset?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -2572,7 +2573,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 456.7,
+        "latency_ms": 423.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How many units of Aurora were sold in the sales data?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (data.sum, 42%).)",
         "llm_usage": {
           "calls": 0,
@@ -2602,7 +2603,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 346.8,
+        "latency_ms": 368.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of ECE students?: 83",
         "llm_usage": {
           "calls": 0,
@@ -2632,7 +2633,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 366.1,
+        "latency_ms": 372.6,
         "answer": "All tasks completed with verified results.\n[T1] Which product brought in the least revenue in the sales dataset?: Service Plan: 900000",
         "llm_usage": {
           "calls": 0,
@@ -2662,7 +2663,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 373.3,
+        "latency_ms": 392.3,
         "answer": "All tasks completed with verified results.\n[T1] Which branch has the lowest average attendance among the students?: ECE: 83",
         "llm_usage": {
           "calls": 0,
@@ -2696,7 +2697,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.7,
+        "latency_ms": 497.0,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How many students in semester 5 have a CGPA above 8?: not completed (Could not construct input for tool 'python': Could not tell which column the condition 'above 8' applies to.)",
         "llm_usage": {
           "calls": 0,
@@ -2730,7 +2731,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 563.0,
+        "latency_ms": 494.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What were the total earnings of the North region in the sales dataset?: not completed (Could not construct input for tool 'web_search': The language model reads this as data.sum, which web_search cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -2760,7 +2761,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 346.3,
+        "latency_ms": 343.8,
         "answer": "All tasks completed with verified results.\n[T1] What is the highest CGPA among CSE students?: 9.4",
         "llm_usage": {
           "calls": 0,
@@ -2790,7 +2791,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 360.4,
+        "latency_ms": 365.3,
         "answer": "All tasks completed with verified results.\n[T1] How many sick days do employees get per year?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
         "llm_usage": {
           "calls": 0,
@@ -2824,7 +2825,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 461.3,
+        "latency_ms": 474.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What time do core collaboration hours end?: not completed (Could not construct input for tool 'python': The language model reads this as arith.mul, which python cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -2858,7 +2859,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 696.8,
+        "latency_ms": 695.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] How long does the Aurora warranty last?: not completed (Could not construct input for tool 'python': The language model reads this as doc.ask, which python cannot answer.)",
         "llm_usage": {
           "calls": 0,
@@ -2888,7 +2889,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 360.4,
+        "latency_ms": 356.8,
         "answer": "All tasks completed with verified results.\n[T1] Within how many hours must lost equipment be reported?: Lost or damaged equipment must be reported to IT within 24 hours. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days ",
         "llm_usage": {
           "calls": 0,
@@ -2918,7 +2919,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 350.0,
+        "latency_ms": 364.1,
         "answer": "All tasks completed with verified results.\n[T1] How much weight can Aurora carry on its top deck?: Aurora can carry up to 120 kg on its top deck. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is the top speed?\nAurora travels at up to 2.2 metres per second in open aisles and limits itself to 0.8 metres per second near people.",
         "llm_usage": {
           "calls": 0,
@@ -2948,7 +2949,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 239.4,
+        "latency_ms": 235.4,
         "answer": "All tasks completed with verified results.\n[T1] Multiply 12 by 15, then subtract 30: 150",
         "llm_usage": {
           "calls": 0,
@@ -2982,7 +2983,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 467.8,
+        "latency_ms": 459.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the median of 4, 8, 15, 16, 23, then add 10: not completed (Could not construct input for tool 'python': Could not tell which dataset the question is about.)",
         "llm_usage": {
           "calls": 0,
@@ -3012,7 +3013,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 226.4,
+        "latency_ms": 233.3,
         "answer": "All tasks completed with verified results.\n[T1] Calculate 20 percent of 4500, then divide it by 3: 300",
         "llm_usage": {
           "calls": 0,
@@ -3046,7 +3047,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 398.5,
+        "latency_ms": 492.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Book a cab to the airport at 6 am: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -3080,7 +3081,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 251.7,
+        "latency_ms": 473.1,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the Wi-Fi password for the office?: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (doc.ask, 28%).)",
         "llm_usage": {
           "calls": 0,
@@ -3114,7 +3115,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 229.4,
+        "latency_ms": 498.9,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Draft a cover letter for a data analyst role: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
         "llm_usage": {
           "calls": 0,
@@ -3148,7 +3149,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 234.1,
+        "latency_ms": 453.5,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Who won the cricket world cup in 2011?: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (web.ask, 42%).)",
         "llm_usage": {
           "calls": 0,
@@ -3182,7 +3183,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 207.5,
+        "latency_ms": 479.3,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] Convert this audio recording to text: not completed (Could not construct input for tool 'document_search': No available tool can do this; the language model reads it as out of scope (89%).)",
         "llm_usage": {
           "calls": 0,
@@ -3216,7 +3217,7 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 228.1,
+        "latency_ms": 478.7,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What colour is the Northwind logo?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (data.min, 37%).)",
         "llm_usage": {
           "calls": 0,
@@ -3255,7 +3256,7 @@
         "clarification_answers": [
           "revenue"
         ],
-        "latency_ms": 340.9,
+        "latency_ms": 361.1,
         "answer": "All tasks completed with verified results.\n[T1] What is the average revenue in the sales dataset?: 1790166.6667",
         "llm_usage": {
           "calls": 0,
@@ -3295,7 +3296,7 @@
         "clarification_answers": [
           "highest"
         ],
-        "latency_ms": 375.7,
+        "latency_ms": 371.4,
         "answer": "All tasks completed with verified results.\n[T1] Which student has the highest CGPA?: Saanvi: 9.4",
         "llm_usage": {
           "calls": 0,
@@ -3361,7 +3362,7 @@
           null,
           null
         ],
-        "latency_ms": 595.3,
+        "latency_ms": 718.6,
         "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the total revenue from the Central region in the sales dataset?: not completed (Could not construct input for tool 'python': 'region' does not match any column of sales. Needs clarification: There is no region called 'Central' in sales. Which region did you mean?)",
         "llm_usage": {
           "calls": 0,
@@ -3400,7 +3401,7 @@
         "clarification_answers": [
           "attendance"
         ],
-        "latency_ms": 336.3,
+        "latency_ms": 368.5,
         "answer": "All tasks completed with verified results.\n[T1] What is the average attendance of the students?: 87",
         "llm_usage": {
           "calls": 0,

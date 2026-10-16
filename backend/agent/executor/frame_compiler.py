@@ -24,6 +24,7 @@ from backend.agent.executor.argument_builder import (
     _ARITHMETIC_INSTRUCTION,
     _BETWEEN,
     _UP_TO,
+    UNEXPRESSED_OPERATION,
     ArgumentProposal,
     BuildContext,
     DatasetQuery,
@@ -240,6 +241,13 @@ class FrameCompiler:
         if op in ("add", "mul"):
             if len(values) < 2:
                 raise FrameDecline(f"{frame.frame} needs at least two numbers.")
+            listed = longest_number_list(head) or []
+            if len(values) > 2 and len(listed) != len(values):
+                # "Add 450, 275 and 125" lists its operands together. "John has 5 apples and buys 3 bags
+                # with 4 apples each" does not: 5 + 3 + 4 = 12 was once verified (the answer is 17).
+                raise FrameDecline(
+                    f"{frame.frame} would combine all {len(values)} numbers, but they play different roles here."
+                )
             expression = (" + " if op == "add" else " * ").join(values)
         elif op in ("sub", "sub_rev", "div", "div_rev", "pow", "ratio_pct", "ratio_pct_rev"):
             need(2)
@@ -603,6 +611,11 @@ def _check_cues(frame: Frame, head: str) -> None:
     """Reject frames that contradict unambiguous words in the request."""
     intent, _, op = frame.frame.partition(".")
     if intent == "arith":
+        unexpressed = UNEXPRESSED_OPERATION.search(head)
+        if unexpressed:
+            # No arithmetic frame means remainder, rounding, gcd, ...; the model would pick the
+            # nearest frame ("63 mod 8" was read as 63 - 8 = 55 and verified).
+            raise FrameDecline(f"The request asks for '{unexpressed.group(0)}', which no arithmetic frame expresses.")
         cued = {family for family, pattern in _ARITH_CUES.items() if re.search(pattern, head)}
         family = _ARITH_FAMILY.get(op)
         if family == "square" and "sqrt" in cued:

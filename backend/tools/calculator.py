@@ -17,6 +17,7 @@ _BINARY_OPS: Dict[type, Callable[[Any, Any], Any]] = {
     ast.Mult: operator.mul,
     ast.Div: operator.truediv,
     ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
     ast.Pow: operator.pow,
 }
 _UNARY_OPS: Dict[type, Callable[[Any], Any]] = {ast.UAdd: operator.pos, ast.USub: operator.neg}
@@ -25,7 +26,7 @@ MAX_MAGNITUDE = 1e100
 
 
 def safe_arithmetic_eval(expression: str) -> float:
-    """Evaluate +, -, *, /, //, ** over numeric literals without ``eval``.
+    """Evaluate +, -, *, /, //, %, ** over numeric literals without ``eval``.
 
     The tool runs inside the API process, so exponent and magnitude caps keep
     inputs such as ``9**9**9`` from pinning a CPU core indefinitely.
@@ -48,7 +49,7 @@ def safe_arithmetic_eval(expression: str) -> float:
                 abs(right) > MAX_EXPONENT or (abs(left) > 1 and abs(right) * math.log10(abs(left)) > 100)
             ):
                 raise CalculatorError("exponent is too large")
-            if isinstance(node.op, (ast.Div, ast.FloorDiv)) and right == 0:
+            if isinstance(node.op, (ast.Div, ast.FloorDiv, ast.Mod)) and right == 0:
                 raise CalculatorError("division by zero")
             value = _BINARY_OPS[type(node.op)](left, right)
             if isinstance(value, complex):

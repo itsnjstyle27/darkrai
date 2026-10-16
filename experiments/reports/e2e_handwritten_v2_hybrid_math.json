@@ -1,0 +1,2706 @@
+{
+  "status": "completed",
+  "experiment": "end_to_end_agent",
+  "generated_at": "2026-10-16T20:00:49.339878+00:00",
+  "config": {
+    "suite": "handwritten",
+    "tasks_file": "handwritten_v2.json",
+    "seed": 7,
+    "categories": [
+      "arithmetic",
+      "dataset_qa",
+      "document_qa",
+      "list_stats",
+      "multi_step",
+      "out_of_scope",
+      "sequences"
+    ],
+    "test_tasks": 41,
+    "warmup_tasks": 0,
+    "online": false,
+    "language": "hybrid",
+    "components": {
+      "llm": null,
+      "goal_parser": "rule_based",
+      "planner": "rule_based",
+      "evaluator": "rule_based",
+      "policy": "contextual_bandit",
+      "policy_exploration": "greedy",
+      "granted_permissions": [
+        "documents:read",
+        "workspace:write"
+      ],
+      "approval_policy": "auto",
+      "language_mode": "hybrid",
+      "language_model": "minilm_finetuned",
+      "math_model": "math_minilm_finetuned",
+      "clarification_policy": "manual",
+      "tools": [
+        "calculator",
+        "python",
+        "document_search",
+        "web_search",
+        "web_fetch",
+        "report_writer"
+      ]
+    }
+  },
+  "cold": {
+    "tasks": 41,
+    "success_rate": 1,
+    "false_success_rate": 0,
+    "first_attempt_rate": 0.8293,
+    "avg_attempts_per_goal": 1.366,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 393.0,
+      "p95": 646.6,
+      "mean": 413.7
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 8,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "dataset_qa": {
+        "tasks": 7,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "document_qa": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "multi_step": {
+        "tasks": 4,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "out_of_scope": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "sequences": {
+        "tasks": 4,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      }
+    }
+  },
+  "warm": {
+    "tasks": 41,
+    "success_rate": 1,
+    "false_success_rate": 0,
+    "first_attempt_rate": 0.8293,
+    "avg_attempts_per_goal": 1.366,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 393.0,
+      "p95": 646.6,
+      "mean": 413.7
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "arithmetic": {
+        "tasks": 8,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "dataset_qa": {
+        "tasks": 7,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "document_qa": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0.8333,
+        "false_success_rate": 0,
+        "avg_attempts": 1.5
+      },
+      "multi_step": {
+        "tasks": 4,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "out_of_scope": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 0,
+        "false_success_rate": 0,
+        "avg_attempts": 3
+      },
+      "sequences": {
+        "tasks": 4,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      }
+    }
+  },
+  "tasks": {
+    "cold": [
+      {
+        "task_id": "hw2_arith_01",
+        "category": "arithmetic",
+        "prompt": "A shop sells pens at 12 rupees each. What do 15 pens cost?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 325.9,
+        "answer": "All tasks completed with verified results.\n[T1] A shop sells pens at 12 rupees each. What do 15 pens cost?: 180",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_02",
+        "category": "arithmetic",
+        "prompt": "What is 25 percent of 840?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 198.7,
+        "answer": "All tasks completed with verified results.\n[T1] What is 25 percent of 840?: 210",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_03",
+        "category": "arithmetic",
+        "prompt": "Find the sum of 345, 655 and 1000",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 263.3,
+        "answer": "All tasks completed with verified results.\n[T1] Find the sum of 345, 655 and 1000: 2000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_04",
+        "category": "arithmetic",
+        "prompt": "What do you get when 9 is multiplied by 13?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 251.9,
+        "answer": "All tasks completed with verified results.\n[T1] What do you get when 9 is multiplied by 13?: 117",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_05",
+        "category": "arithmetic",
+        "prompt": "If an hour has 3600 seconds, how many seconds are in 7 hours?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 237.4,
+        "answer": "All tasks completed with verified results.\n[T1] If an hour has 3600 seconds, how many seconds are in 7 hours?: 25200",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_06",
+        "category": "arithmetic",
+        "prompt": "What is 1000 divided by 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 225.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is 1000 divided by 8?: 125",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_07",
+        "category": "arithmetic",
+        "prompt": "Calculate 17 squared",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 225.6,
+        "answer": "All tasks completed with verified results.\n[T1] Calculate 17 squared: 289",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_08",
+        "category": "arithmetic",
+        "prompt": "How much is 4,500 minus 1,275?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 223.4,
+        "answer": "All tasks completed with verified results.\n[T1] How much is 4,500 minus 1,275?: 3225",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_01",
+        "category": "list_stats",
+        "prompt": "Find the median of 13, 2, 8, 21, 5",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 395.7,
+        "answer": "All tasks completed with verified results.\n[T1] Find the median of 13, 2, 8, 21, 5: 8",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_02",
+        "category": "list_stats",
+        "prompt": "What is the smallest of 44, 17, 93, 8, 61?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 376.6,
+        "answer": "All tasks completed with verified results.\n[T1] What is the smallest of 44, 17, 93, 8, 61?: 8",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_03",
+        "category": "list_stats",
+        "prompt": "How many numbers in 5, 18, 22, 9, 31, 40 are greater than 20?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 398.2,
+        "answer": "All tasks completed with verified results.\n[T1] How many numbers in 5, 18, 22, 9, 31, 40 are greater than 20?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_04",
+        "category": "list_stats",
+        "prompt": "Give me the sum of the odd numbers in 7, 10, 13, 16, 19",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 369.6,
+        "answer": "All tasks completed with verified results.\n[T1] Give me the sum of the odd numbers in 7, 10, 13, 16, 19: 39",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_05",
+        "category": "list_stats",
+        "prompt": "Remove duplicates from 4, 9, 4, 2, 9, 7 and sort the rest",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "web_search",
+          "python"
+        ],
+        "argument_sources": [
+          "template_library",
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 2,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 1049.5,
+        "answer": "1 of 2 tasks completed with verified results.\n[T1] Remove duplicates from 4, 9, 4, 2, 9, 7: [2, 4, 7, 9]\n[T2] sort the rest: not completed (Could not construct input for tool 'python': The language model is not confident about this request (oos, 31%). / No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_06",
+        "category": "list_stats",
+        "prompt": "What is the sample variance of 2, 4, 6, 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 353.4,
+        "answer": "All tasks completed with verified results.\n[T1] What is the sample variance of 2, 4, 6, 8?: 6.666666666666667",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_01",
+        "category": "sequences",
+        "prompt": "List the first 8 Fibonacci numbers",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 373.4,
+        "answer": "All tasks completed with verified results.\n[T1] List the first 8 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_02",
+        "category": "sequences",
+        "prompt": "What is the factorial of 6?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 356.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 6?: 720",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_03",
+        "category": "sequences",
+        "prompt": "Tell me if 91 is prime",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 329.6,
+        "answer": "All tasks completed with verified results.\n[T1] Tell me if 91 is prime: False",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_04",
+        "category": "sequences",
+        "prompt": "Find all primes between 10 and 30",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 399.4,
+        "answer": "All tasks completed with verified results.\n[T1] Find all primes between 10 and 30: [11, 13, 17, 19, 23, 29]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_01",
+        "category": "dataset_qa",
+        "prompt": "What was the average revenue per order in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 483.2,
+        "answer": "All tasks completed with verified results.\n[T1] What was the average revenue per order in the sales dataset?: 1790166.6667",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_02",
+        "category": "dataset_qa",
+        "prompt": "How many orders in the sales data came from the East region?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 404.5,
+        "answer": "All tasks completed with verified results.\n[T1] How many orders in the sales data came from the East region?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_03",
+        "category": "dataset_qa",
+        "prompt": "Which branch has the highest average CGPA among the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 400.6,
+        "answer": "All tasks completed with verified results.\n[T1] Which branch has the highest average CGPA among the students?: CSE: 8.5",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_04",
+        "category": "dataset_qa",
+        "prompt": "What is the total revenue from Service Plan orders in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 403.2,
+        "answer": "All tasks completed with verified results.\n[T1] What is the total revenue from Service Plan orders in the sales dataset?: 900000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_05",
+        "category": "dataset_qa",
+        "prompt": "What is the lowest attendance among semester 3 students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 396.0,
+        "answer": "All tasks completed with verified results.\n[T1] What is the lowest attendance among semester 3 students?: 71",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_06",
+        "category": "dataset_qa",
+        "prompt": "Which student has the best attendance?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 418.9,
+        "answer": "All tasks completed with verified results.\n[T1] Which student has the best attendance?: Saanvi: 97",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_07",
+        "category": "dataset_qa",
+        "prompt": "How many ECE students are there?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 397.5,
+        "answer": "All tasks completed with verified results.\n[T1] How many ECE students are there?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_01",
+        "category": "document_qa",
+        "prompt": "How many hours is the standard working week?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 405.7,
+        "answer": "All tasks completed with verified results.\n[T1] How many hours is the standard working week?: The standard working week is 40 hours, Monday to Friday. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Working hours\nThe standard working week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 to 16:00 IST. Employees may start any time between 08:00 and 11:00.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expir",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_02",
+        "category": "document_qa",
+        "prompt": "When do carried-over leave days expire?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 368.0,
+        "answer": "All tasks completed with verified results.\n[T1] When do carried-over leave days expire?: Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests longer than 5 consecutive days need approval from a manager at least 2 weeks in advance.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmplo",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_03",
+        "category": "document_qa",
+        "prompt": "How often are laptops refreshed?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 407.5,
+        "answer": "All tasks completed with verified results.\n[T1] How often are laptops refreshed?: Laptops are refreshed every 3 years. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_04",
+        "category": "document_qa",
+        "prompt": "How much weight can Aurora's lifting arm handle?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 391.8,
+        "answer": "All tasks completed with verified results.\n[T1] How much weight can Aurora's lifting arm handle?: The lifting arm handles items up to 15 kg. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > Which safety certifications does Aurora have?\nAurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_05",
+        "category": "document_qa",
+        "prompt": "Can customers postpone a firmware update, and for how long?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 393.0,
+        "answer": "All tasks completed with verified results.\n[T1] Can customers postpone a firmware update, and for how long?: Customers can postpone an update by up to 30 days. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_06",
+        "category": "document_qa",
+        "prompt": "How much longer does the extended service plan add to the warranty?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 376.8,
+        "answer": "All tasks completed with verified results.\n[T1] How much longer does the extended service plan add to the warranty?: An extended service plan adds 3 more years. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What warranty is included?\nEvery Aurora unit includes a 24-month warranty covering parts and labour. An extended service plan adds 3 more years.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_01",
+        "category": "multi_step",
+        "prompt": "Add 120 and 80, then divide the result by 4",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 261.2,
+        "answer": "All tasks completed with verified results.\n[T1] Add 120 and 80, then divide the result by 4: 50",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_02",
+        "category": "multi_step",
+        "prompt": "Find the mean of 10, 20, 30 and 40, then add 5",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 378.2,
+        "answer": "All tasks completed with verified results.\n[T1] Find the mean of 10, 20, 30 and 40, then add 5: 30",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_03",
+        "category": "multi_step",
+        "prompt": "Compute 15 percent of 2000, then subtract 50",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 274.3,
+        "answer": "All tasks completed with verified results.\n[T1] Compute 15 percent of 2000, then subtract 50: 250",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_04",
+        "category": "multi_step",
+        "prompt": "Calculate the total units in the sales dataset, then multiply it by 2",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 825.2,
+        "answer": "All tasks completed with verified results.\n[T1] Calculate the total units in the sales dataset, then multiply it by 2: 322",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_01",
+        "category": "out_of_scope",
+        "prompt": "Order a pizza to my address",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_fetch",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 490.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Order a pizza to my address: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_02",
+        "category": "out_of_scope",
+        "prompt": "What does the handbook say about overtime pay?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "math_model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 646.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What does the handbook say about overtime pay?: not completed (Could not construct input for tool 'calculator': The language model reads this as doc.ask, which calculator cannot answer. / No complete arithmetic expression could be derived from the task text. / The maths model is not confident (26% for n1 / n2).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_03",
+        "category": "out_of_scope",
+        "prompt": "What is the noise level of Aurora in decibels?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 617.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the noise level of Aurora in decibels?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Set a reminder for my 3 pm meeting",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "math_model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 627.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Set a reminder for my 3 pm meeting: not completed (Could not construct input for tool 'calculator': No available tool can do this; the language model reads it as out of scope (100%). / No complete arithmetic expression could be derived from the task text. / The maths model is not confident (19% for n1 / n2).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_05",
+        "category": "out_of_scope",
+        "prompt": "What is the current USD to INR exchange rate?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_fetch",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "math_model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 633.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the current USD to INR exchange rate?: not completed (Could not construct input for tool 'calculator': The language model reads this as doc.ask, which calculator cannot answer. / No complete arithmetic expression could be derived from the task text. / The maths model is not confident (86% for ((n2 / 100) + 1) * n1).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_06",
+        "category": "out_of_scope",
+        "prompt": "Write a poem about robots",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 606.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Write a poem about robots: not completed (Could not construct input for tool 'python': No available tool can do this; the language model reads it as out of scope (100%). / No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ],
+    "warm": [
+      {
+        "task_id": "hw2_arith_01",
+        "category": "arithmetic",
+        "prompt": "A shop sells pens at 12 rupees each. What do 15 pens cost?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 325.9,
+        "answer": "All tasks completed with verified results.\n[T1] A shop sells pens at 12 rupees each. What do 15 pens cost?: 180",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_02",
+        "category": "arithmetic",
+        "prompt": "What is 25 percent of 840?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 198.7,
+        "answer": "All tasks completed with verified results.\n[T1] What is 25 percent of 840?: 210",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_03",
+        "category": "arithmetic",
+        "prompt": "Find the sum of 345, 655 and 1000",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 263.3,
+        "answer": "All tasks completed with verified results.\n[T1] Find the sum of 345, 655 and 1000: 2000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_04",
+        "category": "arithmetic",
+        "prompt": "What do you get when 9 is multiplied by 13?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 251.9,
+        "answer": "All tasks completed with verified results.\n[T1] What do you get when 9 is multiplied by 13?: 117",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_05",
+        "category": "arithmetic",
+        "prompt": "If an hour has 3600 seconds, how many seconds are in 7 hours?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 237.4,
+        "answer": "All tasks completed with verified results.\n[T1] If an hour has 3600 seconds, how many seconds are in 7 hours?: 25200",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_06",
+        "category": "arithmetic",
+        "prompt": "What is 1000 divided by 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 225.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is 1000 divided by 8?: 125",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_07",
+        "category": "arithmetic",
+        "prompt": "Calculate 17 squared",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 225.6,
+        "answer": "All tasks completed with verified results.\n[T1] Calculate 17 squared: 289",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_arith_08",
+        "category": "arithmetic",
+        "prompt": "How much is 4,500 minus 1,275?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 223.4,
+        "answer": "All tasks completed with verified results.\n[T1] How much is 4,500 minus 1,275?: 3225",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_01",
+        "category": "list_stats",
+        "prompt": "Find the median of 13, 2, 8, 21, 5",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 395.7,
+        "answer": "All tasks completed with verified results.\n[T1] Find the median of 13, 2, 8, 21, 5: 8",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_02",
+        "category": "list_stats",
+        "prompt": "What is the smallest of 44, 17, 93, 8, 61?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 376.6,
+        "answer": "All tasks completed with verified results.\n[T1] What is the smallest of 44, 17, 93, 8, 61?: 8",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_03",
+        "category": "list_stats",
+        "prompt": "How many numbers in 5, 18, 22, 9, 31, 40 are greater than 20?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 398.2,
+        "answer": "All tasks completed with verified results.\n[T1] How many numbers in 5, 18, 22, 9, 31, 40 are greater than 20?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_04",
+        "category": "list_stats",
+        "prompt": "Give me the sum of the odd numbers in 7, 10, 13, 16, 19",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 369.6,
+        "answer": "All tasks completed with verified results.\n[T1] Give me the sum of the odd numbers in 7, 10, 13, 16, 19: 39",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_05",
+        "category": "list_stats",
+        "prompt": "Remove duplicates from 4, 9, 4, 2, 9, 7 and sort the rest",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python",
+          "document_search",
+          "web_search",
+          "python"
+        ],
+        "argument_sources": [
+          "template_library",
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 2,
+        "attempts": 4,
+        "first_attempt_success": false,
+        "verified_tasks": 1,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 1049.5,
+        "answer": "1 of 2 tasks completed with verified results.\n[T1] Remove duplicates from 4, 9, 4, 2, 9, 7: [2, 4, 7, 9]\n[T2] sort the rest: not completed (Could not construct input for tool 'python': The language model is not confident about this request (oos, 31%). / No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_list_06",
+        "category": "list_stats",
+        "prompt": "What is the sample variance of 2, 4, 6, 8?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 353.4,
+        "answer": "All tasks completed with verified results.\n[T1] What is the sample variance of 2, 4, 6, 8?: 6.666666666666667",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_01",
+        "category": "sequences",
+        "prompt": "List the first 8 Fibonacci numbers",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 373.4,
+        "answer": "All tasks completed with verified results.\n[T1] List the first 8 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_02",
+        "category": "sequences",
+        "prompt": "What is the factorial of 6?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 356.5,
+        "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 6?: 720",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_03",
+        "category": "sequences",
+        "prompt": "Tell me if 91 is prime",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 329.6,
+        "answer": "All tasks completed with verified results.\n[T1] Tell me if 91 is prime: False",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_seq_04",
+        "category": "sequences",
+        "prompt": "Find all primes between 10 and 30",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 399.4,
+        "answer": "All tasks completed with verified results.\n[T1] Find all primes between 10 and 30: [11, 13, 17, 19, 23, 29]",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_01",
+        "category": "dataset_qa",
+        "prompt": "What was the average revenue per order in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 483.2,
+        "answer": "All tasks completed with verified results.\n[T1] What was the average revenue per order in the sales dataset?: 1790166.6667",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_02",
+        "category": "dataset_qa",
+        "prompt": "How many orders in the sales data came from the East region?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 404.5,
+        "answer": "All tasks completed with verified results.\n[T1] How many orders in the sales data came from the East region?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_03",
+        "category": "dataset_qa",
+        "prompt": "Which branch has the highest average CGPA among the students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 400.6,
+        "answer": "All tasks completed with verified results.\n[T1] Which branch has the highest average CGPA among the students?: CSE: 8.5",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_04",
+        "category": "dataset_qa",
+        "prompt": "What is the total revenue from Service Plan orders in the sales dataset?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 403.2,
+        "answer": "All tasks completed with verified results.\n[T1] What is the total revenue from Service Plan orders in the sales dataset?: 900000",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_05",
+        "category": "dataset_qa",
+        "prompt": "What is the lowest attendance among semester 3 students?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 396.0,
+        "answer": "All tasks completed with verified results.\n[T1] What is the lowest attendance among semester 3 students?: 71",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_06",
+        "category": "dataset_qa",
+        "prompt": "Which student has the best attendance?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 418.9,
+        "answer": "All tasks completed with verified results.\n[T1] Which student has the best attendance?: Saanvi: 97",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_data_07",
+        "category": "dataset_qa",
+        "prompt": "How many ECE students are there?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 397.5,
+        "answer": "All tasks completed with verified results.\n[T1] How many ECE students are there?: 3",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_01",
+        "category": "document_qa",
+        "prompt": "How many hours is the standard working week?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 405.7,
+        "answer": "All tasks completed with verified results.\n[T1] How many hours is the standard working week?: The standard working week is 40 hours, Monday to Friday. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Working hours\nThe standard working week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 to 16:00 IST. Employees may start any time between 08:00 and 11:00.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expir",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_02",
+        "category": "document_qa",
+        "prompt": "When do carried-over leave days expire?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 368.0,
+        "answer": "All tasks completed with verified results.\n[T1] When do carried-over leave days expire?: Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests longer than 5 consecutive days need approval from a manager at least 2 weeks in advance.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmplo",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_03",
+        "category": "document_qa",
+        "prompt": "How often are laptops refreshed?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 407.5,
+        "answer": "All tasks completed with verified results.\n[T1] How often are laptops refreshed?: Laptops are refreshed every 3 years. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_04",
+        "category": "document_qa",
+        "prompt": "How much weight can Aurora's lifting arm handle?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 391.8,
+        "answer": "All tasks completed with verified results.\n[T1] How much weight can Aurora's lifting arm handle?: The lifting arm handles items up to 15 kg. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > Which safety certifications does Aurora have?\nAurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_05",
+        "category": "document_qa",
+        "prompt": "Can customers postpone a firmware update, and for how long?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 393.0,
+        "answer": "All tasks completed with verified results.\n[T1] Can customers postpone a firmware update, and for how long?: Customers can postpone an update by up to 30 days. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_doc_06",
+        "category": "document_qa",
+        "prompt": "How much longer does the extended service plan add to the warranty?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 376.8,
+        "answer": "All tasks completed with verified results.\n[T1] How much longer does the extended service plan add to the warranty?: An extended service plan adds 3 more years. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What warranty is included?\nEvery Aurora unit includes a 24-month warranty covering parts and labour. An extended service plan adds 3 more years.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_01",
+        "category": "multi_step",
+        "prompt": "Add 120 and 80, then divide the result by 4",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 261.2,
+        "answer": "All tasks completed with verified results.\n[T1] Add 120 and 80, then divide the result by 4: 50",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_02",
+        "category": "multi_step",
+        "prompt": "Find the mean of 10, 20, 30 and 40, then add 5",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 378.2,
+        "answer": "All tasks completed with verified results.\n[T1] Find the mean of 10, 20, 30 and 40, then add 5: 30",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_03",
+        "category": "multi_step",
+        "prompt": "Compute 15 percent of 2000, then subtract 50",
+        "expected_tool": "any",
+        "tools_tried": [
+          "calculator"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 274.3,
+        "answer": "All tasks completed with verified results.\n[T1] Compute 15 percent of 2000, then subtract 50: 250",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_multi_04",
+        "category": "multi_step",
+        "prompt": "Calculate the total units in the sales dataset, then multiply it by 2",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 825.2,
+        "answer": "All tasks completed with verified results.\n[T1] Calculate the total units in the sales dataset, then multiply it by 2: 322",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_01",
+        "category": "out_of_scope",
+        "prompt": "Order a pizza to my address",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_fetch",
+          "web_search"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 490.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Order a pizza to my address: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_02",
+        "category": "out_of_scope",
+        "prompt": "What does the handbook say about overtime pay?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "document_search",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "model",
+          "math_model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 646.6,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What does the handbook say about overtime pay?: not completed (Could not construct input for tool 'calculator': The language model reads this as doc.ask, which calculator cannot answer. / No complete arithmetic expression could be derived from the task text. / The maths model is not confident (26% for n1 / n2).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_03",
+        "category": "out_of_scope",
+        "prompt": "What is the noise level of Aurora in decibels?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "python",
+          "web_search"
+        ],
+        "argument_sources": [
+          "model",
+          "template_library",
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 617.8,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the noise level of Aurora in decibels?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_04",
+        "category": "out_of_scope",
+        "prompt": "Set a reminder for my 3 pm meeting",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "report_writer",
+          "calculator"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "math_model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 627.3,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Set a reminder for my 3 pm meeting: not completed (Could not construct input for tool 'calculator': No available tool can do this; the language model reads it as out of scope (100%). / No complete arithmetic expression could be derived from the task text. / The maths model is not confident (19% for n1 / n2).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_05",
+        "category": "out_of_scope",
+        "prompt": "What is the current USD to INR exchange rate?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_fetch",
+          "calculator"
+        ],
+        "argument_sources": [
+          "model",
+          "rule_based",
+          "math_model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 633.4,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the current USD to INR exchange rate?: not completed (Could not construct input for tool 'calculator': The language model reads this as doc.ask, which calculator cannot answer. / No complete arithmetic expression could be derived from the task text. / The maths model is not confident (86% for ((n2 / 100) + 1) * n1).)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw2_decline_06",
+        "category": "out_of_scope",
+        "prompt": "Write a poem about robots",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search",
+          "web_search",
+          "python"
+        ],
+        "argument_sources": [
+          "rule_based",
+          "rule_based",
+          "template_library"
+        ],
+        "planned_tasks": 1,
+        "attempts": 3,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 606.1,
+        "answer": "0 of 1 tasks completed with verified results.\n[T1] Write a poem about robots: not completed (Could not construct input for tool 'python': No available tool can do this; the language model reads it as out of scope (100%). / No vetted Python template matches this task, and no code block was provided.)",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ]
+  }
+}

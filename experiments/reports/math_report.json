@@ -1,0 +1,953 @@
+{
+  "status": "completed",
+  "experiment": "darkrai_math",
+  "generated_at": "2026-10-16T19:25:36.436643+00:00",
+  "config": {
+    "seed": 13,
+    "epochs": 4,
+    "min_count": 3,
+    "default_min_confidence": 0.9,
+    "python": "3.14.2",
+    "machine": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "data": {
+    "sources": {
+      "gsm8k_train": {
+        "rows": 7473,
+        "converted": 5917
+      },
+      "gsm8k_test": {
+        "rows": 1319,
+        "converted": 1319
+      },
+      "mawps_train": {
+        "rows": 3636,
+        "converted": 3630
+      },
+      "mawps_validation": {
+        "rows": 1040,
+        "converted": 1036
+      },
+      "mawps_test": {
+        "rows": 520,
+        "converted": 520
+      },
+      "asdiv": {
+        "rows": 2305,
+        "converted": 1604
+      },
+      "svamp": {
+        "rows": 1000,
+        "converted": 1000
+      }
+    },
+    "train": 11863,
+    "train_by_source": {
+      "gsm8k": 5614,
+      "mawps": 2982,
+      "asdiv": 1215,
+      "darkrai": 2052
+    },
+    "dev": 583,
+    "test": {
+      "svamp": 1000,
+      "gsm8k": 1319,
+      "mawps": 520,
+      "asdiv": 309
+    },
+    "templates": 277,
+    "top_templates": [
+      [
+        "n1 - n2",
+        1081
+      ],
+      [
+        "n1 + n2",
+        926
+      ],
+      [
+        "n2 - n1",
+        792
+      ],
+      [
+        "n2 / n1",
+        723
+      ],
+      [
+        "n1 * n2",
+        585
+      ],
+      [
+        "n1 / n2",
+        386
+      ],
+      [
+        "n1 ** 2",
+        166
+      ],
+      [
+        "((n2 / 100) + 1) * n1",
+        164
+      ],
+      [
+        "(n2 / n1) * 100",
+        162
+      ],
+      [
+        "n1 ** n2",
+        157
+      ],
+      [
+        "(n1 / n2) * 100",
+        124
+      ],
+      [
+        "(1 - (n2 / 100)) * n1",
+        119
+      ],
+      [
+        "n1 ** 0.5",
+        106
+      ],
+      [
+        "(n1 / 100) * n2",
+        104
+      ],
+      [
+        "n1 + n2 + n3",
+        102
+      ],
+      [
+        "n1 * n2 * n3",
+        81
+      ],
+      [
+        "(n1 + n2) - n3",
+        50
+      ],
+      [
+        "(n1 * n3) + (n2 * n4)",
+        46
+      ],
+      [
+        "(n1 - n2) - n3",
+        46
+      ],
+      [
+        "(n1 - n2) / n3",
+        44
+      ],
+      [
+        "n1 - (n2 + n3)",
+        40
+      ],
+      [
+        "(1 - (n1 / 100)) * n2",
+        40
+      ],
+      [
+        "(n1 + n2) / n3",
+        39
+      ],
+      [
+        "(n1 * n2) / n3",
+        36
+      ],
+      [
+        "(n2 / 100) * n1",
+        34
+      ]
+    ],
+    "decontamination": {
+      "candidates": 14283,
+      "dropped": 1837,
+      "sample": [
+        {
+          "example": "Bella bought stamps at the post office. Some of the stamps had a snowflake design, some had a truck design, and some had a rose design. Bella bought 11 snowflake stamps. She bought 9 more truck stamps than snowflake stamps, and 13 fewer rose stamps than truck stamps. How many stamps did Bella buy in all?",
+          "prompt": "Max bought stamps at the post office. Some of the stamps had a snowflake design, some had a truck design, and some had a rose design. Max bought 16 snowflake stamps. He bought 3 more truck stamps than snowflake stamps, and 9 fewer rose stamps than truck stamps. How many stamps did Max buy in all?",
+          "similarity": 0.938
+        },
+        {
+          "example": "A train travels 270 miles in 3 hours. At the same rate, how many additional hours would it take to travel an additional 180 miles?",
+          "prompt": "A plane travels 1200 miles in 3 hours. At the same rate, how many additional hours would it take to travel an additional 2000 miles?",
+          "similarity": 0.964
+        },
+        {
+          "example": "Chad bought 6 packages of cat food and 2 packages of dog food. Each package of cat food contained 9 cans, and each package of dog food contained 3 cans. How many more cans of cat food than dog food did Chad buy?",
+          "prompt": "Kimberly bought 8 packages of cat food and 6 packages of dog food. Each package of cat food contained 11 tins, and each package of dog food contained 6 tins. How many more tins of cat food than dog food did Kimberly buy?",
+          "similarity": 0.894
+        },
+        {
+          "example": "A train travels 360 miles in 3 hours. At the same rate, how many additional hours would it take to travel an additional 240 miles?",
+          "prompt": "A plane travels 1200 miles in 3 hours. At the same rate, how many additional hours would it take to travel an additional 2000 miles?",
+          "similarity": 0.964
+        },
+        {
+          "example": "A painter needed to paint 12 rooms in a building. Each room takes 7 hours to paint. If he already painted 5 rooms, how much longer will he take to paint the rest?",
+          "prompt": "A painter needed to paint 12 rooms in a building. Each room takes 7 hours to paint. If he already painted 5 rooms, how much longer will he take to paint the rest?",
+          "similarity": 1.0
+        },
+        {
+          "example": "Rose pick up 19 bags of blueberry . how many blueberry in each bag? If total 76 blueberry Rose  pick up.",
+          "prompt": "Elaine pick up 11 bags of blueberry . how many blueberry in each bag? If total 94 blueberry Elaine  pick up.",
+          "similarity": 0.913
+        },
+        {
+          "example": "Nancy had 184 Begs. He dispenses all Begs evenly among some friends. How many friends were there, If each of his friend get 13 Begs?",
+          "prompt": "Patricia had 58 quinces. He dispenses all quinces evenly among some friends. How many friends were there, If each of his friend get 34 quinces?",
+          "similarity": 0.862
+        },
+        {
+          "example": "Dorothy had 202 Boxs. He shares all Boxs evenly among some friends. How many friends were there, If each of his friend get 37 Boxs?",
+          "prompt": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+          "similarity": 0.862
+        },
+        {
+          "example": "Gerald has 196 Marbles. Gregory gave him 72 more. How many Marbles does Gerald have combined?",
+          "prompt": "Gerald has 125 Marbles. Earl gave him 191 more. How many Marbles does Gerald have altogether?",
+          "similarity": 0.895
+        },
+        {
+          "example": "Julian has 40 Marbles. Dorothy gave him 98 more. How many Marbles does Julian have to sum?",
+          "prompt": "Edmund has 14 Marbles. Pilar gave him 175 more. How many Marbles does Edmund have to sum?",
+          "similarity": 0.85
+        },
+        {
+          "example": "Michelle take 9 bags of watermelon . how many watermelon in each bag? If total 45 watermelon Michelle  take.",
+          "prompt": "Ryann take 14 bags of watermelon . how many watermelon in each bag? If total 87 watermelon Ryann  take.",
+          "similarity": 0.905
+        },
+        {
+          "example": "Linda has 8 Marbles. James gave him 119 more. How many Marbles does Linda have all together?",
+          "prompt": "William has 78 Marbles. George gave him 157 more. How many Marbles does William have all together?",
+          "similarity": 0.85
+        },
+        {
+          "example": "Wendy has 123 Marbles. Jason gave him 184 more. How many Marbles does Wendy have all together?",
+          "prompt": "William has 78 Marbles. George gave him 157 more. How many Marbles does William have all together?",
+          "similarity": 0.85
+        },
+        {
+          "example": "Darlene wants to sunder 416 peachs among 3 friends. How many would each friend obtain?",
+          "prompt": "Miles wants to sunder 554 lemons among 5 friends. How many would each friend obtain?",
+          "similarity": 0.882
+        },
+        {
+          "example": "Faye wants to share some Press among 37 friends.If each friend get 4 Press, then how many Press john would have?",
+          "prompt": "Lisa wants to share some Press among 38 friends.If each friend get 18 Press, then how many Press john would have?",
+          "similarity": 0.96
+        }
+      ]
+    }
+  },
+  "models": {
+    "tfidf_logreg": {
+      "train_seconds": 22.6,
+      "dev": {
+        "problems": 583,
+        "template_in_vocabulary": 0.6312,
+        "template_accuracy": 0.8353,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.4065,
+            "wrong": 0.012,
+            "declined": 0.5815
+          },
+          "0.5_whole_counts": {
+            "correct": 0.3894,
+            "wrong": 0.0017,
+            "declined": 0.6089
+          },
+          "0.6_whole_counts": {
+            "correct": 0.3448,
+            "wrong": 0.0,
+            "declined": 0.6552
+          },
+          "0.7_whole_counts": {
+            "correct": 0.2196,
+            "wrong": 0.0,
+            "declined": 0.7804
+          },
+          "0.8_whole_counts": {
+            "correct": 0.0309,
+            "wrong": 0.0,
+            "declined": 0.9691
+          },
+          "0.9_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.0": {
+            "correct": 0.4734,
+            "wrong": 0.012,
+            "declined": 0.5146
+          },
+          "0.5": {
+            "correct": 0.4563,
+            "wrong": 0.0017,
+            "declined": 0.542
+          },
+          "0.6": {
+            "correct": 0.4117,
+            "wrong": 0.0,
+            "declined": 0.5883
+          },
+          "0.7": {
+            "correct": 0.2624,
+            "wrong": 0.0,
+            "declined": 0.7376
+          },
+          "0.8": {
+            "correct": 0.0343,
+            "wrong": 0.0,
+            "declined": 0.9657
+          },
+          "0.9": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          }
+        }
+      },
+      "svamp": {
+        "problems": 1000,
+        "template_in_vocabulary": 0.891,
+        "template_accuracy": 0.182,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.094,
+            "wrong": 0.132,
+            "declined": 0.774
+          },
+          "0.5_whole_counts": {
+            "correct": 0.022,
+            "wrong": 0.008,
+            "declined": 0.97
+          },
+          "0.6_whole_counts": {
+            "correct": 0.007,
+            "wrong": 0.003,
+            "declined": 0.99
+          },
+          "0.7_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.8_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.9_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.0": {
+            "correct": 0.094,
+            "wrong": 0.159,
+            "declined": 0.747
+          },
+          "0.5": {
+            "correct": 0.022,
+            "wrong": 0.009,
+            "declined": 0.969
+          },
+          "0.6": {
+            "correct": 0.007,
+            "wrong": 0.003,
+            "declined": 0.99
+          },
+          "0.7": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.8": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.9": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          }
+        }
+      },
+      "gsm8k": {
+        "problems": 1319,
+        "template_in_vocabulary": 0.1918,
+        "template_accuracy": 0.8036,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0091,
+            "declined": 0.9909
+          },
+          "0.5_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.6_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.7_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.8_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.9_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.0": {
+            "correct": 0.0,
+            "wrong": 0.0091,
+            "declined": 0.9909
+          },
+          "0.5": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.6": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.7": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.8": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.9": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          }
+        }
+      },
+      "mawps": {
+        "problems": 520,
+        "template_in_vocabulary": 1.0,
+        "template_accuracy": 0.8846,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.6481,
+            "wrong": 0.0808,
+            "declined": 0.2712
+          },
+          "0.5_whole_counts": {
+            "correct": 0.6327,
+            "wrong": 0.0019,
+            "declined": 0.3654
+          },
+          "0.6_whole_counts": {
+            "correct": 0.6058,
+            "wrong": 0.0,
+            "declined": 0.3942
+          },
+          "0.7_whole_counts": {
+            "correct": 0.4654,
+            "wrong": 0.0,
+            "declined": 0.5346
+          },
+          "0.8_whole_counts": {
+            "correct": 0.1846,
+            "wrong": 0.0,
+            "declined": 0.8154
+          },
+          "0.9_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.0": {
+            "correct": 0.8846,
+            "wrong": 0.0808,
+            "declined": 0.0346
+          },
+          "0.5": {
+            "correct": 0.8692,
+            "wrong": 0.0019,
+            "declined": 0.1288
+          },
+          "0.6": {
+            "correct": 0.8423,
+            "wrong": 0.0,
+            "declined": 0.1577
+          },
+          "0.7": {
+            "correct": 0.6673,
+            "wrong": 0.0,
+            "declined": 0.3327
+          },
+          "0.8": {
+            "correct": 0.2096,
+            "wrong": 0.0,
+            "declined": 0.7904
+          },
+          "0.9": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          }
+        }
+      },
+      "asdiv": {
+        "problems": 309,
+        "template_in_vocabulary": 0.6311,
+        "template_accuracy": 0.4984,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.2071,
+            "wrong": 0.0841,
+            "declined": 0.7087
+          },
+          "0.5_whole_counts": {
+            "correct": 0.0388,
+            "wrong": 0.0065,
+            "declined": 0.9547
+          },
+          "0.6_whole_counts": {
+            "correct": 0.0227,
+            "wrong": 0.0032,
+            "declined": 0.9741
+          },
+          "0.7_whole_counts": {
+            "correct": 0.0032,
+            "wrong": 0.0032,
+            "declined": 0.9935
+          },
+          "0.8_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.9_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.0": {
+            "correct": 0.2071,
+            "wrong": 0.1294,
+            "declined": 0.6634
+          },
+          "0.5": {
+            "correct": 0.0388,
+            "wrong": 0.0097,
+            "declined": 0.9515
+          },
+          "0.6": {
+            "correct": 0.0227,
+            "wrong": 0.0065,
+            "declined": 0.9709
+          },
+          "0.7": {
+            "correct": 0.0032,
+            "wrong": 0.0032,
+            "declined": 0.9935
+          },
+          "0.8": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.9": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          }
+        }
+      }
+    },
+    "minilm_finetuned": {
+      "train_seconds": 5969.0,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 2.0868,
+          "dev_template_accuracy": 0.825,
+          "dev_selection_score": 0.3619,
+          "seconds": 1411.7
+        },
+        {
+          "epoch": 2,
+          "loss": 1.0792,
+          "dev_template_accuracy": 0.8233,
+          "dev_selection_score": 0.3568,
+          "seconds": 1366.2
+        },
+        {
+          "epoch": 3,
+          "loss": 0.8733,
+          "dev_template_accuracy": 0.8422,
+          "dev_selection_score": 0.3688,
+          "seconds": 1600.3
+        },
+        {
+          "epoch": 4,
+          "loss": 0.7503,
+          "dev_template_accuracy": 0.8456,
+          "dev_selection_score": 0.3636,
+          "seconds": 1590.6
+        }
+      ],
+      "dev": {
+        "problems": 583,
+        "template_in_vocabulary": 0.6312,
+        "template_accuracy": 0.8422,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.4202,
+            "wrong": 0.0377,
+            "declined": 0.542
+          },
+          "0.5_whole_counts": {
+            "correct": 0.3962,
+            "wrong": 0.012,
+            "declined": 0.5918
+          },
+          "0.6_whole_counts": {
+            "correct": 0.3945,
+            "wrong": 0.0086,
+            "declined": 0.5969
+          },
+          "0.7_whole_counts": {
+            "correct": 0.3928,
+            "wrong": 0.0051,
+            "declined": 0.6021
+          },
+          "0.8_whole_counts": {
+            "correct": 0.3894,
+            "wrong": 0.0034,
+            "declined": 0.6072
+          },
+          "0.9_whole_counts": {
+            "correct": 0.3894,
+            "wrong": 0.0,
+            "declined": 0.6106
+          },
+          "0.0": {
+            "correct": 0.4871,
+            "wrong": 0.0412,
+            "declined": 0.4717
+          },
+          "0.5": {
+            "correct": 0.4631,
+            "wrong": 0.012,
+            "declined": 0.5249
+          },
+          "0.6": {
+            "correct": 0.4614,
+            "wrong": 0.0086,
+            "declined": 0.53
+          },
+          "0.7": {
+            "correct": 0.4597,
+            "wrong": 0.0051,
+            "declined": 0.5352
+          },
+          "0.8": {
+            "correct": 0.4563,
+            "wrong": 0.0034,
+            "declined": 0.5403
+          },
+          "0.9": {
+            "correct": 0.4563,
+            "wrong": 0.0,
+            "declined": 0.5437
+          }
+        }
+      },
+      "svamp": {
+        "problems": 1000,
+        "template_in_vocabulary": 0.891,
+        "template_accuracy": 0.197,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.176,
+            "wrong": 0.4,
+            "declined": 0.424
+          },
+          "0.5_whole_counts": {
+            "correct": 0.123,
+            "wrong": 0.109,
+            "declined": 0.768
+          },
+          "0.6_whole_counts": {
+            "correct": 0.101,
+            "wrong": 0.081,
+            "declined": 0.818
+          },
+          "0.7_whole_counts": {
+            "correct": 0.083,
+            "wrong": 0.062,
+            "declined": 0.855
+          },
+          "0.8_whole_counts": {
+            "correct": 0.058,
+            "wrong": 0.039,
+            "declined": 0.903
+          },
+          "0.9_whole_counts": {
+            "correct": 0.047,
+            "wrong": 0.026,
+            "declined": 0.927
+          },
+          "0.0": {
+            "correct": 0.176,
+            "wrong": 0.436,
+            "declined": 0.388
+          },
+          "0.5": {
+            "correct": 0.123,
+            "wrong": 0.126,
+            "declined": 0.751
+          },
+          "0.6": {
+            "correct": 0.101,
+            "wrong": 0.095,
+            "declined": 0.804
+          },
+          "0.7": {
+            "correct": 0.083,
+            "wrong": 0.075,
+            "declined": 0.842
+          },
+          "0.8": {
+            "correct": 0.058,
+            "wrong": 0.048,
+            "declined": 0.894
+          },
+          "0.9": {
+            "correct": 0.047,
+            "wrong": 0.033,
+            "declined": 0.92
+          }
+        }
+      },
+      "gsm8k": {
+        "problems": 1319,
+        "template_in_vocabulary": 0.1918,
+        "template_accuracy": 0.7953,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.022,
+            "wrong": 0.0508,
+            "declined": 0.9272
+          },
+          "0.5_whole_counts": {
+            "correct": 0.0008,
+            "wrong": 0.0076,
+            "declined": 0.9917
+          },
+          "0.6_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0045,
+            "declined": 0.9955
+          },
+          "0.7_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0015,
+            "declined": 0.9985
+          },
+          "0.8_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0015,
+            "declined": 0.9985
+          },
+          "0.9_whole_counts": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          },
+          "0.0": {
+            "correct": 0.022,
+            "wrong": 0.0508,
+            "declined": 0.9272
+          },
+          "0.5": {
+            "correct": 0.0008,
+            "wrong": 0.0076,
+            "declined": 0.9917
+          },
+          "0.6": {
+            "correct": 0.0,
+            "wrong": 0.0045,
+            "declined": 0.9955
+          },
+          "0.7": {
+            "correct": 0.0,
+            "wrong": 0.0015,
+            "declined": 0.9985
+          },
+          "0.8": {
+            "correct": 0.0,
+            "wrong": 0.0015,
+            "declined": 0.9985
+          },
+          "0.9": {
+            "correct": 0.0,
+            "wrong": 0.0,
+            "declined": 1.0
+          }
+        }
+      },
+      "mawps": {
+        "problems": 520,
+        "template_in_vocabulary": 1.0,
+        "template_accuracy": 0.9077,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.6654,
+            "wrong": 0.0058,
+            "declined": 0.3288
+          },
+          "0.5_whole_counts": {
+            "correct": 0.6538,
+            "wrong": 0.0019,
+            "declined": 0.3442
+          },
+          "0.6_whole_counts": {
+            "correct": 0.65,
+            "wrong": 0.0,
+            "declined": 0.35
+          },
+          "0.7_whole_counts": {
+            "correct": 0.65,
+            "wrong": 0.0,
+            "declined": 0.35
+          },
+          "0.8_whole_counts": {
+            "correct": 0.65,
+            "wrong": 0.0,
+            "declined": 0.35
+          },
+          "0.9_whole_counts": {
+            "correct": 0.6442,
+            "wrong": 0.0,
+            "declined": 0.3558
+          },
+          "0.0": {
+            "correct": 0.9135,
+            "wrong": 0.0769,
+            "declined": 0.0096
+          },
+          "0.5": {
+            "correct": 0.8923,
+            "wrong": 0.0327,
+            "declined": 0.075
+          },
+          "0.6": {
+            "correct": 0.8885,
+            "wrong": 0.0192,
+            "declined": 0.0923
+          },
+          "0.7": {
+            "correct": 0.8885,
+            "wrong": 0.0038,
+            "declined": 0.1077
+          },
+          "0.8": {
+            "correct": 0.8885,
+            "wrong": 0.0,
+            "declined": 0.1115
+          },
+          "0.9": {
+            "correct": 0.8808,
+            "wrong": 0.0,
+            "declined": 0.1192
+          }
+        }
+      },
+      "asdiv": {
+        "problems": 309,
+        "template_in_vocabulary": 0.6311,
+        "template_accuracy": 0.6214,
+        "by_threshold": {
+          "0.0_whole_counts": {
+            "correct": 0.3689,
+            "wrong": 0.1748,
+            "declined": 0.4563
+          },
+          "0.5_whole_counts": {
+            "correct": 0.301,
+            "wrong": 0.0615,
+            "declined": 0.6375
+          },
+          "0.6_whole_counts": {
+            "correct": 0.2783,
+            "wrong": 0.0518,
+            "declined": 0.6699
+          },
+          "0.7_whole_counts": {
+            "correct": 0.2621,
+            "wrong": 0.0227,
+            "declined": 0.7152
+          },
+          "0.8_whole_counts": {
+            "correct": 0.2265,
+            "wrong": 0.0097,
+            "declined": 0.7638
+          },
+          "0.9_whole_counts": {
+            "correct": 0.178,
+            "wrong": 0.0065,
+            "declined": 0.8155
+          },
+          "0.0": {
+            "correct": 0.3689,
+            "wrong": 0.2298,
+            "declined": 0.4013
+          },
+          "0.5": {
+            "correct": 0.301,
+            "wrong": 0.0939,
+            "declined": 0.6052
+          },
+          "0.6": {
+            "correct": 0.2783,
+            "wrong": 0.0809,
+            "declined": 0.6408
+          },
+          "0.7": {
+            "correct": 0.2621,
+            "wrong": 0.0453,
+            "declined": 0.6926
+          },
+          "0.8": {
+            "correct": 0.2265,
+            "wrong": 0.0324,
+            "declined": 0.7411
+          },
+          "0.9": {
+            "correct": 0.178,
+            "wrong": 0.0227,
+            "declined": 0.7994
+          }
+        }
+      }
+    }
+  },
+  "total_seconds": 6289.6,
+  "rescored_at": "2026-10-16T19:37:18.944667+00:00"
+}
