@@ -419,7 +419,59 @@ regression tests.
 The deterministic results in §7 were rerun after fix 3 (fix 2 does not apply
 offline). The LLM rows were measured before it.
 
-## 9. Limits of these measurements
+## 9. Wrong answers found by hand, and the maths model
+
+### Found by trying the agent
+
+After the frozen evaluations, the user typed simple maths requests into the
+dashboard. Four were answered wrongly and marked verified, a false success in
+each case:
+
+| Request | Answer given | Right answer | Cause | Fix |
+|---|---|---|---|---|
+| Add 5 to the multiplication of 6 and 6 | 17 | 41 | The model read `arith.add` and summed all three numbers; "multiplication of" was not among the multiplication cue words. | Cue added. The rules now accept grouped operands ("add A to the product/sum of B and C"). |
+| What is the remainder of 63/8 | 7.875 | 7 | No frame and no rule meant "remainder"; the request was silently treated as division. | `%` added to the calculator and the rules. Any operation no frame or rule expresses (rounding, divisibility, gcd, logs) now makes both the model path and the rules decline. |
+| What is 63 mod 8? | 55 | 7 | Read as `arith.sub`. | As above. |
+| John has 5 apples. He buys 3 bags with 4 apples each. How many apples does he have now? | 12 | 17 | `arith.add` at 100% confidence summed 5 + 3 + 4. | Add and multiply frames may combine three or more numbers only when the numbers are listed together ("Add 450, 275 and 125"). |
+
+Each fix has a regression test. All four suites were rerun after each fix,
+and no result changed. The frozen sets never contained these phrasings, which
+is the limit of any fixed test set.
+
+### The maths model in the agent
+
+Multi-step word problems such as the last one need more than one operation,
+so a second trained model was added ([MATH_MODEL.md](MATH_MODEL.md)). It was
+trained on four public datasets plus generated everyday problems, and it gets
+its turn only after the language model and the rules decline. Results on
+held-out public test sets are in MATH_MODEL.md. They are strong on one- and
+two-step problems (MAWPS 88.3% correct, 0.2% wrong) and weak on adversarial
+and long multi-step ones (SVAMP 4.7% wrong, GSM8K almost all declined).
+
+In the agent, with the maths model on (`hybrid_math`):
+
+| Suite | Success | False success |
+|---|---|---|
+| Set 3 | 93.8% (hybrid alone: 91.7%) | 0.0% |
+| Set 1 | 92.7% (unchanged) | 0.0% |
+| Set 2 | 100.0% (unchanged) | 0.0% |
+| Generated | 100.0% (unchanged) | 0.0% |
+
+The maths model answered one more set-3 goal: "There are 1,200 apples packed
+equally into 40 boxes. How many apples are in each box?" (30), which the
+language model and the rules had declined. Set 3 is not blind for the maths
+model, though. Its generated training problems were written after set 3 had
+been run. "Apples" is not in their vocabulary and near-copies were removed by
+decontamination, but the nearest generated phrasing ("{name} packs {a} {items} equally
+into {b} {containers}. How many {items} go into each {container}?") is close in
+structure. The other remaining failures are not word problems it answers
+confidently. Its main effect shows on everyday multi-step problems typed into
+the dashboard. For example, "A shop
+sells pens at 12 rupees each. Riya buys 7 pens and pays with a 100 rupee note.
+How much change does she get?" now returns `100 - (12 * 7)` = 16, where
+before it was declined.
+
+## 10. Limits of these measurements
 
 * The hand-written prompts were written by the author of the rules, about two
   small sample documents and two small CSV files. They are evidence

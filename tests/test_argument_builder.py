@@ -151,6 +151,12 @@ def test_calculator_rejects_exponent_bombs_without_hanging():
     assert CalculatorTool().execute(expression="1 / 0").error == "division by zero"
 
 
+def test_calculator_tool_computes_remainders():
+    """The evaluator gained %, but the tool's own character check rejected it until this test."""
+    assert CalculatorTool().execute(expression="(63 % 8)").output == {"result": 7}
+    assert CalculatorTool().execute(expression="5 % 0").error == "division by zero"
+
+
 def test_python_worker_shares_one_namespace_for_helpers():
     code = "def sq(x):\n    return x * x\nprint(sum(sq(v) for v in [1, 2, 3]))"
     result = PythonExecutorTool().execute(code=code)

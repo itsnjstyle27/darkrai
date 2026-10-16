@@ -66,3 +66,13 @@ def test_baseline_learns_templates_from_masked_text():
     model = BaselineMath().fit(texts, labels)
     predicted, _, _ = model.predict([masked_text("Bo had 12 apples and got 5 more. How many apples now?")])
     assert predicted == ["n1 + n2"]
+
+
+def test_rate_answers_must_divide_the_right_units():
+    """New phrasings broke the order the model learned: "In 32 hours ... 1792 km" became 32 / 1792."""
+    speed = "In 32 hours a van travels 1792 km. What is its speed?"
+    assert "distance over time" in solve(speed, "n1 / n2", 0.95).reason
+    assert solve(speed, "n2 / n1", 0.95).value == 56
+    mileage = "A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?"
+    assert "per litre" in solve(mileage, "n2 / n1", 0.95).reason
+    assert solve(mileage, "n1 / n2", 0.95).value == 12

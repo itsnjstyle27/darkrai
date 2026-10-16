@@ -11,7 +11,9 @@ policies can be evaluated offline.
 
 It understands requests with **its own trained language model**, a 22M-parameter
 MiniLM fine-tuned in this repository, with deterministic checks around everything
-the model produces. It runs fully offline without any external LLM. It can
+the model produces. A second trained model, the **maths model**, solves multi-step
+word problems; it was trained on four public maths datasets (GSM8K, MAWPS, ASDiv,
+SVAMP) plus 10,000 generated everyday problems. It runs fully offline without any external LLM. It can
 optionally use one (Claude through the Anthropic SDK, or a local model through
 Ollama) for planning, tool arguments, code generation with self-repair, and answers,
 with deterministic grounding checks on everything the LLM produces.
@@ -108,6 +110,23 @@ claim one time in five. Deterministic grounding checks on its plans, inputs,
 and answers cut that to about one in sixteen. Details, all four suites, and
 what the checks still miss: [EVALUATION.md §7](docs/EVALUATION.md#7-language-understanding-rules-vs-darkrais-trained-model-vs-an-llm).
 
+**Maths word problems** ([how the maths model works](docs/MATH_MODEL.md)).
+These are test problems never seen in training, answered at confidence ≥ 0.9:
+
+| Test set | Correct | Wrong | Declined |
+|---|---|---|---|
+| MAWPS (one- and two-step) | **88.3%** | 0.2% | 11.5% |
+| ASDiv (diverse) | 23.3% | 1.9% | 74.8% |
+| SVAMP (adversarial) | 6.7% | 4.7% | 88.6% |
+| GSM8K (multi-step) | 0.0% | 0.2% | 99.8% |
+
+Standard one- and two-step problems are solved well. Adversarial and long
+multi-step problems are mostly declined: a 22M-parameter template classifier
+cannot reason through them, and on SVAMP a few wrong answers still get through.
+In the agent, with the maths model on, all four suites keep 0% false success.
+Set 3 rises to 93.8%, but that set is not blind for the maths model
+([EVALUATION.md §9](docs/EVALUATION.md#9-wrong-answers-found-by-hand-and-the-maths-model)).
+
 **Off-policy evaluation:** from uniformly random logs, doubly-robust and
 self-normalized IPS estimate the trained policy's value within 0.04–0.05 of
 its true value (0.986); plain IPS is off by 0.29. With only about 4 effective
@@ -131,6 +150,7 @@ All of these are fixed and covered by regression tests.
 ## What it can do
 
 * **Understand** requests with its own trained language model, a 22M-parameter MiniLM fine-tuned in this repository. It reads a request into a frame (operation plus tagged columns, values, and conditions), and deterministic code turns the frame into a tool input and rejects anything it cannot account for. No external LLM is needed ([how it works](docs/LANGUAGE_MODEL.md)).
+* **Solve word problems** with several steps ("John has 5 apples and buys 3 bags with 4 apples each") using a second trained model that picks an expression over the problem's numbers. Fixed code then checks it: confidence, every number used, units dividing the right way. Finally it calculates the answer exactly ([how it works](docs/MATH_MODEL.md)).
 * **Ask instead of failing** when one answer would fix a request: "There is no column called 'revenu'. Did you mean 'revenue'?", or "Do you mean the highest or the lowest CGPA?".
 * **Plan** goals into a task DAG; dependent steps receive upstream results ("calculate 100 + 200; then double it").
 * **Use an LLM safely, if one is configured** (Claude, or a local model through Ollama): schema-validated plans and tool calls, error-driven code repair, cited answers. Grounding checks reject plans that drop the goal's numbers, inputs with invented numbers or no computation, and answers stating numbers no verified output contains; the deterministic path takes over.
@@ -152,6 +172,8 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 python -m ml.nlu.train          # optional: trains Darkrai's language model (~45 min on a laptop CPU;
                                 #   --quick trains only the TF-IDF baseline in ~30 s)
+python -m ml.mathwp.data --download   # optional: the maths model's datasets (7.6 MB from Hugging Face)
+python -m ml.mathwp.train --epochs 3  # optional: trains the maths model (~2 h on a laptop CPU)
 uvicorn backend.api.main:app --reload
 ```
 
@@ -203,6 +225,7 @@ settings read from the process environment, such as the LLM provider, are ignore
 | Variable | Effect |
 |---|---|
 | `DARKRAI_LLM_PROVIDER` | `none` (default), `ollama`, or `anthropic` |
+| `DARKRAI_MATH_MODEL` | `auto` (default: use the trained maths model if present), `minilm`, `baseline`, or `off` |
 | `DARKRAI_LLM_MODEL` | e.g. `qwen2.5:7b-instruct`; Anthropic default is `claude-opus-5-5` |
 | `DARKRAI_TOOL_PERMISSIONS` | grants: `network`, `documents:read`, `workspace:write` (default all) |
 | `DARKRAI_APPROVAL_POLICY` | `manual` (default), `auto`, or `deny` for side-effecting tools |
@@ -238,6 +261,8 @@ python experiments/e2e_harness.py          # ~1 min; add --online for web tasks
 python experiments/e2e_harness.py --suite handwritten                                              # set 1
 python experiments/e2e_harness.py --suite handwritten --tasks experiments/tasks/handwritten_v2.json  # set 2
 python -m ml.nlu.train                     # language model: baseline, ablation, fine-tune (~45 min)
+python -m ml.mathwp.data --download        # maths datasets, then:
+python -m ml.mathwp.train --epochs 3       # maths model and its held-out test scores (~2 h)
 python experiments/language_comparison.py  # rules vs models vs hybrid on every suite (~30 min)
 python experiments/language_comparison.py --llm-only   # the local-LLM rows (Ollama; hours on a CPU)
 cd frontend; npm test                      # frontend unit tests (Node's built-in runner)
@@ -273,7 +298,8 @@ docs/           architecture, audit and roadmap, portfolio notes
 ## Honest limitations
 
 * Darkrai's language model understands a closed set of 49 frames: single-operation arithmetic and word problems, list statistics, sequences, and dataset questions. Anything outside them, or anything it reads with doubt, is declined rather than guessed (8% of set 3 in the default mode). It is English-only and was trained on synthetic data, so its phrasing coverage is narrower than an LLM's.
-* The trained model is not in git (about 90 MB). Train it with `python -m ml.nlu.train`; without it the agent runs in rules mode.
+* The trained models are not in git (about 90 MB each). Train them with `python -m ml.nlu.train` and `python -m ml.mathwp.train`; without them the agent runs in rules mode.
+* The maths model handles one- and two-step word problems well (88% of MAWPS) but declines nearly all long multi-step problems (GSM8K), and on adversarial wording (SVAMP) 4.7% of problems still get a wrong answer at its 0.9 confidence threshold ([details](docs/MATH_MODEL.md#limitations)).
 * The LLM path was measured with one small local model (qwen2.5 7B, 4-bit, CPU), one run per suite. With grounding checks it still makes false claims on about 5–6% of hand-written prompts (reasoning errors and answers that leave out the asked-for part). Larger hosted models were not measured.
 * Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily. Its keyword search is weak for questions, and the evaluator's web check (the top result must cover the question's terms) stops off-topic results but not on-topic wrong ones. The reported evaluations run offline, so web answers are not part of them.
 * The Python sandbox is process-level isolation, suitable for a local demo, not for hostile multi-tenant code.

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
-from backend.agent.text_rules import normalize
+from backend.agent.text_rules import NUMBER_PATTERN, normalize
 from ml.mathwp.expression import evaluate, fill, placeholders, text_numbers
 from ml.mathwp.model import OTHER
 
@@ -20,6 +20,53 @@ from ml.mathwp.model import OTHER
 DEFAULT_MIN_CONFIDENCE = 0.9
 _COUNT_QUESTION = re.compile(r"\bhow\s+many\b")
 _AMOUNT_QUESTION = re.compile(r"\bhow\s+(?:many|much)\b")
+_SINGLE_DIVISION = re.compile(r"^n(\d+) / n(\d+)$")
+_NUMBER_OR_WORD = re.compile(rf"{NUMBER_PATTERN}%?|[a-z]+")
+_DISTANCE = {"km", "kilometre", "kilometer", "mile", "metre", "meter", "m"}
+_TIME = {"hour", "hr", "minute", "min", "second", "sec"}
+_FILLER = {"more", "of", "a", "an", "the", "in", "each", "every", "per"}
+
+
+def _singular(word: str) -> str:
+    return word[:-1] if word.endswith("s") and len(word) > 3 else word
+
+
+def number_units(lowered: str) -> Dict[int, str]:
+    """The unit word after each number, by placeholder index: "1792 km in 32 hours" -> {1: "km", 2: "hour"}."""
+    tokens = _NUMBER_OR_WORD.findall(lowered)
+    units: Dict[int, str] = {}
+    index = 0
+    for position, token in enumerate(tokens):
+        if re.fullmatch(rf"{NUMBER_PATTERN}%?", token):
+            index += 1
+            follower = next((t for t in tokens[position + 1 : position + 3] if t.isalpha() and t not in _FILLER), None)
+            if follower:
+                units[index] = _singular(follower)
+    return units
+
+
+def unit_mismatch(lowered: str, template: str) -> Optional[str]:
+    """For a rate question answered by one division, the units must divide the right way round.
+
+    Found on new phrasings: "In 32 hours a van travels 1792 km. What is its speed?" was
+    answered 32 / 1792 at 95% confidence; the model had learned the order, not the units.
+    """
+    match = _SINGLE_DIVISION.match(template)
+    if not match:
+        return None
+    units = number_units(lowered)
+    top, bottom = units.get(int(match.group(1)), ""), units.get(int(match.group(2)), "")
+    asks_speed = re.search(r"\bspeed\b|\bper\s+hour\b|\ban\s+hour\b|\bkm\s*/\s*h\b", lowered)
+    if asks_speed and (top in _TIME or bottom in _DISTANCE):
+        return f"A speed is distance over time, but {template} divides {top or '?'} by {bottom or '?'}."
+    per = re.search(r"\bper\s+([a-z]+)", lowered)
+    if per:
+        rate_unit = _singular(per.group(1))
+        if rate_unit in units.values() and (top == rate_unit or bottom != rate_unit):
+            return (
+                f"The question asks for a rate per {rate_unit}, but {template} divides {top or '?'} by {bottom or '?'}."
+            )
+    return None
 
 
 @dataclass
@@ -60,6 +107,9 @@ def solve(
     unexpressed = UNEXPRESSED_OPERATION.search(lowered)
     if unexpressed and "%" not in template:
         return decline(f"The problem asks for '{unexpressed.group(0)}', which {template} does not compute.")
+    mismatch = unit_mismatch(lowered, template)
+    if mismatch:
+        return decline(mismatch)
     value = evaluate(template, numbers)
     if value is None:
         return decline(f"{template} cannot be evaluated on these numbers.")

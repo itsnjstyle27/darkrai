@@ -108,7 +108,7 @@ class CalculatorTool(BaseTool):
             return False
         # Simple sandbox check: only digits, basic operators, and spaces
         expr = kwargs["expression"]
-        allowed = set("0123456789+-*/(). ")
+        allowed = set("0123456789+-*/%(). ")
         return all(c in allowed for c in expr)
 
     def execute(self, **kwargs) -> ToolResult:

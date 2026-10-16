@@ -142,6 +142,8 @@ per goal ([EVALUATION.md](EVALUATION.md) §7).
 
 * Single-operation arithmetic only: "18% of 5000, then add it to 5000" needs a
   follow-up the model cannot express unless it is phrased as a "then …" step.
+  Multi-step word problems that this model and the rules decline go to the
+  separate maths model ([MATH_MODEL.md](MATH_MODEL.md)).
 * The frame inventory is closed. A request outside the 49 frames is declined,
   or routed to an LLM if one is configured.
 * Synthetic training data has a style; prompts far from it are mostly declined
