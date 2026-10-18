@@ -307,3 +307,7 @@ docs/           architecture, audit and roadmap, portfolio notes
 * The fine-tuned flan-t5 goal parser never produced valid JSON on held-out data and is not used by default; its failed runs remain in the model registry.
 
 More detail: [architecture](docs/ARCHITECTURE.md) · [evaluation](docs/EVALUATION.md) · [audit and roadmap](docs/AUDIT_AND_ROADMAP.md) · [portfolio notes](docs/PORTFOLIO.md)
+
+## License
+
+[MIT](LICENSE)
