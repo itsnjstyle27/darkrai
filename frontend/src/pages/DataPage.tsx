@@ -1,13 +1,24 @@
 import { useRef, useState, type DragEvent } from 'react';
-import { FileSpreadsheet, FileText, Search, Trash2, UploadCloud } from 'lucide-react';
-import { Badge, Button, Card, CardHeader, EmptyState, ErrorNote, PageHeader, Spinner } from '../components/ui';
-import { cx } from '../lib/style';
+import { Trash2, Upload } from 'lucide-react';
+import { Badge, Button, Card, CardHeader, EmptyState, ErrorNote, PageHeader, Skeleton } from '../components/ui';
+import { cx, inputClass } from '../lib/style';
 import { usePolling } from '../hooks/usePolling';
 import { api } from '../lib/api';
 import { bytes, relativeTime } from '../lib/format';
 import type { DocumentRecord, PassageMatch } from '../lib/types';
 
 const ACCEPT = '.txt,.md,.pdf,.csv';
+// The evaluator accepts a passage as an answer at this relevance or above.
+const ANSWER_THRESHOLD = 0.35;
+
+function ListSkeleton() {
+  return (
+    <div className="space-y-3 p-4" aria-hidden>
+      <Skeleton className="h-3 w-2/3" />
+      <Skeleton className="h-3 w-1/2" />
+    </div>
+  );
+}
 
 export function DataPage() {
   // Refreshes periodically so the page recovers if it loaded before the API was ready.
@@ -59,11 +70,8 @@ export function DataPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Documents & data"
-        description="Upload files for the agent to use. Documents are chunked and embedded for semantic search with citations; CSV files become datasets the sandboxed Python tool can analyse."
-      />
+    <div className="space-y-4">
+      <PageHeader title="Documents & data" description="Documents become searchable passages with citations. CSV files become datasets for the sandboxed Python tool." />
       <ErrorNote message={error || uploadError} />
 
       <div
@@ -74,33 +82,34 @@ export function DataPage() {
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={cx(
-          'flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors',
+          'flex flex-col gap-3 rounded-lg border border-dashed px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between',
           dragging ? 'border-accent bg-accent-soft' : 'border-line-strong bg-surface',
         )}
       >
-        <UploadCloud className="h-8 w-8 text-ink-3" />
-        <p className="mt-3 text-sm font-medium text-ink">Drop files here or choose from your computer</p>
-        <p className="mt-1 text-xs text-ink-3">.txt, .md, .pdf (documents) · .csv (datasets) · up to 5 MB each. Sample files live in <code className="font-mono">examples/</code>.</p>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-ink">Drop files here to upload</p>
+          <p className="text-xs text-ink-3">.txt, .md and .pdf become documents, .csv becomes a dataset. Up to 5 MB each. Samples are in <code className="font-mono">examples/</code>.</p>
+        </div>
         <input ref={input} type="file" accept={ACCEPT} multiple className="hidden" onChange={(event) => upload(event.target.files)} />
-        <Button className="mt-4" variant="primary" icon={UploadCloud} loading={uploading} onClick={() => input.current?.click()}>
+        <Button className="shrink-0 self-start sm:self-auto" icon={Upload} loading={uploading} onClick={() => input.current?.click()}>
           Choose files
         </Button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader icon={FileText} title="Documents" subtitle="Searchable by the document_search tool." />
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <Card padded={false}>
+          <CardHeader flush title="Documents" subtitle="Searchable by the document_search tool." action={data && <span className="text-xs tabular-nums text-ink-3">{documents.length}</span>} />
           {loading && !data ? (
-            <Spinner label="Loading documents…" />
+            <ListSkeleton />
           ) : documents.length === 0 ? (
             <EmptyState title="No documents yet">Try uploading <code className="font-mono">examples/documents/northwind_employee_handbook.md</code>.</EmptyState>
           ) : (
             <ul className="divide-y divide-line">
               {documents.map((record) => (
-                <li key={record.id} className="flex items-center justify-between gap-3 py-2.5">
+                <li key={record.id} className="flex items-center justify-between gap-3 px-4 py-2">
                   <div className="min-w-0">
-                    <div className="truncate text-sm text-ink">{record.name}</div>
-                    <div className="text-[11px] text-ink-3">{record.chunk_count} passages · {bytes(record.size_bytes)} · {relativeTime(record.created_at)}</div>
+                    <div className="truncate text-sm text-ink" title={record.name}>{record.name}</div>
+                    <div className="text-xs text-ink-3">{record.chunk_count} passages, {bytes(record.size_bytes)}, {relativeTime(record.created_at)}</div>
                   </div>
                   <Button size="sm" variant="ghost" icon={Trash2} onClick={() => remove(record)} aria-label={`Delete ${record.name}`} />
                 </li>
@@ -108,23 +117,26 @@ export function DataPage() {
             </ul>
           )}
         </Card>
-        <Card>
-          <CardHeader icon={FileSpreadsheet} title="Datasets" subtitle={<>Available to Python as <code className="font-mono">load_dataset(name)</code>.</>} />
+        <Card padded={false}>
+          <CardHeader flush title="Datasets" subtitle={<>Available to Python as <code className="font-mono">load_dataset(name)</code>.</>} action={data && <span className="text-xs tabular-nums text-ink-3">{datasets.length}</span>} />
           {loading && !data ? (
-            <Spinner label="Loading datasets…" />
+            <ListSkeleton />
           ) : datasets.length === 0 ? (
             <EmptyState title="No datasets yet">Try uploading <code className="font-mono">examples/datasets/sales.csv</code>.</EmptyState>
           ) : (
             <ul className="divide-y divide-line">
               {datasets.map((record) => (
-                <li key={record.id} className="flex items-start justify-between gap-3 py-2.5">
+                <li key={record.id} className="flex items-start justify-between gap-3 px-4 py-2">
                   <div className="min-w-0">
-                    <div className="text-sm text-ink"><span className="font-mono">{record.name}</span> <span className="text-[11px] text-ink-3">· {record.meta.rows} rows</span></div>
-                    <div className="mt-1 flex flex-wrap gap-1">
-                      {(record.meta.columns ?? []).map((column: string) => (
-                        <Badge key={column} tone={(record.meta.numeric_columns ?? []).includes(column) ? 'info' : 'neutral'}>{column}</Badge>
+                    <div className="text-sm text-ink"><span className="font-mono text-xs">{record.name}</span> <span className="text-xs text-ink-3">{record.meta.rows} rows</span></div>
+                    <p className="mt-0.5 text-xs text-ink-3">
+                      {(record.meta.columns ?? []).map((column: string, index: number) => (
+                        <span key={column}>
+                          {index > 0 && ', '}
+                          <span className={(record.meta.numeric_columns ?? []).includes(column) ? 'text-ink-2' : undefined}>{column}</span>
+                        </span>
                       ))}
-                    </div>
+                    </p>
                   </div>
                   <Button size="sm" variant="ghost" icon={Trash2} onClick={() => remove(record)} aria-label={`Delete ${record.name}`} />
                 </li>
@@ -134,31 +146,32 @@ export function DataPage() {
         </Card>
       </div>
 
-      <Card>
-        <CardHeader icon={Search} title="Try retrieval" subtitle="The same semantic search the agent uses, with similarity scores." />
-        <div className="flex gap-2">
+      <Card padded={false}>
+        <CardHeader flush title="Try retrieval" subtitle="The same semantic search the agent uses, with similarity scores." />
+        <div className="flex gap-2 p-4">
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => event.key === 'Enter' && search()}
-            placeholder="e.g. How many remote days per week are allowed?"
-            className="h-9 flex-1 rounded-lg border border-line bg-surface-2 px-3 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
+            placeholder="For example: How many remote days per week are allowed?"
+            aria-label="Search documents"
+            className={`${inputClass} min-w-0 flex-1`}
           />
-          <Button variant="primary" loading={searching} onClick={search} disabled={!documents.length}>Search</Button>
+          <Button loading={searching} onClick={search} disabled={!documents.length}>Search</Button>
         </div>
         {matches && (
-          <ol className="mt-4 space-y-2">
-            {matches.length === 0 && <p className="text-xs text-ink-3">No passages found.</p>}
+          <ol className="divide-y divide-line border-t border-line">
+            {matches.length === 0 && <li className="px-4 py-3 text-sm text-ink-3">No passages found.</li>}
             {matches.map((match) => (
-              <li key={`${match.document_id}-${match.chunk_index}`} className="rounded-lg border border-line p-3">
-                <div className="mb-1 flex items-center justify-between text-[11px]">
-                  <span className="font-medium text-ink-2">{match.document} · passage {match.chunk_index + 1}</span>
-                  {/* 0.35 is the evaluator's relevance threshold for accepting a passage as an answer. */}
-                  <Badge tone={match.score >= 0.45 ? 'success' : match.score >= 0.35 ? 'info' : 'neutral'} >
-                    {match.score.toFixed(2)}{match.score < 0.35 ? ' · below answer threshold' : ''}
-                  </Badge>
+              <li key={`${match.document_id}-${match.chunk_index}`} className="px-4 py-3">
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-ink-2">{match.document}, passage {match.chunk_index + 1}</span>
+                  <span className="flex items-center gap-2 text-ink-3">
+                    {match.score < ANSWER_THRESHOLD && <Badge>Below answer threshold</Badge>}
+                    <span className="font-medium tabular-nums text-ink">{match.score.toFixed(2)}</span>
+                  </span>
                 </div>
-                <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink">{match.text}</p>
+                <p className="whitespace-pre-wrap text-sm text-ink">{match.text}</p>
               </li>
             ))}
           </ol>

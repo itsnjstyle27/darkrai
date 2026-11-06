@@ -267,6 +267,7 @@ export interface SystemStatus {
     approval_policy: string;
     language_mode?: string;
     language_model?: string | null;
+    math_model?: string | null;
     clarification_policy?: string;
     tools: string[];
   };

@@ -6,15 +6,15 @@ describe('number formatting', () => {
   it('formats rates and handles missing values', () => {
     assert.equal(pct(0.1234), '12.3%');
     assert.equal(pct(1, 0), '100%');
-    assert.equal(pct(null), '—');
-    assert.equal(pct(Number.NaN), '—');
+    assert.equal(pct(null), '-');
+    assert.equal(pct(Number.NaN), '-');
   });
 
   it('switches from milliseconds to seconds', () => {
     assert.equal(ms(5), '5.0 ms');
     assert.equal(ms(336), '336 ms');
     assert.equal(ms(1500), '1.50 s');
-    assert.equal(ms(undefined), '—');
+    assert.equal(ms(undefined), '-');
   });
 });
 
@@ -42,11 +42,11 @@ describe('formatOutput', () => {
     };
     const lines = formatOutput(output).split('\n');
     assert.equal(lines[0], 'A full charge lasts 9 hours.');
-    assert.ok(formatOutput(output).includes('faq.md — FAQ > Speed'));
+    assert.ok(formatOutput(output).includes('faq.md: FAQ > Speed'));
   });
 
   it('falls back to passages when no sentence scores exist', () => {
     const output = { matches: [{ document: 'notes.md', text: 'Some passage.' }] };
-    assert.equal(formatOutput(output), 'notes.md — Some passage.');
+    assert.equal(formatOutput(output), 'notes.md: Some passage.');
   });
 });

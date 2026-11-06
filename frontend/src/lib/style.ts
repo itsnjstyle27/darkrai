@@ -23,3 +23,7 @@ export const statusTone = (status?: string | null): Tone => {
       return 'neutral';
   }
 };
+
+/** Text inputs share one style. */
+export const inputClass =
+  'h-8 rounded-md border border-line-strong bg-surface px-2.5 text-sm text-ink placeholder:text-ink-3 transition-[border-color,box-shadow] focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';

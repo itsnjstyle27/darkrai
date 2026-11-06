@@ -4,27 +4,17 @@ import type { TaskView } from '../../lib/types';
 import { cx } from '../../lib/style';
 import { StatusIcon } from './StatusIcon';
 
-const NODE_W = 236;
-const NODE_H = 78;
-const COL_GAP = 72;
-const ROW_GAP = 18;
-const PAD = 8;
+const NODE_W = 240;
+const NODE_H = 72;
+const COL_GAP = 56;
+const ROW_GAP = 12;
+const PAD = 2;
 
+// Status is carried by the node's icon; the border only marks selection or a wait on the person.
 const borderFor = (status: string, selected: boolean) => {
-  if (selected) return 'border-accent ring-2 ring-accent/25';
-  switch (status) {
-    case 'success':
-      return 'border-emerald-500/40';
-    case 'failed':
-      return 'border-rose-500/40';
-    case 'running':
-      return 'border-sky-500/50';
-    case 'awaiting_approval':
-    case 'awaiting_clarification':
-      return 'border-amber-500/60 pulse-ring';
-    default:
-      return 'border-line';
-  }
+  if (selected) return 'border-accent ring-1 ring-accent';
+  if (status === 'awaiting_approval' || status === 'awaiting_clarification') return 'border-warn pulse-ring';
+  return 'border-line-strong';
 };
 
 export function DagGraph({
@@ -57,7 +47,7 @@ export function DagGraph({
   }, [tasks]);
 
   return (
-    <div className="overflow-x-auto pb-1">
+    <div className="overflow-x-auto">
       <div className="relative" style={{ width: layout.width, height: layout.height, minWidth: '100%' }}>
         <svg className="pointer-events-none absolute inset-0" width={layout.width} height={layout.height} aria-hidden>
           <defs>
@@ -81,8 +71,8 @@ export function DagGraph({
                   key={`${dep}-${task.task_id}`}
                   d={`M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`}
                   fill="none"
-                  strokeWidth={1.75}
-                  className={done ? 'text-emerald-500/70' : 'text-line-strong'}
+                  strokeWidth={1.25}
+                  className={done ? 'text-ink-3' : 'text-line-strong'}
                   stroke="currentColor"
                   markerEnd="url(#dag-arrow)"
                 />
@@ -99,26 +89,26 @@ export function DagGraph({
               onClick={() => onSelect(task.task_id)}
               style={{ left: position.x, top: position.y, width: NODE_W, height: NODE_H }}
               className={cx(
-                'absolute flex flex-col justify-between rounded-xl border bg-surface px-3 py-2 text-left shadow-sm transition-shadow hover:shadow-md',
+                'absolute flex flex-col justify-between rounded-md border bg-surface px-2.5 py-2 text-left transition-colors hover:bg-surface-2',
                 borderFor(task.status, selectedId === task.task_id),
               )}
               aria-pressed={selectedId === task.task_id}
             >
               <div className="flex items-start gap-2">
-                <StatusIcon status={task.status} className="mt-0.5 h-4 w-4 shrink-0" />
-                <span className="line-clamp-2 text-xs font-medium leading-snug text-ink">
-                  <span className="mr-1 font-mono text-ink-3">T{task.index}</span>
+                <StatusIcon status={task.status} className="mt-px h-3.5 w-3.5 shrink-0" />
+                <span className="line-clamp-2 text-xs text-ink" title={task.description}>
+                  <span className="mr-1.5 font-mono text-[11px] text-ink-3">T{task.index}</span>
                   {task.description}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-[10px] text-ink-3">
+              <div className="flex items-center gap-2 pl-[22px] text-[11px] text-ink-3">
                 {attempt ? (
-                  <span className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-ink-2">{attempt.tool}</span>
+                  <span className="font-mono text-ink-2">{attempt.tool}</span>
                 ) : (
                   <span>{task.suggested_tool ? `suggested: ${task.suggested_tool}` : 'waiting'}</span>
                 )}
                 {task.attempts.length > 1 && <span>{task.attempts.length} attempts</span>}
-                {attempt?.repairs ? <span className="text-amber-500">repaired ×{attempt.repairs}</span> : null}
+                {attempt?.repairs ? <span className="text-warn">repaired {attempt.repairs}x</span> : null}
               </div>
             </button>
           );

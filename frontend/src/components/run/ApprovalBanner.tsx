@@ -18,9 +18,9 @@ export function ApprovalBanner({
     setBusy(null);
   };
   return (
-    <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
+    <div className="rounded-lg border border-warn/40 bg-warn-soft p-4">
       <div className="flex items-start gap-3">
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-ink">Approval needed: {request.tool.replace('_', ' ')}</p>
           <p className="mt-0.5 text-xs text-ink-2">
@@ -31,7 +31,7 @@ export function ApprovalBanner({
             {request.input_args?.content ?? JSON.stringify(request.input_args, null, 2)}
           </CodeBlock>
           <div className="mt-3 flex gap-2">
-            <Button variant="success" size="sm" loading={busy === 'approve'} onClick={() => decide(true)}>Approve</Button>
+            <Button variant="primary" size="sm" loading={busy === 'approve'} onClick={() => decide(true)}>Approve</Button>
             <Button variant="secondary" size="sm" loading={busy === 'reject'} onClick={() => decide(false)}>Reject</Button>
           </div>
         </div>

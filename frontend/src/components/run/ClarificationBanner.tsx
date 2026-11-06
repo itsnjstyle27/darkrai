@@ -19,13 +19,13 @@ export function ClarificationBanner({
     setBusy(null);
   };
   return (
-    <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4" role="alert">
+    <div className="rounded-lg border border-warn/40 bg-warn-soft p-4" role="alert">
       <div className="flex items-start gap-3">
-        <MessageCircleQuestion className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+        <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-ink">A question before T{task.index} can run</p>
           <p className="mt-1 text-sm text-ink">{request.question}</p>
-          <p className="mt-1 text-[11px] text-ink-3">The agent will not guess. Your answer rewrites the task, and the result is still verified.</p>
+          <p className="mt-1 text-xs text-ink-3">The agent will not guess. Your answer rewrites the task, and the result is still verified.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {request.options.map((option) => (
               <Button key={option} variant="primary" size="sm" loading={busy === option} disabled={busy !== null} onClick={() => answer(option)}>
