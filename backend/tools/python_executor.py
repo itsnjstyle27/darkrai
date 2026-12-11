@@ -37,6 +37,11 @@ class _WindowsJobLimits:
     """Apply per-process CPU/memory caps and kill descendants on close."""
 
     def __init__(self, process, memory_bytes: int, cpu_seconds: int):
+        # sys.platform, not os.name: mypy understands it, so it skips the Windows-only
+        # ctypes calls below when it runs on Linux.
+        if sys.platform != "win32":
+            raise RuntimeError("Job Objects exist only on Windows.")
+
         from ctypes import wintypes
 
         class BasicLimitInformation(ctypes.Structure):
