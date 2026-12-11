@@ -39,6 +39,7 @@ exclude = ["venv/", "frontend/", "data/", "backend/database/migrations/"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # plain `pytest` does not put the project root on sys.path
 addopts = "-p no:cacheprovider"
 markers = [
     "slow: loads transformer weights or runs multi-second experiments",
