@@ -100,3 +100,22 @@ describe('taskDepths', () => {
     assert.equal(depths.size, 2);
   });
 });
+
+describe('a follow-up that needed a choice', () => {
+  const run = buildRunModel([
+    ev('start', { prompt: 'best product', ts: 1 }),
+    ev('follow_up', { asked: 'and the best?', understood: 'Product with the highest revenue' }),
+    ev('task_created', { task_id: 't1', description: 'best product', status: 'ready', dependencies: [] }),
+    ev('clarification_required', { task_id: 't1', question: 'Which number?', options: ['units', 'revenue'], kind: 'measure' }),
+    ev('clarification_resolved', { task_id: 't1', choice: 'revenue' }),
+    ev('answer', { answer: 'Aurora', source: 'template', items: [{ kind: 'name', text: 'Aurora' }], suggestions: ['Top 3?'] }),
+  ]);
+
+  it('keeps the reading, the choice, the parts of the answer and what to ask next', () => {
+    assert.equal(run.understood, 'Product with the highest revenue');
+    assert.deepEqual(run.tasks[0].chosen, ['revenue']);
+    assert.equal(run.tasks[0].awaiting_clarification, null);
+    assert.equal(run.items?.[0].kind, 'name');
+    assert.deepEqual(run.suggestions, ['Top 3?']);
+  });
+});

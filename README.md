@@ -9,16 +9,19 @@ and composes a final answer that cites the verified results. Every decision is
 logged with its probability, so the policy's learning can be measured and new
 policies can be evaluated offline.
 
-It understands requests with **its own trained language model**, a 22M-parameter
-MiniLM fine-tuned in this repository, with deterministic checks around everything
-the model produces. A second trained model, the **maths model**, solves multi-step
+You ask in your own words, as briefly as you like: "revenue by region", then "and
+south?", then "learning budget". Questions that can be read exactly are worked out
+directly; the rest go to **its own trained language model**, a 22M-parameter MiniLM
+fine-tuned in this repository, with deterministic checks around everything the
+model produces. When a question has two readings it asks, and when it cannot tell
+it says so. A second trained model, the **maths model**, solves multi-step
 word problems; it was trained on four public maths datasets (GSM8K, MAWPS, ASDiv,
 SVAMP) plus 10,000 generated everyday problems. It runs fully offline without any external LLM. It can
 optionally use one (Claude through the Anthropic SDK, or a local model through
 Ollama) for planning, tool arguments, code generation with self-repair, and answers,
 with deterministic grounding checks on everything the LLM produces.
 
-![A run: a dataset question, a document question, and an approval-gated report, each verified](docs/assets/screenshots/run-answer.png)
+![A conversation: a chart, a short follow-up, and a passage quoted from the handbook](docs/assets/screenshots/run-answer.png)
 
 ## Results
 
@@ -43,20 +46,44 @@ and 39 disjoint test tasks per seed, first-attempt accuracy on test tasks):
 arithmetic, list statistics, sequences, CSV-dataset questions, document
 questions, and multi-step goals): **100% task success** with a fresh policy and
 after 30 training goals, with no false successes and 97.2% first-attempt
-success. Median latency is 0.35–0.5 s per goal on a laptop CPU, depending on
+success. Median latency is 0.2 to 0.5 s per goal on a laptop CPU, depending on
 machine load; most of it is starting the sandboxed Python process.
 
-**Hand-written prompts.** These are free-form prompts the argument templates
-were not written against, including requests the agent should decline. Each set
-was committed to git before its first run. A *false success* is a goal the agent
-reported as fully verified although the answer was wrong.
+**Short, everyday questions.** Set 4 is 99 questions typed the way people type:
+no file named, lower case, typos, missing words, follow-ups such as "and in the
+north?", and requests to decline. It was written and frozen before the work on
+natural phrasing began and run twice: once on the system as it was, once at the end.
+A *false success* is a goal the agent reported as fully verified although the answer
+was wrong.
+
+| Set 4 (99 questions, blind) | Correct | False success |
+|---|---|---|
+| Before | 49.5% | 16.2% |
+| **After** | **92.9%** | **2.0%** |
+
+Its two wrong answers were then fixed: a follow-up that lost the filter of the
+question before it, and a passage on annual leave given for maternity leave. Set 5
+(53 questions on two new files) was written to test exactly those two weak spots.
+
+| Whole system | Blind | Correct | False success |
+|---|---|---|---|
+| Set 5, first run | yes | **88.7%** | **7.5%** |
+| Set 5, after fixing what it found | no | 94.3% | 1.9% |
+| Set 4, same code | no | 98.0% | 0.0% |
+
+So near misses are still where a wrong answer is most likely. What fails is listed in
+[EVALUATION.md §10](docs/EVALUATION.md#10-short-everyday-questions-sets-4-and-5).
+
+**Earlier hand-written prompts.** These are free-form prompts the argument templates
+were not written against, including requests the agent should decline. Sets 1 to 3
+were committed to git before their first run.
 
 | Prompts | Code measured | Blind | Success | False success |
 |---|---|---|---|---|
 | Set 1 (41) | Before fixes | yes | 51.2% | 31.7% |
 | Set 2 (41) | Before fixes (control) | yes | 65.8% | 24.4% |
 | Set 2 (41) | After fixes | yes | **82.9%** | **2.4%** |
-| Set 1 / Set 2 | Current, tuned after seeing them | no | 80.5% / 92.7% | 0% / 0% |
+| Set 1 / Set 2 | Current rules, tuned after seeing them | no | 87.8% / 95.1% | 0% / 0% |
 
 The generated suite had hidden a serious problem. On free phrasing, the agent
 often answered a different question than the one asked, and still reported
@@ -67,7 +94,7 @@ success:
 
 The fix is a rule, not per-prompt patches. A template must account for every
 number, column, and step in the request, or decline. Retrieved passages now pass
-a calibrated answerability check. Every remaining failure on these sets was an
+a trained answerability check. Every remaining failure on these sets was an
 honest one, mostly word problems ("7 notebooks at 45 rupees each"), which is
 what the trained language model below was built for.
 
@@ -76,9 +103,10 @@ fine-tuned MiniLM reads a request into a frame, and deterministic code builds
 and checks the tool input.
 * Training uses synthetic schemas only: no bundled dataset or column names, and
   near-copies of evaluation prompts are removed.
-* Offline, on templates and schemas it never saw, it reaches 88.0% frame accuracy:
-  * vs 73.2% for TF-IDF + logistic regression;
-  * vs 63.4% with the encoder frozen.
+* Offline, on templates and schemas it never saw, it reaches 87.1% frame accuracy:
+  * vs 71.8% for TF-IDF + logistic regression;
+  * vs 50.8% with the encoder frozen;
+  * vs 79.9% for the previous version of the model, measured on the examples both know (87.8% for the new one).
 
 End to end, on set 3 (48 prompts written *before the model existed*, including
 word problems and clarification cases):
@@ -91,16 +119,17 @@ word problems and clarification cases):
 | **Trained model first, rules as fallback (default)** | **89.6%** | 4.2% |
 
 Those are the blind numbers. Their two false successes (one from the rules, one
-from the model) led to general fixes. After them, every system has **0% false
-success** on all four suites, and the default reaches **91.7%** on set 3, 92.7% on
-set 1, and 100% on set 2 and the generated suite.
+from the model) led to general fixes. With today's code the default reaches **100%**
+on set 3, 95.1% on set 1, and 100% on set 2 and the generated suite, with **0% false
+success** on all four. Those sets have been used for development, so the blind runs
+of sets 4 and 5 are the ones to judge by.
 
 **Against a local 7B LLM** (qwen2.5 through Ollama, same agent, same frozen
 prompts, same laptop CPU):
 
 | Set 3 | Success | False success | Median per goal |
 |---|---|---|---|
-| Darkrai's trained model + rules (default) | **91.7%** | **0%** | **0.37 s** |
+| Darkrai's trained model + rules (default) | **100%** (89.6% blind) | **0%** (4.2% blind) | **0.23 s** |
 | Rules + 7B LLM, unchecked | 60.4% | 20.8% | 35 s |
 | Rules + 7B LLM + grounding checks | 70.8% | 6.3% | 30 s |
 
@@ -115,16 +144,15 @@ These are test problems never seen in training, answered at confidence ≥ 0.9:
 
 | Test set | Correct | Wrong | Declined |
 |---|---|---|---|
-| MAWPS (one- and two-step) | **88.3%** | 0.2% | 11.5% |
-| ASDiv (diverse) | 23.3% | 1.9% | 74.8% |
-| SVAMP (adversarial) | 6.7% | 4.7% | 88.6% |
-| GSM8K (multi-step) | 0.0% | 0.2% | 99.8% |
+| MAWPS (one- and two-step) | **88.1%** | 0.2% | 11.7% |
+| ASDiv (diverse) | 23.3% | 1.6% | 75.1% |
+| SVAMP (adversarial) | 6.5% | 3.7% | 89.8% |
+| GSM8K (multi-step) | 0.0% | 0.2% | 99.9% |
 
 Standard one- and two-step problems are solved well. Adversarial and long
 multi-step problems are mostly declined: a 22M-parameter template classifier
 cannot reason through them, and on SVAMP a few wrong answers still get through.
-In the agent, with the maths model on, all four suites keep 0% false success.
-Set 3 rises to 93.8%, but that set is not blind for the maths model
+In the agent, with the maths model on, all four suites keep 0% false success
 ([EVALUATION.md §9](docs/EVALUATION.md#9-wrong-answers-found-by-hand-and-the-maths-model)).
 
 **Off-policy evaluation:** from uniformly random logs, doubly-robust and
@@ -141,15 +169,19 @@ All of these are fixed and covered by regression tests.
 
 ## Screenshots
 
-| Human approval before a side effect | Asking instead of guessing |
+| The start page suggests questions about your own files | Human approval before a side effect |
 |---|---|
-| ![Approval gate](docs/assets/screenshots/run-approval.png) | ![Clarifying question](docs/assets/screenshots/run-clarification.png) |
+| ![Start page](docs/assets/screenshots/ask-start.png) | ![Approval gate](docs/assets/screenshots/run-approval.png) |
+| **Asking instead of guessing** | **Your files** |
+| ![Clarifying question](docs/assets/screenshots/run-clarification.png) | ![Files page](docs/assets/screenshots/data.png) |
 | **Evaluation: rules vs trained model vs LLM** | **Learning curves with 95% CIs** |
 | ![Evaluation page](docs/assets/screenshots/evaluation.png) | ![Learning page](docs/assets/screenshots/learning.png) |
 
 ## What it can do
 
-* **Understand** requests with its own trained language model, a 22M-parameter MiniLM fine-tuned in this repository. It reads a request into a frame (operation plus tagged columns, values, and conditions), and deterministic code turns the frame into a tool input and rejects anything it cannot account for. No external LLM is needed ([how it works](docs/LANGUAGE_MODEL.md)).
+* **Hold a conversation.** Ask short questions, then follow up with "and south?", "which product?" or "sort it". Answers come as a sentence, a number, a bar table or a quoted passage with its source; "How I got this" opens the steps and the checks behind each one.
+* **Read short questions about your tables exactly** (`backend/agent/understanding/`): every word must be accounted for as a column, a value, an operation or a filler word, including common synonyms, short forms and typos. Otherwise it asks, or says which word it could not place.
+* **Understand** the rest with its own trained language model, a 22M-parameter MiniLM fine-tuned in this repository. It reads a request into a frame (operation plus tagged columns, values, and conditions), and deterministic code turns the frame into a tool input and rejects anything it cannot account for. No external LLM is needed ([how it works](docs/LANGUAGE_MODEL.md)).
 * **Solve word problems** with several steps ("John has 5 apples and buys 3 bags with 4 apples each") using a second trained model that picks an expression over the problem's numbers. Fixed code then checks it: confidence, every number used, units dividing the right way. Finally it calculates the answer exactly ([how it works](docs/MATH_MODEL.md)).
 * **Ask instead of failing** when one answer would fix a request: "There is no column called 'revenu'. Did you mean 'revenue'?", or "Do you mean the highest or the lowest CGPA?".
 * **Plan** goals into a task DAG; dependent steps receive upstream results ("calculate 100 + 200; then double it").
@@ -188,8 +220,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173, upload the sample files from `examples/` on the
-**Documents & data** page, and try the example goals on the **Run** page.
+Open http://localhost:5173, add the sample files from `examples/` (drag them onto
+the page, or use **Add a file**), and pick one of the suggested questions or type
+your own.
 Interactive API docs are at http://localhost:8000/docs.
 
 ## Docker
@@ -255,11 +288,13 @@ Tools: `run_goal`, `calculate`, `run_python`, `search_documents`,
 ## Reproduce the results
 
 ```powershell
-pytest -m "not slow"                       # 192 fast tests (6 more load flan-t5)
+pytest -m "not slow"                       # 372 fast tests (6 more load flan-t5)
 python experiments/learning_curve.py       # ~7 min on a laptop CPU
 python experiments/e2e_harness.py          # ~1 min; add --online for web tasks
 python experiments/e2e_harness.py --suite handwritten                                              # set 1
 python experiments/e2e_harness.py --suite handwritten --tasks experiments/tasks/handwritten_v2.json  # set 2
+python experiments/e2e_harness.py --suite handwritten --tasks experiments/tasks/natural_dev.json --language hybrid  # short questions used for development
+python -m ml.answerability.train           # passage checker (seconds)
 python -m ml.nlu.train                     # language model: baseline, ablation, fine-tune (~45 min)
 python -m ml.mathwp.data --download        # maths datasets, then:
 python -m ml.mathwp.train --epochs 3       # maths model and its held-out test scores (~2 h)
@@ -269,7 +304,8 @@ cd frontend; npm test                      # frontend unit tests (Node's built-i
 ```
 
 `scripts/capture_screenshots.py` regenerates the screenshots with headless Edge
-or Chrome.
+or Chrome. Run the API with `DARKRAI_DATA_DIR` set to an empty folder for it, so
+your own conversations stay out of the pictures.
 
 CI runs:
 * backend: ruff lint and format checks, mypy, the tests with coverage, and smoke runs of the end-to-end harness as regression gates, once with rules and once with a freshly trained baseline language model in hybrid mode;
@@ -280,6 +316,7 @@ CI runs:
 ```
 backend/
   agent/        runtime, planner, replanner, executor, argument builder, state
+    understanding/  short questions, follow-ups, small talk, suggestions, wording of answers
   api/          FastAPI routers, schemas, auth and rate limiting
   database/     SQLAlchemy models, repository, Alembic migrations
   documents/    document and dataset store (chunking, embeddings)
@@ -287,6 +324,8 @@ backend/
   tools/        calculator, Python sandbox, web, documents, report writer
   mcp_server.py MCP server
 ml/
+  nlu/, mathwp/ the language model and the maths model
+  answerability/  the passage checker: does this passage answer the question?
   policy/       contextual bandit and off-policy evaluation
   evaluator/    evidence-based evaluator (+ optional seq2seq checkpoint)
   goal_model/, planner_model/, training/   fine-tuning pipeline and registry
@@ -297,13 +336,14 @@ docs/           architecture, audit and roadmap, portfolio notes
 
 ## Honest limitations
 
-* Darkrai's language model understands a closed set of 49 frames: single-operation arithmetic and word problems, list statistics, sequences, and dataset questions. Anything outside them, or anything it reads with doubt, is declined rather than guessed (8% of set 3 in the default mode). It is English-only and was trained on synthetic data, so its phrasing coverage is narrower than an LLM's.
+* Short questions are read best about tables. Questions about documents are where it still falls short. A question the document answers in quite different words ("laptop replacement" for "laptops are refreshed every 3 years") gets "I could not find a clear answer" and the closest passage. A question about something close to what the document covers can still get a wrong answer: "sunday breakfast menu" is answered with the meal times.
+* Darkrai's language model understands a closed set of 51 frames: single-operation arithmetic and word problems, list statistics, sequences, and dataset questions. Anything outside them, or anything it reads with doubt, is declined rather than guessed. It is English-only and was trained on synthetic data, so its phrasing coverage is narrower than an LLM's.
 * The trained models are not in git (about 90 MB each). Train them with `python -m ml.nlu.train` and `python -m ml.mathwp.train`; without them the agent runs in rules mode.
-* The maths model handles one- and two-step word problems well (88% of MAWPS) but declines nearly all long multi-step problems (GSM8K), and on adversarial wording (SVAMP) 4.7% of problems still get a wrong answer at its 0.9 confidence threshold ([details](docs/MATH_MODEL.md#limitations)).
+* The maths model handles one- and two-step word problems well (88% of MAWPS) but declines nearly all long multi-step problems (GSM8K), and on adversarial wording (SVAMP) 3.7% of problems still get a wrong answer at its 0.9 confidence threshold ([details](docs/MATH_MODEL.md#limitations)).
 * The LLM path was measured with one small local model (qwen2.5 7B, 4-bit, CPU), one run per suite. With grounding checks it still makes false claims on about 5–6% of hand-written prompts (reasoning errors and answers that leave out the asked-for part). Larger hosted models were not measured.
 * Wikipedia search needs a User-Agent with your contact details; otherwise use Tavily. Its keyword search is weak for questions, and the evaluator's web check (the top result must cover the question's terms) stops off-topic results but not on-topic wrong ones. The reported evaluations run offline, so web answers are not part of them.
 * The Python sandbox is process-level isolation, suitable for a local demo, not for hostile multi-tenant code.
-* Results come from generated tasks and 130 hand-written prompts in three sets, all written by the author of the rules, about two sample documents and two CSV files. They show the mechanisms work, that learning helps, and that the false-success fixes held on unseen prompts. They are not a broad benchmark.
+* Results come from generated tasks and 229 hand-written prompts in four sets, all written by the author of the rules, about two sample documents and three CSV files. They show the mechanisms work, that learning helps, and that the false-success fixes held on unseen prompts. They are not a broad benchmark.
 * The fine-tuned flan-t5 goal parser never produced valid JSON on held-out data and is not used by default; its failed runs remain in the model registry.
 
 More detail: [architecture](docs/ARCHITECTURE.md) · [evaluation](docs/EVALUATION.md) · [audit and roadmap](docs/AUDIT_AND_ROADMAP.md) · [portfolio notes](docs/PORTFOLIO.md)

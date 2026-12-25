@@ -61,6 +61,8 @@ class Task(BaseModel):
     recovery_note: Optional[str] = None
     # Tool proposed by the planner; a feature for the tool policy, not a command.
     suggested_tool: Optional[str] = None
+    # How the request was read (``understanding.router.Understanding.details``), shown with the answer.
+    understanding: Optional[Dict[str, Any]] = None
 
 
 class AgentState(BaseModel):
@@ -76,6 +78,8 @@ class AgentState(BaseModel):
     is_cancelled: bool = False
     pending_evaluation_task_id: Optional[str] = None
     final_answer: Optional[str] = None
+    # What a follow-up question may refer to (``understanding.dialogue.remember``).
+    conversation: Optional[Dict[str, Any]] = None
     snapshots: List[Dict[str, Any]] = Field(default_factory=list)
 
     def to_vector_text(self) -> str:
@@ -143,6 +147,7 @@ class AgentState(BaseModel):
             "is_cancelled": self.is_cancelled,
             "pending_evaluation_task_id": self.pending_evaluation_task_id,
             "final_answer": self.final_answer,
+            "conversation": self.conversation,
         }
         self.snapshots.append(snap)
         return snap

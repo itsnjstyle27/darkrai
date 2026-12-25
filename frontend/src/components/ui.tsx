@@ -126,8 +126,10 @@ export function Button({
     <button
       {...props}
       disabled={props.disabled || loading}
+      aria-busy={loading || undefined}
       className={cx(
-        'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-[background-color,opacity] disabled:opacity-50',
+        'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-[background-color,opacity,transform] duration-150 active:scale-[0.97]',
+        !loading && 'disabled:opacity-50 disabled:active:scale-100',
         size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-sm',
         variants[variant],
         className,
@@ -229,6 +231,31 @@ export function Meter({ value, tone = 'neutral', label }: { value: number; tone?
     <div className="h-1 w-full overflow-hidden rounded-full bg-surface-3" role="meter" aria-valuenow={clamped} aria-valuemin={0} aria-valuemax={1} aria-label={label}>
       <div className={cx('h-full rounded-full transition-[width] duration-300', tone === 'accent' ? 'bg-accent' : 'bg-ink-3')} style={{ width: `${clamped * 100}%` }} />
     </div>
+  );
+}
+
+/** A square button that shows only an icon; the label is its tooltip and its accessible name. */
+export function IconButton({
+  icon: Icon,
+  label,
+  active = false,
+  className = '',
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { icon: ComponentType<{ className?: string }>; label: string; active?: boolean }) {
+  return (
+    <button
+      type="button"
+      {...props}
+      aria-label={label}
+      title={label}
+      className={cx(
+        'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-[background-color,color,transform] duration-150 active:scale-[0.94] disabled:opacity-50',
+        active ? 'bg-surface-3 text-ink' : 'text-ink-3 hover:bg-surface-2 hover:text-ink',
+        className,
+      )}
+    >
+      <Icon className="h-4 w-4" />
+    </button>
   );
 }
 

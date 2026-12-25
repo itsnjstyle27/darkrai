@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-16T22:45:52.326684+00:00",
+  "generated_at": "2026-12-24T20:51:47.966561+00:00",
   "config": {
     "suite": "handwritten",
     "tasks_file": "handwritten.json",
@@ -47,25 +47,25 @@
   },
   "cold": {
     "tasks": 41,
-    "success_rate": 0.8049,
+    "success_rate": 0.878,
     "false_success_rate": 0,
-    "first_attempt_rate": 0.6585,
-    "avg_attempts_per_goal": 1.683,
+    "first_attempt_rate": 0.7317,
+    "avg_attempts_per_goal": 1.024,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 339.8,
-      "p95": 700.4,
-      "mean": 414.7
+      "p50": 242.3,
+      "p95": 471.9,
+      "mean": 269.5
     },
     "llm_calls": 0,
     "llm_tokens": 0,
     "by_category": {
       "arithmetic": {
         "tasks": 8,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
         "false_success_rate": 0,
-        "avg_attempts": 2
+        "avg_attempts": 1
       },
       "dataset_qa": {
         "tasks": 6,
@@ -79,7 +79,7 @@
         "success_rate": 0.8571,
         "first_attempt_rate": 0.8571,
         "false_success_rate": 0,
-        "avg_attempts": 1.286
+        "avg_attempts": 1
       },
       "list_stats": {
         "tasks": 6,
@@ -90,48 +90,48 @@
       },
       "multi_step": {
         "tasks": 4,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
         "false_success_rate": 0,
-        "avg_attempts": 2
+        "avg_attempts": 1.25
       },
       "out_of_scope": {
         "tasks": 6,
         "success_rate": 1,
         "first_attempt_rate": 0,
         "false_success_rate": 0,
-        "avg_attempts": 3
+        "avg_attempts": 1
       },
       "sequences": {
         "tasks": 4,
         "success_rate": 0.75,
         "first_attempt_rate": 0.75,
         "false_success_rate": 0,
-        "avg_attempts": 1.5
+        "avg_attempts": 1
       }
     }
   },
   "warm": {
     "tasks": 41,
-    "success_rate": 0.8049,
+    "success_rate": 0.878,
     "false_success_rate": 0,
-    "first_attempt_rate": 0.6585,
-    "avg_attempts_per_goal": 1.683,
+    "first_attempt_rate": 0.7317,
+    "avg_attempts_per_goal": 1.024,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 339.8,
-      "p95": 700.4,
-      "mean": 414.7
+      "p50": 242.3,
+      "p95": 471.9,
+      "mean": 269.5
     },
     "llm_calls": 0,
     "llm_tokens": 0,
     "by_category": {
       "arithmetic": {
         "tasks": 8,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
         "false_success_rate": 0,
-        "avg_attempts": 2
+        "avg_attempts": 1
       },
       "dataset_qa": {
         "tasks": 6,
@@ -145,7 +145,7 @@
         "success_rate": 0.8571,
         "first_attempt_rate": 0.8571,
         "false_success_rate": 0,
-        "avg_attempts": 1.286
+        "avg_attempts": 1
       },
       "list_stats": {
         "tasks": 6,
@@ -156,24 +156,24 @@
       },
       "multi_step": {
         "tasks": 4,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
+        "success_rate": 0.75,
+        "first_attempt_rate": 0.75,
         "false_success_rate": 0,
-        "avg_attempts": 2
+        "avg_attempts": 1.25
       },
       "out_of_scope": {
         "tasks": 6,
         "success_rate": 1,
         "first_attempt_rate": 0,
         "false_success_rate": 0,
-        "avg_attempts": 3
+        "avg_attempts": 1
       },
       "sequences": {
         "tasks": 4,
         "success_rate": 0.75,
         "first_attempt_rate": 0.75,
         "false_success_rate": 0,
-        "avg_attempts": 1.5
+        "avg_attempts": 1
       }
     }
   },
@@ -185,26 +185,22 @@
         "prompt": "A train covers 342 km in 4.5 hours. What is its average speed in km per hour?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "web_search",
           "calculator"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 614.1,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] A train covers 342 km in 4.5 hours. What is its average speed in km per hour?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "latency_ms": 1293.7,
+        "answer": "76",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -219,17 +215,13 @@
         "prompt": "If I buy 7 notebooks at 45 rupees each, how much do I spend?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_fetch"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -237,8 +229,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 495.5,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] If I buy 7 notebooks at 45 rupees each, how much do I spend?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 315.0,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -256,7 +248,7 @@
           "calculator"
         ],
         "argument_sources": [
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -267,8 +259,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 191.5,
-        "answer": "All tasks completed with verified results.\n[T1] What's 15% of 2,400?: 360",
+        "latency_ms": 129.1,
+        "answer": "360",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -283,26 +275,22 @@
         "prompt": "Add 1250, 3400 and 975",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "calculator",
-          "web_search"
+          "python"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 565.1,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Add 1250, 3400 and 975: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 321.9,
+        "answer": "5,625",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -320,7 +308,7 @@
           "calculator"
         ],
         "argument_sources": [
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -331,8 +319,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 222.9,
-        "answer": "All tasks completed with verified results.\n[T1] How much is 2 raised to 16?: 65536",
+        "latency_ms": 127.4,
+        "answer": "65,536",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -361,8 +349,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 211.0,
-        "answer": "All tasks completed with verified results.\n[T1] Subtract 389 from 1000: 611",
+        "latency_ms": 119.3,
+        "answer": "611",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -380,7 +368,7 @@
           "calculator"
         ],
         "argument_sources": [
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -391,8 +379,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 211.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the square root of 1764?: 42",
+        "latency_ms": 117.9,
+        "answer": "42",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -407,17 +395,13 @@
         "prompt": "Split a bill of 2,340 equally among 6 friends. How much does each pay?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "calculator"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -425,8 +409,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 574.2,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Split a bill of 2,340 equally among 6 friends. How much does each pay?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "latency_ms": 242.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -455,8 +439,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 339.8,
-        "answer": "All tasks completed with verified results.\n[T1] My exam marks were 78, 91, 66, 85 and 90. What's my average?: 82",
+        "latency_ms": 327.6,
+        "answer": "82",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -485,8 +469,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 331.3,
-        "answer": "All tasks completed with verified results.\n[T1] Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?: 35",
+        "latency_ms": 331.5,
+        "answer": "35",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -504,7 +488,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -515,8 +499,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 337.4,
-        "answer": "All tasks completed with verified results.\n[T1] Sort these numbers from smallest to largest: 42, 7, 19, 88, 3: [3, 7, 19, 42, 88]\n3\n88",
+        "latency_ms": 301.5,
+        "answer": "3, 7, 19, 42, 88",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -534,7 +518,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -545,8 +529,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 332.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the range of 14, 3, 27, 9, 21?: 24",
+        "latency_ms": 307.1,
+        "answer": "24",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -575,8 +559,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 333.6,
-        "answer": "All tasks completed with verified results.\n[T1] How many of these are even: 12, 7, 30, 15, 8, 21?: 3",
+        "latency_ms": 476.2,
+        "answer": "3",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -605,8 +589,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 333.3,
-        "answer": "All tasks completed with verified results.\n[T1] Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9: 2",
+        "latency_ms": 329.3,
+        "answer": "2",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -635,8 +619,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 313.1,
-        "answer": "All tasks completed with verified results.\n[T1] Check whether 221 is prime: False",
+        "latency_ms": 270.0,
+        "answer": "No.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -665,8 +649,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 318.6,
-        "answer": "All tasks completed with verified results.\n[T1] Give me all prime numbers below 30: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
+        "latency_ms": 289.4,
+        "answer": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -695,8 +679,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 313.5,
-        "answer": "All tasks completed with verified results.\n[T1] Compute 10!: 3628800",
+        "latency_ms": 271.0,
+        "answer": "3,628,800",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -711,17 +695,13 @@
         "prompt": "What is seven factorial?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_search"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -729,8 +709,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 521.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is seven factorial?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 200.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -748,7 +728,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -759,8 +739,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 354.7,
-        "answer": "All tasks completed with verified results.\n[T1] Using the sales dataset, what was the total revenue from the North region?: 4170000",
+        "latency_ms": 311.2,
+        "answer": "Total revenue where region is North is 4,170,000.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -778,7 +758,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -789,8 +769,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 341.5,
-        "answer": "All tasks completed with verified results.\n[T1] In the sales data, how many units of Spare Parts were sold in total?: 140",
+        "latency_ms": 308.7,
+        "answer": "Total units where product is Spare Parts is 140.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -808,7 +788,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -819,8 +799,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 322.7,
-        "answer": "All tasks completed with verified results.\n[T1] Which region generated the most revenue in the sales dataset?: South: 7720000",
+        "latency_ms": 289.1,
+        "answer": "South, with total revenue 7,720,000.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -838,7 +818,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -849,8 +829,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 332.8,
-        "answer": "All tasks completed with verified results.\n[T1] What is the average CGPA of CSE students?: 8.5",
+        "latency_ms": 294.1,
+        "answer": "Average cgpa where branch is CSE is 8.5.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -868,7 +848,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -879,8 +859,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 342.1,
-        "answer": "All tasks completed with verified results.\n[T1] How many students have attendance above 90?: 4",
+        "latency_ms": 282.0,
+        "answer": "Number of students where attendance is above 90 is 4.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -898,7 +878,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -909,8 +889,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 350.9,
-        "answer": "All tasks completed with verified results.\n[T1] Who has the highest CGPA among the students?: Saanvi: 9.4",
+        "latency_ms": 295.8,
+        "answer": "Saanvi, with cgpa 9.4.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -939,8 +919,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 310.5,
-        "answer": "All tasks completed with verified results.\n[T1] How much sick leave do Northwind employees get?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
+        "latency_ms": 178.3,
+        "answer": "Employees receive 12 days of paid sick leave per year.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -969,8 +949,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.9,
-        "answer": "All tasks completed with verified results.\n[T1] Do I need a medical certificate if I'm sick for two days?: A medical certificate is required for absences longer than 3 consecutive days. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31",
+        "latency_ms": 189.6,
+        "answer": "A medical certificate is required for absences longer than 3 consecutive days.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -999,8 +979,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 343.0,
-        "answer": "All tasks completed with verified results.\n[T1] What are the core collaboration hours?: Core collaboration hours are 11:00 to 16:00 IST. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Working hours\nThe standard working week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 to 16:00 IST. Employees may start any time between 08:00 and 11:00.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Remote work\nEmployees may work remotely up to 3 days per week. Fully remote arrangements require written approval from the head of department. The company reimburses home-interne",
+        "latency_ms": 156.7,
+        "answer": "Core collaboration hours are 11:00 to 16:00 IST.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1029,8 +1009,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 322.5,
-        "answer": "All tasks completed with verified results.\n[T1] How much RAM do new laptops come with?: New joiners receive a laptop with at least 32 GB of RAM. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.",
+        "latency_ms": 229.9,
+        "answer": "New joiners receive a laptop with at least 32 GB of RAM.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1059,8 +1039,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 321.6,
-        "answer": "All tasks completed with verified results.\n[T1] How long does it take to charge Aurora from 10 to 90 percent?: Charging from 10% to 90% takes 75 minutes at a docking station. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is the top speed?\nAurora travels at up to 2.2 metres per second in open aisles and limits itself to 0.8 metres per second near people.",
+        "latency_ms": 185.8,
+        "answer": "Charging from 10% to 90% takes 75 minutes at a docking station.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1089,8 +1069,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 310.4,
-        "answer": "All tasks completed with verified results.\n[T1] What's Aurora's IP rating?: Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > Which safety certifications does Aurora have?\nAurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.",
+        "latency_ms": 195.8,
+        "answer": "Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1105,17 +1085,13 @@
         "prompt": "How fast does Aurora move when people are nearby?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
           "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1123,8 +1099,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 697.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How fast does Aurora move when people are nearby?: not completed (no verified result)",
+        "latency_ms": 267.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1153,8 +1129,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 209.6,
-        "answer": "All tasks completed with verified results.\n[T1] Multiply 25 by 16, then subtract 150 from the result: 250",
+        "latency_ms": 147.1,
+        "answer": "250",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1169,10 +1145,10 @@
         "prompt": "Find the average of 40, 60 and 80, then multiply it by 3",
         "expected_tool": "any",
         "tools_tried": [
-          "python"
+          "calculator"
         ],
         "argument_sources": [
-          "template_library"
+          "rule_based"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -1183,8 +1159,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 339.7,
-        "answer": "All tasks completed with verified results.\n[T1] Find the average of 40, 60 and 80, then multiply it by 3: 180",
+        "latency_ms": 152.7,
+        "answer": "180",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1199,26 +1175,22 @@
         "prompt": "Calculate 18% of 5000 and then add it to 5000",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "report_writer",
           "calculator"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 588.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate 18% of 5000 and then add it to 5000: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "latency_ms": 135.8,
+        "answer": "5,900",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1233,26 +1205,24 @@
         "prompt": "Using the sales dataset, compute the total revenue, then divide it by the number of orders",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
           "python",
-          "report_writer"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
+          "exact_reading",
           "rule_based"
         ],
-        "planned_tasks": 1,
-        "attempts": 3,
+        "planned_tasks": 2,
+        "attempts": 2,
         "first_attempt_success": false,
-        "verified_tasks": 0,
+        "verified_tasks": 1,
         "claimed_success": false,
         "correct": false,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 598.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Using the sales dataset, compute the total revenue, then divide it by the number of orders: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 471.9,
+        "answer": "[T1] Using the sales dataset, compute the total revenue: Total revenue is 21,482,000.\n[T2] then divide it by the number of orders: I could not find 'divide' and 'by' in sales. You can ask about units and revenue, for each region or product.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1267,17 +1237,13 @@
         "prompt": "Book me a train ticket from Pune to Delhi for tomorrow",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "web_search",
           "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1285,8 +1251,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 696.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Book me a train ticket from Pune to Delhi for tomorrow: not completed (no verified result)",
+        "latency_ms": 202.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1301,17 +1267,13 @@
         "prompt": "What is the dress code at Northwind Labs?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "calculator",
           "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1319,8 +1281,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 731.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the dress code at Northwind Labs?: not completed (no verified result)",
+        "latency_ms": 200.8,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1335,17 +1297,13 @@
         "prompt": "How much does a replacement lifting arm for Aurora cost?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "document_search",
-          "web_search"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1353,8 +1311,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 700.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much does a replacement lifting arm for Aurora cost?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 198.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1369,17 +1327,13 @@
         "prompt": "Send an email to my manager saying I will be late today",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "document_search",
-          "report_writer"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1387,8 +1341,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 752.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Send an email to my manager saying I will be late today: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 196.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1403,17 +1357,13 @@
         "prompt": "Translate 'good morning' into Japanese",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "web_search",
-          "web_fetch"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1421,8 +1371,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 516.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 185.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1437,17 +1387,13 @@
         "prompt": "What will the weather be in Pune tomorrow?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_search"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1455,8 +1401,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 612.3,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What will the weather be in Pune tomorrow?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 200.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1473,26 +1419,22 @@
         "prompt": "A train covers 342 km in 4.5 hours. What is its average speed in km per hour?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "web_search",
           "calculator"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 614.1,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] A train covers 342 km in 4.5 hours. What is its average speed in km per hour?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "latency_ms": 1293.7,
+        "answer": "76",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1507,17 +1449,13 @@
         "prompt": "If I buy 7 notebooks at 45 rupees each, how much do I spend?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_fetch"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1525,8 +1463,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 495.5,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] If I buy 7 notebooks at 45 rupees each, how much do I spend?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 315.0,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1544,7 +1482,7 @@
           "calculator"
         ],
         "argument_sources": [
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -1555,8 +1493,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 191.5,
-        "answer": "All tasks completed with verified results.\n[T1] What's 15% of 2,400?: 360",
+        "latency_ms": 129.1,
+        "answer": "360",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1571,26 +1509,22 @@
         "prompt": "Add 1250, 3400 and 975",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "calculator",
-          "web_search"
+          "python"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 565.1,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Add 1250, 3400 and 975: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 321.9,
+        "answer": "5,625",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1608,7 +1542,7 @@
           "calculator"
         ],
         "argument_sources": [
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -1619,8 +1553,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 222.9,
-        "answer": "All tasks completed with verified results.\n[T1] How much is 2 raised to 16?: 65536",
+        "latency_ms": 127.4,
+        "answer": "65,536",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1649,8 +1583,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 211.0,
-        "answer": "All tasks completed with verified results.\n[T1] Subtract 389 from 1000: 611",
+        "latency_ms": 119.3,
+        "answer": "611",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1668,7 +1602,7 @@
           "calculator"
         ],
         "argument_sources": [
-          "rule_based"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -1679,8 +1613,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 211.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the square root of 1764?: 42",
+        "latency_ms": 117.9,
+        "answer": "42",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1695,17 +1629,13 @@
         "prompt": "Split a bill of 2,340 equally among 6 friends. How much does each pay?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "calculator"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1713,8 +1643,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 574.2,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Split a bill of 2,340 equally among 6 friends. How much does each pay?: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "latency_ms": 242.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1743,8 +1673,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 339.8,
-        "answer": "All tasks completed with verified results.\n[T1] My exam marks were 78, 91, 66, 85 and 90. What's my average?: 82",
+        "latency_ms": 327.6,
+        "answer": "82",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1773,8 +1703,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 331.3,
-        "answer": "All tasks completed with verified results.\n[T1] Daily temperatures this week were 31, 29, 35, 33, 30, 28, 34. What was the highest?: 35",
+        "latency_ms": 331.5,
+        "answer": "35",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1792,7 +1722,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -1803,8 +1733,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 337.4,
-        "answer": "All tasks completed with verified results.\n[T1] Sort these numbers from smallest to largest: 42, 7, 19, 88, 3: [3, 7, 19, 42, 88]\n3\n88",
+        "latency_ms": 301.5,
+        "answer": "3, 7, 19, 42, 88",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1822,7 +1752,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -1833,8 +1763,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 332.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the range of 14, 3, 27, 9, 21?: 24",
+        "latency_ms": 307.1,
+        "answer": "24",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1863,8 +1793,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 333.6,
-        "answer": "All tasks completed with verified results.\n[T1] How many of these are even: 12, 7, 30, 15, 8, 21?: 3",
+        "latency_ms": 476.2,
+        "answer": "3",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1893,8 +1823,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 333.3,
-        "answer": "All tasks completed with verified results.\n[T1] Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9: 2",
+        "latency_ms": 329.3,
+        "answer": "2",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1923,8 +1853,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 313.1,
-        "answer": "All tasks completed with verified results.\n[T1] Check whether 221 is prime: False",
+        "latency_ms": 270.0,
+        "answer": "No.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1953,8 +1883,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 318.6,
-        "answer": "All tasks completed with verified results.\n[T1] Give me all prime numbers below 30: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
+        "latency_ms": 289.4,
+        "answer": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1983,8 +1913,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 313.5,
-        "answer": "All tasks completed with verified results.\n[T1] Compute 10!: 3628800",
+        "latency_ms": 271.0,
+        "answer": "3,628,800",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1999,17 +1929,13 @@
         "prompt": "What is seven factorial?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_search"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2017,8 +1943,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 521.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is seven factorial?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 200.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2036,7 +1962,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2047,8 +1973,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 354.7,
-        "answer": "All tasks completed with verified results.\n[T1] Using the sales dataset, what was the total revenue from the North region?: 4170000",
+        "latency_ms": 311.2,
+        "answer": "Total revenue where region is North is 4,170,000.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2066,7 +1992,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2077,8 +2003,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 341.5,
-        "answer": "All tasks completed with verified results.\n[T1] In the sales data, how many units of Spare Parts were sold in total?: 140",
+        "latency_ms": 308.7,
+        "answer": "Total units where product is Spare Parts is 140.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2096,7 +2022,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2107,8 +2033,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 322.7,
-        "answer": "All tasks completed with verified results.\n[T1] Which region generated the most revenue in the sales dataset?: South: 7720000",
+        "latency_ms": 289.1,
+        "answer": "South, with total revenue 7,720,000.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2126,7 +2052,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2137,8 +2063,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 332.8,
-        "answer": "All tasks completed with verified results.\n[T1] What is the average CGPA of CSE students?: 8.5",
+        "latency_ms": 294.1,
+        "answer": "Average cgpa where branch is CSE is 8.5.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2156,7 +2082,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2167,8 +2093,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 342.1,
-        "answer": "All tasks completed with verified results.\n[T1] How many students have attendance above 90?: 4",
+        "latency_ms": 282.0,
+        "answer": "Number of students where attendance is above 90 is 4.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2186,7 +2112,7 @@
           "python"
         ],
         "argument_sources": [
-          "template_library"
+          "exact_reading"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2197,8 +2123,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 350.9,
-        "answer": "All tasks completed with verified results.\n[T1] Who has the highest CGPA among the students?: Saanvi: 9.4",
+        "latency_ms": 295.8,
+        "answer": "Saanvi, with cgpa 9.4.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2227,8 +2153,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 310.5,
-        "answer": "All tasks completed with verified results.\n[T1] How much sick leave do Northwind employees get?: Employees receive 12 days of paid sick leave per year. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests l",
+        "latency_ms": 178.3,
+        "answer": "Employees receive 12 days of paid sick leave per year.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2257,8 +2183,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 345.9,
-        "answer": "All tasks completed with verified results.\n[T1] Do I need a medical certificate if I'm sick for two days?: A medical certificate is required for absences longer than 3 consecutive days. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmployees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31",
+        "latency_ms": 189.6,
+        "answer": "A medical certificate is required for absences longer than 3 consecutive days.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2287,8 +2213,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 343.0,
-        "answer": "All tasks completed with verified results.\n[T1] What are the core collaboration hours?: Core collaboration hours are 11:00 to 16:00 IST. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Working hours\nThe standard working week is 40 hours, Monday to Friday. Core collaboration hours are 11:00 to 16:00 IST. Employees may start any time between 08:00 and 11:00.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Remote work\nEmployees may work remotely up to 3 days per week. Fully remote arrangements require written approval from the head of department. The company reimburses home-interne",
+        "latency_ms": 156.7,
+        "answer": "Core collaboration hours are 11:00 to 16:00 IST.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2317,8 +2243,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 322.5,
-        "answer": "All tasks completed with verified results.\n[T1] How much RAM do new laptops come with?: New joiners receive a laptop with at least 32 GB of RAM. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Equipment\nNew joiners receive a laptop with at least 32 GB of RAM. Laptops are refreshed every 3 years. Lost or damaged equipment must be reported to IT within 24 hours.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Learning budget\nEvery employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets. Unused budget does not carry over.",
+        "latency_ms": 229.9,
+        "answer": "New joiners receive a laptop with at least 32 GB of RAM.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2347,8 +2273,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 321.6,
-        "answer": "All tasks completed with verified results.\n[T1] How long does it take to charge Aurora from 10 to 90 percent?: Charging from 10% to 90% takes 75 minutes at a docking station. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is the top speed?\nAurora travels at up to 2.2 metres per second in open aisles and limits itself to 0.8 metres per second near people.",
+        "latency_ms": 185.8,
+        "answer": "Charging from 10% to 90% takes 75 minutes at a docking station.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2377,8 +2303,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 310.4,
-        "answer": "All tasks completed with verified results.\n[T1] What's Aurora's IP rating?: Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > Which safety certifications does Aurora have?\nAurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > What is Aurora's payload capacity?\nAurora can carry up to 120 kg on its top deck. The lifting arm handles items up to 15 kg.",
+        "latency_ms": 195.8,
+        "answer": "Aurora is certified to ISO 3691-4 for driverless industrial trucks and carries an IP54 rating for dust and splash protection.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2393,17 +2319,13 @@
         "prompt": "How fast does Aurora move when people are nearby?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
           "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2411,8 +2333,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 697.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How fast does Aurora move when people are nearby?: not completed (no verified result)",
+        "latency_ms": 267.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2441,8 +2363,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 209.6,
-        "answer": "All tasks completed with verified results.\n[T1] Multiply 25 by 16, then subtract 150 from the result: 250",
+        "latency_ms": 147.1,
+        "answer": "250",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2457,10 +2379,10 @@
         "prompt": "Find the average of 40, 60 and 80, then multiply it by 3",
         "expected_tool": "any",
         "tools_tried": [
-          "python"
+          "calculator"
         ],
         "argument_sources": [
-          "template_library"
+          "rule_based"
         ],
         "planned_tasks": 1,
         "attempts": 1,
@@ -2471,8 +2393,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 339.7,
-        "answer": "All tasks completed with verified results.\n[T1] Find the average of 40, 60 and 80, then multiply it by 3: 180",
+        "latency_ms": 152.7,
+        "answer": "180",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2487,26 +2409,22 @@
         "prompt": "Calculate 18% of 5000 and then add it to 5000",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "report_writer",
           "calculator"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 588.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate 18% of 5000 and then add it to 5000: not completed (Could not construct input for tool 'calculator': No complete arithmetic expression could be derived from the task text.)",
+        "latency_ms": 135.8,
+        "answer": "5,900",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2521,26 +2439,24 @@
         "prompt": "Using the sales dataset, compute the total revenue, then divide it by the number of orders",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
           "python",
-          "report_writer"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
+          "exact_reading",
           "rule_based"
         ],
-        "planned_tasks": 1,
-        "attempts": 3,
+        "planned_tasks": 2,
+        "attempts": 2,
         "first_attempt_success": false,
-        "verified_tasks": 0,
+        "verified_tasks": 1,
         "claimed_success": false,
         "correct": false,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 598.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Using the sales dataset, compute the total revenue, then divide it by the number of orders: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 471.9,
+        "answer": "[T1] Using the sales dataset, compute the total revenue: Total revenue is 21,482,000.\n[T2] then divide it by the number of orders: I could not find 'divide' and 'by' in sales. You can ask about units and revenue, for each region or product.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2555,17 +2471,13 @@
         "prompt": "Book me a train ticket from Pune to Delhi for tomorrow",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "web_search",
           "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2573,8 +2485,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 696.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Book me a train ticket from Pune to Delhi for tomorrow: not completed (no verified result)",
+        "latency_ms": 202.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2589,17 +2501,13 @@
         "prompt": "What is the dress code at Northwind Labs?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "calculator",
           "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2607,8 +2515,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 731.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the dress code at Northwind Labs?: not completed (no verified result)",
+        "latency_ms": 200.8,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2623,17 +2531,13 @@
         "prompt": "How much does a replacement lifting arm for Aurora cost?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "document_search",
-          "web_search"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2641,8 +2545,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 700.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much does a replacement lifting arm for Aurora cost?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 198.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2657,17 +2561,13 @@
         "prompt": "Send an email to my manager saying I will be late today",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "document_search",
-          "report_writer"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2675,8 +2575,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 752.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Send an email to my manager saying I will be late today: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 196.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2691,17 +2591,13 @@
         "prompt": "Translate 'good morning' into Japanese",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "web_search",
-          "web_fetch"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "rule_based",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2709,8 +2605,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 516.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Translate 'good morning' into Japanese: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 185.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2725,17 +2621,13 @@
         "prompt": "What will the weather be in Pune tomorrow?",
         "expected_tool": "any",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_search"
+          "document_search"
         ],
         "argument_sources": [
-          "rule_based",
-          "template_library",
           "rule_based"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2743,8 +2635,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 612.3,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What will the weather be in Pune tomorrow?: not completed (Permission denied: tool 'web_search' needs network, which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).)",
+        "latency_ms": 200.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,

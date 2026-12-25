@@ -12,10 +12,11 @@ Pick three or four; keep the numbers.
 * Designed a **contextual-bandit tool policy** (Bayesian LinUCB over task embeddings, input-feasibility, planner-hint, and reliability features, with an informative prior); raised first-attempt tool accuracy on unseen tasks from **46%** (semantic baseline) and **90%** (prior) to **100%** across 5 seeds, with ablations and 95% confidence intervals.
 * Built an **evaluation harness** of procedurally generated tasks with ground-truth checkers that gates CI; it exposed two **reward-hacking** behaviours and a train/test leakage bug, all fixed with regression tests; the agent reaches **100%** end-to-end success on 36 held-out goals across 6 categories.
 * Measured **false success** (the agent reports a verified answer that is wrong) on hand-written prompt sets frozen in git before their first run. This exposed a **24–32%** rate that the generated suite had missed. I traced it to three root causes and, on a blind set, cut it to **2.4%** while raising success from **66% to 83%**, confirmed against a control run of the old code.
-* Trained the agent's **own language model**: a MiniLM encoder fine-tuned with a 49-way frame classifier and a BIO slot tagger on 7k generated and hand-written examples. Training used synthetic schemas only and was decontaminated against the evaluation prompts.
-  * Offline, on unseen templates and schemas: **88% frame accuracy**, vs 73% for TF-IDF and 63% with the encoder frozen.
+* Trained the agent's **own language model**: a MiniLM encoder fine-tuned with a 51-way frame classifier and a BIO slot tagger on 8k generated and hand-written examples. Training used synthetic schemas only and was decontaminated against the evaluation prompts.
+  * Offline, on unseen templates and schemas: **87% frame accuracy**, vs 72% for TF-IDF and 51% with the encoder frozen.
   * End to end, on prompts frozen before the model existed: success rose from **65% to 90%**, and to 92% with **0% false success** after fixes.
   * Deterministic checks validate every model output before any tool runs.
+* Made the agent usable with **short, everyday questions** ("units in west", "and south?"): an exact word-by-word reader for tables, follow-ups that build on the previous question, a retrained model and a trained passage checker. On 99 blind questions, correct answers rose from **49.5% to 92.9%** and false success fell from **16.2% to 2.0%**. A second blind set aimed at the two weak spots it found (near misses and follow-ups) scored 88.7% with 7.5% false.
 * Implemented **off-policy evaluation** (IPS, SNIPS, direct method, doubly robust) on propensity-logged decisions; DR and SNIPS estimated a new policy's value within 0.05 of ground truth from random logs.
 * Integrated optional **LLM reasoning** (Claude via the Anthropic SDK, or local Ollama) for planning, structured tool arguments, code generation with error-driven self-repair, and cited answer synthesis, with deterministic fallbacks and prompt-injection delimiting; exposed the system as an **MCP server**.
 * **Benchmarked my model against a 7B LLM** (qwen2.5, local Ollama) through the same agent on the same frozen prompts.
@@ -41,14 +42,15 @@ faster; the LLM needed grounding checks just to get its false claims down to 6%.
 
 ## Demo script (5 minutes)
 
-1. **Run page:** "What is the total revenue by region in the sales dataset; how many days of paid annual leave do employees get; then save a report of the results". Show the three-node plan: a dataset question, a document question, and a report step that waits for your approval. Click each node to show the policy's probabilities, the exact input, and the verification checks.
-2. **Documents:** upload `examples/documents/northwind_employee_handbook.md`; ask "How many days of paid annual leave do employees get?" and show the cited passage.
-3. **Data:** upload `examples/datasets/sales.csv`; ask "What is the total revenue by region in the sales dataset?" and show the generated Python.
-4. **Safety:** run "Calculate 2400 * 0.18 and save a report of the result"; the run pauses for approval. Approve it.
-5. **Recovery:** enable *Failure injection* and rerun a math goal; show the replan and that the injected failure did not train the policy.
-6. **Language model:** ask "A crate holds 36 jars. How many jars are in 15 crates?" The rules cannot parse it; the trained model reads it as a multiplication, and the task inspector shows the frame and its confidence. Then ask "What is the average revenu per region in the sales dataset?" and answer the agent's question.
-6. **Learning page:** walk through the curves, the ablation, and the OPE card.
-7. **Evaluation page:** the hand-written table. Explain blind versus tuned-after runs, and why the set-2 control run matters.
+1. **Files:** drag the files in `examples/` onto the start page. The suggested questions change to fit them.
+2. **A conversation:** ask "revenue by region", then "and south?", then "which product?". Open *How I got this* on one answer to show the plan, the policy's probabilities, the exact input, the generated Python, and the verification checks.
+3. **Documents:** ask "learning budget" and open the quoted passage.
+4. **Asking instead of guessing:** ask "best product"; it asks whether you mean units or revenue.
+5. **Safety:** ask "total revenue by region and save it as a report"; it waits for approval before writing the file.
+6. **Recovery:** under *Options*, turn on *Show how it recovers from errors* and ask "15% of 2400"; the steps show the failed attempt and the replan, and the injected failure did not train the policy.
+7. **Language model:** ask "A crate holds 36 jars. How many jars are in 15 crates?" The exact reader has no reading for it; the trained model reads it as a multiplication, and the steps show the frame and its confidence.
+8. **Behind the scenes, Learning:** walk through the curves, the ablation, and the OPE card.
+9. **Behind the scenes, Evaluation:** the hand-written table. Explain blind versus tuned-after runs, and why sets 4 and 5 show their first run next to today's.
 
 ## Likely interview questions
 
@@ -71,14 +73,14 @@ The fix was a principle, not a pile of patches: a template must account for ever
 
 **How do you defend against prompt injection?** Tool output reaches an LLM only inside untrusted-data delimiters with an instruction never to follow it, spoofed delimiters are neutralized, injection phrasing is flagged, side-effecting tools need human approval, and network fetching blocks private addresses. None of this is perfect, which is why the approval gate exists.
 
-**Why frames and tags instead of having a model generate JSON or code?** My first attempt fine-tuned flan-t5 to emit JSON from 42 examples and never produced valid JSON: T5's vocabulary maps `{` to `<unk>`. Classifying the request into one of 49 frames and tagging which words name a column, a value, or a condition is a far easier learning problem. Numbers, column links, and code stay deterministic, so a misreading is caught before it runs instead of executing.
+**Why frames and tags instead of having a model generate JSON or code?** My first attempt fine-tuned flan-t5 to emit JSON from 42 examples and never produced valid JSON: T5's vocabulary maps `{` to `<unk>`. Classifying the request into one of 51 frames and tagging which words name a column, a value, or a condition is a far easier learning problem. Numbers, column links, and code stay deterministic, so a misreading is caught before it runs instead of executing.
 
 **How do you know the model didn't memorize the test?**
 * The generated test split uses templates and schemas held out of training.
 * No bundled dataset, column, or person name appears in training at all.
 * Near-copies of every evaluation prompt are removed, and a unit test fails if one sneaks into the hand-written data.
 * Set 3 was committed before any training data existed.
-* The frozen-encoder ablation shows the gain comes from fine-tuning: 63% vs 88%.
+* The frozen-encoder ablation shows the gain comes from fine-tuning: 51% vs 87%.
 
 **What happens when the model is wrong?** Six checks run before any tool:
 * confidence;
@@ -98,9 +100,9 @@ The blind run still found one model false success ("360 km on 30 litres, km per 
 
 ## What not to claim
 
-* That the trained model "understands language" in general. It reads 49 kinds of request, English only, trained on synthetic data, and it declines what falls outside them.
-* That set 3's 91.7% is blind. The blind number is 89.6%; 91.7% comes after fixes made in response to it.
-* That the hand-written sets are a benchmark. They are 130 prompts written by the author of the rules, about two small documents and two CSV files. They show generalization within that scope, and they show the false-success fixes held on unseen prompts.
+* That the trained model "understands language" in general. It reads 51 kinds of request, English only, trained on synthetic data, and it declines what falls outside them.
+* That set 3's current 100% is blind. The blind number is 89.6%; the rest came after fixes made in response to it. Set 4's 92.9% and set 5's 88.7% are blind; their current 98.0% and 94.3% are not.
+* That the hand-written sets are a benchmark. They are 229 prompts written by the author of the rules, about two small documents and three CSV files. They show generalization within that scope, and they show the false-success fixes held on unseen prompts.
 * That the sandbox is hardened against hostile code.
 * That the fine-tuned goal parser works — it did not, and the registry says so.
 * That the grounding checks make an LLM safe. They cut false success from 21% to 6% on set 3, the set they were designed from; on sets 1 and 2 it is still about 5%. And it is one small local model, not LLMs in general.

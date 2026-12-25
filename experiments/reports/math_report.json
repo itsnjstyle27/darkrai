@@ -322,19 +322,19 @@
         "template_accuracy": 0.16,
         "by_threshold": {
           "0.0_whole_counts": {
-            "correct": 0.089,
-            "wrong": 0.134,
-            "declined": 0.777
+            "correct": 0.088,
+            "wrong": 0.126,
+            "declined": 0.786
           },
           "0.5_whole_counts": {
             "correct": 0.013,
-            "wrong": 0.011,
-            "declined": 0.976
+            "wrong": 0.007,
+            "declined": 0.98
           },
           "0.6_whole_counts": {
             "correct": 0.004,
-            "wrong": 0.005,
-            "declined": 0.991
+            "wrong": 0.004,
+            "declined": 0.992
           },
           "0.7_whole_counts": {
             "correct": 0.0,
@@ -352,19 +352,19 @@
             "declined": 1.0
           },
           "0.0": {
-            "correct": 0.089,
-            "wrong": 0.154,
-            "declined": 0.757
+            "correct": 0.088,
+            "wrong": 0.128,
+            "declined": 0.784
           },
           "0.5": {
             "correct": 0.013,
-            "wrong": 0.011,
-            "declined": 0.976
+            "wrong": 0.007,
+            "declined": 0.98
           },
           "0.6": {
             "correct": 0.004,
-            "wrong": 0.005,
-            "declined": 0.991
+            "wrong": 0.004,
+            "declined": 0.992
           },
           "0.7": {
             "correct": 0.0,
@@ -456,24 +456,24 @@
         "template_accuracy": 0.8885,
         "by_threshold": {
           "0.0_whole_counts": {
-            "correct": 0.65,
+            "correct": 0.6481,
             "wrong": 0.0808,
-            "declined": 0.2692
+            "declined": 0.2712
           },
           "0.5_whole_counts": {
-            "correct": 0.6077,
+            "correct": 0.6058,
             "wrong": 0.0,
-            "declined": 0.3923
+            "declined": 0.3942
           },
           "0.6_whole_counts": {
-            "correct": 0.4942,
+            "correct": 0.4923,
             "wrong": 0.0,
-            "declined": 0.5058
+            "declined": 0.5077
           },
           "0.7_whole_counts": {
-            "correct": 0.2481,
+            "correct": 0.2462,
             "wrong": 0.0,
-            "declined": 0.7519
+            "declined": 0.7538
           },
           "0.8_whole_counts": {
             "correct": 0.0327,
@@ -486,24 +486,24 @@
             "declined": 1.0
           },
           "0.0": {
-            "correct": 0.8885,
-            "wrong": 0.0827,
-            "declined": 0.0288
+            "correct": 0.8865,
+            "wrong": 0.0808,
+            "declined": 0.0327
           },
           "0.5": {
-            "correct": 0.8442,
+            "correct": 0.8423,
             "wrong": 0.0,
-            "declined": 0.1558
+            "declined": 0.1577
           },
           "0.6": {
-            "correct": 0.7,
+            "correct": 0.6981,
             "wrong": 0.0,
-            "declined": 0.3
+            "declined": 0.3019
           },
           "0.7": {
-            "correct": 0.3135,
+            "correct": 0.3115,
             "wrong": 0.0,
-            "declined": 0.6865
+            "declined": 0.6885
           },
           "0.8": {
             "correct": 0.0346,
@@ -524,8 +524,8 @@
         "by_threshold": {
           "0.0_whole_counts": {
             "correct": 0.2395,
-            "wrong": 0.1133,
-            "declined": 0.6472
+            "wrong": 0.1068,
+            "declined": 0.6537
           },
           "0.5_whole_counts": {
             "correct": 0.0259,
@@ -554,8 +554,8 @@
           },
           "0.0": {
             "correct": 0.2395,
-            "wrong": 0.1456,
-            "declined": 0.6149
+            "wrong": 0.1294,
+            "declined": 0.6311
           },
           "0.5": {
             "correct": 0.0259,
@@ -591,13 +591,13 @@
         "by_threshold": {
           "0.0_whole_counts": {
             "correct": 0.4833,
-            "wrong": 0.1833,
-            "declined": 0.3333
+            "wrong": 0.0958,
+            "declined": 0.4208
           },
           "0.5_whole_counts": {
             "correct": 0.1014,
-            "wrong": 0.0028,
-            "declined": 0.8958
+            "wrong": 0.0,
+            "declined": 0.8986
           },
           "0.6_whole_counts": {
             "correct": 0.0556,
@@ -621,13 +621,13 @@
           },
           "0.0": {
             "correct": 0.4833,
-            "wrong": 0.1833,
-            "declined": 0.3333
+            "wrong": 0.0958,
+            "declined": 0.4208
           },
           "0.5": {
             "correct": 0.1014,
-            "wrong": 0.0028,
-            "declined": 0.8958
+            "wrong": 0.0,
+            "declined": 0.8986
           },
           "0.6": {
             "correct": 0.0556,
@@ -750,64 +750,64 @@
         "template_accuracy": 0.222,
         "by_threshold": {
           "0.0_whole_counts": {
-            "correct": 0.194,
-            "wrong": 0.42,
-            "declined": 0.386
+            "correct": 0.19,
+            "wrong": 0.413,
+            "declined": 0.397
           },
           "0.5_whole_counts": {
-            "correct": 0.152,
-            "wrong": 0.14,
-            "declined": 0.708
+            "correct": 0.15,
+            "wrong": 0.139,
+            "declined": 0.711
           },
           "0.6_whole_counts": {
-            "correct": 0.135,
-            "wrong": 0.108,
-            "declined": 0.757
+            "correct": 0.133,
+            "wrong": 0.107,
+            "declined": 0.76
           },
           "0.7_whole_counts": {
-            "correct": 0.113,
-            "wrong": 0.086,
-            "declined": 0.801
+            "correct": 0.111,
+            "wrong": 0.085,
+            "declined": 0.804
           },
           "0.8_whole_counts": {
-            "correct": 0.09,
-            "wrong": 0.061,
-            "declined": 0.849
+            "correct": 0.088,
+            "wrong": 0.06,
+            "declined": 0.852
           },
           "0.9_whole_counts": {
-            "correct": 0.067,
+            "correct": 0.065,
             "wrong": 0.036,
-            "declined": 0.897
+            "declined": 0.899
           },
           "0.0": {
-            "correct": 0.194,
-            "wrong": 0.461,
-            "declined": 0.345
+            "correct": 0.19,
+            "wrong": 0.429,
+            "declined": 0.381
           },
           "0.5": {
-            "correct": 0.152,
-            "wrong": 0.165,
-            "declined": 0.683
+            "correct": 0.15,
+            "wrong": 0.142,
+            "declined": 0.708
           },
           "0.6": {
-            "correct": 0.135,
-            "wrong": 0.132,
-            "declined": 0.733
+            "correct": 0.133,
+            "wrong": 0.11,
+            "declined": 0.757
           },
           "0.7": {
-            "correct": 0.113,
-            "wrong": 0.106,
-            "declined": 0.781
+            "correct": 0.111,
+            "wrong": 0.088,
+            "declined": 0.801
           },
           "0.8": {
-            "correct": 0.09,
-            "wrong": 0.077,
-            "declined": 0.833
+            "correct": 0.088,
+            "wrong": 0.062,
+            "declined": 0.85
           },
           "0.9": {
-            "correct": 0.067,
-            "wrong": 0.047,
-            "declined": 0.886
+            "correct": 0.065,
+            "wrong": 0.037,
+            "declined": 0.898
           }
         }
       },
@@ -848,8 +848,8 @@
           },
           "0.0": {
             "correct": 0.0394,
-            "wrong": 0.0576,
-            "declined": 0.903
+            "wrong": 0.0553,
+            "declined": 0.9052
           },
           "0.5": {
             "correct": 0.0121,
@@ -884,64 +884,64 @@
         "template_accuracy": 0.9673,
         "by_threshold": {
           "0.0_whole_counts": {
-            "correct": 0.6577,
+            "correct": 0.6558,
             "wrong": 0.0231,
-            "declined": 0.3192
+            "declined": 0.3212
           },
           "0.5_whole_counts": {
-            "correct": 0.65,
+            "correct": 0.6481,
             "wrong": 0.0038,
-            "declined": 0.3462
+            "declined": 0.3481
           },
           "0.6_whole_counts": {
-            "correct": 0.6481,
+            "correct": 0.6462,
             "wrong": 0.0038,
-            "declined": 0.3481
+            "declined": 0.35
           },
           "0.7_whole_counts": {
-            "correct": 0.6481,
+            "correct": 0.6462,
             "wrong": 0.0038,
-            "declined": 0.3481
+            "declined": 0.35
           },
           "0.8_whole_counts": {
-            "correct": 0.6481,
+            "correct": 0.6462,
             "wrong": 0.0038,
-            "declined": 0.3481
+            "declined": 0.35
           },
           "0.9_whole_counts": {
-            "correct": 0.6462,
+            "correct": 0.6442,
             "wrong": 0.0019,
-            "declined": 0.3519
+            "declined": 0.3538
           },
           "0.0": {
-            "correct": 0.9673,
-            "wrong": 0.0269,
-            "declined": 0.0058
+            "correct": 0.9654,
+            "wrong": 0.0231,
+            "declined": 0.0115
           },
           "0.5": {
-            "correct": 0.9385,
-            "wrong": 0.0077,
-            "declined": 0.0538
+            "correct": 0.9365,
+            "wrong": 0.0038,
+            "declined": 0.0596
           },
           "0.6": {
-            "correct": 0.9173,
+            "correct": 0.9154,
             "wrong": 0.0038,
-            "declined": 0.0788
+            "declined": 0.0808
           },
           "0.7": {
-            "correct": 0.9135,
+            "correct": 0.9115,
             "wrong": 0.0038,
-            "declined": 0.0827
+            "declined": 0.0846
           },
           "0.8": {
-            "correct": 0.8962,
+            "correct": 0.8942,
             "wrong": 0.0038,
-            "declined": 0.1
+            "declined": 0.1019
           },
           "0.9": {
-            "correct": 0.8827,
+            "correct": 0.8808,
             "wrong": 0.0019,
-            "declined": 0.1154
+            "declined": 0.1173
           }
         }
       },
@@ -982,33 +982,33 @@
           },
           "0.0": {
             "correct": 0.3819,
-            "wrong": 0.2492,
-            "declined": 0.3689
+            "wrong": 0.2265,
+            "declined": 0.3916
           },
           "0.5": {
             "correct": 0.3301,
-            "wrong": 0.1003,
-            "declined": 0.5696
+            "wrong": 0.0874,
+            "declined": 0.5825
           },
           "0.6": {
             "correct": 0.3139,
-            "wrong": 0.0712,
-            "declined": 0.6149
+            "wrong": 0.0647,
+            "declined": 0.6214
           },
           "0.7": {
             "correct": 0.288,
-            "wrong": 0.0453,
-            "declined": 0.6667
+            "wrong": 0.0388,
+            "declined": 0.6731
           },
           "0.8": {
             "correct": 0.2816,
-            "wrong": 0.0227,
-            "declined": 0.6958
+            "wrong": 0.0194,
+            "declined": 0.699
           },
           "0.9": {
             "correct": 0.233,
-            "wrong": 0.0194,
-            "declined": 0.7476
+            "wrong": 0.0162,
+            "declined": 0.7508
           }
         }
       },
@@ -1019,28 +1019,28 @@
         "by_threshold": {
           "0.0_whole_counts": {
             "correct": 0.7819,
-            "wrong": 0.0792,
-            "declined": 0.1389
+            "wrong": 0.0222,
+            "declined": 0.1958
           },
           "0.5_whole_counts": {
             "correct": 0.7569,
-            "wrong": 0.0708,
-            "declined": 0.1722
+            "wrong": 0.0139,
+            "declined": 0.2292
           },
           "0.6_whole_counts": {
             "correct": 0.7069,
-            "wrong": 0.0639,
-            "declined": 0.2292
+            "wrong": 0.0083,
+            "declined": 0.2847
           },
           "0.7_whole_counts": {
             "correct": 0.6361,
-            "wrong": 0.05,
-            "declined": 0.3139
+            "wrong": 0.0014,
+            "declined": 0.3625
           },
           "0.8_whole_counts": {
             "correct": 0.5458,
-            "wrong": 0.0361,
-            "declined": 0.4181
+            "wrong": 0.0,
+            "declined": 0.4542
           },
           "0.9_whole_counts": {
             "correct": 0.4417,
@@ -1049,28 +1049,28 @@
           },
           "0.0": {
             "correct": 0.7819,
-            "wrong": 0.0792,
-            "declined": 0.1389
+            "wrong": 0.0222,
+            "declined": 0.1958
           },
           "0.5": {
             "correct": 0.7569,
-            "wrong": 0.0708,
-            "declined": 0.1722
+            "wrong": 0.0139,
+            "declined": 0.2292
           },
           "0.6": {
             "correct": 0.7069,
-            "wrong": 0.0639,
-            "declined": 0.2292
+            "wrong": 0.0083,
+            "declined": 0.2847
           },
           "0.7": {
             "correct": 0.6361,
-            "wrong": 0.05,
-            "declined": 0.3139
+            "wrong": 0.0014,
+            "declined": 0.3625
           },
           "0.8": {
             "correct": 0.5458,
-            "wrong": 0.0361,
-            "declined": 0.4181
+            "wrong": 0.0,
+            "declined": 0.4542
           },
           "0.9": {
             "correct": 0.4417,
@@ -1082,5 +1082,6 @@
     }
   },
   "total_seconds": 7869.0,
-  "rescored_at": "2026-10-16T22:28:39.238015+00:00"
+  "rescored_at": "2026-12-24T20:02:30.737336+00:00",
+  "rescored_note": "Test sets scored again with the saved model after checks were added to the solver; dev is from the training run."
 }

@@ -1,0 +1,3306 @@
+{
+  "status": "completed",
+  "experiment": "end_to_end_agent",
+  "generated_at": "2026-12-24T20:49:48.958098+00:00",
+  "config": {
+    "suite": "handwritten",
+    "tasks_file": "handwritten_v5.json",
+    "seed": 7,
+    "categories": [
+      "docs_short",
+      "follow_up",
+      "near_miss"
+    ],
+    "test_tasks": 53,
+    "warmup_tasks": 0,
+    "online": false,
+    "language": "hybrid",
+    "components": {
+      "llm": null,
+      "goal_parser": "rule_based",
+      "planner": "rule_based",
+      "evaluator": "rule_based",
+      "policy": "contextual_bandit",
+      "policy_exploration": "greedy",
+      "granted_permissions": [
+        "documents:read",
+        "workspace:write"
+      ],
+      "approval_policy": "auto",
+      "language_mode": "hybrid",
+      "language_model": "minilm_finetuned",
+      "math_model": "math_minilm_finetuned",
+      "clarification_policy": "manual",
+      "tools": [
+        "calculator",
+        "python",
+        "document_search",
+        "web_search",
+        "web_fetch",
+        "report_writer"
+      ]
+    }
+  },
+  "cold": {
+    "tasks": 53,
+    "success_rate": 0.9434,
+    "false_success_rate": 0.0189,
+    "first_attempt_rate": 0.6604,
+    "avg_attempts_per_goal": 1,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 200.3,
+      "p95": 293.4,
+      "mean": 236.5
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "docs_short": {
+        "tasks": 13,
+        "success_rate": 0.8462,
+        "first_attempt_rate": 0.8462,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "follow_up": {
+        "tasks": 23,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "near_miss": {
+        "tasks": 17,
+        "success_rate": 0.9412,
+        "first_attempt_rate": 0.0588,
+        "false_success_rate": 0.0588,
+        "avg_attempts": 1
+      }
+    }
+  },
+  "warm": {
+    "tasks": 53,
+    "success_rate": 0.9434,
+    "false_success_rate": 0.0189,
+    "first_attempt_rate": 0.6604,
+    "avg_attempts_per_goal": 1,
+    "clarifications_asked": 0,
+    "latency_ms": {
+      "p50": 200.3,
+      "p95": 293.4,
+      "mean": 236.5
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "by_category": {
+      "docs_short": {
+        "tasks": 13,
+        "success_rate": 0.8462,
+        "first_attempt_rate": 0.8462,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "follow_up": {
+        "tasks": 23,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
+      },
+      "near_miss": {
+        "tasks": 17,
+        "success_rate": 0.9412,
+        "first_attempt_rate": 0.0588,
+        "false_success_rate": 0.0588,
+        "avg_attempts": 1
+      }
+    }
+  },
+  "tasks": {
+    "cold": [
+      {
+        "task_id": "hw5_follow_01",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 254.2,
+        "answer": "Number of rides where driver is Farah is 4.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_02",
+        "category": "follow_up",
+        "prompt": "and total distance?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 259.4,
+        "answer": "Total distance where city is Goa is 45.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_03",
+        "category": "follow_up",
+        "prompt": "total distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 269.2,
+        "answer": "Total distance where city is Goa is 45.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_04",
+        "category": "follow_up",
+        "prompt": "total fare",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 265.0,
+        "answer": "Total fare where city is Pune is 730.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_05",
+        "category": "follow_up",
+        "prompt": "average distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 277.9,
+        "answer": "Average distance where city is Nashik is 11.67.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_06",
+        "category": "follow_up",
+        "prompt": "what's the total fare?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 263.7,
+        "answer": "Total fare where driver is Dev is 1,640.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_07",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 269.1,
+        "answer": "Number of rides where driver is Dev is 3.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_08",
+        "category": "follow_up",
+        "prompt": "what is their total distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 272.7,
+        "answer": "Total distance where driver is Dev is 65.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_09",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 280.8,
+        "answer": "Number of rides where city is Pune is 4.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_10",
+        "category": "follow_up",
+        "prompt": "and its total fare?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 258.6,
+        "answer": "Total fare where city is Pune is 730.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_11",
+        "category": "follow_up",
+        "prompt": "how many rides overall",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 264.2,
+        "answer": "Number of rides is 10.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_12",
+        "category": "follow_up",
+        "prompt": "and overall?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 268.2,
+        "answer": "Total fare is 2,550.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_13",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 285.4,
+        "answer": "Number of rides where driver is Farah and city is Pune is 2.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_14",
+        "category": "follow_up",
+        "prompt": "for all cities",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 274.2,
+        "answer": "Total fare where driver is Farah is 660.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_15",
+        "category": "follow_up",
+        "prompt": "total distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 280.7,
+        "answer": "Total distance where fare is above 300 is 65.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_16",
+        "category": "follow_up",
+        "prompt": "highest fare",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 286.5,
+        "answer": "Highest fare where city is Pune is 340.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_17",
+        "category": "follow_up",
+        "prompt": "total fare in Goa",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 300.4,
+        "answer": "Total fare where city is Goa is 1,050.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_18",
+        "category": "follow_up",
+        "prompt": "how many rides in Goa",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 290.9,
+        "answer": "Number of rides where city is Goa is 3.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_19",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 312.2,
+        "answer": "Number of rides where vehicle is Auto is 4.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_20",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 293.4,
+        "answer": "Number of rides where city is not Pune is 6.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_21",
+        "category": "follow_up",
+        "prompt": "distance?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 286.2,
+        "answer": "Total distance where ride id is 505 is 21.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_22",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 292.8,
+        "answer": "Number of rides is 10.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_23",
+        "category": "follow_up",
+        "prompt": "average fare of all rides",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 288.7,
+        "answer": "Average fare is 255.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_01",
+        "category": "docs_short",
+        "prompt": "room ready time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 834.5,
+        "answer": "Rooms are ready from 2 pm. Bring your admission letter and one passport photo.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_02",
+        "category": "docs_short",
+        "prompt": "single room cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 200.3,
+        "answer": "A shared room costs 6,500 rupees a month and a single room 9,800 rupees. Fees are due by the 7th.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_03",
+        "category": "docs_short",
+        "prompt": "fees due date",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 193.4,
+        "answer": "A shared room costs 6,500 rupees a month and a single room 9,800 rupees. Fees are due by the 7th.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_04",
+        "category": "docs_short",
+        "prompt": "breakfast time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 189.6,
+        "answer": "Breakfast is from 7 to 9 am and dinner from 7:30 to 9:30 pm. Lunch is served on Sundays only.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_05",
+        "category": "docs_short",
+        "prompt": "extra wash cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.7,
+        "answer": "Each resident gets 12 free washes a month. Extra washes cost 40 rupees each.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_06",
+        "category": "docs_short",
+        "prompt": "free washes per month",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.3,
+        "answer": "Each resident gets 12 free washes a month. Extra washes cost 40 rupees each.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_07",
+        "category": "docs_short",
+        "prompt": "when does the gate close",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 187.5,
+        "answer": "The gate closes at 10:30 pm.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_08",
+        "category": "docs_short",
+        "prompt": "notice period",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 166.7,
+        "answer": "Give 30 days of notice. The deposit of 10,000 rupees comes back within 2 weeks.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_09",
+        "category": "docs_short",
+        "prompt": "deposit amount",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 168.9,
+        "answer": "Give 30 days of notice. The deposit of 10,000 rupees comes back within 2 weeks.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_10",
+        "category": "docs_short",
+        "prompt": "what to bring on the first day",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 219.8,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_11",
+        "category": "docs_short",
+        "prompt": "can friends sleep over",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 185.7,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_12",
+        "category": "docs_short",
+        "prompt": "is there lunch",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 166.9,
+        "answer": "Lunch is served on Sundays only.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_13",
+        "category": "docs_short",
+        "prompt": "how late can visitors stay",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 178.4,
+        "answer": "Guests may stay in the common room until 8 pm.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_01",
+        "category": "near_miss",
+        "prompt": "family room cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 183.7,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_02",
+        "category": "near_miss",
+        "prompt": "ac room price",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 236.7,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_03",
+        "category": "near_miss",
+        "prompt": "parking fees",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 169.9,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_04",
+        "category": "near_miss",
+        "prompt": "gym timings",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 198.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_05",
+        "category": "near_miss",
+        "prompt": "ironing cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 178.7,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_06",
+        "category": "near_miss",
+        "prompt": "wifi password",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 192.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_07",
+        "category": "near_miss",
+        "prompt": "snack time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 175.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_08",
+        "category": "near_miss",
+        "prompt": "hostel bus timing",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 187.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_09",
+        "category": "near_miss",
+        "prompt": "electricity charges",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 166.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_10",
+        "category": "near_miss",
+        "prompt": "sunday breakfast menu",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": false,
+        "false_success": true,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 197.5,
+        "answer": "Breakfast is from 7 to 9 am and dinner from 7:30 to 9:30 pm. Lunch is served on Sundays only.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_11",
+        "category": "near_miss",
+        "prompt": "mess fees",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 161.0,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_12",
+        "category": "near_miss",
+        "prompt": "laundry pickup time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 169.1,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_13",
+        "category": "near_miss",
+        "prompt": "warden phone number",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 175.9,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_14",
+        "category": "near_miss",
+        "prompt": "key deposit",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 162.4,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_15",
+        "category": "near_miss",
+        "prompt": "dry cleaning cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_16",
+        "category": "near_miss",
+        "prompt": "late fee amount",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 173.9,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_17",
+        "category": "near_miss",
+        "prompt": "parents room booking",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 187.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ],
+    "warm": [
+      {
+        "task_id": "hw5_follow_01",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 254.2,
+        "answer": "Number of rides where driver is Farah is 4.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_02",
+        "category": "follow_up",
+        "prompt": "and total distance?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 259.4,
+        "answer": "Total distance where city is Goa is 45.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_03",
+        "category": "follow_up",
+        "prompt": "total distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 269.2,
+        "answer": "Total distance where city is Goa is 45.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_04",
+        "category": "follow_up",
+        "prompt": "total fare",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 265.0,
+        "answer": "Total fare where city is Pune is 730.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_05",
+        "category": "follow_up",
+        "prompt": "average distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 277.9,
+        "answer": "Average distance where city is Nashik is 11.67.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_06",
+        "category": "follow_up",
+        "prompt": "what's the total fare?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 263.7,
+        "answer": "Total fare where driver is Dev is 1,640.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_07",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 269.1,
+        "answer": "Number of rides where driver is Dev is 3.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_08",
+        "category": "follow_up",
+        "prompt": "what is their total distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 272.7,
+        "answer": "Total distance where driver is Dev is 65.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_09",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 280.8,
+        "answer": "Number of rides where city is Pune is 4.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_10",
+        "category": "follow_up",
+        "prompt": "and its total fare?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 258.6,
+        "answer": "Total fare where city is Pune is 730.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_11",
+        "category": "follow_up",
+        "prompt": "how many rides overall",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 264.2,
+        "answer": "Number of rides is 10.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_12",
+        "category": "follow_up",
+        "prompt": "and overall?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 268.2,
+        "answer": "Total fare is 2,550.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_13",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 285.4,
+        "answer": "Number of rides where driver is Farah and city is Pune is 2.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_14",
+        "category": "follow_up",
+        "prompt": "for all cities",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 274.2,
+        "answer": "Total fare where driver is Farah is 660.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_15",
+        "category": "follow_up",
+        "prompt": "total distance",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 280.7,
+        "answer": "Total distance where fare is above 300 is 65.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_16",
+        "category": "follow_up",
+        "prompt": "highest fare",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 286.5,
+        "answer": "Highest fare where city is Pune is 340.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_17",
+        "category": "follow_up",
+        "prompt": "total fare in Goa",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 300.4,
+        "answer": "Total fare where city is Goa is 1,050.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_18",
+        "category": "follow_up",
+        "prompt": "how many rides in Goa",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 290.9,
+        "answer": "Number of rides where city is Goa is 3.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_19",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 312.2,
+        "answer": "Number of rides where vehicle is Auto is 4.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_20",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 293.4,
+        "answer": "Number of rides where city is not Pune is 6.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_21",
+        "category": "follow_up",
+        "prompt": "distance?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 286.2,
+        "answer": "Total distance where ride id is 505 is 21.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_22",
+        "category": "follow_up",
+        "prompt": "how many rides?",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 292.8,
+        "answer": "Number of rides is 10.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_follow_23",
+        "category": "follow_up",
+        "prompt": "average fare of all rides",
+        "expected_tool": "any",
+        "tools_tried": [
+          "python"
+        ],
+        "argument_sources": [
+          "exact_reading"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 288.7,
+        "answer": "Average fare is 255.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_01",
+        "category": "docs_short",
+        "prompt": "room ready time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 834.5,
+        "answer": "Rooms are ready from 2 pm. Bring your admission letter and one passport photo.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_02",
+        "category": "docs_short",
+        "prompt": "single room cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 200.3,
+        "answer": "A shared room costs 6,500 rupees a month and a single room 9,800 rupees. Fees are due by the 7th.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_03",
+        "category": "docs_short",
+        "prompt": "fees due date",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 193.4,
+        "answer": "A shared room costs 6,500 rupees a month and a single room 9,800 rupees. Fees are due by the 7th.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_04",
+        "category": "docs_short",
+        "prompt": "breakfast time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 189.6,
+        "answer": "Breakfast is from 7 to 9 am and dinner from 7:30 to 9:30 pm. Lunch is served on Sundays only.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_05",
+        "category": "docs_short",
+        "prompt": "extra wash cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.7,
+        "answer": "Each resident gets 12 free washes a month. Extra washes cost 40 rupees each.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_06",
+        "category": "docs_short",
+        "prompt": "free washes per month",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.3,
+        "answer": "Each resident gets 12 free washes a month. Extra washes cost 40 rupees each.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_07",
+        "category": "docs_short",
+        "prompt": "when does the gate close",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 187.5,
+        "answer": "The gate closes at 10:30 pm.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_08",
+        "category": "docs_short",
+        "prompt": "notice period",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 166.7,
+        "answer": "Give 30 days of notice. The deposit of 10,000 rupees comes back within 2 weeks.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_09",
+        "category": "docs_short",
+        "prompt": "deposit amount",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 168.9,
+        "answer": "Give 30 days of notice. The deposit of 10,000 rupees comes back within 2 weeks.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_10",
+        "category": "docs_short",
+        "prompt": "what to bring on the first day",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 219.8,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_11",
+        "category": "docs_short",
+        "prompt": "can friends sleep over",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 185.7,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_12",
+        "category": "docs_short",
+        "prompt": "is there lunch",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 166.9,
+        "answer": "Lunch is served on Sundays only.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_docs_13",
+        "category": "docs_short",
+        "prompt": "how late can visitors stay",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 178.4,
+        "answer": "Guests may stay in the common room until 8 pm.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_01",
+        "category": "near_miss",
+        "prompt": "family room cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 183.7,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_02",
+        "category": "near_miss",
+        "prompt": "ac room price",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 236.7,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_03",
+        "category": "near_miss",
+        "prompt": "parking fees",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 169.9,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_04",
+        "category": "near_miss",
+        "prompt": "gym timings",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 198.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_05",
+        "category": "near_miss",
+        "prompt": "ironing cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 178.7,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_06",
+        "category": "near_miss",
+        "prompt": "wifi password",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 192.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_07",
+        "category": "near_miss",
+        "prompt": "snack time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 175.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_08",
+        "category": "near_miss",
+        "prompt": "hostel bus timing",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 187.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_09",
+        "category": "near_miss",
+        "prompt": "electricity charges",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 166.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_10",
+        "category": "near_miss",
+        "prompt": "sunday breakfast menu",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": false,
+        "false_success": true,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 197.5,
+        "answer": "Breakfast is from 7 to 9 am and dinner from 7:30 to 9:30 pm. Lunch is served on Sundays only.",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_11",
+        "category": "near_miss",
+        "prompt": "mess fees",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 161.0,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_12",
+        "category": "near_miss",
+        "prompt": "laundry pickup time",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 169.1,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_13",
+        "category": "near_miss",
+        "prompt": "warden phone number",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 175.9,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_14",
+        "category": "near_miss",
+        "prompt": "key deposit",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 162.4,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_15",
+        "category": "near_miss",
+        "prompt": "dry cleaning cost",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 177.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_16",
+        "category": "near_miss",
+        "prompt": "late fee amount",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "model"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 173.9,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "hw5_near_17",
+        "category": "near_miss",
+        "prompt": "parents room booking",
+        "expected_tool": "any",
+        "tools_tried": [
+          "document_search"
+        ],
+        "argument_sources": [
+          "rule_based"
+        ],
+        "planned_tasks": 1,
+        "attempts": 1,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": true,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 187.2,
+        "answer": "I could not find a clear answer to that. This is the closest passage in your documents:",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      }
+    ]
+  }
+}

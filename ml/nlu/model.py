@@ -29,11 +29,11 @@ IGNORE = -100
 
 
 class NLUNetwork(nn.Module):
-    def __init__(self, encoder: PreTrainedModel, hidden: int, dropout: float = 0.1):
+    def __init__(self, encoder: PreTrainedModel, hidden: int, dropout: float = 0.1, frames: int = len(FRAMES)):
         super().__init__()
         self.encoder: PreTrainedModel = encoder
         self.dropout = nn.Dropout(dropout)
-        self.frame_head = nn.Linear(hidden, len(FRAMES))
+        self.frame_head = nn.Linear(hidden, frames)
         self.tag_head = nn.Linear(hidden, len(TAGS))
 
     def forward(self, input_ids, attention_mask, token_type_ids=None):
@@ -82,6 +82,8 @@ def encode(tokenizer, tokens: List[List[str]], contexts: List[str], tags: Option
 
 class NeuralNLU:
     name = "minilm_finetuned"
+
+    frames: List[str] = FRAMES  # a checkpoint trained before a frame was added knows fewer
 
     def __init__(self, network: NLUNetwork, tokenizer, frozen_encoder: bool = False):
         self.network = network
@@ -187,9 +189,11 @@ class NeuralNLU:
             tag_ids = tag_logits.argmax(-1)
             for row in range(len(chunk_tokens)):
                 top = probabilities[row].topk(3)
-                frames.append(FRAMES[int(top.indices[0])])
+                frames.append(self.frames[int(top.indices[0])])
                 confidences.append(float(top.values[0]))
-                alternatives.append([(FRAMES[int(i)], float(v)) for v, i in zip(top.values, top.indices, strict=True)])
+                alternatives.append(
+                    [(self.frames[int(i)], float(v)) for v, i in zip(top.values, top.indices, strict=True)]
+                )
                 positions = first_subword[row]
                 row_tags = [TAGS[int(tag_ids[row, p])] if p >= 0 else "O" for p in positions]
                 all_tags.append(repair_bio(row_tags) if chunk_tokens[row] else [])
@@ -205,20 +209,21 @@ class NeuralNLU:
             directory / "heads.pt",
         )
         (directory / "config.json").write_text(
-            json.dumps({"frames": FRAMES, "tags": TAGS, "name": self.name, **metadata}, indent=2), encoding="utf-8"
+            json.dumps({"frames": self.frames, "tags": TAGS, "name": self.name, **metadata}, indent=2), encoding="utf-8"
         )
 
     @classmethod
     def load(cls, directory: Path) -> NeuralNLU:
         config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
-        if config["frames"] != FRAMES or config["tags"] != TAGS:
+        if not set(config["frames"]) <= set(FRAMES) or config["tags"] != TAGS:
             raise ValueError("checkpoint label inventory does not match ml/nlu/schema.py; retrain the model")
         tokenizer = AutoTokenizer.from_pretrained(directory / "encoder")
         encoder = AutoModel.from_pretrained(directory / "encoder")
-        network = NLUNetwork(encoder, encoder.config.hidden_size)
+        network = NLUNetwork(encoder, encoder.config.hidden_size, frames=len(config["frames"]))
         heads = torch.load(directory / "heads.pt", map_location="cpu", weights_only=True)
         network.frame_head.load_state_dict(heads["frame_head"])
         network.tag_head.load_state_dict(heads["tag_head"])
         model = cls(network, tokenizer)
+        model.frames = config["frames"]
         model.name = config.get("name", cls.name)
         return model

@@ -1,25 +1,20 @@
-export interface Example {
-  group: string;
-  prompt: string;
-  note?: string;
+export interface ExampleGroup {
+  title: string;
+  prompts: string[];
 }
 
-export const EXAMPLES: Example[] = [
-  { group: 'Math', prompt: 'Compute 72 times 6, then add 35' },
-  { group: 'Math', prompt: 'Take 12.5 percent of 9600, then subtract 140' },
-  { group: 'Math', prompt: 'What is the remainder of 63/8' },
-  { group: 'Math', prompt: 'John has 5 apples. He buys 3 bags with 4 apples each. How many apples does he have now?', note: 'Word problem' },
-  { group: 'Math', prompt: 'A shop sells pens at 12 rupees each. Riya buys 7 pens and pays with a 100 rupee note. How much change does she get?', note: 'Word problem' },
-  { group: 'Lists', prompt: 'Which entries are prime numbers? 31, 12, 11, 4, 7' },
-  { group: 'Lists', prompt: 'Find the median of these samples: 31, 12, 18, 7, 24' },
-  { group: 'Data', prompt: 'What is the total revenue by region in the sales dataset?', note: 'sales.csv' },
-  { group: 'Data', prompt: 'What is the average cgpa by branch in the students dataset?', note: 'students.csv' },
-  { group: 'Documents', prompt: 'How many days of paid annual leave do employees get?', note: 'Uploaded documents' },
-  { group: 'Documents', prompt: "How long does Aurora's battery last on a full charge?", note: 'Uploaded documents' },
-  { group: 'Multi-step', prompt: 'Calculate 100 + 200; then double it' },
-  { group: 'Multi-step', prompt: 'Compute 72 times 6, then add 35; find the median of 31, 12, 18, 7, 24' },
-  { group: 'Approval', prompt: 'Calculate 2400 * 0.18 and save a report of the result', note: 'Pauses for approval' },
-  { group: 'Web', prompt: 'Search for the capital of Australia', note: 'Needs network access' },
+/** Things to try that work without any file, or with the files in examples/. */
+export const EXAMPLES: ExampleGroup[] = [
+  { title: 'Quick sums', prompts: ['15% of 2400', '72 times 6, then add 35', 'remainder of 63/8', '100 + 200; then double it'] },
+  { title: 'Lists', prompts: ['average of 12, 18, 25', 'median of 31, 12, 18, 7, 24', 'which are prime? 31, 12, 11, 4, 7'] },
+  {
+    title: 'Word problems',
+    prompts: [
+      'John has 5 apples and buys 3 bags with 4 apples each. How many now?',
+      'Riya buys 7 pens at 12 rupees each and pays with a 100 rupee note. How much change?',
+    ],
+  },
+  { title: 'Your tables', prompts: ['total revenue by region', 'which branch has the best cgpa?', 'sales in south', 'top 3 by revenue'] },
+  { title: 'Your documents', prompts: ['how many days of annual leave?', "how long does Aurora's battery last?", 'learning budget'] },
+  { title: 'More', prompts: ['2400 * 0.18 and save a report of the result', 'Search for the capital of Australia'] },
 ];
-
-export const DEFAULT_GOAL = 'Compute 72 times 6, then add 35; find the median of 31, 12, 18, 7, 24';

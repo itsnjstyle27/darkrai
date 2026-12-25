@@ -79,17 +79,25 @@ def _run(services, prompt, handler=None):
 
 def test_answer_rewrites_the_task_and_the_run_succeeds(services):
     asked = []
-    events = _run(services, "What is the average revenu in the sales dataset?", lambda q: asked.append(q) or "revenue")
-    assert asked and asked[0]["options"] == ["revenue"]
+    events = _run(services, "best region", lambda q: asked.append(q) or "revenue")
+    assert asked and set(asked[0]["options"]) == {"revenue", "units"}
     complete = next(e for e in events if e["event"] == "complete")
     assert complete["tasks_succeeded"] == complete["tasks_total"] == 1
-    assert any("1790166.6667" in str(output) for output in complete["final_outputs"].values())
+    assert any("South: 7720000" in str(output) for output in complete["final_outputs"].values())
     resolved = next(e for e in events if e["event"] == "clarification_resolved")
     assert resolved["choice"] == "revenue"
 
 
+def test_a_typo_is_corrected_and_the_answer_says_how_it_was_read(services):
+    events = _run(services, "What is the average revenu in the sales dataset?", lambda q: pytest.fail("asked"))
+    complete = next(e for e in events if e["event"] == "complete")
+    assert any("1790166.6667" in str(output) for output in complete["final_outputs"].values())
+    answer = next(e for e in events if e["event"] == "answer")
+    assert answer["items"][0]["title"] == "Average revenue"
+
+
 def test_unanswered_question_fails_honestly_and_says_why(services):
-    events = _run(services, "Which student has the best CGPA?", lambda q: None)
+    events = _run(services, "best region", lambda q: None)
     complete = next(e for e in events if e["event"] == "complete")
     assert complete["tasks_succeeded"] == 0
     executed = [e for e in events if e["event"] == "task_executed"]

@@ -31,6 +31,8 @@ FRAMES: List[str] = [
     "arith.pct_decrease",
     "arith.ratio_pct",  # first as a percentage of second
     "arith.ratio_pct_rev",  # second as a percentage of first
+    "arith.pct_change",  # change from first to second, as a percentage of first
+    "arith.pct_base",  # the whole, from a part and its percentage ("30 is 20% of what")
     "arith.pow",
     "arith.sqrt",
     "arith.square",

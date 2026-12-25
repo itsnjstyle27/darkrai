@@ -6,6 +6,26 @@ turns the frame into a tool input and refuses anything it cannot fully account
 for. This page describes the model, how it was trained and evaluated, and what
 it can and cannot do.
 
+## Where it sits
+
+Short questions are not all sent to the model. `backend/agent/understanding/`
+first tries to read a request *exactly*, with no model involved:
+
+1. **Sums and typed lists** ("18% of 2400", "150 pages in 5 days, how many a day",
+   "average of 4 8 15").
+2. **Questions about a table** ("cheapest item", "units in west", "who stayed the
+   longest"). Each word gets one job: a column, a value, an operation, a condition
+   or a filler word. Synonyms, short forms and typos are linked and noted in the
+   answer. If a word is left over there is no exact reading.
+3. **Follow-ups** ("and south?", "which product?") rewrite the previous reading. A new
+   calculation that names no rows ("how many units?") stays with the rows of the last
+   answer, or with the winner it named ("what is its revenue"); "overall" lets go of them.
+
+An exact reading decides the tool and its input. Two equally good readings become
+a question with options. Everything else goes to the model described here: word
+problems, sequences, and whether a request is about documents, general knowledge,
+or nothing Darkrai can do. The model's answer then passes the same checks as before.
+
 ## What it does
 
 ```
@@ -23,8 +43,8 @@ code    group rows by product, sum revenue, pick the minimum
 answer  Service Plan: 900000   (verified)
 ```
 
-* **Frame**: one of 49 `intent.operation` labels:
-  * arithmetic, including word problems (`arith.div_rev` is second ÷ first);
+* **Frame**: one of 51 `intent.operation` labels:
+  * arithmetic, including word problems (`arith.div_rev` is second ÷ first, `arith.pct_change` is "from 8000 to 9200", `arith.pct_base` is "30 is 20% of what");
   * statistics over a list of numbers;
   * integer sequences;
   * dataset questions (`data.argmax_mean`, `data.lookup`, …);
@@ -42,12 +62,16 @@ is the main design decision; see [Safety design](#safety-design).
 
 Training data is generated, not scraped (`ml/nlu/generate.py`, `ml/nlu/templates.py`).
 
-* **Templates**: 283 paraphrase templates across the 49 frames:
+* **Templates**: 521 paraphrase templates across the 51 frames. 238 of them are
+  short forms (`ml/nlu/short_forms.py`) written the way people type: no question
+  word, no file named, a few words only. They cover:
   * word problems in many contexts (prices, speeds, sharing, percentages, rates);
   * plain arithmetic and list statistics;
   * dataset questions over 12 synthetic schemas (employees, orders, flights, …).
 * **Hand-written examples**: 199 lines in `ml/nlu/data/handwritten.txt`, covering
   phrasings the templates do not.
+* **Hurried typing**: generated examples randomly lose their lead-in ("what is the"),
+  their punctuation, or a letter, so the model does not rely on tidy sentences.
 * **Schema context**: every example is paired with a description of the datasets
   present ("orders: numbers amount, quantity; labels channel, zone"). The model
   learns to relate question words to whatever columns exist.
@@ -80,7 +104,8 @@ Deliberate exclusions, so the evaluation stays honest:
 
 Training: AdamW, 4 epochs, batch 32, encoder learning rate 5e-5, heads 1e-3,
 linear warm-up and decay, best epoch chosen on the dev split, seed 13, on a laptop
-CPU (`python -m ml.nlu.train`). Checkpoints go to
+CPU (`python -m ml.nlu.train`). The training split has 7,719 examples; 595 near-copies
+of the 348 evaluation prompts were removed. Checkpoints go to
 `ml/models/checkpoints/darkrai-nlu/` (git-ignored; about 90 MB).
 
 ## Safety design
@@ -91,15 +116,16 @@ misreading is executed and reported as verified. The frame compiler
 runs:
 
 1. **Confidence**: the frame's probability is at least 0.5. This is a minimal
-   filter, not the safety mechanism: even at 0.9 the model is 94.6% accurate on
-   unseen templates.
+   filter, not the safety mechanism: the model can be confidently wrong on
+   unseen wording.
 2. **Direction**: for frames whose opposite also gives a plausible answer
    (÷ vs reversed ÷, ascending vs descending, max vs min), the model must prefer
    its choice over the opposite by at least 0.3.
 3. **Consistency with the wording.** A frame may not contradict:
    * unambiguous operation words ("add", "minus", "%", "sum of …", "sort … descending");
    * order-fixing syntax ("subtract A from B" is B − A, "A out of B");
-   * a question asking for a rate ("km per litre", "in each box"), which cannot be a multiplication.
+   * a question asking for a rate ("km per litre", "in each box", "per night?"), which cannot be a multiplication;
+   * a question asking for a total ("in total", "altogether"), which cannot be a division.
 4. **No silent extras**: arithmetic frames have no slot for ranges ("from 10 to
    90") or conditions ("the odd numbers"), so either one makes them decline.
 5. **Plausibility**: a "how many" answer below 1 means the numbers were combined
@@ -125,18 +151,31 @@ Each has a regression test in `tests/test_nlu.py`.
 Measured on held-out data the model never saw (details and the end-to-end
 comparison with the rules and a local 7B LLM are in [EVALUATION.md](EVALUATION.md) §7):
 
-| | Frame acc., unseen templates and schemas | Intent acc. | Frame acc., hand-written dev | End to end, set 3 blind (hybrid) |
+| | Frame acc., unseen templates and schemas | Intent acc. | Slot F1 | Frame acc., hand-written dev (39 lines) |
 |---|---|---|---|---|
-| TF-IDF baseline | 73.2% | 91.4% | 74.4% | – |
-| Frozen MiniLM | 63.4% | 92.1% | 51.3% | – |
-| **Fine-tuned MiniLM** | **88.0%** | **99.3%** | **84.6%** | **89.6%** (rules alone: 70.8%) |
+| TF-IDF baseline | 71.8% | 91.8% | 0.757 | 71.8% |
+| Frozen MiniLM | 50.8% | 77.1% | 0.405 | 53.8% |
+| **Fine-tuned MiniLM** | **87.1%** | **99.3%** | **0.832** | **82.1%** |
 
-Fine-tuning took 43 minutes on a laptop CPU (i5-12450H, no GPU).
+Fine-tuning took 22 minutes on a laptop CPU (i5-12450H, no GPU); all three models
+together took 56.
 
-Against a local 7B LLM (qwen2.5 through Ollama) in the same agent on set 3, the
-hybrid answered 91.7% with 0% false success, at a median of 0.37 s per goal. The
-LLM, even with grounding checks, answered 70.8% with 6.3% false success at 30 s
-per goal ([EVALUATION.md](EVALUATION.md) §7).
+The held-out split changed when the short forms and the two new frames were added,
+so these numbers cannot be compared with the 88.0% reported for the previous
+version. On the 1,470 new held-out examples whose frames both versions know:
+
+| | Frame accuracy | Slot F1 | Everything right |
+|---|---|---|---|
+| Previous model | 79.9% | 0.802 | 72.2% |
+| **Current model** | **87.8%** | **0.832** | **78.4%** |
+
+On the 39 hand-written lines the current model gets one fewer right than the
+previous one (82.1% against 84.6%), which is within noise.
+
+End to end, the blind measurement of the whole system on 99 short questions went
+from 49.5% to 92.9% correct ([EVALUATION.md](EVALUATION.md) §10). Most of that gain
+comes from the exact readings: with the previous model in the same code, the
+development set of short questions scored 94.9%, with the current one 96.9%.
 
 ## Limitations
 
@@ -144,8 +183,8 @@ per goal ([EVALUATION.md](EVALUATION.md) §7).
   follow-up the model cannot express unless it is phrased as a "then …" step.
   Multi-step word problems that this model and the rules decline go to the
   separate maths model ([MATH_MODEL.md](MATH_MODEL.md)).
-* The frame inventory is closed. A request outside the 49 frames is declined,
+* The frame inventory is closed. A request outside the 51 frames is declined,
   or routed to an LLM if one is configured.
 * Synthetic training data has a style; prompts far from it are mostly declined
   (safe) rather than understood.
-* English only. Evaluated on two small sample datasets and two documents.
+* English only. Evaluated on three small sample datasets and two documents.

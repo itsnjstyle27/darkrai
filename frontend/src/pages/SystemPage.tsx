@@ -10,6 +10,34 @@ function Source({ value }: { value: string }) {
   return value.includes('fallback') ? <span className="text-warn">{titleCase(value)}</span> : <>{titleCase(value)}</>;
 }
 
+const STAGES = [
+  { title: 'Understand', text: 'Read the question, using your files and the questions before it.' },
+  { title: 'Plan', text: 'Split it into steps when it needs more than one.' },
+  { title: 'Decide', text: 'Pick a tool per step: an exact reading settles it, otherwise a contextual bandit does.' },
+  { title: 'Act', text: 'Schema-checked inputs, sandboxed code, approval before anything is written.' },
+  { title: 'Verify', text: 'A separate check of the evidence. A failure leads to another way, a question, or no answer.' },
+  { title: 'Learn', text: 'Verified outcomes update the policy, memory, and tool reliability.' },
+];
+
+function HowItWorks() {
+  return (
+    <Card padded={false}>
+      <CardHeader flush title="How an answer is made" />
+      <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-b-lg bg-line sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {STAGES.map((stage, index) => (
+          <li key={stage.title} className="bg-surface px-4 py-3">
+            <div className="text-sm font-medium text-ink">
+              <span className="mr-1.5 font-mono text-xs text-ink-3">{index + 1}</span>
+              {stage.title}
+            </div>
+            <p className="mt-1 text-xs text-ink-2">{stage.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}
+
 const Off = ({ children }: { children: ReactNode }) => <span className="text-ink-2">{children}</span>;
 
 export function SystemPage() {
@@ -26,6 +54,7 @@ export function SystemPage() {
     <div className="space-y-4">
       <PageHeader title="System" description="Which components are active in this deployment, what the agent may do, and where state lives." />
       <ErrorNote message={error} />
+      <HowItWorks />
       {loading && !data && (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           {[0, 1, 2, 3].map((index) => <LoadingCard key={index} label="Loading system status" lines={4} />)}

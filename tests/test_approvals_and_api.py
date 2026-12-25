@@ -97,7 +97,10 @@ def test_handwritten_evaluation_endpoint_labels_blind_runs():
     assert stages[("set_2", "after_fixes")]["blind"] is True
     assert stages[("set_2", "current")]["blind"] is False
     assert "false_success_rate" in stages[("set_1", "before_fixes")]["summary"]
-    assert set(report["current_tasks"]) == {"set_1", "set_2"}
+    assert stages[("set_4", "before_redesign")]["blind"] is stages[("set_4", "after_redesign")]["blind"] is True
+    assert stages[("set_5", "first_run")]["blind"] is True
+    assert stages[("set_4", "current")]["blind"] is stages[("set_5", "current")]["blind"] is False
+    assert set(report["current_tasks"]) == {"set_1", "set_2", "set_4", "set_5"}
 
 
 def test_language_comparison_endpoint_lists_systems_and_suites():

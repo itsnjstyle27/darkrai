@@ -52,8 +52,8 @@ export function LanguageComparisonCard({ report }: { report: LanguageComparison 
                     const s = cell.summary;
                     const falseRate = s.false_success_rate ?? 0;
                     return (
-                      <td key={suite.id} className="whitespace-nowrap px-3 py-2 align-top">
-                        <div className="flex items-baseline gap-2">
+                      <td key={suite.id} className="px-3 py-2 align-top">
+                        <div className="flex items-baseline gap-2 whitespace-nowrap">
                           <span className="font-semibold text-ink">{pct(s.success_rate)}</span>
                           <span className={cx('text-xs', falseRate > 0 ? 'font-medium text-bad' : 'text-ink-3')}>{pct(falseRate)} false</span>
                         </div>

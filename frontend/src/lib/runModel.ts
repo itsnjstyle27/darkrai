@@ -1,4 +1,4 @@
-import type { AgentEvent, Attempt, TaskStatus, TaskView } from './types';
+import type { AgentEvent, AnswerItem, Attempt, TaskStatus, TaskView } from './types';
 
 export interface RunModel {
   goal: string;
@@ -8,6 +8,11 @@ export interface RunModel {
   tasks: TaskView[];
   answer: string | null;
   answerSource: string | null;
+  /** The structured parts of the answer; null for runs stored before they existed. */
+  items: AnswerItem[] | null;
+  suggestions: string[];
+  /** The full question a short follow-up was read as. */
+  understood: string | null;
   completed: { succeeded: number; total: number } | null;
   llmUsage: { calls: number; input_tokens: number; output_tokens: number; latency_ms: number } | null;
   paused: boolean;
@@ -25,6 +30,9 @@ export const emptyRun = (): RunModel => ({
   tasks: [],
   answer: null,
   answerSource: null,
+  items: null,
+  suggestions: [],
+  understood: null,
   completed: null,
   llmUsage: null,
   paused: false,
@@ -65,6 +73,9 @@ export function buildRunModel(events: AgentEvent[]): RunModel {
         byId.set(view.task_id, view);
         break;
       }
+      case 'follow_up':
+        model.understood = event.understood ?? null;
+        break;
       case 'dag_built':
         model.plannerSource = event.planner_source ?? null;
         break;
@@ -107,6 +118,7 @@ export function buildRunModel(events: AgentEvent[]): RunModel {
         if (task) {
           task.awaiting_clarification = null;
           task.status = 'ready';
+          if (event.choice) task.chosen = [...(task.chosen ?? []), event.choice];
         }
         break;
       case 'code_repaired': {
@@ -146,6 +158,8 @@ export function buildRunModel(events: AgentEvent[]): RunModel {
       case 'answer':
         model.answer = event.answer;
         model.answerSource = event.source;
+        model.items = event.items ?? null;
+        model.suggestions = event.suggestions ?? [];
         break;
       case 'complete':
         model.completed = { succeeded: event.tasks_succeeded, total: event.tasks_total };
@@ -195,6 +209,7 @@ export function taskDepths(tasks: TaskView[]): Map<string, number> {
 export const eventLabel: Record<string, string> = {
   start: 'Run started',
   goal_parsed: 'Goal parsed',
+  follow_up: 'Follow-up understood',
   task_created: 'Task planned',
   dag_built: 'Plan ready',
   tool_selected: 'Tool selected',
@@ -210,6 +225,7 @@ export const eventLabel: Record<string, string> = {
   experience_skipped: 'Experience skipped',
   strategy_stored: 'Strategy stored',
   replanned: 'Replanned',
+  task_declined: 'Declined to guess',
   task_resolved: 'Task resolved',
   task_status_sync: 'Status synced',
   answer: 'Answer ready',

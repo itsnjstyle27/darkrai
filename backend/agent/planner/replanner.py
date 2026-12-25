@@ -81,6 +81,7 @@ class Replanner:
             max_attempts=failed_task.max_attempts,
             attempt_history=failed_task.attempt_history,
             excluded_tools=excluded,
+            understanding=failed_task.understanding,
         )
         new_task.selected_tool = None
         new_task.status = TaskStatus.READY

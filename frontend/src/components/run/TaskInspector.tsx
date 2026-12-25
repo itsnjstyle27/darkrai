@@ -48,7 +48,7 @@ function Distribution({ attempt }: { attempt: Attempt }) {
       </ul>
       {meta.excluded_tools && meta.excluded_tools.length > 0 && (
         <p className="mt-2 border-t border-line pt-2.5 text-xs text-ink-3">
-          Not considered: {meta.excluded_tools.join(', ')} (unavailable here or already failed for this task).
+          Not considered: {meta.excluded_tools.join(', ')} (they do not fit how the question was read, are unavailable here, or already failed for this step).
         </p>
       )}
     </div>

@@ -4,10 +4,10 @@ import { Badge, Button, Card, CardHeader, EmptyState, ErrorNote, PageHeader, Ske
 import { cx, inputClass } from '../lib/style';
 import { usePolling } from '../hooks/usePolling';
 import { api } from '../lib/api';
+import { FILE_TYPES } from '../lib/files';
 import { bytes, relativeTime } from '../lib/format';
 import type { DocumentRecord, PassageMatch } from '../lib/types';
 
-const ACCEPT = '.txt,.md,.pdf,.csv';
 // The evaluator accepts a passage as an answer at this relevance or above.
 const ANSWER_THRESHOLD = 0.35;
 
@@ -20,11 +20,37 @@ function ListSkeleton() {
   );
 }
 
+/** Deleting cannot be undone, so it takes a second click that says what it does. */
+function DeleteFile({ name, onDelete }: { name: string; onDelete: () => Promise<void> }) {
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!asking) return <Button size="sm" variant="ghost" icon={Trash2} onClick={() => setAsking(true)} aria-label={`Delete ${name}`} />;
+  return (
+    <span className="enter flex shrink-0 items-center gap-1.5">
+      <Button
+        size="sm"
+        variant="danger"
+        loading={busy}
+        autoFocus
+        onClick={async () => {
+          setBusy(true);
+          await onDelete();
+          setBusy(false);
+          setAsking(false);
+        }}
+      >
+        {busy ? 'Deleting…' : 'Delete for good'}
+      </Button>
+      <Button size="sm" variant="ghost" disabled={busy} onClick={() => setAsking(false)}>Keep</Button>
+    </span>
+  );
+}
+
 export function DataPage() {
   // Refreshes periodically so the page recovers if it loaded before the API was ready.
   const { data, error, loading, refresh } = usePolling(() => api.documents(), 10000);
   const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [query, setQuery] = useState('');
   const [matches, setMatches] = useState<PassageMatch[] | null>(null);
@@ -37,27 +63,35 @@ export function DataPage() {
   const upload = async (files: FileList | null) => {
     if (!files?.length) return;
     setUploading(true);
-    setUploadError(null);
+    setProblem(null);
     try {
       for (const file of Array.from(files)) await api.upload(file);
       await refresh();
     } catch (err) {
-      setUploadError(err instanceof Error ? err.message : String(err));
+      setProblem(err instanceof Error ? err.message : String(err));
     } finally {
       setUploading(false);
     }
   };
 
   const remove = async (record: DocumentRecord) => {
-    await api.deleteDocument(record.id);
+    setProblem(null);
+    try {
+      await api.deleteDocument(record.id);
+    } catch (err) {
+      setProblem(`Could not delete ${record.name}. ${err instanceof Error ? err.message : String(err)}`);
+    }
     await refresh();
   };
 
   const search = async () => {
     if (query.trim().length < 2) return;
     setSearching(true);
+    setProblem(null);
     try {
       setMatches((await api.searchDocuments(query.trim())).matches);
+    } catch (err) {
+      setProblem(err instanceof Error ? err.message : String(err));
     } finally {
       setSearching(false);
     }
@@ -71,8 +105,8 @@ export function DataPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Documents & data" description="Documents become searchable passages with citations. CSV files become datasets for the sandboxed Python tool." />
-      <ErrorNote message={error || uploadError} />
+      <PageHeader title="Your files" description="Everything Darkrai can answer from. Documents are searched and quoted with their source; CSV files are calculated from." />
+      <ErrorNote message={error || problem} />
 
       <div
         onDragOver={(event) => {
@@ -88,9 +122,21 @@ export function DataPage() {
       >
         <div className="min-w-0">
           <p className="text-sm font-medium text-ink">Drop files here to upload</p>
-          <p className="text-xs text-ink-3">.txt, .md and .pdf become documents, .csv becomes a dataset. Up to 5 MB each. Samples are in <code className="font-mono">examples/</code>.</p>
+          <p className="text-xs text-ink-3">.txt, .md and .pdf become documents, .csv becomes a table. Up to 5 MB each. Samples are in <code className="font-mono">examples/</code>.</p>
         </div>
-        <input ref={input} type="file" accept={ACCEPT} multiple className="hidden" onChange={(event) => upload(event.target.files)} />
+        <input
+          ref={input}
+          type="file"
+          accept={FILE_TYPES}
+          multiple
+          className="hidden"
+          aria-label="Choose files to upload"
+          onChange={async (event) => {
+            const picker = event.target;
+            await upload(picker.files);
+            picker.value = ''; // so the same file can be picked again
+          }}
+        />
         <Button className="shrink-0 self-start sm:self-auto" icon={Upload} loading={uploading} onClick={() => input.current?.click()}>
           Choose files
         </Button>
@@ -111,18 +157,18 @@ export function DataPage() {
                     <div className="truncate text-sm text-ink" title={record.name}>{record.name}</div>
                     <div className="text-xs text-ink-3">{record.chunk_count} passages, {bytes(record.size_bytes)}, {relativeTime(record.created_at)}</div>
                   </div>
-                  <Button size="sm" variant="ghost" icon={Trash2} onClick={() => remove(record)} aria-label={`Delete ${record.name}`} />
+                  <DeleteFile name={record.name} onDelete={() => remove(record)} />
                 </li>
               ))}
             </ul>
           )}
         </Card>
         <Card padded={false}>
-          <CardHeader flush title="Datasets" subtitle={<>Available to Python as <code className="font-mono">load_dataset(name)</code>.</>} action={data && <span className="text-xs tabular-nums text-ink-3">{datasets.length}</span>} />
+          <CardHeader flush title="Tables" subtitle={<>Read by the Python tool with <code className="font-mono">load_dataset(name)</code>.</>} action={data && <span className="text-xs tabular-nums text-ink-3">{datasets.length}</span>} />
           {loading && !data ? (
             <ListSkeleton />
           ) : datasets.length === 0 ? (
-            <EmptyState title="No datasets yet">Try uploading <code className="font-mono">examples/datasets/sales.csv</code>.</EmptyState>
+            <EmptyState title="No tables yet">Try uploading <code className="font-mono">examples/datasets/sales.csv</code>.</EmptyState>
           ) : (
             <ul className="divide-y divide-line">
               {datasets.map((record) => (
@@ -138,7 +184,7 @@ export function DataPage() {
                       ))}
                     </p>
                   </div>
-                  <Button size="sm" variant="ghost" icon={Trash2} onClick={() => remove(record)} aria-label={`Delete ${record.name}`} />
+                  <DeleteFile name={record.name} onDelete={() => remove(record)} />
                 </li>
               ))}
             </ul>

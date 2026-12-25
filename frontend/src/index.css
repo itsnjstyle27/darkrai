@@ -17,6 +17,8 @@
   --color-primary: var(--primary);
   --color-primary-ink: var(--primary-ink);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-chart: var(--chart);
   --color-accent-soft: var(--accent-soft);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
@@ -26,8 +28,10 @@
   --color-bad-soft: var(--bad-soft);
 }
 
-/* A compact console scale: 13px body, 12px metadata. */
+/* 13px for the console pages, 12px metadata, and a larger size for reading answers. */
 @theme {
+  --text-read: 0.96875rem;
+  --text-read--line-height: 1.6rem;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.0625rem;
   --text-sm: 0.8125rem;
@@ -42,7 +46,7 @@
  * 4.5:1 on their surfaces.
  */
 :root {
-  --canvas: #f7f8f9;
+  --canvas: #f8f9fb;
   --surface: #ffffff;
   --surface-2: #f3f4f6;
   --surface-3: #e8eaed;
@@ -54,6 +58,8 @@
   --primary: #111418;
   --primary-ink: #ffffff;
   --accent: #1d5fd1;
+  --accent-strong: #1d5fd1;
+  --chart: #2a78d6;
   --accent-soft: rgb(29 95 209 / 0.08);
   --ok: #1a7f4b;
   --ok-soft: rgb(26 127 75 / 0.1);
@@ -77,6 +83,8 @@
   --primary: #eceef1;
   --primary-ink: #111418;
   --accent: #6ea8fe;
+  --accent-strong: #2f6fdd;
+  --chart: #3987e5;
   --accent-soft: rgb(110 168 254 / 0.12);
   --ok: #3dd68c;
   --ok-soft: rgb(61 214 140 / 0.12);
@@ -126,6 +134,11 @@ body {
   button:disabled {
     cursor: not-allowed;
   }
+
+  /* Busy is not disabled: it keeps its full strength. */
+  button[aria-busy="true"] {
+    cursor: progress;
+  }
 }
 
 @layer components {
@@ -165,18 +178,60 @@ body {
   animation: pulse-ring 1.8s infinite;
 }
 
-@keyframes shimmer {
-  from { background-position: 100% 0; }
-  to { background-position: -100% 0; }
+/* Only opacity and transform move, so nothing here costs a layout or a repaint. */
+@keyframes sweep {
+  to { transform: translateX(100%); }
 }
 
 .skeleton {
+  position: relative;
+  overflow: hidden;
   border-radius: 0.25rem;
-  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+  background: var(--surface-3);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 65%, transparent), transparent);
+  animation: sweep 1.5s ease-in-out infinite;
+}
+
+/* Something that has just arrived: a question, an answer, a notice. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.enter {
+  animation: enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The panel that explains an answer slides in from the right. */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+.side-panel[open] {
+  animation: panel-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.side-panel::backdrop {
+  background: rgb(8 10 14 / 0.45);
+}
+
+@keyframes breathe {
+  50% { opacity: 0.45; }
+}
+
+.thinking {
+  animation: breathe 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-ring, .animate-spin, .skeleton { animation: none; }
+  .pulse-ring, .enter, .side-panel[open] { animation: none; }
+  /* Work in progress still has to show, so movement becomes a slow fade. */
+  .animate-spin, .skeleton { animation: breathe 1.8s ease-in-out infinite; }
+  .skeleton::after { animation: none; }
 }

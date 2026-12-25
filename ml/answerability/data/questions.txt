@@ -1,0 +1,322 @@
+# document | question | words the right passage contains ("-" when the document has no answer)
+gym_membership | gym timings | 6 am to 11 pm
+gym_membership | when does it open on sunday | 8 am to 8 pm
+gym_membership | registration charge | joining fee of 1,200
+gym_membership | can i pause my plan | freeze your plan
+gym_membership | bringing a friend | 2 guests a month
+gym_membership | minimum age for guests | over 16
+gym_membership | cost of keeping things overnight | 50 rupees a night
+gym_membership | trainer price | 600 rupees
+gym_membership | How long can I freeze my membership for? | 60 days
+gym_membership | late cancellation of a training session | 12 hours
+gym_membership | pool closing time | one hour before
+gym_membership | yoga classes | -
+gym_membership | parking | -
+gym_membership | is there a sauna | -
+gym_membership | student discount | -
+gym_membership | towel service | -
+gym_membership | who owns the gym | -
+gym_membership | wifi password | -
+gym_membership | diet plan cost | -
+gym_membership | how do i cancel my membership | -
+gym_membership | swimming lessons for kids | -
+flat_rental | when is rent due | 5th of every month
+flat_rental | late payment penalty | late charge of 500
+flat_rental | advance amount | two months of rent
+flat_rental | when do i get my deposit back | within 30 days
+flat_rental | are dogs allowed | small dogs
+flat_rental | who fixes a leaking tap | caretaker
+flat_rental | notice period | 45 days
+flat_rental | moving out early | one month of rent
+flat_rental | how long can guests stay | 10 nights
+flat_rental | monthly rent | 22,000
+flat_rental | small repair costs | under 300
+flat_rental | parking space | -
+flat_rental | smoking rules | -
+flat_rental | is the flat furnished | -
+flat_rental | electricity bill | -
+flat_rental | can i paint the walls | -
+flat_rental | how many bedrooms | -
+flat_rental | rent increase every year | -
+flat_rental | subletting | -
+flat_rental | noise after 10 pm | -
+flat_rental | owner phone number | -
+washing_machine | maximum load | 7 kg
+washing_machine | how much wool can i wash | 2 kg
+washing_machine | fast cycle time | 28 minutes
+washing_machine | how often to clean the filter | every 2 months
+washing_machine | what does e5 mean | not draining
+washing_machine | door open error | E3
+washing_machine | power consumption | 0.7 units
+washing_machine | water used per wash | 45 litres
+washing_machine | motor warranty | 10 years
+washing_machine | warranty on other parts | 2 years
+washing_machine | noise level | -
+washing_machine | which detergent to use | -
+washing_machine | price of the machine | -
+washing_machine | child lock | -
+washing_machine | spin speed | -
+washing_machine | dimensions | -
+washing_machine | how to descale | -
+washing_machine | steam wash | -
+washing_machine | app connection | -
+washing_machine | what does e7 mean | -
+city_library | how many books can i take | 6 books
+city_library | loan period | 21 days
+city_library | extend a loan | renewed twice
+city_library | late fee | 2 rupees a day
+city_library | maximum fine | up to 100
+city_library | documents needed to join | photo ID
+city_library | membership cost for non residents | 300 rupees a year
+city_library | book a room | 2 hours at a time
+city_library | room capacity | 8 people
+city_library | colour print cost | 10 rupees
+city_library | can i take newspapers home | must stay in the building
+city_library | opening hours | -
+city_library | lost book charges | -
+city_library | is there a cafe | -
+city_library | children's story time | -
+city_library | ebooks | -
+city_library | wifi | -
+city_library | who is the librarian | -
+city_library | donate books | -
+city_library | photocopy of a passport | -
+city_library | audiobooks limit | -
+developer_conference | where is it held | Harbour Convention Centre
+developer_conference | event dates | 14 and 15 November
+developer_conference | ticket price after september | 5,000
+developer_conference | student concession | half off
+developer_conference | last day for a refund | 20 October
+developer_conference | can i give my ticket to a friend | someone else
+developer_conference | talk length | 25 minutes
+developer_conference | proposal deadline | 31 July
+developer_conference | are meals provided | included
+developer_conference | closest metro | Marine Drive
+developer_conference | airport bus frequency | every 40 minutes
+developer_conference | hotel recommendations | -
+developer_conference | who is the keynote speaker | -
+developer_conference | dress code | -
+developer_conference | will talks be recorded | -
+developer_conference | sponsor packages | -
+developer_conference | visa letter | -
+developer_conference | workshop schedule | -
+developer_conference | childcare | -
+developer_conference | after party | -
+developer_conference | number of attendees | -
+airline_baggage | hand luggage weight | 7 kg
+airline_baggage | cabin bag size | 55 by 35 by 25
+airline_baggage | economy luggage allowance | 15 kg
+airline_baggage | heaviest bag allowed | 32 kg
+airline_baggage | excess baggage fee | 450 rupees
+airline_baggage | paying for extra kilos online | 300 rupees
+airline_baggage | taking a cycle | 1,500
+airline_baggage | guitar on board | Musical instruments
+airline_baggage | compensation for missing luggage | 20,000
+airline_baggage | can i pack a power bank in checked luggage | cabin only
+airline_baggage | seat selection charge | -
+airline_baggage | web check in time | -
+airline_baggage | meals on board | -
+airline_baggage | pets on the plane | -
+airline_baggage | baby stroller | -
+airline_baggage | cancel my flight | -
+airline_baggage | liquids limit | -
+airline_baggage | first class allowance | -
+airline_baggage | flight change fee | -
+airline_baggage | wheelchair help | -
+home_internet | internet speed | 200 Mbps
+home_internet | cost of the fastest plan | 1,999
+home_internet | monthly data limit | 3.3 TB
+home_internet | speed after the limit | 5 Mbps
+home_internet | do i have to buy a router | free of charge
+home_internet | router not returned | 1,500
+home_internet | setup time | 2 working days
+home_internet | installation charge on monthly plan | 1,000
+home_internet | connection down compensation | one free day
+home_internet | support number | 1800-555-010
+home_internet | shifting to a new address | a week before
+home_internet | static ip | -
+home_internet | tv channels | -
+home_internet | how to change the wifi password | -
+home_internet | payment methods | -
+home_internet | landline calls | -
+home_internet | netflix included | -
+home_internet | security deposit | -
+home_internet | upload speed | -
+home_internet | business plans | -
+home_internet | contract cancellation fee | -
+school_trip | departure time | 6:30 am
+school_trip | when are they back | Sunday evening
+school_trip | trip fee | 4,800
+school_trip | payment deadline | 25 November
+school_trip | clothes to bring | warm layers
+school_trip | how much spending money | 500 rupees
+school_trip | who keeps the tablets | Ms Thomas
+school_trip | is there a nurse | nurse travels
+school_trip | when can kids call home | between 7 pm and 8 pm
+school_trip | things not to bring | jewellery
+school_trip | name of the hostel | -
+school_trip | how many students are going | -
+school_trip | vegetarian food | -
+school_trip | travel insurance | -
+school_trip | trekking route | -
+school_trip | bus company | -
+school_trip | what if my child is sick before the trip | -
+school_trip | room sharing | -
+school_trip | exam dates | -
+school_trip | temperature there | -
+# Questions that name the subject of the document, which every passage is about
+washing_machine | how much can the cleanline 7 wash at once | 7 kg
+washing_machine | cleanline 7 warranty | guaranteed for 10 years
+washing_machine | cleanline 7 colours | -
+washing_machine | what is the weight of the cleanline 7 | -
+washing_machine | who makes the cleanline 7 machine | -
+washing_machine | is the cleanline 7 waterproof | -
+airline_baggage | skyhop cabin bag weight | 7 kg
+airline_baggage | skyhop charge for a bicycle | 1,500
+airline_baggage | skyhop customer care number | -
+airline_baggage | skyhop head office | -
+airline_baggage | which cities does skyhop fly to | -
+home_internet | fibernest top plan cost | 1,999
+home_internet | fibernest router return | Return it when you cancel
+home_internet | fibernest founder | -
+home_internet | is fibernest available in delhi | -
+home_internet | fibernest logo colour | -
+developer_conference | codecoast ticket cost for students | half off
+developer_conference | codecoast 2026 venue | Harbour Convention Centre
+developer_conference | codecoast organiser | -
+developer_conference | how old is codecoast | -
+gym_membership | riverside gym lockers cost | Lockers are free
+gym_membership | riverside gym address | -
+gym_membership | number of trainers at riverside gym | -
+flat_rental | maple court deposit | two months of rent
+flat_rental | maple court swimming pool | -
+flat_rental | when was maple court built | -
+city_library | lakeside library fine per day | 2 rupees a day
+city_library | lakeside library phone number | -
+# Near misses: the document covers the subject, but not the kind that was asked for
+gym_membership | student joining fee | -
+gym_membership | family joining fee | -
+gym_membership | towel storage cost | -
+gym_membership | sauna closing time | -
+gym_membership | yoga session cost | -
+gym_membership | group training price | -
+gym_membership | swimming trainer cost | -
+gym_membership | christmas opening hours | -
+gym_membership | maternity freeze days | -
+gym_membership | How much is the joining fee for senior citizens? | -
+gym_membership | How many towels may each member bring home? | -
+flat_rental | parking deposit | -
+flat_rental | pet deposit | -
+flat_rental | furniture deposit | -
+flat_rental | electricity due date | -
+flat_rental | garage rent | -
+flat_rental | summer rent | -
+flat_rental | painting repairs notice | -
+flat_rental | visitor parking | -
+flat_rental | What is the late charge for the water bill? | -
+flat_rental | How many days of notice does the owner give before an inspection? | -
+washing_machine | curtain wash time | -
+washing_machine | steam programme minutes | -
+washing_machine | dryer capacity | -
+washing_machine | battery guarantee | -
+washing_machine | shoe load limit | -
+washing_machine | gas used per wash | -
+washing_machine | screen guarantee | -
+washing_machine | How often should I clean the detergent drawer? | -
+washing_machine | How long does the baby clothes programme take? | -
+city_library | dvd loan period | -
+city_library | magazine renewal | -
+city_library | lost card fee | -
+city_library | ebook borrowing limit | -
+city_library | photo print cost | -
+city_library | poster print cost | -
+city_library | locker booking | -
+city_library | teacher borrowing limit | -
+city_library | How much does it cost to print a photograph? | -
+city_library | How many films can members borrow? | -
+developer_conference | vip ticket price | -
+developer_conference | group ticket price | -
+developer_conference | workshop refund | -
+developer_conference | hotel shuttle timing | -
+developer_conference | press ticket | -
+developer_conference | online ticket cost | -
+developer_conference | keynote talk length | -
+developer_conference | dinner included | -
+developer_conference | What is the ticket price for senior citizens? | -
+developer_conference | How often does the hotel shuttle leave? | -
+airline_baggage | first class luggage allowance | -
+airline_baggage | infant luggage allowance | -
+airline_baggage | pet travel fee | -
+airline_baggage | crew cabin bag size | -
+airline_baggage | delayed flight compensation | -
+airline_baggage | wheelchair battery rule fee | -
+airline_baggage | student extra weight price | -
+airline_baggage | How many kilos of duty free shopping can I carry? | -
+airline_baggage | What is the checked luggage limit for students? | -
+home_internet | business plan price | -
+home_internet | gaming plan speed | -
+home_internet | student plan cost | -
+home_internet | tv box return | -
+home_internet | mobile data limit | -
+home_internet | landline installation charge | -
+home_internet | second router price | -
+home_internet | How much does the senior citizen plan cost each month? | -
+home_internet | What is the upload speed of the standard plan? | -
+school_trip | teacher pocket money | -
+school_trip | camera rules | -
+school_trip | sleeping bag cost | -
+school_trip | insurance payment deadline | -
+school_trip | helicopter departure time | -
+school_trip | parents travel cost | -
+school_trip | swimming clothes to bring | -
+school_trip | How much does the museum ticket cost? | -
+# The same subjects asked for something the document does say, in the document's words and in others
+gym_membership | one-time joining fee | joining fee of 1,200
+gym_membership | weekend opening hours | 8 am to 8 pm
+gym_membership | weekday hours | 6 am to 11 pm
+gym_membership | overnight locker cost | 50 rupees a night
+gym_membership | monthly guest limit | 2 guests a month
+gym_membership | How many guests can each member bring in a month? | 2 guests a month
+gym_membership | What does a session with a trainer cost? | 600 rupees
+flat_rental | rent due date | 5th of every month
+flat_rental | security deposit amount | two months of rent
+flat_rental | overnight visitor limit | 10 nights
+flat_rental | written notice days | 45 days
+flat_rental | How long do I have to pay before a late charge applies? | 4-day grace period
+flat_rental | When will the deposit be returned after I move out? | within 30 days
+washing_machine | wool capacity | 2 kg
+washing_machine | quick programme minutes | 28 minutes
+washing_machine | motor guarantee | 10 years
+washing_machine | drain filter cleaning | every 2 months
+washing_machine | How long is the motor guaranteed for? | 10 years
+washing_machine | How much water does a full cotton load use? | 45 litres
+city_library | overdue fine | 2 rupees a day
+city_library | study room booking time | 2 hours at a time
+city_library | black and white print cost | 3 rupees
+city_library | card cost for residents | free for residents
+city_library | How many times can I renew a loan? | renewed twice
+city_library | How many books can members borrow at once? | 6 books
+developer_conference | early ticket price | 3,500
+developer_conference | student ticket price | half off
+developer_conference | airport shuttle timing | every 40 minutes
+developer_conference | lunch included | included
+developer_conference | Until when can I get my money back? | 20 October
+developer_conference | How long are the talks? | 25 minutes
+airline_baggage | business class luggage allowance | 30 kg
+airline_baggage | bicycle fee | 1,500
+airline_baggage | cabin bag weight limit | 7 kg
+airline_baggage | lost bag compensation | 20,000
+airline_baggage | How much does each extra kilogram cost at the airport? | 450 rupees
+airline_baggage | What is the maximum weight of a single bag? | 32 kg
+home_internet | standard plan speed | 200 Mbps
+home_internet | top plan price | 1,999
+home_internet | yearly plan fitting cost | free on yearly plans
+home_internet | outage compensation | one free day
+home_internet | How much do I pay if I do not return the router? | 1,500
+home_internet | How soon does an engineer visit? | 2 working days
+school_trip | bus departure time | 6:30 am
+school_trip | pocket money limit | 500 rupees
+school_trip | last date to pay | 25 November
+school_trip | rain gear | raincoat
+school_trip | When can the children use their phones? | between 7 pm and 8 pm
+school_trip | What does the cost of the trip include? | two nights in a hostel

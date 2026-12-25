@@ -13,6 +13,12 @@ export const bytes = (value: number) => {
   return `${(value / 1024 / 1024).toFixed(1)} MB`;
 };
 
+/** 1234567 -> "1,234,567", 8.2666 -> "8.27", 0.0333 -> "0.0333" (as the backend writes numbers). */
+export const numberText = (value: unknown): string =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? new Intl.NumberFormat('en', { maximumFractionDigits: Math.abs(value) >= 1 ? 2 : 4 }).format(value)
+    : String(value);
+
 export const compact = (value: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(value);
 
 export function relativeTime(iso: string | null | undefined): string {

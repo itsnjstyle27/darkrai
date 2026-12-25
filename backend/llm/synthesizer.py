@@ -6,6 +6,7 @@ import json
 import logging
 from typing import Any, Dict, List, Optional
 
+from backend.documents.relevance import best_passage
 from backend.llm.grounding import ungrounded_answer_numbers
 from backend.llm.guardrails import UNTRUSTED_DATA_RULE, wrap_untrusted
 from backend.llm.provider import LLMError, LLMProvider
@@ -37,11 +38,10 @@ def summarize_output(output: Any, limit: int = 600) -> str:
             return "\n".join(lines)[:limit]
         if "matches" in output and isinstance(output["matches"], list):
             top = output["matches"][:2]
-            lines = [f"{item.get('document', '')} — {item.get('text', '')}" for item in top]
+            lines = [f"{item.get('document', '')}: {item.get('text', '')}" for item in top]
             # Lead with the single sentence that best supports the answer, when known.
-            supported = [item for item in top if item.get("sentence")]
-            if supported:
-                best = max(supported, key=lambda item: float(item.get("sentence_score", 0.0)))
+            best = best_passage(output["matches"])
+            if best.get("sentence"):
                 lines.insert(0, f"{best['sentence']} ({best.get('document', '')})")
             return "\n".join(lines)[:limit]
         if "text" in output:
@@ -60,22 +60,23 @@ class AnswerSynthesizer:
 
     @staticmethod
     def template_answer(goal: str, task_results: List[Dict[str, Any]]) -> str:
+        """The verified results in words. One question gets just its answer; several are numbered."""
         if not task_results:
             return "No tasks were planned for this goal."
-        lines = []
-        for index, item in enumerate(task_results, start=1):
-            if item["status"] == "success":
-                lines.append(f"[T{index}] {item['description']}: {summarize_output(item['output'])}")
+        texts = []
+        for item in task_results:
+            if item.get("text"):  # worded by understanding.answers
+                texts.append(str(item["text"]))
+            elif item["status"] == "success":
+                texts.append(summarize_output(item["output"]))
             else:
-                reason = item.get("error") or "no verified result"
-                lines.append(f"[T{index}] {item['description']}: not completed ({reason})")
-        succeeded = sum(item["status"] == "success" for item in task_results)
-        header = (
-            "All tasks completed with verified results."
-            if succeeded == len(task_results)
-            else f"{succeeded} of {len(task_results)} tasks completed with verified results."
+                texts.append(f"not completed ({item.get('error') or 'no verified result'})")
+        if len(texts) == 1:
+            return texts[0]
+        return "\n".join(
+            f"[T{index}] {item['description']}: {text}"
+            for index, (item, text) in enumerate(zip(task_results, texts, strict=True), start=1)
         )
-        return header + "\n" + "\n".join(lines)
 
     def answer(self, goal: str, task_results: List[Dict[str, Any]]) -> str:
         if self.llm is None or not any(item["status"] == "success" for item in task_results):

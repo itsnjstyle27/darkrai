@@ -15,7 +15,6 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from backend.agent.executor.clarify import resolve_dataset
 from backend.agent.text_rules import (
     NUMBER_PATTERN,
     REFERENCE_PATTERN,
@@ -23,6 +22,8 @@ from backend.agent.text_rules import (
     longest_number_list,
     normalize,
 )
+from backend.agent.understanding.casual import tidy
+from backend.agent.understanding.router import Understanding, understand
 
 NUM = r"\d+(?:\.\d+)?"
 OPERAND = rf"{NUM}|\([^()]*\)"
@@ -112,6 +113,7 @@ def _continuation(clause: str) -> Optional[str]:
     s = clause.strip()
     patterns = [
         (rf"^(?:add|plus)\s+(?P<n>{NUM})", "+ {n}"),
+        (rf"^add\s+(?:it|that|this|the\s+(?:result|answer))\s+to\s+(?P<n>{NUM})", "+ {n}"),
         (rf"^(?:subtract|minus|take\s+away|deduct)\s+(?P<n>{NUM})", "- {n}"),
         (rf"^multiply\b(?P<mid>.*?)\bby\s+(?P<n>{NUM})", "* {n}"),
         (rf"^divide\b(?P<mid>.*?)\bby\s+(?P<n>{NUM})", "/ {n}"),
@@ -189,6 +191,8 @@ def build_calculator_expression(text: str, upstream_numbers: Optional[List[float
         return None
     if any(UNEXPRESSED_OPERATION.search(_rewrite_phrases(clause)) for clause in clauses):
         return None
+    if re.search(r"\b(?:odd|even|primes?|unique|distinct)\b", s):
+        return None  # "the sum of the odd numbers in 7, 10, 13": a sum of everything would be wrong
 
     expression: Optional[str] = None
     if upstream_numbers and REFERENCE_PATTERN.search(text):
@@ -446,331 +450,12 @@ def build_python_code(text: str) -> Optional[str]:
     if factorial:
         return factorial_program(int(float(factorial.group(1) or factorial.group(2))))
 
-    prime_check = re.search(rf"\bis\s+({NUM})\s+(?:a\s+)?prime\b|\b({NUM})\s+is\s+(?:a\s+)?prime\b", s)
-    if prime_check:
-        return prime_check_program(int(float(prime_check.group(1) or prime_check.group(2))))
-    return None
-
-
-# ── Python: analysis templates for uploaded CSV datasets ───────────────────
-
-_DATASET_OPS = [
-    ("sum", r"\b(?:total|sum|overall)\b"),
-    ("mean", r"\b(?:average|mean|avg)\b"),
-    ("median", r"\bmedian\b"),
-    ("max", r"\b(?:max(?:imum)?|highest|largest|most|top)\b"),
-    ("min", r"\b(?:min(?:imum)?|lowest|smallest|least)\b"),
-    ("count", r"\b(?:how\s+many|count|number\s+of)\b"),
-    ("unique", r"\b(?:unique|distinct|different)\b"),
-]
-_COUNT_PHRASE = r"\b(?:how\s+many|count|number\s+of)\b"
-_COMPARATOR = re.compile(
-    rf"\b(above|over|greater\s+than|more\s+than|exceeding|at\s+least|below|under|less\s+than|fewer\s+than|at\s+most)"
-    rf"\s+({NUMBER_PATTERN})"
-)
-_COMPARATOR_OPS = {
-    "above": ">",
-    "over": ">",
-    "exceeding": ">",
-    "at least": ">=",
-    "below": "<",
-    "under": "<",
-    "at most": "<=",
-}
-# "Which region generated the most revenue" totals each region; "highest CGPA"
-# alone compares rows, and "highest average CGPA" compares group means.
-_TOTAL_WORDS = r"\b(?:total|sum|overall|most|least|generated|sold|earned|made|spent)\b"
-_MEAN_WORDS = r"\b(?:average|mean|avg)\b"
-
-
-def _column_spans(text: str, columns: List[str]) -> List[tuple]:
-    """(start, end, column) for each column named in the text, in order."""
-    found = []
-    for column in columns:
-        label = re.escape(column.lower()).replace("_", "[ _]")
-        for match in re.finditer(rf"\b{label}s?\b", text):
-            found.append((match.start(), match.end(), column))
-    return sorted(found)
-
-
-def _column_mentions(text: str, columns: List[str]) -> List[str]:
-    seen: List[str] = []
-    for _, _, column in _column_spans(text, columns):
-        if column not in seen:
-            seen.append(column)
-    return seen
-
-
-def _blank(text: str, start: int, end: int) -> str:
-    return text[:start] + " " * (end - start) + text[end:]
-
-
-def _value_filters(original: str, s: str, categories: Dict[str, List[str]]) -> Dict[str, List[str]]:
-    """Category values named in the question, e.g. {"region": ["North"]}."""
-    filters: Dict[str, List[str]] = {}
-    for column, values in categories.items():
-        hits = []
-        for value in values:
-            if len(value) <= 3:
-                # Short codes ("ME", "CSE") must match case-sensitively, or "tell me" filters on ME.
-                found = re.search(rf"(?<![A-Za-z0-9]){re.escape(value)}(?![A-Za-z0-9])", original)
-            else:
-                found = re.search(rf"\b{re.escape(value.lower())}\b", s)
-            if found:
-                hits.append(value)
-        # "Aurora" inside "Aurora Pro" is not a second filter value.
-        hits = [h for h in hits if not any(h != other and h.lower() in other.lower() for other in hits)]
-        if hits:
-            filters[column] = hits
-    return filters
-
-
-def build_dataset_code(text: str, datasets: Dict[str, Dict[str, Any]]) -> Optional[str]:
-    """Filter / aggregate / group-by / arg-max templates for one uploaded CSV dataset.
-
-    Every part of the question must be accounted for: a qualifier the template
-    cannot express (an unattributed number, an unused column, a follow-up step
-    it cannot apply) makes it decline rather than answer a different question.
-    """
-    head, *continuations = _split_steps(normalize(text)) or [""]
-    if _COMPOUND_QUESTION.search(head):
-        return None
-    s = head
-    name, name_match = resolve_dataset(s, datasets)
-    if name is None:
-        return None
-    meta = datasets[name]
-    columns: List[str] = meta.get("columns") or []
-    numeric = set(meta.get("numeric_columns") or [])
-    categories: Dict[str, List[str]] = meta.get("categories") or {}
-    remaining = _blank(s, *name_match.span()) if name_match else s
-
-    filters = _value_filters(text, s, categories)
-    for values in filters.values():
-        for value in values:
-            remaining = re.sub(rf"\b{re.escape(value.lower())}\b", lambda m: " " * len(m.group(0)), remaining)
-
-    comparisons: List[tuple] = []
-    for match in _COMPARATOR.finditer(remaining):
-        spans = [span for span in _column_spans(remaining, columns) if span[2] in numeric]
-        before = [span for span in spans if match.start() - 30 <= span[1] <= match.start()]
-        after = [span for span in spans if match.end() <= span[0] <= match.end() + 20]
-        attached = before[-1] if before else after[0] if after else None
-        if attached is None:
-            if len({span[2] for span in spans}) != 1:
-                return None  # a threshold that cannot be tied to one column
-            attached = spans[0]
-        word = re.sub(r"\s+", " ", match.group(1))
-        symbol = (
-            ">"
-            if word.startswith(("greater", "more"))
-            else "<"
-            if word.startswith(("less", "fewer"))
-            else _COMPARATOR_OPS[word]
-        )
-        comparisons.append((attached[2], symbol, match.group(2)))
-        remaining = _blank(_blank(remaining, *match.span()), attached[0], attached[1])
-
-    # "semester 3 students": a numeric column followed by one of its observed values.
-    levels: Dict[str, List[float]] = meta.get("levels") or {}
-    equalities: List[tuple] = []
-    for start, end, column in _column_spans(remaining, list(levels)):
-        follow = re.match(rf"\s*(?:=|is|of)?\s*({NUMBER_PATTERN})\b", remaining[end:])
-        if follow and float(follow.group(1)) in levels[column]:
-            equalities.append((column, follow.group(1)))
-            remaining = _blank(remaining, start, end + follow.end())
-
-    group = None
-    group_match = re.search(r"\b(?:by|per|for\s+each|grouped\s+by)\s+([a-z_ ]+)", remaining)
-    if group_match:
-        group = next(iter(_column_mentions(group_match.group(1), columns)), None)
-        if group:
-            remaining = _blank(remaining, group_match.start(), group_match.end())
-
-    unexplained = remaining
-    for start, end, _ in _column_spans(remaining, columns):
-        unexplained = _blank(unexplained, start, end)  # digits inside a column name such as "q1_sales"
-    if re.findall(NUMBER_PATTERN, unexplained):
-        return None  # a number the template would silently ignore
-    if _ARITHMETIC_INSTRUCTION.search(unexplained):
-        return None  # arithmetic the template would skip, printing the bare aggregate
-    mentioned = _column_mentions(remaining, columns)
-    targets = [column for column in mentioned if column in numeric]
-    labels = [column for column in mentioned if column not in numeric and column not in filters]
-    if len(targets) > 1:
-        return None
-    target = targets[0] if targets else None
-    op = next((op for op, pattern in _DATASET_OPS if re.search(pattern, s)), None)
-    if target is None and re.search(_COUNT_PHRASE, s):
-        op = "count"
-    # "How many units of Aurora were sold" asks for the total of a quantity column, not a count of rows.
-    quantity = re.escape(target.lower().replace("_", " ")) if target else None
-    if op == "count" and quantity and re.search(rf"\bhow\s+many\s+{quantity}s?\b", s):
-        op = "sum"
-    # "Which branch has the highest average CGPA" is an arg-max even though "average" matches first.
-    extreme = next((name for name, pattern in _DATASET_OPS if name in ("max", "min") and re.search(pattern, s)), None)
-    which = bool(extreme and re.search(r"\b(?:which|who)\b", s))
-    if which:
-        op = extreme
-    label = None
-    if which:
-        label = labels.pop(0) if labels else meta.get("identifier")
-        if label is None:
-            return None
-    if op == "unique" and group is None:
-        if labels:
-            group = labels.pop(0)
-        elif target:
-            group, target = target, None
-    if labels:
-        return None  # a column the question names but the template would not use
-
-    reducer: Optional[str]
-    if which:
-        if continuations:
-            return None
-        if target is None:
-            reducer = "count"
-        elif re.search(_MEAN_WORDS, s):
-            reducer = "mean"
-        elif re.search(_TOTAL_WORDS, s):
-            reducer = "sum"
-        else:
-            reducer = op
-    else:
-        reducer = None
-    if op == "unique" and group is None:
-        return None
-    query = DatasetQuery(
-        dataset=name,
-        op=op,
-        target=target,
-        group=group,
-        label=label,
-        reducer=reducer,
-        filters=filters,
-        comparisons=comparisons,
-        equalities=equalities,
-        continuations=continuations,
+    prime_check = re.search(
+        rf"\bis\s+({NUM})\s+(?:a\s+)?prime\b|\b({NUM})\s+is\s+(?:a\s+)?prime\b|^({NUM})\s+prime(?:\s+number)?\s*\??$", s
     )
-    return dataset_program(query)
-
-
-@dataclass
-class DatasetQuery:
-    """A fully resolved question about one dataset; ``dataset_program`` turns it into code.
-
-    Built either by the rule-based parser (``build_dataset_code``) or from a
-    language-model frame (``frame_compiler``); both share the code generation.
-    """
-
-    dataset: str
-    op: Optional[str]  # sum | mean | median | max | min | count | unique | None (lookup)
-    target: Optional[str] = None
-    group: Optional[str] = None
-    label: Optional[str] = None  # set for "which/who" questions: the column to name
-    reducer: Optional[str] = None  # how a label question scores each group: sum | mean | max | min | count
-    filters: Dict[str, List[str]] = field(default_factory=dict)
-    comparisons: List[tuple] = field(default_factory=list)  # (column, symbol, number)
-    equalities: List[tuple] = field(default_factory=list)  # (column, number)
-    continuations: List[str] = field(default_factory=list)
-
-
-_REDUCERS = {
-    "sum": "sum(values)",
-    "mean": "statistics.mean(values)",
-    "median": "statistics.median(values)",
-    "max": "max(values)",
-    "min": "min(values)",
-    "count": "len(values)",
-}
-
-
-def dataset_program(query: DatasetQuery) -> Optional[str]:
-    """Python for the sandbox, or None when the query cannot be expressed exactly."""
-    target, group, continuations = query.target, query.group, query.continuations
-    lines = ["import statistics", "from collections import defaultdict", f"rows = load_dataset({query.dataset!r})"]
-    conditions = [f"row[{column!r}] in {values!r}" for column, values in query.filters.items()]
-    conditions += [
-        f"isinstance(row[{column!r}], (int, float)) and row[{column!r}] {symbol} {number}"
-        for column, symbol, number in query.comparisons
-    ]
-    conditions += [f"row[{column!r}] == {number}" for column, number in query.equalities]
-    if conditions:
-        lines.append(f"rows = [row for row in rows if {' and '.join(conditions)}]")
-
-    if query.label:
-        if continuations or query.op not in ("max", "min") or query.reducer not in _REDUCERS:
-            return None
-        if target is None and query.reducer != "count":
-            return None
-        value_of = f"row[{target!r}]" if target else "1"
-        keep = f"isinstance(row[{target!r}], (int, float))" if target else "True"
-        reducer = "sum(values)" if target is None else _REDUCERS[query.reducer]
-        lines += [
-            "groups = defaultdict(list)",
-            f"for row in rows:\n    if {keep}:\n        groups[row[{query.label!r}]].append({value_of})",
-            f"scores = {{key: round({reducer}, 4) for key, values in groups.items()}}",
-            f"best = {query.op}(scores.values())",
-            "winners = sorted(str(key) for key, value in scores.items() if value == best)",
-            'print(", ".join(winners) + ": " + str(best))',
-        ]
-        return "\n".join(lines)
-
-    if query.op == "unique":
-        if group is None or continuations:
-            return None
-        lines.append(f"print(sorted({{row[{group!r}] for row in rows}}))")
-        return "\n".join(lines)
-
-    if query.op == "count" and target is None:
-        if continuations:
-            return None
-        if group:
-            lines += [
-                "counts = defaultdict(int)",
-                f"for row in rows:\n    counts[row[{group!r}]] += 1",
-                "print(dict(sorted(counts.items())))",
-            ]
-        else:
-            lines.append("print(len(rows))")
-        return "\n".join(lines)
-
-    if target is None:
-        return None
-    numeric_filter = f"isinstance(row[{target!r}], (int, float))"
-    if query.op is None:
-        # A lookup such as "What is Aarav's attendance?": filters select the rows.
-        if not conditions or group or continuations:
-            return None
-        lines += [
-            f"values = [row[{target!r}] for row in rows if {numeric_filter}]",
-            "print(values[0] if len(values) == 1 else values)",
-        ]
-        return "\n".join(lines)
-
-    aggregate = _REDUCERS.get(query.op)
-    if aggregate is None:
-        return None
-    reducer = aggregate
-    if group:
-        if continuations:
-            return None
-        lines += [
-            "groups = defaultdict(list)",
-            f"for row in rows:\n    if {numeric_filter}:\n        groups[row[{group!r}]].append(row[{target!r}])",
-            f"result = {{key: round({reducer}, 4) for key, values in sorted(groups.items())}}",
-            "print(result)",
-        ]
-        return "\n".join(lines)
-
-    steps = [_continuation(clause) for clause in continuations]
-    if any(step is None for step in steps):
-        return None
-    lines += [f"values = [row[{target!r}] for row in rows if {numeric_filter}]", f"value = {reducer}"]
-    lines += [f"value = value {step}" for step in steps]
-    lines.append("print(round(value, 4) if isinstance(value, float) else value)")
-    return "\n".join(lines)
+    if prime_check:
+        return prime_check_program(int(float(next(filter(None, prime_check.groups())))))
+    return None
 
 
 # ── Knowledge and document tools ───────────────────────────────────────────
@@ -834,6 +519,8 @@ class BuildContext:
 
     goal: str = ""
     datasets: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    # Requests whose meaning is already settled: earlier readings, and follow-ups resolved from the conversation.
+    readings: Dict[str, Understanding] = field(default_factory=dict)
 
 
 def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
@@ -850,6 +537,8 @@ def _upstream_numbers(upstream_outputs: List[Any]) -> List[float]:
 
 LANGUAGE_MODES = ("rules", "model", "hybrid")
 MODEL_TOOLS = {"calculator", "python", "document_search", "web_search"}
+# Tools that answer a question by themselves; an exact reading settles which of them to use.
+ANSWERING_TOOLS = MODEL_TOOLS | {"web_fetch"}
 
 
 class ToolArgumentBuilder:
@@ -857,11 +546,11 @@ class ToolArgumentBuilder:
 
     Language understanding runs in one of three modes:
 
-    * ``rules``: the rule-based compiler and templates in this module.
+    * ``rules``: exact readings (``understanding``), then the rule-based compiler and templates in this module.
     * ``model``: Darkrai's trained language model reads the request into a
       frame, and ``frame_compiler`` turns it into input deterministically.
-    * ``hybrid``: the model first, the rules when the model's frame does not
-      compile.
+    * ``hybrid``: exact readings first, then the model, then the rules when the
+      model's frame does not compile.
 
     When none of them can build an input, a fixable cause (a misspelled column,
     a vague "best") becomes a clarifying question instead of a dead end. An LLM
@@ -913,22 +602,62 @@ class ToolArgumentBuilder:
         """The trained model's reading, compiled; None when the model does not cover this tool."""
         if self.nlu is None or tool_id not in MODEL_TOOLS:
             return None
-        from backend.agent.executor.frame_compiler import FrameCompiler, context_for
+        from backend.agent.executor.frame_compiler import FrameCompiler
 
         if self._compiler is None:
             self._compiler = FrameCompiler()
-        # The model reads only the first clause: "Add 120 and 80, then divide by 4" is an addition
-        # with a follow-up step, which the compiler applies deterministically.
-        head = (_split_steps(normalize(description)) or [description])[0]
-        frame = self.nlu.predict(head, context_for(context))
-        return self._compiler.compile(frame, tool_id, description, context, _upstream_numbers(upstream))
+        frame = self._frame(description, context)
+        if frame is None:
+            return None
+        if frame.intent == "data" and self.mode == "hybrid" and tool_id == "python":
+            return ArgumentProposal(None, "model", self.understand(description, upstream, context).reason)
+        return self._compiler.compile(frame, tool_id, tidy(description), context, _upstream_numbers(upstream))
+
+    def understand(self, description: str, upstream: List[Any], context: BuildContext) -> Understanding:
+        """The exact reading of a request, if it has one (see ``understanding.router``); cached per run."""
+        if self.mode == "model" or (upstream and REFERENCE_PATTERN.search(description)):
+            return Understanding()  # "then double it" continues an earlier result
+        if description not in context.readings:
+            context.readings[description] = understand(
+                description, context.datasets, lambda: self._frame(description, context)
+            )
+        return context.readings[description]
+
+    def _frame(self, description: str, context: BuildContext) -> Any:
+        """The language model's reading of the first clause; None without a model.
+
+        Only the first clause: "Add 120 and 80, then divide by 4" is an addition
+        with a follow-up step, which the compiler applies deterministically.
+        """
+        if self.nlu is None or self.mode == "rules":
+            return None
+        from backend.agent.executor.frame_compiler import context_for
+
+        head = (_split_steps(normalize(tidy(description))) or [description])[0]
+        return self.nlu.predict(head, context_for(context))
 
     def deterministic(
         self, tool_id: str, description: str, upstream: List[Any], context: BuildContext
     ) -> ArgumentProposal:
-        """Rules and/or the trained model (per mode), plus a clarifying question when both fail."""
+        """The exact reading, else rules and/or the trained model (per mode), plus a clarifying question."""
         from backend.agent.executor.clarify import ClarificationNeeded, detect
 
+        if tool_id in ANSWERING_TOOLS:
+            understood = self.understand(description, upstream, context)
+            if understood.exact:
+                if understood.tool == tool_id:
+                    return ArgumentProposal(understood.args, "exact_reading", understood.reading, understood.details())
+                return ArgumentProposal(None, "exact_reading", f"{understood.tool} answers this exactly.")
+            unread = bool(understood.clarification or understood.about_data)
+            if tool_id == "calculator" and unread and len(longest_number_list(description) or []) > 2:
+                # "Total units for orders 1001, 1002, 1003" is not a sum of the order numbers.
+                return ArgumentProposal(None, "exact_reading", "Those numbers pick rows of a table.")
+            if tool_id == "python" and unread:
+                # The request names things in the user's tables but cannot be read exactly. Guessing
+                # past the part that does not fit is how "revenue for drones" became the total revenue.
+                return ArgumentProposal(
+                    None, "exact_reading", understood.reason, understood.details(), understood.clarification
+                )
         clarification = None
         attempts: List[ArgumentProposal] = []
         order = {"rules": ["rules"], "model": ["model", "math"], "hybrid": ["model", "rules", "math"]}[self.mode]
@@ -957,7 +686,7 @@ class ToolArgumentBuilder:
         )
         if len(attempts) > 1:
             result.note = " / ".join(dict.fromkeys(p.note for p in attempts if p.note))
-        if tool_id == "python" and context.datasets:
+        if tool_id == "python" and context.datasets and self.mode == "model":
             clarification = clarification or detect(description, context.datasets)
         result.clarification = clarification
         return result
@@ -972,18 +701,14 @@ class ToolArgumentBuilder:
         upstream = upstream_outputs or []
         context = context or BuildContext()
         if tool_id == "calculator":
-            expression = build_calculator_expression(description, _upstream_numbers(upstream))
+            expression = build_calculator_expression(tidy(description), _upstream_numbers(upstream))
             if expression is None:
                 return ArgumentProposal(
                     None, "rule_based", "No complete arithmetic expression could be derived from the task text."
                 )
             return ArgumentProposal({"expression": expression}, "rule_based", details={"expression": expression})
         if tool_id == "python":
-            if context.datasets:
-                code = build_dataset_code(description, context.datasets)
-                if code:
-                    return ArgumentProposal({"code": code}, "template_library")
-            code = build_python_code(description)
+            code = build_python_code(tidy(description) if "```" not in description else description)
             if code is None:
                 return ArgumentProposal(
                     None,

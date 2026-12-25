@@ -24,13 +24,24 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opentelemetry import trace
 
-from backend.agent.executor.argument_builder import ArgumentProposal, BuildContext, _upstream_numbers
+from backend.agent.executor.argument_builder import (
+    ANSWERING_TOOLS,
+    ArgumentProposal,
+    BuildContext,
+    _upstream_numbers,
+)
 from backend.agent.executor.executor import TaskExecutor
 from backend.agent.planner.graph_engine import TaskGraphEngine
 from backend.agent.planner.replanner import Replanner
 from backend.agent.runtime.services import AgentServices
 from backend.agent.state.models import AgentState, Goal, Observation, Task, TaskStatus
 from backend.agent.state.state_encoder import StateEncoder
+from backend.agent.understanding import dialogue, smalltalk
+from backend.agent.understanding.answers import build_answer, explain_failure, worked_out
+from backend.agent.understanding.router import Understanding, split_questions
+from backend.agent.understanding.suggestions import suggest
+from backend.agent.understanding.table_question import NO_SINGLE_FILE
+from backend.documents.relevance import closest_passage
 from backend.learning.reward import calculate_reward
 from backend.llm.grounding import ungrounded_input
 from backend.llm.structured import CURRENT_METER, UsageMeter
@@ -96,6 +107,7 @@ class AgentRuntime:
         self.state_encoder = StateEncoder()
         self.meter = UsageMeter()
         self.build_context = BuildContext()
+        self.document_names: List[str] = []
         self._pending_policy_updates: Dict[str, Tuple[str, List[float]]] = {}
 
     async def _emit(self, event: dict):
@@ -168,19 +180,9 @@ class AgentRuntime:
 
     def _resources(self) -> Tuple[BuildContext, str]:
         """Datasets and documents the tools can use, for builders and the planner."""
-        documents = self.services.documents
-        datasets: Dict[str, Dict[str, Any]] = {}
-        doc_names: List[str] = []
-        for record in documents.list():
-            if record["kind"] == "dataset":
-                meta = documents.dataset_meta(record)
-                datasets[record["name"]] = {
-                    key: meta.get(key) for key in ("columns", "numeric_columns", "categories", "levels", "identifier")
-                }
-            else:
-                doc_names.append(record["name"])
+        datasets, self.document_names = self.services.documents.catalog()
         lines = [f"- dataset {name}: columns {', '.join(info['columns'])}" for name, info in datasets.items()]
-        lines += [f"- document {name}" for name in doc_names]
+        lines += [f"- document {name}" for name in self.document_names]
         return BuildContext(datasets=datasets), "\n".join(lines)
 
     # ── Main loop ───────────────────────────────────────────────────────────
@@ -189,12 +191,17 @@ class AgentRuntime:
         goal_prompt: str,
         session_id: Optional[str] = None,
         resume_state: Optional[AgentState] = None,
+        conversation: Optional[Dict[str, Any]] = None,
     ) -> AgentState:
-        """Full agent loop. Returns the final AgentState after completion or exhaustion."""
+        """Full agent loop. Returns the final AgentState after completion or exhaustion.
+
+        ``conversation`` is the previous answer's ``AgentState.conversation``, so that
+        "what about south?" can be understood.
+        """
         CURRENT_METER.set(self.meter)
         with tracer.start_as_current_span("darkrai.run") as span:
             span.set_attribute("darkrai.goal", goal_prompt[:200])
-            state = await self._run(goal_prompt, session_id, resume_state)
+            state = await self._run(goal_prompt, session_id, resume_state, conversation)
             span.set_attribute("darkrai.session_id", state.session_id)
             return state
 
@@ -203,6 +210,7 @@ class AgentRuntime:
         goal_prompt: str,
         session_id: Optional[str],
         resume_state: Optional[AgentState],
+        conversation: Optional[Dict[str, Any]] = None,
     ) -> AgentState:
         graph = TaskGraphEngine()
         self.build_context, resource_text = await asyncio.to_thread(self._resources)
@@ -213,6 +221,8 @@ class AgentRuntime:
             state.is_paused = self.pause_requested
             state.is_cancelled = self.cancel_requested
             for task in state.tasks.values():
+                if task.understanding and task.understanding.get("tool"):
+                    self.build_context.readings[task.description] = Understanding.from_details(task.understanding)
                 if task.status in (TaskStatus.AWAITING_APPROVAL, TaskStatus.AWAITING_CLARIFICATION):
                     task.status = TaskStatus.READY  # the approval or question is asked again
                 if task.status == TaskStatus.RUNNING and task.task_id != state.pending_evaluation_task_id:
@@ -263,6 +273,10 @@ class AgentRuntime:
                 self._persist_checkpoint(state, "recovered_missing_observation")
         else:
             await self._emit({"event": "start", "prompt": goal_prompt})
+            datasets = self.build_context.datasets
+            talk = smalltalk.reply(goal_prompt, datasets, self.document_names)
+            if talk is not None:
+                return await self._answer_small_talk(goal_prompt, talk, session_id, conversation)
 
             # ── Phase 1: Parse Goal ──────────────────────────────────────────
             goal_dict = await asyncio.to_thread(self.goal_model.parse_goal, goal_prompt)
@@ -278,8 +292,16 @@ class AgentRuntime:
             )
 
             # ── Phase 2: Decompose into Tasks (DAG) ──────────────────────────
+            follow_up = await asyncio.to_thread(dialogue.resolve, goal_prompt, conversation, datasets)
             with tracer.start_as_current_span("darkrai.plan"):
-                task_list: List[Task] = await asyncio.to_thread(self.planner_model.decompose, goal, resource_text)
+                if follow_up is not None:
+                    self.build_context.readings[follow_up.text] = follow_up.understanding
+                    task_list = [Task(description=follow_up.text, understanding=follow_up.understanding.details())]
+                else:
+                    task_list = await asyncio.to_thread(self.planner_model.decompose, goal, resource_text)
+                    task_list = await asyncio.to_thread(self._separate_questions, task_list)
+            if follow_up is not None:
+                await self._emit({"event": "follow_up", "asked": goal_prompt, "understood": follow_up.text})
             for task in task_list:
                 graph.add_task(task)
 
@@ -291,6 +313,7 @@ class AgentRuntime:
                 current_plan=[task.description for task in task_list],
                 is_paused=self.pause_requested,
                 is_cancelled=self.cancel_requested,
+                conversation=conversation,
             )
             self.current_state = state
             for task in task_list:
@@ -371,14 +394,20 @@ class AgentRuntime:
             for task in graph.tasks.values()
         ]
         if not state.is_cancelled:
+            items = self._answer_items(graph)
+            for result, item in zip(task_results, items, strict=True):
+                result["text"] = item["text"]
             state.final_answer = await asyncio.to_thread(
                 self.synthesizer.answer, state.goal.original_prompt if state.goal else goal_prompt, task_results
             )
+            self._remember(state, graph)
             await self._emit(
                 {
                     "event": "answer",
                     "answer": state.final_answer,
                     "source": getattr(self.synthesizer, "last_source", ""),
+                    "items": items,
+                    "suggestions": await asyncio.to_thread(self._suggestions, state, final_success > 0),
                 }
             )
         self._persist_checkpoint(state, "run_completed")
@@ -399,6 +428,93 @@ class AgentRuntime:
         )
         logger.info(f"Agent loop complete: {final_success}/{total} tasks succeeded.")
         return state
+
+    def _separate_questions(self, tasks: List[Task]) -> List[Task]:
+        """Split a single task that holds two questions, so that neither is dropped without a word."""
+        if len(tasks) != 1 or self.argument_builder.mode == "model":
+            return tasks
+        text = tasks[0].description
+        if self.argument_builder.understand(text, [], self.build_context).exact:
+            return tasks
+        parts = split_questions(text, self.build_context.datasets)
+        return tasks if len(parts) == 1 else [Task(description=part) for part in parts]
+
+    async def _answer_small_talk(
+        self, prompt: str, reply: str, session_id: Optional[str], conversation: Optional[Dict[str, Any]]
+    ) -> AgentState:
+        """Greetings and "what can you do" need no plan and no tools."""
+        state = AgentState(
+            session_id=session_id or str(uuid.uuid4()),
+            goal=Goal(original_prompt=prompt, objective=prompt, required_output="reply"),
+            available_tools=self.registry.tool_ids(),
+            final_answer=reply,
+            conversation=conversation,
+        )
+        self.current_state = state
+        self._persist_checkpoint(state, "small_talk")
+        suggestions = await asyncio.to_thread(self._suggestions, state, False)
+        item = {"kind": "text", "text": reply, "status": "success"}
+        await self._emit(
+            {"event": "answer", "answer": reply, "source": "small_talk", "items": [item], "suggestions": suggestions}
+        )
+        await self._emit(
+            {
+                "event": "complete",
+                "tasks_succeeded": 0,
+                "tasks_total": 0,
+                "final_outputs": {},
+                "final_answer": reply,
+                "llm_usage": self.meter.totals(),
+            }
+        )
+        return state
+
+    def _answer_items(self, graph: TaskGraphEngine) -> List[Dict[str, Any]]:
+        """One entry per task: the answer in words, its structured parts, and how the question was read."""
+        items = []
+        has_files = bool(self.build_context.datasets or self.document_names)
+        for task in graph.tasks.values():
+            understood = task.understanding or {}
+            entry: Dict[str, Any] = {
+                "task_id": task.task_id,
+                "question": task.description,
+                "status": task.status.value,
+                "tool": task.selected_tool,
+                "reading": understood.get("reading", ""),
+                "notes": understood.get("notes", []),
+            }
+            if task.status == TaskStatus.SUCCESS and task.observation is not None:
+                entry.update(build_answer(task.observation.output, understood, task.description))
+            else:
+                error = task.observation.error if task.observation else None
+                closest = understood.get("closest")
+                # "What colour is Aurora?" was asked of the documents too, so a column list is no explanation.
+                about_table = understood.get("concerns_table") or not self.document_names
+                reason = understood.get("reason", "") if about_table else ""
+                if closest and reason.startswith(NO_SINGLE_FILE):
+                    reason = ""  # no table fits and a passage nearly does
+                text = explain_failure(error, reason, has_files, bool(closest))
+                entry.update(kind="failure", text=text, closest=closest)
+            items.append(entry)
+        return items
+
+    def _remember(self, state: AgentState, graph: TaskGraphEngine) -> None:
+        """Keep what the next question may refer to; a failed question leaves the earlier context in place."""
+        answered = [t for t in graph.tasks.values() if t.status == TaskStatus.SUCCESS and t.observation]
+        if answered:
+            task = answered[-1]
+            understanding = Understanding.from_details(task.understanding) if task.understanding else None
+            state.conversation = dialogue.remember(
+                task.description,
+                understanding,
+                task.observation.output if task.observation else None,
+                state.conversation,
+            )
+
+    def _suggestions(self, state: AgentState, answered: bool) -> List[str]:
+        asked = state.goal.original_prompt if state.goal else ""
+        last = state.conversation if answered else None
+        return suggest(self.build_context.datasets, self.services.documents, last, asked)
 
     def _record_episode(self, state: AgentState, succeeded: int, total: int) -> None:
         """Store the whole run as one episodic memory entry."""
@@ -448,6 +564,42 @@ class AgentRuntime:
             elif not can_generate and not affordances.get(tool_id, False):
                 unavailable.append(tool_id)
         return unavailable
+
+    def _ruled_out(self, understanding: Understanding, unavailable: List[str]) -> List[str]:
+        """Answering tools that the reading of the request rules out, whatever the policy prefers."""
+        if understanding.exact:
+            return [tool for tool in ANSWERING_TOOLS if tool != understanding.tool]
+        if understanding.clarification is not None and understanding.asks_about_data:
+            return [tool for tool in ANSWERING_TOOLS if tool != "python"]
+        ruled_out = ["web_search", "web_fetch"] if understanding.concerns_table else []
+        if understanding.clarification is not None and "document_search" not in unavailable:
+            # A bare name ("tell me about Aurora"): the documents may simply answer it, so look there before asking.
+            ruled_out.append("python")
+        return ruled_out
+
+    async def _decline(self, task: Task, graph: TaskGraphEngine, state: AgentState, reason: str) -> None:
+        """No tool can answer this, so say so at once instead of trying tools that do not fit."""
+        earlier = task.attempt_history[-1].get("error") if task.attempt_history else None
+        note = reason or earlier or "No available tool can answer this request."
+        if task.observation is None:
+            task.observation = Observation(
+                status="error", output=None, error=str(note), evidence={"validation": "no_suitable_tool"}
+            )
+        graph.update_task_status(task.task_id, TaskStatus.FAILED)
+        await self._emit(
+            {"event": "task_declined", "task_id": task.task_id, "description": task.description, "reason": note}
+        )
+        await self._emit(
+            {
+                "event": "task_resolved",
+                "task_id": task.task_id,
+                "description": task.description,
+                "status": task.status.value,
+                "attempts": task.attempts,
+                "reward": 0.0,
+            }
+        )
+        self._persist_checkpoint(state, f"task_{task.task_id}_declined")
 
     def _policy_features(self, task: Task, upstream: List[Any]) -> Tuple[Dict[str, bool], Dict[str, float]]:
         """Affordances (can rules build input?) and smoothed empirical reliability per tool."""
@@ -554,15 +706,24 @@ class AgentRuntime:
             upstream = self._upstream_outputs(task, graph)
 
             # ── Step 1: Tool selection (contextual policy) ───────────────────
+            understanding = await asyncio.to_thread(
+                self.argument_builder.understand, task.description, upstream, self.build_context
+            )
+            task.understanding = {**(task.understanding or {}), **understanding.details()}
             affordances, reliability = await asyncio.to_thread(self._policy_features, task, upstream)
             unavailable = await asyncio.to_thread(self._unavailable_tools, affordances)
+            unavailable += self._ruled_out(understanding, unavailable + task.excluded_tools)
+            excluded = list(dict.fromkeys(task.excluded_tools + unavailable))
+            if not set(self.registry.tool_ids()) - set(excluded):
+                await self._decline(task, graph, state, understanding.reason)
+                return
             distribution, decision_meta = await asyncio.to_thread(
                 self.tool_selector.select_tool_with_metadata,
                 task=task,
                 registry=self.registry,
                 experience_replay=self.experience,
                 memory_system=self.memory,
-                excluded_tools=list(dict.fromkeys(task.excluded_tools + unavailable)),
+                excluded_tools=excluded,
                 state=state,
                 affordances=affordances,
                 reliability=reliability,
@@ -578,6 +739,11 @@ class AgentRuntime:
             # ── Step 2: Argument construction (no guessed inputs; ask when one answer would do) ──
             proposal = await self._build_with_clarification(task, chosen_tool, upstream, state)
             input_args = proposal.args
+            if proposal.source == "exact_reading":
+                # A clarifying answer rewrites the request, so record the reading that was actually used.
+                task.understanding = {**task.understanding, **proposal.details}
+            elif chosen_tool == "calculator" and input_args and "expression" in input_args:
+                task.understanding["reading"] = worked_out(input_args["expression"])
             public_meta = {key: value for key, value in decision_meta.items() if key != "context"}
             await self._emit(
                 {
@@ -589,6 +755,7 @@ class AgentRuntime:
                     "input_args": input_args,
                     "argument_source": proposal.source,
                     "argument_note": proposal.note,
+                    "reading": (task.understanding or {}).get("reading", ""),
                     "distribution": distribution,
                     "metadata": public_meta,
                     "runtime_key": runtime_key,
@@ -742,6 +909,9 @@ class AgentRuntime:
                     self.state_encoder.encode_text(state),
                 )
         task.evaluation = evaluation
+        if not evaluation.get("complete") and chosen_tool == "document_search":
+            closest = closest_passage((obs_dict.get("output") or {}).get("matches") or [])
+            task.understanding = {**(task.understanding or {}), "closest": closest}
         runtime_key = f"{state.session_id}:{task.task_id}:{task.attempts}"
         await self._emit(
             {

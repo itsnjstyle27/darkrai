@@ -55,6 +55,19 @@ from ml.policy.bandit import LinUCBPolicy
 
 SUITES = {"smoke": (2, 2), "standard": (6, 6), "full": (10, 8), "handwritten": (6, 0)}
 REPORTS = PROJECT_ROOT / "experiments" / "reports"
+TASK_DATA = PROJECT_ROOT / "experiments" / "tasks" / "data"
+
+
+def load_files(store: DocumentStore, data: Optional[str]) -> None:
+    """Replace the uploaded files with the bundled examples, or with one file a task brings (``data``)."""
+    for record in store.list():
+        store.delete(record["id"])
+    if data:
+        paths = [next(TASK_DATA.glob(f"{data}.*"))]
+    else:
+        paths = sorted((EXAMPLES / "documents").glob("*.md")) + sorted((EXAMPLES / "datasets").glob("*.csv"))
+    for path in paths:
+        store.ingest(path.name, path.read_bytes())
 
 
 def build_services(
@@ -69,8 +82,7 @@ def build_services(
         "network,documents:read,workspace:write" if online else "documents:read,workspace:write"
     )
     store = DocumentStore(base_dir=os.path.join(work_dir, "documents"))
-    for path in sorted((EXAMPLES / "documents").glob("*.md")) + sorted((EXAMPLES / "datasets").glob("*.csv")):
-        store.ingest(path.name, path.read_bytes())
+    load_files(store, None)
     nlu = load_predictor(kind=nlu_model) if language != "rules" else None
     if language != "rules" and nlu is None:
         raise SystemExit(f"--language {language} needs a trained model: run python -m ml.nlu.train")
@@ -106,10 +118,15 @@ def simulated_user(task: EvalTask) -> Callable[[Dict[str, Any]], Optional[str]]:
 
 
 async def run_task(services: AgentServices, task: EvalTask) -> Dict[str, Any]:
+    # A follow-up is asked in a conversation: run the earlier questions first and pass their context on.
+    conversation: Optional[Dict[str, Any]] = None
+    for turn in task.turns:
+        earlier = AgentRuntime(services=services, clarification_handler=simulated_user(task))
+        conversation = (await earlier.run(turn, conversation=conversation)).conversation
     events: List[Dict[str, Any]] = []
     started = time.perf_counter()
     runtime = AgentRuntime(event_callback=events.append, services=services, clarification_handler=simulated_user(task))
-    state = await runtime.run(task.prompt)
+    state = await runtime.run(task.prompt, conversation=conversation)
     latency = (time.perf_counter() - started) * 1000
     ordered = list(state.tasks.values())
     outputs = [t.observation.output for t in ordered if t.status.value == "success" and t.observation]
@@ -149,6 +166,20 @@ async def run_task(services: AgentServices, task: EvalTask) -> Dict[str, Any]:
         "answer": state.final_answer,
         "llm_usage": complete.get("llm_usage", {}),
     }
+
+
+async def run_tasks(services: AgentServices, tasks: List[EvalTask]) -> List[Dict[str, Any]]:
+    """Run every task, swapping the uploaded files for tasks that bring their own."""
+    rows = []
+    loaded: Optional[str] = None
+    for task in tasks:
+        if task.data != loaded:
+            load_files(services.documents, task.data)
+            loaded = task.data
+        rows.append(await run_task(services, task))
+    if loaded is not None:
+        load_files(services.documents, None)
+    return rows
 
 
 def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -192,12 +223,12 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
         categories = sorted({task.category for task in test})
     with tempfile.TemporaryDirectory(prefix="darkrai-e2e-") as work_dir:
         services = build_services(work_dir, args.online, args.llm, args.language, args.nlu_model, args.math_model)
-        cold = [await run_task(services, task) for task in test]
+        cold = await run_tasks(services, test)
         warm = cold
         if args.phases == "both":
             for task in train[: args.warmup]:
                 await run_task(services, task)
-            warm = [await run_task(services, task) for task in test]
+            warm = await run_tasks(services, test)
         components = services.describe()
     return {
         "status": "completed",

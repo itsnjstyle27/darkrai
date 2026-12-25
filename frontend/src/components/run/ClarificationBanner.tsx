@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { MessageCircleQuestion } from 'lucide-react';
 import type { TaskView } from '../../lib/types';
 import { Button } from '../ui';
 
-/** The agent asks one question instead of failing; the chosen option rewrites the task and the run continues. */
+/** The agent asks one question instead of guessing; the chosen option completes the request and the run continues. */
 export function ClarificationBanner({
   task,
   onAnswer,
@@ -19,24 +18,23 @@ export function ClarificationBanner({
     setBusy(null);
   };
   return (
-    <div className="rounded-lg border border-warn/40 bg-warn-soft p-4" role="alert">
-      <div className="flex items-start gap-3">
-        <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-ink">A question before T{task.index} can run</p>
-          <p className="mt-1 text-sm text-ink">{request.question}</p>
-          <p className="mt-1 text-xs text-ink-3">The agent will not guess. Your answer rewrites the task, and the result is still verified.</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {request.options.map((option) => (
-              <Button key={option} variant="primary" size="sm" loading={busy === option} disabled={busy !== null} onClick={() => answer(option)}>
-                {option}
-              </Button>
-            ))}
-            <Button variant="secondary" size="sm" loading={busy === '__none__'} disabled={busy !== null} onClick={() => answer(null)}>
-              None of these
-            </Button>
-          </div>
-        </div>
+    <div className="enter space-y-3" role="group" aria-label="A question for you">
+      <p className="text-read text-ink">{request.question}</p>
+      <div className="flex flex-wrap gap-2">
+        {request.options.map((option) => (
+          <button
+            key={option}
+            aria-busy={busy === option || undefined}
+            disabled={busy !== null}
+            onClick={() => answer(option)}
+            className={`rounded-full border border-accent/50 bg-accent-soft px-3.5 py-1.5 text-base font-medium text-accent transition-[background-color,border-color,transform,opacity] duration-150 hover:border-accent active:scale-[0.97] ${busy === option ? 'thinking' : 'disabled:opacity-50'}`}
+          >
+            {option}
+          </button>
+        ))}
+        <Button variant="ghost" className="rounded-full" loading={busy === '__none__'} disabled={busy !== null} onClick={() => answer(null)}>
+          None of these
+        </Button>
       </div>
     </div>
   );

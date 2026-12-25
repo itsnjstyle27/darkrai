@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from backend.agent.text_rules import NUMBER_PATTERN, normalize
+from backend.agent.text_rules import NUMBER_PATTERN, RATE_QUESTION, asks_for_a_total, normalize
 from ml.mathwp.expression import evaluate, fill, placeholders, text_numbers
 from ml.mathwp.model import OTHER
 
@@ -20,6 +20,7 @@ from ml.mathwp.model import OTHER
 DEFAULT_MIN_CONFIDENCE = 0.9
 _COUNT_QUESTION = re.compile(r"\bhow\s+many\b")
 _AMOUNT_QUESTION = re.compile(r"\bhow\s+(?:many|much)\b")
+_MARKED_PERCENT = re.compile(r"\d\s*(?:%|per\s?cent\b)")
 _SINGLE_DIVISION = re.compile(r"^n(\d+) / n(\d+)$")
 _NUMBER_OR_WORD = re.compile(rf"{NUMBER_PATTERN}%?|[a-z]+")
 _DISTANCE = {"km", "kilometre", "kilometer", "mile", "metre", "meter", "m"}
@@ -110,11 +111,19 @@ def solve(
     mismatch = unit_mismatch(lowered, template)
     if mismatch:
         return decline(mismatch)
+    if "/ 100" in template and not _MARKED_PERCENT.search(lowered):
+        return decline(f"{template} reads a number as a percentage, but none is marked as one.")
+    if len(numbers) == 2 and "/" not in template and re.search(RATE_QUESTION, lowered):
+        return decline(f"The question asks for an amount for one, which {template} does not give.")
+    if _SINGLE_DIVISION.match(template) and asks_for_a_total(lowered):
+        return decline(f"The question asks for a total, which {template} does not give.")
     value = evaluate(template, numbers)
     if value is None:
         return decline(f"{template} cannot be evaluated on these numbers.")
     if _AMOUNT_QUESTION.search(lowered) and value < 0:
         return decline(f"A 'how many/much' answer cannot be negative ({value:g}); the numbers were combined wrongly.")
+    if _COUNT_QUESTION.search(lowered) and value < 1:
+        return decline(f"A 'how many' answer cannot be {value:g}; the numbers were combined wrongly.")
     if whole_counts and _COUNT_QUESTION.search(lowered) and abs(value - round(value)) > 1e-9:
         return decline(f"A 'how many' answer should be a whole number, not {value:g}.")
     expression = fill(template, numbers)

@@ -65,6 +65,8 @@ class DocumentSearchTool(BaseTool):
                 "score": {"type": "number"},
                 "sentence": {"type": "string", "description": "Best-supporting sentence of the passage"},
                 "sentence_score": {"type": "number"},
+                "answer_score": {"type": "number", "description": "How likely the passage answers the question"},
+                "answers": {"type": "boolean"},
             },
             "required": ["document", "document_id", "chunk_index", "text", "score"],
         }

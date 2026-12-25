@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "end_to_end_agent",
-  "generated_at": "2026-10-16T22:56:17.128762+00:00",
+  "generated_at": "2026-12-24T20:52:34.979834+00:00",
   "config": {
     "suite": "standard",
     "tasks_file": null,
@@ -46,15 +46,15 @@
   },
   "cold": {
     "tasks": 36,
-    "success_rate": 0.5278,
+    "success_rate": 0.6389,
     "false_success_rate": 0,
-    "first_attempt_rate": 0.5278,
-    "avg_attempts_per_goal": 2.056,
+    "first_attempt_rate": 0.6389,
+    "avg_attempts_per_goal": 0.75,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 375.5,
-      "p95": 558.6,
-      "mean": 399.9
+      "p50": 237.3,
+      "p95": 331.3,
+      "mean": 225.0
     },
     "llm_calls": 0,
     "llm_tokens": 0,
@@ -64,56 +64,56 @@
         "success_rate": 0.3333,
         "first_attempt_rate": 0.3333,
         "false_success_rate": 0,
-        "avg_attempts": 2.333
+        "avg_attempts": 0.333
       },
       "dataset_qa": {
         "tasks": 6,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
         "false_success_rate": 0,
-        "avg_attempts": 2
+        "avg_attempts": 1
       },
       "document_qa": {
-        "tasks": 6,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
-        "false_success_rate": 0,
-        "avg_attempts": 2
-      },
-      "list_stats": {
         "tasks": 6,
         "success_rate": 0.6667,
         "first_attempt_rate": 0.6667,
         "false_success_rate": 0,
-        "avg_attempts": 1.667
+        "avg_attempts": 0.667
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
       },
       "multi_step": {
         "tasks": 6,
         "success_rate": 0.3333,
         "first_attempt_rate": 0.3333,
         "false_success_rate": 0,
-        "avg_attempts": 3
+        "avg_attempts": 1
       },
       "sequences": {
         "tasks": 6,
-        "success_rate": 0.8333,
-        "first_attempt_rate": 0.8333,
+        "success_rate": 0.5,
+        "first_attempt_rate": 0.5,
         "false_success_rate": 0,
-        "avg_attempts": 1.333
+        "avg_attempts": 0.5
       }
     }
   },
   "warm": {
     "tasks": 36,
-    "success_rate": 0.5278,
+    "success_rate": 0.6389,
     "false_success_rate": 0,
-    "first_attempt_rate": 0.5278,
-    "avg_attempts_per_goal": 2.056,
+    "first_attempt_rate": 0.6389,
+    "avg_attempts_per_goal": 0.75,
     "clarifications_asked": 0,
     "latency_ms": {
-      "p50": 410.3,
-      "p95": 487.1,
-      "mean": 405.2
+      "p50": 88.0,
+      "p95": 212.1,
+      "mean": 117.7
     },
     "llm_calls": 0,
     "llm_tokens": 0,
@@ -123,42 +123,42 @@
         "success_rate": 0.3333,
         "first_attempt_rate": 0.3333,
         "false_success_rate": 0,
-        "avg_attempts": 2.333
+        "avg_attempts": 0.333
       },
       "dataset_qa": {
         "tasks": 6,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
         "false_success_rate": 0,
-        "avg_attempts": 2
+        "avg_attempts": 1
       },
       "document_qa": {
-        "tasks": 6,
-        "success_rate": 0.5,
-        "first_attempt_rate": 0.5,
-        "false_success_rate": 0,
-        "avg_attempts": 2
-      },
-      "list_stats": {
         "tasks": 6,
         "success_rate": 0.6667,
         "first_attempt_rate": 0.6667,
         "false_success_rate": 0,
-        "avg_attempts": 1.667
+        "avg_attempts": 0.667
+      },
+      "list_stats": {
+        "tasks": 6,
+        "success_rate": 1,
+        "first_attempt_rate": 1,
+        "false_success_rate": 0,
+        "avg_attempts": 1
       },
       "multi_step": {
         "tasks": 6,
         "success_rate": 0.3333,
         "first_attempt_rate": 0.3333,
         "false_success_rate": 0,
-        "avg_attempts": 3
+        "avg_attempts": 1
       },
       "sequences": {
         "tasks": 6,
-        "success_rate": 0.8333,
-        "first_attempt_rate": 0.8333,
+        "success_rate": 0.5,
+        "first_attempt_rate": 0.5,
         "false_success_rate": 0,
-        "avg_attempts": 1.333
+        "avg_attempts": 0.5
       }
     }
   },
@@ -169,18 +169,10 @@
         "category": "arithmetic",
         "prompt": "How much is 15 to the power of 2 plus 288?",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "calculator",
-          "web_fetch",
-          "web_search"
-        ],
-        "argument_sources": [
-          "model",
-          "rule_based",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -188,8 +180,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 558.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much is 15 to the power of 2 plus 288?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (arith.add, 40%).)",
+        "latency_ms": 1185.7,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -203,18 +195,10 @@
         "category": "arithmetic",
         "prompt": "Calculate (384 + 18) * 25",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "calculator",
-          "python",
-          "document_search"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -222,8 +206,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 335.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate (384 + 18) * 25: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (arith.pct_of, 29%).)",
+        "latency_ms": 39.2,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -252,8 +236,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 209.2,
-        "answer": "All tasks completed with verified results.\n[T1] Compute 222 times 37, then add 39: 8253",
+        "latency_ms": 148.2,
+        "answer": "8,253",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -267,18 +251,10 @@
         "category": "arithmetic",
         "prompt": "What is 226 plus 34 minus 70?",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "report_writer",
-          "calculator",
-          "web_search"
-        ],
-        "argument_sources": [
-          "rule_based",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -286,8 +262,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 433.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is 226 plus 34 minus 70?: not completed (Could not construct input for tool 'web_search': The language model reads this as arith.add, which web_search cannot answer.)",
+        "latency_ms": 39.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -301,18 +277,10 @@
         "category": "arithmetic",
         "prompt": "Calculate the sum of 402, 15 and 84",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "python",
-          "report_writer",
-          "document_search"
-        ],
-        "argument_sources": [
-          "model",
-          "rule_based",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -320,8 +288,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 369.1,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate the sum of 402, 15 and 84: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (arith.add, 48%).)",
+        "latency_ms": 40.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -350,8 +318,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 173.9,
-        "answer": "All tasks completed with verified results.\n[T1] Divide 3077 by 17, then multiply the quotient by 175: 31675",
+        "latency_ms": 135.8,
+        "answer": "31,675",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -366,26 +334,22 @@
         "prompt": "What is the range of 40, 54, 97, 20, 85, 17, 35?",
         "expected_tool": "python",
         "tools_tried": [
-          "web_fetch",
-          "document_search",
-          "web_search"
+          "python"
         ],
         "argument_sources": [
-          "rule_based",
-          "model",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 455.5,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the range of 40, 54, 97, 20, 85, 17, 35?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (list.sort_asc, 22%).)",
+        "latency_ms": 331.3,
+        "answer": "80",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -400,26 +364,22 @@
         "prompt": "Find the median of these samples: 58, 83, 96, 80, 6",
         "expected_tool": "python",
         "tools_tried": [
-          "python",
-          "document_search",
           "python"
         ],
         "argument_sources": [
-          "model",
-          "model",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 433.9,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the median of these samples: 58, 83, 96, 80, 6: not completed (Could not construct input for tool 'python': Could not tell which dataset the question is about.)",
+        "latency_ms": 312.2,
+        "answer": "80",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -448,8 +408,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 347.4,
-        "answer": "All tasks completed with verified results.\n[T1] What is the mean of 57, 60, 98, 49, 30, 56?: 58.333333333333336",
+        "latency_ms": 306.8,
+        "answer": "58.33",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -478,8 +438,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 362.9,
-        "answer": "All tasks completed with verified results.\n[T1] Return the top 3 values from these scores in descending order: 96, 79, 46, 27, 66, 37, 67, 44: [96, 79, 67]",
+        "latency_ms": 308.8,
+        "answer": "96, 79, 67",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -508,8 +468,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 352.6,
-        "answer": "All tasks completed with verified results.\n[T1] Which of these numbers are prime? 88, 53, 38, 8, 60, 39, 22: [53]",
+        "latency_ms": 306.0,
+        "answer": "53",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -538,8 +498,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 351.7,
-        "answer": "All tasks completed with verified results.\n[T1] List the values above 39 from 78, 39, 14, 48, 3, 16, 56: [78, 48, 56]",
+        "latency_ms": 321.2,
+        "answer": "78, 48, 56",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -553,23 +513,19 @@
         "category": "sequences",
         "prompt": "Is 389 a prime number?",
         "expected_tool": "python",
-        "tools_tried": [
-          "python"
-        ],
-        "argument_sources": [
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 1,
-        "first_attempt_success": true,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": true,
+        "attempts": 0,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 340.0,
-        "answer": "All tasks completed with verified results.\n[T1] Is 389 a prime number?: True",
+        "latency_ms": 37.2,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -583,23 +539,19 @@
         "category": "sequences",
         "prompt": "Is 191 a prime number?",
         "expected_tool": "python",
-        "tools_tried": [
-          "python"
-        ],
-        "argument_sources": [
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 1,
-        "first_attempt_success": true,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": true,
+        "attempts": 0,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 338.7,
-        "answer": "All tasks completed with verified results.\n[T1] Is 191 a prime number?: True",
+        "latency_ms": 37.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -628,8 +580,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 335.4,
-        "answer": "All tasks completed with verified results.\n[T1] List the first 8 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13]\n33",
+        "latency_ms": 278.0,
+        "answer": "0, 1, 1, 2, 3, 5, 8, 13",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -658,8 +610,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 336.7,
-        "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 20?: 2432902008176640000",
+        "latency_ms": 278.6,
+        "answer": "2,432,902,008,176,640,000",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -672,40 +624,6 @@
         "task_id": "seq_269_test_s7",
         "category": "sequences",
         "prompt": "Evaluate the Fibonacci series up to the 24th term and compute the sum",
-        "expected_tool": "python",
-        "tools_tried": [
-          "python",
-          "document_search",
-          "calculator"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "model"
-        ],
-        "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
-        "false_success": false,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 473.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Evaluate the Fibonacci series up to the 24th term and compute the sum: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (seq.fib_sum, 36%).)",
-        "llm_usage": {
-          "calls": 0,
-          "input_tokens": 0,
-          "output_tokens": 0,
-          "latency_ms": 0,
-          "failures": 0
-        }
-      },
-      {
-        "task_id": "seq_270_test_s7",
-        "category": "sequences",
-        "prompt": "Is 119 a prime number?",
         "expected_tool": "python",
         "tools_tried": [
           "python"
@@ -722,8 +640,34 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 325.3,
-        "answer": "All tasks completed with verified results.\n[T1] Is 119 a prime number?: False",
+        "latency_ms": 287.5,
+        "answer": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]\n75024",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_270_test_s7",
+        "category": "sequences",
+        "prompt": "Is 119 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [],
+        "argument_sources": [],
+        "planned_tasks": 1,
+        "attempts": 0,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 38.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -738,26 +682,22 @@
         "prompt": "Show the highest attendance per semester in students",
         "expected_tool": "python",
         "tools_tried": [
-          "python",
-          "report_writer",
-          "web_search"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 452.8,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Show the highest attendance per semester in students: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (data.max, 37%).)",
+        "latency_ms": 299.0,
+        "answer": "{3: 97, 5: 92}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -786,8 +726,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 343.3,
-        "answer": "All tasks completed with verified results.\n[T1] What is the median attendance by branch in the students dataset?: {'CSE': 88.5, 'ECE': 88, 'ME': 93}",
+        "latency_ms": 312.8,
+        "answer": "{'CSE': 88.5, 'ECE': 88, 'ME': 93}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -802,26 +742,22 @@
         "prompt": "What is the highest revenue in the sales dataset?",
         "expected_tool": "python",
         "tools_tried": [
-          "python",
-          "report_writer",
-          "web_fetch"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
-          "rule_based"
+          "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 426.2,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the highest revenue in the sales dataset?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 319.1,
+        "answer": "6,512,000",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -836,26 +772,22 @@
         "prompt": "Show the total cgpa per branch in students",
         "expected_tool": "python",
         "tools_tried": [
-          "report_writer",
-          "document_search",
-          "web_fetch"
+          "python"
         ],
         "argument_sources": [
-          "rule_based",
-          "model",
-          "rule_based"
+          "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 450.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Show the total cgpa per branch in students: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 303.4,
+        "answer": "{'CSE': 34.0, 'ECE': 24.4, 'ME': 24.3}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -884,8 +816,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 335.4,
-        "answer": "All tasks completed with verified results.\n[T1] Find the median cgpa in the students data: 8.35",
+        "latency_ms": 310.5,
+        "answer": "8.35",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -914,8 +846,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 363.5,
-        "answer": "All tasks completed with verified results.\n[T1] What is the lowest cgpa by semester in the students dataset?: {3: 6.8, 5: 7.1}",
+        "latency_ms": 343.5,
+        "answer": "{3: 6.8, 5: 7.1}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -944,8 +876,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 375.5,
-        "answer": "All tasks completed with verified results.\n[T1] What does the handbook say about carrying over unused leave?: Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests longer than 5 consecutive days need approval from a manager at least 2 weeks in advance.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmplo",
+        "latency_ms": 195.4,
+        "answer": "Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -960,26 +892,22 @@
         "prompt": "What is the annual learning budget for each employee?",
         "expected_tool": "document_search",
         "tools_tried": [
-          "document_search",
-          "report_writer",
-          "python"
+          "document_search"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 487.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the annual learning budget for each employee?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (doc.ask, 37%).)",
+        "latency_ms": 181.4,
+        "answer": "Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1008,8 +936,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 355.5,
-        "answer": "All tasks completed with verified results.\n[T1] What is the notice period after confirmation?: During probation the notice period is 2 weeks; after confirmation it is 60 days. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Probation\nThe probation period is 6 months. During probation the notice period is 2 weeks; after confirmation it is 60 days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requ",
+        "latency_ms": 291.3,
+        "answer": "During probation the notice period is 2 weeks; after confirmation it is 60 days.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1038,8 +966,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 339.5,
-        "answer": "All tasks completed with verified results.\n[T1] How long does Aurora's battery last on a full charge?: A full charge lasts 9 hours of continuous operation. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.",
+        "latency_ms": 221.0,
+        "answer": "A full charge lasts 9 hours of continuous operation.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1053,18 +981,10 @@
         "category": "document_qa",
         "prompt": "Which safety certification does Aurora have?",
         "expected_tool": "document_search",
-        "tools_tried": [
-          "document_search",
-          "python",
-          "report_writer"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "rule_based"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1072,8 +992,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 464.4,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Which safety certification does Aurora have?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 39.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1087,18 +1007,10 @@
         "category": "document_qa",
         "prompt": "How often does Aurora receive firmware updates?",
         "expected_tool": "document_search",
-        "tools_tried": [
-          "document_search",
-          "web_fetch",
-          "python"
-        ],
-        "argument_sources": [
-          "model",
-          "rule_based",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1106,8 +1018,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 466.0,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How often does Aurora receive firmware updates?: not completed (Could not construct input for tool 'python': The language model is not confident about this request (doc.ask, 38%).)",
+        "latency_ms": 40.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1121,18 +1033,10 @@
         "category": "multi_step",
         "prompt": "Calculate 65 + 264; then double it",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "calculator",
-          "python",
-          "calculator"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 2,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1140,8 +1044,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 458.0,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] Calculate 65 + 264: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.pct_of, 26%).)\n[T2] then double it: not completed (no verified result)",
+        "latency_ms": 40.2,
+        "answer": "[T1] Calculate 65 + 264: I could not find an answer to that in your files, so I would rather not guess.\n[T2] then double it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1156,19 +1060,13 @@
         "prompt": "Compute 118 times 4; then add 200 to it",
         "expected_tool": "calculator",
         "tools_tried": [
-          "calculator",
-          "report_writer",
-          "python",
-          "report_writer"
+          "calculator"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
-          "model",
-          "rule_based"
+          "model"
         ],
         "planned_tasks": 2,
-        "attempts": 4,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 1,
         "claimed_success": false,
@@ -1176,8 +1074,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 635.9,
-        "answer": "1 of 2 tasks completed with verified results.\n[T1] Compute 118 times 4: 472\n[T2] then add 200 to it: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 145.9,
+        "answer": "[T1] Compute 118 times 4: 472\n[T2] then add 200 to it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1208,8 +1106,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 412.1,
-        "answer": "All tasks completed with verified results.\n[T1] Calculate 584 divided by 4: 146\n[T2] then square it: 21316",
+        "latency_ms": 237.3,
+        "answer": "[T1] Calculate 584 divided by 4: 146\n[T2] then square it: 21,316",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1223,18 +1121,10 @@
         "category": "multi_step",
         "prompt": "Calculate 93 + 220; then double it",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "python",
-          "calculator",
-          "python"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 2,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1242,8 +1132,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.5,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] Calculate 93 + 220: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.pct_of, 25%).)\n[T2] then double it: not completed (no verified result)",
+        "latency_ms": 36.1,
+        "answer": "[T1] Calculate 93 + 220: I could not find an answer to that in your files, so I would rather not guess.\n[T2] then double it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1258,19 +1148,13 @@
         "prompt": "Compute 163 times 6; then add 159 to it",
         "expected_tool": "calculator",
         "tools_tried": [
-          "calculator",
-          "web_search",
-          "calculator",
-          "document_search"
+          "calculator"
         ],
         "argument_sources": [
-          "model",
-          "model",
-          "model",
           "model"
         ],
         "planned_tasks": 2,
-        "attempts": 4,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 1,
         "claimed_success": false,
@@ -1278,8 +1162,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 651.3,
-        "answer": "1 of 2 tasks completed with verified results.\n[T1] Compute 163 times 6: 978\n[T2] then add 159 to it: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (list.sum, 31%).)",
+        "latency_ms": 138.8,
+        "answer": "[T1] Compute 163 times 6: 978\n[T2] then add 159 to it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1310,8 +1194,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 386.5,
-        "answer": "All tasks completed with verified results.\n[T1] Calculate 2320 divided by 8: 290\n[T2] then square it: 84100",
+        "latency_ms": 210.0,
+        "answer": "[T1] Calculate 2320 divided by 8: 290\n[T2] then square it: 84,100",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1327,18 +1211,10 @@
         "category": "arithmetic",
         "prompt": "How much is 15 to the power of 2 plus 288?",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "calculator",
-          "document_search",
-          "web_fetch"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "rule_based"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1346,8 +1222,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 454.2,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How much is 15 to the power of 2 plus 288?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 26.4,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1361,18 +1237,10 @@
         "category": "arithmetic",
         "prompt": "Calculate (384 + 18) * 25",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "calculator",
-          "calculator",
-          "calculator"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1380,8 +1248,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 451.8,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate (384 + 18) * 25: not completed (Could not construct input for tool 'calculator': The language model is not confident about this request (arith.pct_of, 29%).)",
+        "latency_ms": 25.3,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1410,8 +1278,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 213.6,
-        "answer": "All tasks completed with verified results.\n[T1] Compute 222 times 37, then add 39: 8253",
+        "latency_ms": 75.5,
+        "answer": "8,253",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1425,18 +1293,10 @@
         "category": "arithmetic",
         "prompt": "What is 226 plus 34 minus 70?",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "web_fetch",
-          "web_search",
-          "calculator"
-        ],
-        "argument_sources": [
-          "rule_based",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1444,8 +1304,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 410.3,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is 226 plus 34 minus 70?: not completed (Could not construct input for tool 'calculator': The request says add, sub, but the language model read arith.add.)",
+        "latency_ms": 26.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1459,18 +1319,10 @@
         "category": "arithmetic",
         "prompt": "Calculate the sum of 402, 15 and 84",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "calculator",
-          "web_search",
-          "python"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -1478,8 +1330,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.5,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Calculate the sum of 402, 15 and 84: not completed (Could not construct input for tool 'python': The language model is not confident about this request (arith.add, 48%).)",
+        "latency_ms": 24.7,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1508,8 +1360,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 217.9,
-        "answer": "All tasks completed with verified results.\n[T1] Divide 3077 by 17, then multiply the quotient by 175: 31675",
+        "latency_ms": 83.9,
+        "answer": "31,675",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1524,26 +1376,22 @@
         "prompt": "What is the range of 40, 54, 97, 20, 85, 17, 35?",
         "expected_tool": "python",
         "tools_tried": [
-          "document_search",
-          "web_fetch",
-          "document_search"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 483.0,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the range of 40, 54, 97, 20, 85, 17, 35?: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (list.sort_asc, 22%).)",
+        "latency_ms": 204.8,
+        "answer": "80",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1558,26 +1406,22 @@
         "prompt": "Find the median of these samples: 58, 83, 96, 80, 6",
         "expected_tool": "python",
         "tools_tried": [
-          "document_search",
-          "web_search",
-          "document_search"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "model",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 475.9,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Find the median of these samples: 58, 83, 96, 80, 6: not completed (Could not construct input for tool 'document_search': The language model reads this as data.median, which document_search cannot answer.)",
+        "latency_ms": 193.9,
+        "answer": "80",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1606,8 +1450,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 335.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the mean of 57, 60, 98, 49, 30, 56?: 58.333333333333336",
+        "latency_ms": 200.4,
+        "answer": "58.33",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1636,8 +1480,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 361.4,
-        "answer": "All tasks completed with verified results.\n[T1] Return the top 3 values from these scores in descending order: 96, 79, 46, 27, 66, 37, 67, 44: [96, 79, 67]",
+        "latency_ms": 209.8,
+        "answer": "96, 79, 67",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1666,8 +1510,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 361.5,
-        "answer": "All tasks completed with verified results.\n[T1] Which of these numbers are prime? 88, 53, 38, 8, 60, 39, 22: [53]",
+        "latency_ms": 197.5,
+        "answer": "53",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1696,8 +1540,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 347.0,
-        "answer": "All tasks completed with verified results.\n[T1] List the values above 39 from 78, 39, 14, 48, 3, 16, 56: [78, 48, 56]",
+        "latency_ms": 208.6,
+        "answer": "78, 48, 56",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1711,23 +1555,19 @@
         "category": "sequences",
         "prompt": "Is 389 a prime number?",
         "expected_tool": "python",
-        "tools_tried": [
-          "python"
-        ],
-        "argument_sources": [
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 1,
-        "first_attempt_success": true,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": true,
+        "attempts": 0,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 328.1,
-        "answer": "All tasks completed with verified results.\n[T1] Is 389 a prime number?: True",
+        "latency_ms": 24.9,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1741,23 +1581,19 @@
         "category": "sequences",
         "prompt": "Is 191 a prime number?",
         "expected_tool": "python",
-        "tools_tried": [
-          "python"
-        ],
-        "argument_sources": [
-          "model"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 1,
-        "first_attempt_success": true,
-        "verified_tasks": 1,
-        "claimed_success": true,
-        "correct": true,
+        "attempts": 0,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 338.3,
-        "answer": "All tasks completed with verified results.\n[T1] Is 191 a prime number?: True",
+        "latency_ms": 24.6,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1786,8 +1622,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 337.2,
-        "answer": "All tasks completed with verified results.\n[T1] List the first 8 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13]\n33",
+        "latency_ms": 176.5,
+        "answer": "0, 1, 1, 2, 3, 5, 8, 13",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1816,8 +1652,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 331.5,
-        "answer": "All tasks completed with verified results.\n[T1] What is the factorial of 20?: 2432902008176640000",
+        "latency_ms": 187.5,
+        "answer": "2,432,902,008,176,640,000",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1830,40 +1666,6 @@
         "task_id": "seq_269_test_s7",
         "category": "sequences",
         "prompt": "Evaluate the Fibonacci series up to the 24th term and compute the sum",
-        "expected_tool": "python",
-        "tools_tried": [
-          "document_search",
-          "document_search",
-          "report_writer"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "rule_based"
-        ],
-        "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
-        "false_success": false,
-        "clarifications": [],
-        "clarification_answers": [],
-        "latency_ms": 414.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Evaluate the Fibonacci series up to the 24th term and compute the sum: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
-        "llm_usage": {
-          "calls": 0,
-          "input_tokens": 0,
-          "output_tokens": 0,
-          "latency_ms": 0,
-          "failures": 0
-        }
-      },
-      {
-        "task_id": "seq_270_test_s7",
-        "category": "sequences",
-        "prompt": "Is 119 a prime number?",
         "expected_tool": "python",
         "tools_tried": [
           "python"
@@ -1880,8 +1682,34 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 284.5,
-        "answer": "All tasks completed with verified results.\n[T1] Is 119 a prime number?: False",
+        "latency_ms": 190.8,
+        "answer": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657]\n75024",
+        "llm_usage": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0,
+          "failures": 0
+        }
+      },
+      {
+        "task_id": "seq_270_test_s7",
+        "category": "sequences",
+        "prompt": "Is 119 a prime number?",
+        "expected_tool": "python",
+        "tools_tried": [],
+        "argument_sources": [],
+        "planned_tasks": 1,
+        "attempts": 0,
+        "first_attempt_success": false,
+        "verified_tasks": 0,
+        "claimed_success": false,
+        "correct": false,
+        "false_success": false,
+        "clarifications": [],
+        "clarification_answers": [],
+        "latency_ms": 26.8,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1896,26 +1724,22 @@
         "prompt": "Show the highest attendance per semester in students",
         "expected_tool": "python",
         "tools_tried": [
-          "web_search",
-          "web_search",
-          "document_search"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "model",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 460.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Show the highest attendance per semester in students: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (data.max, 37%).)",
+        "latency_ms": 203.2,
+        "answer": "{3: 97, 5: 92}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1944,8 +1768,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 333.9,
-        "answer": "All tasks completed with verified results.\n[T1] What is the median attendance by branch in the students dataset?: {'CSE': 88.5, 'ECE': 88, 'ME': 93}",
+        "latency_ms": 219.1,
+        "answer": "{'CSE': 88.5, 'ECE': 88, 'ME': 93}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1960,26 +1784,22 @@
         "prompt": "What is the highest revenue in the sales dataset?",
         "expected_tool": "python",
         "tools_tried": [
-          "document_search",
-          "python",
-          "web_search"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "model",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 482.8,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the highest revenue in the sales dataset?: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (data.max, 45%).)",
+        "latency_ms": 215.9,
+        "answer": "6,512,000",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -1994,26 +1814,22 @@
         "prompt": "Show the total cgpa per branch in students",
         "expected_tool": "python",
         "tools_tried": [
-          "web_search",
-          "web_fetch",
-          "report_writer"
+          "python"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
-          "rule_based"
+          "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 486.7,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Show the total cgpa per branch in students: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 199.5,
+        "answer": "{'CSE': 34.0, 'ECE': 24.4, 'ME': 24.3}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2042,8 +1858,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 333.6,
-        "answer": "All tasks completed with verified results.\n[T1] Find the median cgpa in the students data: 8.35",
+        "latency_ms": 204.8,
+        "answer": "8.35",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2072,8 +1888,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 344.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the lowest cgpa by semester in the students dataset?: {3: 6.8, 5: 7.1}",
+        "latency_ms": 212.1,
+        "answer": "{3: 6.8, 5: 7.1}",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2102,8 +1918,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 334.7,
-        "answer": "All tasks completed with verified results.\n[T1] What does the handbook say about carrying over unused leave?: Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requests longer than 5 consecutive days need approval from a manager at least 2 weeks in advance.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Sick leave\nEmplo",
+        "latency_ms": 81.8,
+        "answer": "Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2118,26 +1934,22 @@
         "prompt": "What is the annual learning budget for each employee?",
         "expected_tool": "document_search",
         "tools_tried": [
-          "document_search",
-          "web_fetch",
           "document_search"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
           "model"
         ],
         "planned_tasks": 1,
-        "attempts": 3,
-        "first_attempt_success": false,
-        "verified_tasks": 0,
-        "claimed_success": false,
-        "correct": false,
+        "attempts": 1,
+        "first_attempt_success": true,
+        "verified_tasks": 1,
+        "claimed_success": true,
+        "correct": true,
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 487.1,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] What is the annual learning budget for each employee?: not completed (Could not construct input for tool 'document_search': The language model is not confident about this request (doc.ask, 37%).)",
+        "latency_ms": 80.3,
+        "answer": "Every employee has an annual learning budget of \u20b940,000 for courses, books, and conference tickets.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2166,8 +1978,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 322.6,
-        "answer": "All tasks completed with verified results.\n[T1] What is the notice period after confirmation?: During probation the notice period is 2 weeks; after confirmation it is 60 days. (northwind_employee_handbook.md)\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Probation\nThe probation period is 6 months. During probation the notice period is 2 weeks; after confirmation it is 60 days.\nnorthwind_employee_handbook.md \u2014 Northwind Labs Employee Handbook (2026 edition) > Annual leave\nFull-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year; carried-over days expire on 31 March. Leave requ",
+        "latency_ms": 79.0,
+        "answer": "During probation the notice period is 2 weeks; after confirmation it is 60 days.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2196,8 +2008,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 299.3,
-        "answer": "All tasks completed with verified results.\n[T1] How long does Aurora's battery last on a full charge?: A full charge lasts 9 hours of continuous operation. (aurora_robot_faq.md)\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How long does the battery last?\nA full charge lasts 9 hours of continuous operation. Charging from 10% to 90% takes 75 minutes at a docking station.\naurora_robot_faq.md \u2014 Aurora Warehouse Robot \u2014 Product FAQ > How is Aurora updated?\nFirmware updates are delivered over the air every quarter. Customers can postpone an update by up to 30 days.",
+        "latency_ms": 82.4,
+        "answer": "A full charge lasts 9 hours of continuous operation.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2211,18 +2023,10 @@
         "category": "document_qa",
         "prompt": "Which safety certification does Aurora have?",
         "expected_tool": "document_search",
-        "tools_tried": [
-          "web_search",
-          "document_search",
-          "web_fetch"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "rule_based"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2230,8 +2034,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 465.9,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] Which safety certification does Aurora have?: not completed (Could not construct input for tool 'web_fetch': No URL in the task text or upstream search results.)",
+        "latency_ms": 24.5,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2245,18 +2049,10 @@
         "category": "document_qa",
         "prompt": "How often does Aurora receive firmware updates?",
         "expected_tool": "document_search",
-        "tools_tried": [
-          "document_search",
-          "document_search",
-          "report_writer"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "rule_based"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 1,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2264,8 +2060,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 467.6,
-        "answer": "0 of 1 tasks completed with verified results.\n[T1] How often does Aurora receive firmware updates?: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)",
+        "latency_ms": 29.2,
+        "answer": "I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2279,18 +2075,10 @@
         "category": "multi_step",
         "prompt": "Calculate 65 + 264; then double it",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "report_writer",
-          "python",
-          "report_writer"
-        ],
-        "argument_sources": [
-          "rule_based",
-          "model",
-          "rule_based"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 2,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2298,8 +2086,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 413.2,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] Calculate 65 + 264: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)\n[T2] then double it: not completed (no verified result)",
+        "latency_ms": 23.1,
+        "answer": "[T1] Calculate 65 + 264: I could not find an answer to that in your files, so I would rather not guess.\n[T2] then double it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2314,19 +2102,13 @@
         "prompt": "Compute 118 times 4; then add 200 to it",
         "expected_tool": "calculator",
         "tools_tried": [
-          "calculator",
-          "calculator",
-          "report_writer",
-          "python"
+          "calculator"
         ],
         "argument_sources": [
-          "model",
-          "model",
-          "rule_based",
           "model"
         ],
         "planned_tasks": 2,
-        "attempts": 4,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 1,
         "claimed_success": false,
@@ -2334,8 +2116,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 724.0,
-        "answer": "1 of 2 tasks completed with verified results.\n[T1] Compute 118 times 4: 472\n[T2] then add 200 to it: not completed (Could not construct input for tool 'python': The language model is not confident about this request (list.sum, 40%).)",
+        "latency_ms": 88.0,
+        "answer": "[T1] Compute 118 times 4: 472\n[T2] then add 200 to it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2366,8 +2148,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 415.4,
-        "answer": "All tasks completed with verified results.\n[T1] Calculate 584 divided by 4: 146\n[T2] then square it: 21316",
+        "latency_ms": 149.1,
+        "answer": "[T1] Calculate 584 divided by 4: 146\n[T2] then square it: 21,316",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2381,18 +2163,10 @@
         "category": "multi_step",
         "prompt": "Calculate 93 + 220; then double it",
         "expected_tool": "calculator",
-        "tools_tried": [
-          "python",
-          "python",
-          "report_writer"
-        ],
-        "argument_sources": [
-          "model",
-          "model",
-          "rule_based"
-        ],
+        "tools_tried": [],
+        "argument_sources": [],
         "planned_tasks": 2,
-        "attempts": 3,
+        "attempts": 0,
         "first_attempt_success": false,
         "verified_tasks": 0,
         "claimed_success": false,
@@ -2400,8 +2174,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 485.2,
-        "answer": "0 of 2 tasks completed with verified results.\n[T1] Calculate 93 + 220: not completed (Could not construct input for tool 'report_writer': There are no upstream results to write into a report.)\n[T2] then double it: not completed (no verified result)",
+        "latency_ms": 23.5,
+        "answer": "[T1] Calculate 93 + 220: I could not find an answer to that in your files, so I would rather not guess.\n[T2] then double it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2416,19 +2190,13 @@
         "prompt": "Compute 163 times 6; then add 159 to it",
         "expected_tool": "calculator",
         "tools_tried": [
-          "calculator",
-          "report_writer",
-          "python",
-          "web_search"
+          "calculator"
         ],
         "argument_sources": [
-          "model",
-          "rule_based",
-          "model",
           "model"
         ],
         "planned_tasks": 2,
-        "attempts": 4,
+        "attempts": 1,
         "first_attempt_success": false,
         "verified_tasks": 1,
         "claimed_success": false,
@@ -2436,8 +2204,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 714.6,
-        "answer": "1 of 2 tasks completed with verified results.\n[T1] Compute 163 times 6: 978\n[T2] then add 159 to it: not completed (Could not construct input for tool 'web_search': The language model is not confident about this request (list.sum, 31%).)",
+        "latency_ms": 76.5,
+        "answer": "[T1] Compute 163 times 6: 978\n[T2] then add 159 to it: I could not find an answer to that in your files, so I would rather not guess.",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,
@@ -2468,8 +2236,8 @@
         "false_success": false,
         "clarifications": [],
         "clarification_answers": [],
-        "latency_ms": 409.9,
-        "answer": "All tasks completed with verified results.\n[T1] Calculate 2320 divided by 8: 290\n[T2] then square it: 84100",
+        "latency_ms": 138.1,
+        "answer": "[T1] Calculate 2320 divided by 8: 290\n[T2] then square it: 84,100",
         "llm_usage": {
           "calls": 0,
           "input_tokens": 0,

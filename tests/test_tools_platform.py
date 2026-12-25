@@ -48,6 +48,11 @@ def test_document_search_finds_the_right_section(store):
         ("Who is the CEO of Northwind Labs?", False),
         ("What colour is the Aurora robot?", False),
         ("How many employees does Northwind have?", False),
+        # Near misses: a passage about annual leave shares most of the words.
+        ("How many days of maternity leave do employees get?", False),
+        ("study leave days", False),
+        ("What is the travel budget?", False),
+        ("number of employees", False),
     ],
 )
 def test_evaluator_rejects_on_topic_passages_that_do_not_answer(store, question, answerable):
