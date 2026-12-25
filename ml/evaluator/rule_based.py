@@ -8,13 +8,7 @@ import math
 from typing import Any, Dict
 
 from backend.agent.executor.argument_builder import requests_report
-from backend.documents.relevance import (
-    COVERAGE_THRESHOLD,
-    PASSAGE_THRESHOLD,
-    SENTENCE_THRESHOLD,
-    question_coverage,
-    text_coverage,
-)
+from backend.documents.relevance import COVERAGE_THRESHOLD, relevance_checks, text_coverage
 
 
 class RuleBasedEvaluator:
@@ -68,14 +62,7 @@ class RuleBasedEvaluator:
             # Retrieval always returns *something*, and an on-topic passage is not an answer:
             # "What is the dress code?" retrieves the working-hours section. Three calibrated
             # signals must agree (see backend/documents/relevance.py).
-            question = getattr(task, "description", "") or ""
-            checks["relevant_passage"] = best >= PASSAGE_THRESHOLD
-            checks["covers_question_terms"] = bool(matches) and (
-                question_coverage(question, str(matches[0].get("text", ""))) >= COVERAGE_THRESHOLD
-            )
-            sentence_scores = [float(item["sentence_score"]) for item in matches[:2] if "sentence_score" in item]
-            if sentence_scores:
-                checks["supporting_sentence"] = max(sentence_scores) >= SENTENCE_THRESHOLD
+            checks.update(relevance_checks(getattr(task, "description", "") or "", matches))
             if best < 0.45:
                 quality -= 0.3
         elif action == "web_fetch":

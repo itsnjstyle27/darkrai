@@ -95,7 +95,19 @@ A template is calculated only if every check passes (`ml/mathwp/solver.py`):
    (speed, "km per litre", "per hour"), the number with the rate's unit must be
    the divisor and a speed must be distance over time. This check was added
    after testing (see below).
-6. **Plausible amount**: a "how many/how much" answer cannot be negative.
+6. **Plausible amount**: a "how many/how much" answer cannot be negative, and a
+   "how many" answer cannot be below 1.
+7. **Marked percentages.** A template that divides by 100 needs a number written
+   as a percentage.
+8. **The question's own words.** "Per night?" or "how much each" asks for a
+   division, "in total" does not. With two numbers, a template that contradicts
+   the question declines.
+
+Checks 7 and 8 and the second half of 6 were added later, for short questions
+typed without explanation ("5 boxes of 12, how many in total" had been read as
+12 / 5). The model itself was not retrained. The test sets below were scored
+again with all eight checks: wrong answers fell on SVAMP (4.7% to 3.7%) and ASDiv
+(1.9% to 1.6%), and MAWPS lost one correct answer (88.3% to 88.1%).
 
 ## Results
 
@@ -105,10 +117,10 @@ confidence ≥ 0.9, on problems never seen in training
 
 | Test set | Problems | Correct | **Wrong** | Declined |
 |---|---|---|---|---|
-| MAWPS test (one- and two-step) | 520 | **88.3%** | 0.2% | 11.5% |
-| ASDiv held out (diverse) | 309 | 23.3% | 1.9% | 74.8% |
-| SVAMP (built to trick shallow models) | 1,000 | 6.7% | **4.7%** | 88.6% |
-| GSM8K test (multi-step) | 1,319 | 0.0% | 0.2% | 99.8% |
+| MAWPS test (one- and two-step) | 520 | **88.1%** | 0.2% | 11.7% |
+| ASDiv held out (diverse) | 309 | 23.3% | 1.6% | 75.1% |
+| SVAMP (built to trick shallow models) | 1,000 | 6.5% | **3.7%** | 89.8% |
+| GSM8K test (multi-step) | 1,319 | 0.0% | 0.2% | 99.9% |
 | Darkrai word problems, unseen phrasings | 720 | 44.2% | 0.0%* | 55.8% |
 
 \* Before check 5 this set had 5.6% wrong. All 40 errors were one phrasing,
@@ -133,7 +145,7 @@ maths model on ([EVALUATION.md](EVALUATION.md) §9).
   express them, so it declines them. This needs a model that writes
   expressions step by step, which in practice means a much larger model.
 * **Adversarial wording (SVAMP).** SVAMP changes a word or adds an irrelevant
-  number to make shallow pattern-matching fail, and 4.7% of its problems get a
+  number to make shallow pattern-matching fail, and 3.7% of its problems get a
   wrong answer even at 0.9 confidence. Check 3 refuses problems that contain
   an irrelevant number, at the cost of declining them.
 * **Single numbers only.** Each number in the text is one operand; ranges,

@@ -35,7 +35,6 @@ class GoalUnderstandingModel:
         self.last_output_repaired = False
         self.last_output_postprocessed = False
         self.last_recovered_fields: List[str] = []
-        self.last_raw_output = ""
         self.source = "model"
 
     def generate_prompt(self, text: str) -> str:
@@ -67,7 +66,6 @@ class GoalUnderstandingModel:
             )
 
         decoded = str(self.tokenizer.decode(outputs[0], skip_special_tokens=True))
-        self.last_raw_output = decoded.strip()
         self.last_output_valid = self._is_strict_json_object(decoded)
 
         try:
@@ -85,7 +83,6 @@ class GoalUnderstandingModel:
             if not isinstance(parsed_data.get("required_output"), str) or not parsed_data["required_output"].strip():
                 raise ValueError("required_output must be a non-empty string")
             self.last_output_schema_valid = True
-            self.last_raw_output = decoded.strip()
             normalized, accepted = self._ground_fields(parsed_data, text)
             self.last_recovered_fields = sorted(accepted)
             self.last_output_postprocessed = normalized != parsed_data

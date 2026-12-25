@@ -3,48 +3,95 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: "Inter Variable", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-chart: var(--chart);
   --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
 }
 
+/* 13px for the console pages, 12px metadata, and a larger size for reading answers. */
+@theme {
+  --text-read: 0.96875rem;
+  --text-read--line-height: 1.6rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.0625rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+}
+
+/*
+ * Neutral surfaces and one quiet accent. The accent marks focus, selection and links only;
+ * green, amber and red are reserved for status. ink-3, ok, warn, bad and accent all clear
+ * 4.5:1 on their surfaces.
+ */
 :root {
-  --canvas: #f5f6fa;
+  --canvas: #f8f9fb;
   --surface: #ffffff;
-  --surface-2: #f0f2f8;
-  --line: #e2e6ef;
-  --line-strong: #cfd5e2;
-  --ink: #0e1424;
-  --ink-2: #4a5569;
-  --ink-3: #8a94a8;
-  --accent: #5b4ff5;
-  --accent-ink: #ffffff;
-  --accent-soft: rgb(91 79 245 / 0.1);
+  --surface-2: #f3f4f6;
+  --surface-3: #e8eaed;
+  --line: #e4e6ea;
+  --line-strong: #cfd3d9;
+  --ink: #111418;
+  --ink-2: #4a5058;
+  --ink-3: #667080;
+  --primary: #111418;
+  --primary-ink: #ffffff;
+  --accent: #1d5fd1;
+  --accent-strong: #1d5fd1;
+  --chart: #2a78d6;
+  --accent-soft: rgb(29 95 209 / 0.08);
+  --ok: #1a7f4b;
+  --ok-soft: rgb(26 127 75 / 0.1);
+  --warn: #9a5b00;
+  --warn-soft: rgb(190 120 0 / 0.11);
+  --bad: #c8282e;
+  --bad-soft: rgb(200 40 46 / 0.09);
   color-scheme: light;
 }
 
 .dark {
-  --canvas: #0a0c12;
-  --surface: #11141d;
-  --surface-2: #171b27;
-  --line: #222737;
-  --line-strong: #2f3549;
-  --ink: #e7eaf3;
-  --ink-2: #a2abc0;
-  --ink-3: #69728a;
-  --accent: #8a7dff;
-  --accent-ink: #0b0a1a;
-  --accent-soft: rgb(138 125 255 / 0.14);
+  --canvas: #0c0d0f;
+  --surface: #131417;
+  --surface-2: #1a1c20;
+  --surface-3: #25272c;
+  --line: #25272c;
+  --line-strong: #383b42;
+  --ink: #eceef1;
+  --ink-2: #b1b6be;
+  --ink-3: #8a9099;
+  --primary: #eceef1;
+  --primary-ink: #111418;
+  --accent: #6ea8fe;
+  --accent-strong: #2f6fdd;
+  --chart: #3987e5;
+  --accent-soft: rgb(110 168 254 / 0.12);
+  --ok: #3dd68c;
+  --ok-soft: rgb(61 214 140 / 0.12);
+  --warn: #f5b945;
+  --warn-soft: rgb(245 185 69 / 0.12);
+  --bad: #ff8f8c;
+  --bad-soft: rgb(255 143 140 / 0.12);
   color-scheme: dark;
 }
 
@@ -56,32 +103,135 @@ body,
 
 body {
   margin: 0;
-  background: var(--canvas);
+  background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "cv11", "ss01";
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Busy is not disabled: it keeps its full strength. */
+  button[aria-busy="true"] {
+    cursor: progress;
+  }
 }
 
+@layer components {
+  /* Tables share one look: quiet sentence-case headers, hairline rows, tabular figures. */
+  .data-table {
+    width: 100%;
+    text-align: left;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table thead {
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+  }
+  .data-table th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .data-table tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .data-table tbody tr:hover {
+    background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  }
+}
+
+/* Reserved for a task that is waiting on the person. */
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0.45); }
-  70% { box-shadow: 0 0 0 8px rgb(245 158 11 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 40%, transparent); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 .pulse-ring {
   animation: pulse-ring 1.8s infinite;
 }
 
+/* Only opacity and transform move, so nothing here costs a layout or a repaint. */
+@keyframes sweep {
+  to { transform: translateX(100%); }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--surface-3);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 65%, transparent), transparent);
+  animation: sweep 1.5s ease-in-out infinite;
+}
+
+/* Something that has just arrived: a question, an answer, a notice. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.enter {
+  animation: enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The panel that explains an answer slides in from the right. */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+.side-panel[open] {
+  animation: panel-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.side-panel::backdrop {
+  background: rgb(8 10 14 / 0.45);
+}
+
+@keyframes breathe {
+  50% { opacity: 0.45; }
+}
+
+.thinking {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pulse-ring, .animate-spin, .animate-pulse { animation: none; }
+  .pulse-ring, .enter, .side-panel[open] { animation: none; }
+  /* Work in progress still has to show, so movement becomes a slow fade. */
+  .animate-spin, .skeleton { animation: breathe 1.8s ease-in-out infinite; }
+  .skeleton::after { animation: none; }
 }

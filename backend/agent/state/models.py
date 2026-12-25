@@ -37,8 +37,8 @@ class Observation(BaseModel):
 
     @field_validator("output")
     def validate_output(cls, v, info):
-        # 2.3 Robust Observation: Detect empty outputs on success
-        if not v and info.data.get("status") == "success":
+        # 0, False, and [] are real answers; only a missing payload is an error.
+        if v in (None, "", {}) and info.data.get("status") == "success":
             raise ValueError("Output cannot be empty on success")
         return v
 
@@ -61,6 +61,8 @@ class Task(BaseModel):
     recovery_note: Optional[str] = None
     # Tool proposed by the planner; a feature for the tool policy, not a command.
     suggested_tool: Optional[str] = None
+    # How the request was read (``understanding.router.Understanding.details``), shown with the answer.
+    understanding: Optional[Dict[str, Any]] = None
 
 
 class AgentState(BaseModel):
@@ -76,10 +78,12 @@ class AgentState(BaseModel):
     is_cancelled: bool = False
     pending_evaluation_task_id: Optional[str] = None
     final_answer: Optional[str] = None
+    # What a follow-up question may refer to (``understanding.dialogue.remember``).
+    conversation: Optional[Dict[str, Any]] = None
     snapshots: List[Dict[str, Any]] = Field(default_factory=list)
 
     def to_vector_text(self) -> str:
-        """2.2 Explicit State Encoder: State-to-text representation for ML models."""
+        """Text form of the state, used as model input."""
         goal_details = (
             json.dumps(self.goal.model_dump(mode="json", exclude={"id"}), ensure_ascii=False, sort_keys=True)
             if self.goal
@@ -143,6 +147,7 @@ class AgentState(BaseModel):
             "is_cancelled": self.is_cancelled,
             "pending_evaluation_task_id": self.pending_evaluation_task_id,
             "final_answer": self.final_answer,
+            "conversation": self.conversation,
         }
         self.snapshots.append(snap)
         return snap

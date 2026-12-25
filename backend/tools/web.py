@@ -144,15 +144,11 @@ class WebSearchTool(BaseTool):
                     " Wikimedia requires a User-Agent with contact details: set DARKRAI_HTTP_USER_AGENT to "
                     "'YourApp/1.0 (you@example.com)', or set TAVILY_API_KEY to use Tavily search."
                 )
-            return ToolResult(status="error", output=None, error=message, execution_time=time.time() - start)
+            return ToolResult.failure(message, start)
         except (httpx.HTTPError, ValueError, KeyError) as exc:
-            return ToolResult(
-                status="error", output=None, error=f"Search failed: {exc}", execution_time=time.time() - start
-            )
+            return ToolResult.failure(f"Search failed: {exc}", start)
         if not results:
-            return ToolResult(
-                status="error", output=None, error=f"No results for {query!r}.", execution_time=time.time() - start
-            )
+            return ToolResult.failure(f"No results for {query!r}.", start)
         return ToolResult(
             status="success",
             output={"backend": "tavily" if key else "wikipedia", "results": results},
@@ -213,14 +209,8 @@ def ensure_public_url(url: str) -> None:
         raise UnsafeURLError(f"Could not resolve {parsed.hostname}") from exc
     for info in infos:
         address = ipaddress.ip_address(info[4][0])
-        if (
-            address.is_private
-            or address.is_loopback
-            or address.is_link_local
-            or address.is_reserved
-            or address.is_multicast
-            or address.is_unspecified
-        ):
+        # is_global also excludes ranges is_private misses, such as carrier-grade NAT (100.64.0.0/10).
+        if not address.is_global or address.is_multicast or address.is_reserved:
             raise UnsafeURLError(f"{parsed.hostname} resolves to a non-public address ({address}).")
 
 
@@ -307,9 +297,7 @@ class WebFetchTool(BaseTool):
             else:
                 raise UnsafeURLError("Too many redirects.")
         except (UnsafeURLError, httpx.HTTPError) as exc:
-            return ToolResult(
-                status="error", output=None, error=f"Fetch failed: {exc}", execution_time=time.time() - start
-            )
+            return ToolResult.failure(f"Fetch failed: {exc}", start)
 
         raw = bytes(body).decode(encoding, errors="replace")
         if content_type.startswith(("text/html", "application/xhtml")) or "<html" in raw[:500].lower():

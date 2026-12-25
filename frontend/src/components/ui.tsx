@@ -5,87 +5,107 @@ import { cx, type Tone } from '../lib/style';
 
 export function Card({ children, className = '', padded = true }: { children: ReactNode; className?: string; padded?: boolean }) {
   return (
-    <section className={cx('rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.04)]', padded && 'p-5', className)}>
+    <section className={cx('rounded-lg border border-line bg-surface', padded && 'p-4', className)}>
       {children}
     </section>
   );
 }
 
+/** A panel's header bar. Use `flush` inside an unpadded card; otherwise it cancels the card's padding. */
 export function CardHeader({
   title,
   subtitle,
-  icon: Icon,
   action,
+  flush = false,
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
-  icon?: ComponentType<{ className?: string }>;
   action?: ReactNode;
+  flush?: boolean;
 }) {
   return (
-    <div className="mb-4 flex items-start justify-between gap-3">
+    <div className={cx('flex items-start justify-between gap-3 border-b border-line px-4 py-2.5', !flush && '-mx-4 -mt-4 mb-4')}>
       <div className="min-w-0">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-          {Icon && <Icon className="h-4 w-4 text-accent" />}
-          {title}
-        </h2>
-        {subtitle && <p className="mt-1 text-xs leading-relaxed text-ink-2">{subtitle}</p>}
+        <h2 className="text-sm font-semibold text-ink">{title}</h2>
+        {subtitle && <p className="text-xs text-ink-3">{subtitle}</p>}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
     </div>
   );
 }
 
-export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({ title, description, actions }: { title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
+    <header className="mb-6 flex flex-col gap-3 border-b border-line pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0">
         <h1 className="text-xl font-semibold tracking-tight text-ink">{title}</h1>
-        {description && <p className="mt-1 max-w-3xl text-sm text-ink-2">{description}</p>}
+        {description && <div className="mt-1 max-w-3xl text-sm text-ink-2">{description}</div>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </header>
   );
 }
 
+/** A heading that opens a group of panels. */
+export function SectionLabel({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3 pt-2">
+      <h2 className="text-base font-semibold tracking-tight text-ink">{children}</h2>
+      {action}
+    </div>
+  );
+}
+
 const tones: Record<Tone, string> = {
-  neutral: 'bg-surface-2 text-ink-2 border-line',
-  accent: 'bg-accent-soft text-accent border-transparent',
-  success: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-  warning: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25',
-  danger: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
-  info: 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20',
+  neutral: 'bg-surface-2 text-ink-2',
+  accent: 'bg-accent-soft text-accent',
+  success: 'bg-ok-soft text-ok',
+  warning: 'bg-warn-soft text-warn',
+  danger: 'bg-bad-soft text-bad',
+  info: 'bg-accent-soft text-accent',
 };
+
+const toneDot: Record<Tone, string> = {
+  neutral: 'bg-ink-3',
+  accent: 'bg-accent',
+  success: 'bg-ok',
+  warning: 'bg-warn',
+  danger: 'bg-bad',
+  info: 'bg-accent',
+};
+
+export function StatusDot({ tone = 'neutral', className = '' }: { tone?: Tone; className?: string }) {
+  return <span className={cx('inline-block h-1.5 w-1.5 shrink-0 rounded-full', toneDot[tone], className)} aria-hidden />;
+}
 
 export function Badge({
   children,
   tone = 'neutral',
   className = '',
   title,
+  dot = false,
 }: {
   children: ReactNode;
   tone?: Tone;
   className?: string;
   title?: string;
+  dot?: boolean;
 }) {
   return (
-    <span
-      title={title}
-      className={cx('inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium leading-4', tones[tone], className)}
-    >
+    <span title={title} className={cx('inline-flex items-center gap-1.5 whitespace-nowrap rounded px-1.5 py-px text-xs font-medium', tones[tone], className)}>
+      {dot && <StatusDot tone={tone} />}
       {children}
     </span>
   );
 }
 
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-ink hover:opacity-90 shadow-sm',
-  secondary: 'bg-surface border border-line text-ink hover:bg-surface-2',
+  primary: 'bg-primary text-primary-ink hover:opacity-85',
+  secondary: 'border border-line-strong bg-surface text-ink hover:bg-surface-2',
   ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
-  danger: 'bg-rose-600 text-white hover:bg-rose-500',
-  success: 'bg-emerald-600 text-white hover:bg-emerald-500',
+  danger: 'border border-line-strong bg-surface text-bad hover:bg-bad-soft',
 };
 
 export function Button({
@@ -106,9 +126,11 @@ export function Button({
     <button
       {...props}
       disabled={props.disabled || loading}
+      aria-busy={loading || undefined}
       className={cx(
-        'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50',
-        size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-9 px-3.5 text-sm',
+        'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-[background-color,opacity,transform] duration-150 active:scale-[0.97]',
+        !loading && 'disabled:opacity-50 disabled:active:scale-100',
+        size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-sm',
         variants[variant],
         className,
       )}
@@ -119,32 +141,24 @@ export function Button({
   );
 }
 
-export function Stat({
-  label,
-  value,
-  hint,
-  icon: Icon,
-  tone = 'accent',
-}: {
-  label: string;
-  value: ReactNode;
-  hint?: ReactNode;
-  icon?: ComponentType<{ className?: string }>;
-  tone?: Tone;
-}) {
+const statGridColumns = {
+  3: 'sm:grid-cols-3',
+  4: 'sm:grid-cols-2 xl:grid-cols-4',
+  5: 'sm:grid-cols-2 sm:[&>:last-child]:col-span-2 xl:grid-cols-5 xl:[&>:last-child]:col-auto',
+};
+
+/** One strip of figures, divided by hairlines. */
+export function StatGrid({ children, columns = 4 }: { children: ReactNode; columns?: keyof typeof statGridColumns }) {
+  return <div className={cx('grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line', statGridColumns[columns])}>{children}</div>;
+}
+
+export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: 'danger' }) {
   return (
-    <Card>
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-ink-2">{label}</span>
-        {Icon && (
-          <span className={cx('rounded-lg border p-1.5', tones[tone])}>
-            <Icon className="h-3.5 w-3.5" />
-          </span>
-        )}
-      </div>
-      <div className="mt-2 text-2xl font-semibold tracking-tight text-ink tabular-nums">{value}</div>
-      {hint && <div className="mt-1 text-xs text-ink-3">{hint}</div>}
-    </Card>
+    <div className="bg-surface px-4 py-3">
+      <div className="text-xs text-ink-2">{label}</div>
+      <div className={cx('mt-1 text-2xl font-semibold tracking-tight', tone === 'danger' ? 'text-bad' : 'text-ink')}>{value}</div>
+      {hint && <div className="mt-0.5 text-xs text-ink-3">{hint}</div>}
+    </div>
   );
 }
 
@@ -159,13 +173,9 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
-      {Icon && (
-        <span className="mb-3 rounded-xl border border-line bg-surface-2 p-3 text-ink-3">
-          <Icon className="h-5 w-5" />
-        </span>
-      )}
+      {Icon && <Icon className="mb-3 h-5 w-5 text-ink-3" />}
       <p className="text-sm font-medium text-ink">{title}</p>
-      {children && <div className="mt-1 max-w-md text-xs leading-relaxed text-ink-2">{children}</div>}
+      {children && <div className="mt-1 max-w-md text-xs text-ink-2">{children}</div>}
     </div>
   );
 }
@@ -179,10 +189,28 @@ export function Spinner({ label }: { label?: string }) {
   );
 }
 
+/** Placeholder blocks shown while data loads, so an empty result is never implied. */
+export function Skeleton({ className = '' }: { className?: string }) {
+  return <div className={cx('skeleton', className)} aria-hidden />;
+}
+
+export function LoadingCard({ label, lines = 3 }: { label: string; lines?: number }) {
+  return (
+    <Card>
+      <div role="status" aria-label={label} className="space-y-3">
+        <Skeleton className="h-4 w-40" />
+        {Array.from({ length: lines }, (_, index) => (
+          <Skeleton key={index} className={cx('h-3', index === lines - 1 ? 'w-2/3' : 'w-full')} />
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 export function ErrorNote({ message }: { message: string | null | undefined }) {
   if (!message) return null;
   return (
-    <div className="flex items-start gap-2 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs text-rose-600 dark:text-rose-300">
+    <div role="alert" className="flex items-start gap-2 rounded-md border border-bad/30 bg-bad-soft px-3 py-2 text-sm text-bad">
       <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
       <span>{message}</span>
     </div>
@@ -191,19 +219,43 @@ export function ErrorNote({ message }: { message: string | null | undefined }) {
 
 export function CodeBlock({ children, className = '', maxHeight = 'max-h-72' }: { children: ReactNode; className?: string; maxHeight?: string }) {
   return (
-    <pre className={cx('overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line bg-surface-2 p-3 font-mono text-[12px] leading-relaxed text-ink', maxHeight, className)}>
+    <pre className={cx('overflow-auto whitespace-pre-wrap break-words rounded-md border border-line bg-surface-2 px-3 py-2.5 font-mono text-xs leading-relaxed text-ink', maxHeight, className)}>
       {children}
     </pre>
   );
 }
 
-export function Meter({ value, tone = 'accent', label }: { value: number; tone?: 'accent' | 'success' | 'warning' | 'danger'; label?: string }) {
-  const color = { accent: 'bg-accent', success: 'bg-emerald-500', warning: 'bg-amber-500', danger: 'bg-rose-500' }[tone];
+export function Meter({ value, tone = 'neutral', label }: { value: number; tone?: 'accent' | 'neutral'; label?: string }) {
   const clamped = Math.max(0, Math.min(1, value));
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2" role="meter" aria-valuenow={clamped} aria-label={label}>
-      <div className={cx('h-full rounded-full transition-[width] duration-500', color)} style={{ width: `${clamped * 100}%` }} />
+    <div className="h-1 w-full overflow-hidden rounded-full bg-surface-3" role="meter" aria-valuenow={clamped} aria-valuemin={0} aria-valuemax={1} aria-label={label}>
+      <div className={cx('h-full rounded-full transition-[width] duration-300', tone === 'accent' ? 'bg-accent' : 'bg-ink-3')} style={{ width: `${clamped * 100}%` }} />
     </div>
+  );
+}
+
+/** A square button that shows only an icon; the label is its tooltip and its accessible name. */
+export function IconButton({
+  icon: Icon,
+  label,
+  active = false,
+  className = '',
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { icon: ComponentType<{ className?: string }>; label: string; active?: boolean }) {
+  return (
+    <button
+      type="button"
+      {...props}
+      aria-label={label}
+      title={label}
+      className={cx(
+        'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-[background-color,color,transform] duration-150 active:scale-[0.94] disabled:opacity-50',
+        active ? 'bg-surface-3 text-ink' : 'text-ink-3 hover:bg-surface-2 hover:text-ink',
+        className,
+      )}
+    >
+      <Icon className="h-4 w-4" />
+    </button>
   );
 }
 
@@ -211,13 +263,15 @@ export function Tabs<T extends string>({
   tabs,
   active,
   onChange,
+  label,
 }: {
   tabs: Array<{ id: T; label: string; count?: number }>;
   active: T;
   onChange: (id: T) => void;
+  label?: string;
 }) {
   return (
-    <div className="flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist">
+    <div className="flex gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={label}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
@@ -225,12 +279,12 @@ export function Tabs<T extends string>({
           aria-selected={active === tab.id}
           onClick={() => onChange(tab.id)}
           className={cx(
-            '-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-xs font-medium transition-colors',
-            active === tab.id ? 'border-accent text-ink' : 'border-transparent text-ink-3 hover:text-ink-2',
+            'inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 py-2 text-sm transition-colors',
+            active === tab.id ? 'border-ink font-medium text-ink' : 'border-transparent text-ink-3 hover:text-ink',
           )}
         >
           {tab.label}
-          {tab.count != null && <span className="ml-1.5 text-ink-3">{tab.count}</span>}
+          {tab.count != null && <span className="text-xs tabular-nums text-ink-3">{tab.count}</span>}
         </button>
       ))}
     </div>
@@ -239,31 +293,45 @@ export function Tabs<T extends string>({
 
 export function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (value: boolean) => void; label: string; hint?: string }) {
   return (
-    <label className="flex cursor-pointer select-none items-center gap-2.5" title={hint}>
+    <label className="flex cursor-pointer select-none items-center gap-2" title={hint}>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cx('relative h-5 w-9 rounded-full transition-colors', checked ? 'bg-accent' : 'bg-line-strong')}
+        className={cx('relative h-4 w-7 shrink-0 rounded-full transition-colors', checked ? 'bg-accent' : 'bg-line-strong')}
       >
         {/* left-0 anchors the knob; without it the button's centred content put it on the right while off. */}
-        <span className={cx('absolute left-0 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4' : 'translate-x-0.5')} />
+        <span className={cx('absolute left-0 top-0.5 h-3 w-3 rounded-full bg-white transition-transform', checked ? 'translate-x-3.5' : 'translate-x-0.5')} />
       </button>
-      <span className="text-xs text-ink-2">{label}</span>
+      <span className="text-sm text-ink-2">{label}</span>
     </label>
   );
 }
 
 export function KeyValue({ items }: { items: Record<string, ReactNode> }) {
   return (
-    <dl className="grid grid-cols-[minmax(110px,auto)_1fr] gap-x-4 gap-y-2 text-xs">
+    <dl className="grid grid-cols-[minmax(110px,auto)_1fr] text-sm">
       {Object.entries(items).map(([key, value]) => (
-        <div key={key} className="contents">
-          <dt className="text-ink-3">{key}</dt>
+        <div key={key} className="contents [&:first-child>*]:pt-0 [&:last-child>*]:pb-0 [&:not(:first-child)>*]:border-t [&>*]:border-line [&>*]:py-2">
+          <dt className="pr-4 text-ink-3">{key}</dt>
           <dd className="min-w-0 break-words text-ink">{value}</dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Identity for a chart's series. Text stays in ink; the coloured mark carries the identity. */
+export function ChartLegend({ items }: { items: Array<{ label: string; color: string }> }) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
+      {items.map((item) => (
+        <span key={item.label} className="inline-flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full" style={{ background: item.color }} />
+          {item.label}
+        </span>
+      ))}
+    </div>
   );
 }

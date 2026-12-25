@@ -80,6 +80,8 @@ def synthetic_problems(seed: int = 13) -> List[Problem]:
         masked = masked_text(example.text)
         if example.frame in _FRAME_TEMPLATES:
             expression = _FRAME_TEMPLATES[example.frame]
+        elif example.frame not in _PERCENT_TEMPLATES:
+            continue  # pct_change and pct_base: the language model reads these itself
         else:
             marked = [
                 i

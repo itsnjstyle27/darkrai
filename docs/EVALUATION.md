@@ -19,7 +19,8 @@ Every number here comes from a script in `experiments/` and a report in
   before the agent ever sees them, so the history proves they were not tuned
   against results:
   * Set 1 is `04e7c56`;
-  * Set 2 is `f36ce84`.
+  * Set 2 is `f36ce84`;
+  * Sets 4 and 5 were frozen by checksum instead (§10).
 * **Declines are tasks too.** Each set includes requests the agent has no tool
   for (book a ticket, the dress code the handbook never mentions). Such a task
   counts as correct only when the agent does *not* claim success.
@@ -31,6 +32,10 @@ Every number here comes from a script in `experiments/` and a report in
 | Generated (`--suite standard`) | 36 | `experiments/task_suite.py`, disjoint train/test split | Regression gate in CI; learning measurements |
 | Hand-written set 1 | 41 | `experiments/tasks/handwritten.json` | Generalization to free phrasing |
 | Hand-written set 2 | 41 | `experiments/tasks/handwritten_v2.json` | Did the fixes prompted by set 1 generalize? |
+| Hand-written set 3 | 48 | `experiments/tasks/handwritten_v3.json` | The trained language model (§7) |
+| Hand-written set 4 | 99 | `experiments/tasks/handwritten_v4.json` | Short, everyday questions and follow-ups (§10) |
+| Hand-written set 5 | 53 | `experiments/tasks/handwritten_v5.json` | Near misses and follow-ups, on two new files (§10) |
+| Natural development set | 97 | `experiments/tasks/natural_dev.json` | The same style, open for development; never a result |
 
 The generated prompts follow the same phrasing patterns as the argument
 templates, so a 100% score there shows the pipeline works. It does **not** show
@@ -50,10 +55,10 @@ been changed in response to that prompt set.
 | Prompts | Code measured | Blind | Success | False success |
 |---|---|---|---|---|
 | Set 1 | Before fixes | yes | 51.2% | **31.7%** |
-| Set 1 | Current | no | 80.5% | 0.0% |
+| Set 1 | Current | no | 87.8% | 0.0% |
 | Set 2 | Before fixes (control) | yes | 65.8% | **24.4%** |
 | Set 2 | After fixes | yes | 82.9% | 2.4% |
-| Set 2 | Current | no | 92.7% | 0.0% |
+| Set 2 | Current | no | 95.1% | 0.0% |
 | Generated | Current | n/a | 100% | 0.0% |
 
 **How to read this.** The fair before/after comparison is set 2 against itself:
@@ -155,9 +160,11 @@ end-to-end test runs this exact goal and checks both answers
 
 ## 6. Remaining failures of the rules alone
 
-All are honest failures; none claims success. Most of them are what Darkrai's
-trained language model was built for: in the default hybrid mode, set 1 rises
-from 80.5% to 92.7% and set 2 from 92.7% to 100% (§7).
+This list was made when the rules alone scored 80.5% and 92.7% on sets 1 and 2.
+All were honest failures; none claimed success. They are what Darkrai's trained
+language model and, later, the exact readings of short questions (§10) were built
+for. Today the rules alone reach 87.8% and 95.1%, and the default mode 95.1% and
+100% (§7).
 
 | Prompt | Why it fails |
 |---|---|
@@ -189,30 +196,40 @@ cases) was committed in `5c4c366` *before any training data existed*.
 
 | Model | Frame accuracy, unseen templates and schemas | Intent accuracy | Slot F1 | Frame accuracy, hand-written dev |
 |---|---|---|---|---|
-| TF-IDF + logistic regression | 73.2% | 91.4% | 0.846 | 74.4% |
-| MiniLM, frozen encoder (ablation) | 63.4% | 92.1% | 0.515 | 51.3% |
-| **MiniLM, fine-tuned** | **88.0%** | **99.3%** | 0.857 | **84.6%** |
+| TF-IDF + logistic regression | 71.8% | 91.8% | 0.757 | 71.8% |
+| MiniLM, frozen encoder (ablation) | 50.8% | 77.1% | 0.405 | 53.8% |
+| **MiniLM, fine-tuned** | **87.1%** | **99.3%** | **0.832** | **82.1%** |
+
+These are for the current model, trained with short, casual phrasings as well. Its
+held-out split is harder than the first one, on which the first model had scored
+88.0%; [LANGUAGE_MODEL.md](LANGUAGE_MODEL.md#results) compares both models on the
+same examples (79.9% before, 87.8% now).
 
 * Fine-tuning, not the pretrained encoder, is what helps: frozen sentence
   embeddings do worse than TF-IDF.
-* Even at confidence ≥ 0.9 the fine-tuned model is only 94.6% accurate on unseen
-  templates, so the confidence threshold is not the safety mechanism. The frame
+* The first fine-tuned model was only 94.6% accurate on unseen templates even at
+  confidence ≥ 0.9, so the confidence threshold is not the safety mechanism. The frame
   compiler's checks are.
 
 ### End to end (the full agent, cold policy; success / false success)
 
 | System | Set 3 blind | Set 3 after fixes | Set 1 | Set 2 | Generated |
 |---|---|---|---|---|---|
-| Rules, before this work | 64.6% / 2.1% | – | – | – | – |
-| Rules + clarifying questions | 70.8% / 2.1% | 72.9% / 0% | 80.5% / 0% | 92.7% / 0% | 100% / 0% |
-| TF-IDF baseline model alone | 62.5% / 2.1% | 62.5% / 0% | 56.1% / 0% | 56.1% / 0% | 52.8% / 0% |
-| Fine-tuned model alone | 79.2% / 2.1% | 79.2% / 0% | 70.7% / 0% | 80.5% / 0% | 66.7% / 0% |
-| **Hybrid: model first, rules as fallback (default)** | **89.6% / 4.2%** | **91.7% / 0%** | **92.7% / 0%** | **100% / 0%** | **100% / 0%** |
-| Rules + LLM, no grounding checks (qwen2.5 7B, Ollama, CPU) | – | 60.4% / **20.8%** | – | – | – |
-| Rules + LLM + grounding checks | – | 70.8% / 6.3% | 75.6% / 4.9% | 70.7% / 4.9% | 80.6% / 0% |
+| Rules, before this work | 64.6% / 2.1% | - | - | - | - |
+| Rules + clarifying questions | 70.8% / 2.1% | 83.3% / 0% | 87.8% / 0% | 95.1% / 0% | 100% / 0% |
+| TF-IDF baseline model alone | 62.5% / 2.1% | 77.1% / 0% | 73.2% / 0% | 63.4% / 2.4% | 63.9% / 0% |
+| Fine-tuned model alone | 79.2% / 2.1% | 87.5% / 0% | 78.0% / 0% | 82.9% / 0% | 72.2% / 0% |
+| **Hybrid: model first, rules as fallback** | **89.6% / 4.2%** | **100% / 0%** | **95.1% / 0%** | **100% / 0%** | **100% / 0%** |
+| **Hybrid + maths model (default)** | - | **100% / 0%** | **95.1% / 0%** | **100% / 0%** | **100% / 0%** |
+| Rules + LLM, no grounding checks (qwen2.5 7B, Ollama, CPU) | - | 60.4% / **20.8%** | - | - | - |
+| Rules + LLM + grounding checks | - | 70.8% / 6.3% | 75.6% / 4.9% | 70.7% / 4.9% | 80.6% / 0% |
 
 How to read this:
 
+* **The unblinded columns are the current code**, which now includes the exact
+  readings of short questions (§10) in every row. The blind column and the LLM rows
+  were measured in October and have not been rerun; the discussion below is about
+  those runs, and percentages it quotes for "after fixes" are from that time.
 * **The blind result is the headline.** On prompts written before the model
   existed, the hybrid answered **89.6%** against **64.6%** for the rules before
   this work. It also had **two false successes**:
@@ -242,7 +259,7 @@ How to read this:
   under that strict rule, and counts as a failure, although a real user would
   probably have accepted.
 
-Remaining set-3 failures for the hybrid, all honest:
+Remaining set-3 failures for the hybrid at that time, all honest (none is left today):
 * two word problems the model misreads, which the guards now decline;
 * the "earnings" question above;
 * "How long does the Aurora warranty last?", which the answerability check rejects (§4).
@@ -445,10 +462,10 @@ so a second trained model was added ([MATH_MODEL.md](MATH_MODEL.md)). It was
 trained on four public datasets plus generated everyday problems, and it gets
 its turn only after the language model and the rules decline. Results on
 held-out public test sets are in MATH_MODEL.md. They are strong on one- and
-two-step problems (MAWPS 88.3% correct, 0.2% wrong) and weak on adversarial
-and long multi-step ones (SVAMP 4.7% wrong, GSM8K almost all declined).
+two-step problems (MAWPS 88.1% correct, 0.2% wrong) and weak on adversarial
+and long multi-step ones (SVAMP 3.7% wrong, GSM8K almost all declined).
 
-In the agent, with the maths model on (`hybrid_math`):
+In the agent, with the maths model on (`hybrid_math`), when it was added:
 
 | Suite | Success | False success |
 |---|---|---|
@@ -471,13 +488,102 @@ sells pens at 12 rupees each. Riya buys 7 pens and pays with a 100 rupee note.
 How much change does she get?" now returns `100 - (12 * 7)` = 16, where
 before it was declined.
 
-## 10. Limits of these measurements
+## 10. Short, everyday questions (sets 4 and 5)
+
+The sets above are mostly full sentences that name the dataset. People do not
+type like that. Set 4 (`handwritten_v4.json`, 99 questions) has questions such as
+"units in west" or "avg cgpa cse", typos, follow-ups that only make sense after the
+previous question, a CSV file the agent was never developed on, and requests it
+should decline.
+
+**How it was kept blind.** It was written and frozen before any of the work on
+natural phrasing, with SHA-256
+`ae0e3f66e609fc3ec90ed47012a540e423bd2aaa2a6a1ac7463b0e27631a218b`. It was run
+twice: once on the code as it was, once on the finished code. A separate set in the
+same style, `natural_dev.json`, was used for development. Unlike sets 1 to 3 it was
+not committed to git before its first run, so the history alone does not prove this.
+
+| Set 4 | Success | False success | Median per goal |
+|---|---|---|---|
+| Before (2026-12-24, `e2e_handwritten_v4_before.json`) | 49.5% | **16.2%** | 0.33 s |
+| After (`e2e_handwritten_v4_blind.json`) | **92.9%** | **2.0%** | 0.18 s |
+
+**What changed between the two runs.**
+* Questions that can be read exactly are, by `backend/agent/understanding/`; see
+  [LANGUAGE_MODEL.md](LANGUAGE_MODEL.md#where-it-sits).
+* Follow-ups rewrite the previous reading instead of starting from nothing.
+* The language model was retrained with short, casual phrasings and two new frames.
+* Whether a passage answers a question is now decided by a small trained checker
+  (`ml/answerability`) instead of a word count.
+
+**What failed.** Five honest failures: "primes till 20", "how many leaves do i
+get in a year", "can i work from home", "internet allowance", and the follow-up "by
+product instead". And two **false successes**:
+* a follow-up, "how many units?", was answered with the total over all rows (161)
+  instead of keeping the filter of the question before it (11);
+* "maternity leave days", which the handbook does not mention, was answered with the
+  passage on annual leave.
+
+**The two wrong answers were then fixed**, on 2026-12-25, so from here on set 4 is a
+development set like sets 1 to 3. Each fix is a rule about the kind of question:
+* **Follow-ups.** A new calculation that names no rows, group or file stays with the
+  rows of the last answer. After "which product sold the most", "its revenue" means
+  that product's. "Overall", "in total" or repeating the same question lets go of the
+  rows. "Average cgpa" after a question about one student is about everyone.
+* **Near misses.** The passage checker now looks at whether the passage has the thing
+  the question is *about* ("maternity", "student", "dvd"), apart from what is asked
+  about it ("cost", "days", "how late"). A passage without it is accepted only when the
+  model is almost certain. 125 questions were added to its training data, 76 of them near
+  misses, about the same practice documents as before (never the bundled ones).
+
+On those practice documents, each left out of the training in turn, the checker finds
+86 of 145 answers and is wrong on 6 of 173 unanswerable questions. Its first version
+finds more, 107, but is wrong on 31. Its earlier figure, 1 wrong in 97, was measured
+on questions that had hardly any near misses among them.
+
+**Set 5** (`handwritten_v5.json`, 53 questions) was then written to test those two weak
+spots: follow-ups that name no rows, short questions about a hostel guide, and near
+misses the guide does not answer ("ironing cost", "key deposit"). It was frozen before
+its first run with SHA-256
+`11efd3367704bf927e695e5653462ce9c406a0cb705a542a55b30b835b631dc0`.
+
+| Whole system | Blind | Success | False success |
+|---|---|---|---|
+| Set 5, first run (`e2e_handwritten_v5_blind.json`) | yes | **88.7%** | **7.5%** |
+| Set 5, now (`e2e_handwritten_v5_hybrid_math.json`) | no | 94.3% | 1.9% |
+| Set 4, now (`e2e_handwritten_v4_hybrid_math.json`) | no | 98.0% | 0.0% |
+
+The first run got 22 of 23 follow-ups, 11 of 13 document questions and 14 of 17 near
+misses right. Its four wrong answers led to four more fixes:
+* "ac room price": words of two letters were ignored, so nothing looked for "ac";
+* "late fee amount": "late" counted as something asked, not as the kind of fee;
+* "distance?" after "fare of ride 505": rows with a number for a name could not be
+  asked about, so the first question failed and the second answered for all rides;
+* "how far" was read as short for "fare" (seen while checking the previous one).
+
+**What still fails.** "Sunday breakfast menu" is answered with the meal times, a wrong
+answer. The honest failures are "what to bring on the first day" and "can friends sleep
+over" (set 5), and "primes till 20" and "by product instead" (set 4).
+
+**What the stricter checker costs.** A question the document answers in quite different
+words is now more often declined, with the closest passage shown. On set 1, "How fast
+does Aurora move when people are nearby?" went from answered to declined (97.6% to
+95.1%); on the development set, "laptop replacement" and "annual?" did.
+
+One wrong reading was found and fixed after set 4's final run, while checking the
+interface with another file: "visitors by town", with one row per town, gave the
+average instead of a figure for each town.
+
+Development set (not blind), current code: 96.9% success, 0% false success; before
+the work it was 55.7% and 14.4%.
+
+## 11. Limits of these measurements
 
 * The hand-written prompts were written by the author of the rules, about two
   small sample documents and two small CSV files. They are evidence
   of generalization, not a benchmark. Prompts written by someone else would be
   a stronger test. Add them as a new file rather than editing the existing sets.
-* With 41 prompts per set, one prompt is 2.4 percentage points. Differences of a
+* With 41 prompts in a set, one prompt is 2.4 percentage points; with set 4's 99 it is one, and with set 5's 53 about two. Differences of a
   few points are noise.
 * The LLM was measured with one small model (qwen2.5 7B, 4-bit, on a CPU) and
   one run per suite. Its outputs can change with the model build and hardware

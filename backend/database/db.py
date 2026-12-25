@@ -1,14 +1,14 @@
 """
-Database connection, session management, and persistence layer (Section 2.9).
+Database connection, session management, and persistence layer.
 Uses SQLite by default for seamless local operation, or PostgreSQL if configured.
 """
 
 import logging
 import os
 from datetime import timedelta
-from typing import Any, Dict, Generator, List, Optional
+from typing import Any, Dict, List, Optional
 
-from sqlalchemy import case, create_engine, func, inspect, text
+from sqlalchemy import case, create_engine, func, inspect, or_, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from backend.config.paths import data_path
@@ -59,6 +59,11 @@ def init_db():
         if "runtime_key" not in strategy_columns:
             with engine.begin() as connection:
                 connection.execute(text("ALTER TABLE strategies ADD COLUMN runtime_key VARCHAR"))
+        session_columns = {column["name"] for column in inspect(engine).get_columns("sessions")}
+        if "conversation_id" not in session_columns:
+            with engine.begin() as connection:
+                connection.execute(text("ALTER TABLE sessions ADD COLUMN conversation_id VARCHAR"))
+                connection.execute(text("CREATE INDEX ix_sessions_conversation_id ON sessions (conversation_id)"))
         with engine.begin() as connection:
             connection.execute(
                 text("CREATE UNIQUE INDEX IF NOT EXISTS uq_experiences_runtime_key ON experiences (runtime_key)")
@@ -73,26 +78,27 @@ def init_db():
         raise
 
 
-def get_db() -> Generator[Session, None, None]:
-    """Dependency for obtaining DB session."""
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
 class DatabaseRepository:
     """Helper repository for managing agent persistence."""
 
     @staticmethod
     def create_or_update_session(
-        session_id: str, goal_prompt: str, status: str = "running", final_state: dict = None
+        session_id: str,
+        goal_prompt: str,
+        status: str = "running",
+        final_state: dict = None,
+        conversation_id: Optional[str] = None,
     ) -> DBSessionState:
         with SessionLocal() as db:
             session = db.query(DBSessionState).filter(DBSessionState.id == session_id).first()
             if not session:
-                session = DBSessionState(id=session_id, goal_prompt=goal_prompt, status=status, final_state=final_state)
+                session = DBSessionState(
+                    id=session_id,
+                    conversation_id=conversation_id or session_id,
+                    goal_prompt=goal_prompt,
+                    status=status,
+                    final_state=final_state,
+                )
                 db.add(session)
             else:
                 session.status = status
@@ -111,6 +117,7 @@ class DatabaseRepository:
             checkpoint = db.query(DBSessionCheckpoint).filter(DBSessionCheckpoint.session_id == session_id).first()
             return {
                 "id": session.id,
+                "conversation_id": session.conversation_id or session.id,
                 "goal_prompt": session.goal_prompt,
                 "status": session.status,
                 "is_paused": session.is_paused,
@@ -141,6 +148,7 @@ class DatabaseRepository:
             return [
                 {
                     "id": session.id,
+                    "conversation_id": session.conversation_id or session.id,
                     "goal_prompt": session.goal_prompt,
                     "status": session.status,
                     "is_paused": session.is_paused,
@@ -151,6 +159,62 @@ class DatabaseRepository:
                 }
                 for session, checkpoint_session_id in rows
             ]
+
+    @staticmethod
+    def _in_conversation(conversation_id: str):
+        # Sessions stored before conversations existed have no conversation id and stand alone.
+        return or_(DBSessionState.conversation_id == conversation_id, DBSessionState.id == conversation_id)
+
+    @staticmethod
+    def list_conversations(limit: int = 30) -> List[Dict[str, Any]]:
+        """Conversations, most recently used first, titled by their first question."""
+        key = func.coalesce(DBSessionState.conversation_id, DBSessionState.id)
+        with SessionLocal() as db:
+            groups = (
+                db.query(key, func.count(DBSessionState.id), func.max(DBSessionState.updated_at))
+                .group_by(key)
+                .order_by(func.max(DBSessionState.updated_at).desc())
+                .limit(limit)
+                .all()
+            )
+            firsts = db.query(DBSessionState.id, DBSessionState.goal_prompt).filter(
+                DBSessionState.id.in_([group[0] for group in groups])
+            )
+            titles = {row.id: row.goal_prompt for row in firsts}
+            return [
+                {
+                    "id": conversation_id,
+                    "title": titles.get(conversation_id, ""),
+                    "questions": count,
+                    "updated_at": updated_at.isoformat() if updated_at else None,
+                }
+                for conversation_id, count, updated_at in groups
+            ]
+
+    @staticmethod
+    def conversation_session_ids(conversation_id: str) -> List[str]:
+        """The sessions of a conversation, oldest first."""
+        with SessionLocal() as db:
+            rows = (
+                db.query(DBSessionState.id)
+                .filter(DatabaseRepository._in_conversation(conversation_id))
+                .order_by(DBSessionState.created_at)
+                .all()
+            )
+            return [row[0] for row in rows]
+
+    @staticmethod
+    def conversation_context(conversation_id: str) -> Optional[Dict[str, Any]]:
+        """What the next question may refer to: the context saved by the latest finished session."""
+        with SessionLocal() as db:
+            rows = (
+                db.query(DBSessionState.final_state)
+                .filter(DatabaseRepository._in_conversation(conversation_id), DBSessionState.final_state.isnot(None))
+                .order_by(DBSessionState.created_at.desc())
+                .limit(5)
+                .all()
+            )
+            return next((state["conversation"] for (state,) in rows if state and state.get("conversation")), None)
 
     @staticmethod
     def set_session_control(session_id: str, is_paused: Optional[bool] = None, is_cancelled: Optional[bool] = None):
@@ -552,7 +616,7 @@ class DatabaseRepository:
 
     @staticmethod
     def record_user_feedback(task_desc: str, tool_used: str, feedback: int, reward: float):
-        """3.9 Human Feedback Hook: Store user thumbs up/down (+1/-1) and update experience."""
+        """Store a user's thumbs up or down (+1/-1) as an experience."""
         with SessionLocal() as db:
             exp = DBExperience(task_desc=task_desc, tool_used=tool_used, reward=reward, user_feedback=feedback)
             db.add(exp)
@@ -612,22 +676,6 @@ class DatabaseRepository:
             return True
 
     # ── Policy decision log (for off-policy evaluation) ─────────────────
-    @staticmethod
-    def record_policy_decision(record: Dict[str, Any]) -> None:
-        with SessionLocal() as db:
-            if db.query(DBPolicyDecision.id).filter(DBPolicyDecision.runtime_key == record["runtime_key"]).first():
-                return
-            db.add(DBPolicyDecision(**record))
-            db.commit()
-
-    @staticmethod
-    def set_policy_reward(runtime_key: str, reward: float) -> None:
-        with SessionLocal() as db:
-            row = db.query(DBPolicyDecision).filter(DBPolicyDecision.runtime_key == runtime_key).first()
-            if row is not None:
-                row.reward = reward
-                db.commit()
-
     @staticmethod
     def list_policy_decisions(limit: int = 500) -> List[Dict[str, Any]]:
         with SessionLocal() as db:

@@ -15,12 +15,14 @@ import os
 import re
 import threading
 import uuid
+from itertools import chain, zip_longest
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from backend.agent.understanding.table_query import date_layout
 from backend.config.paths import data_path
 from backend.database.db import DatabaseRepository
-from backend.documents.relevance import passage_parts, split_sentences
+from backend.documents.relevance import answers_question, passage_parts, split_sentences
 from backend.memory.memory import VectorBackend, VectorStore
 
 DOCUMENT_TYPES = {".txt": "text/plain", ".md": "text/markdown", ".pdf": "application/pdf"}
@@ -123,6 +125,8 @@ class DocumentStore:
                 vectors = VectorStore(filepath=str(self.base_dir / "chunks.json"))
         self.vectors = vectors
         self._lock = threading.RLock()
+        self._examples: Tuple[Any, Dict[str, List[str]]] = (None, {})  # (document ids, example questions)
+        self._embed: Any = None  # the passage checker's embedding cache, made on first use
 
     # ── Ingestion ─────────────────────────────────────────────────────────
     def ingest(self, filename: str, data: bytes) -> Dict[str, Any]:
@@ -241,30 +245,63 @@ class DocumentStore:
         return matches
 
     def _attach_best_sentences(self, query: str, matches: List[Dict[str, Any]]) -> None:
-        """Add each passage's best-supporting sentence and its similarity to the query."""
+        """Add each passage's best sentence, its similarity, and how likely the passage answers the query."""
         encoder = getattr(self.vectors, "encoder", None)
         if encoder is None or not matches:
             return
-        sentences: List[str] = []
-        owners: List[int] = []
-        for index, match in enumerate(matches):
-            for sentence in split_sentences(passage_parts(match["text"])[2]):
-                sentences.append(sentence)
-                owners.append(index)
-        if not sentences:
-            return
-        vectors = encoder.encode([query, *sentences], normalize_embeddings=True)
-        scores = vectors[1:] @ vectors[0]
-        for index, match in enumerate(matches):
-            candidates = [
-                (float(score), text)
-                for score, text, owner in zip(scores, sentences, owners, strict=True)
-                if owner == index
-            ]
-            if candidates:
-                score, text = max(candidates)
-                match["sentence"] = text
-                match["sentence_score"] = round(score, 4)
+        from ml.answerability.model import Embedder, score_passages
+
+        if self._embed is None or self._embed.encoder is not encoder:
+            self._embed = Embedder(encoder)
+        vector = self._embed([query])[0]
+        scored = score_passages(query, matches, self._embed)
+        for match, (probability, answers, best) in zip(matches, scored, strict=True):
+            sentences = split_sentences(passage_parts(match["text"])[2])
+            if sentences:
+                match["sentence_score"] = round(float(max(self._embed(sentences) @ vector)), 4)
+            match["sentence"] = best
+            match["answer_score"] = round(probability, 4)
+            match["answers"] = answers
+
+    def catalog(self) -> Tuple[Dict[str, Dict[str, Any]], List[str]]:
+        """What the tables contain (by dataset name) and the names of the documents."""
+        keys = ("columns", "numeric_columns", "categories", "levels", "dates", "identifier")
+        datasets: Dict[str, Dict[str, Any]] = {}
+        names: List[str] = []
+        for record in self.list():
+            if record["kind"] == "dataset":
+                meta = self.dataset_meta(record)
+                datasets[record["name"]] = {key: meta.get(key) for key in keys}
+            else:
+                names.append(record["name"])
+        return datasets, names
+
+    def example_questions(self, document: Optional[str] = None, limit: int = 4) -> List[str]:
+        """Questions the documents answer, from their section headings, for suggestions."""
+        key = tuple(sorted(record["id"] for record in self.list("document")))
+        if self._examples[0] != key:
+            self._examples = (key, self._find_example_questions(limit) if key else {})
+        found = self._examples[1]
+        if document is not None:
+            return found.get(document, [])
+        # One from each document in turn, so every file is represented.
+        return [q for q in chain.from_iterable(zip_longest(*found.values())) if q][:limit]
+
+    def _find_example_questions(self, limit: int) -> Dict[str, List[str]]:
+        found: Dict[str, List[str]] = {}
+        for item in self.vectors.documents[:200]:
+            name = str((item.get("metadata") or {}).get("document", ""))
+            title, head, _ = passage_parts(item.get("text", ""))
+            section = head.rpartition(" > ")[2] if " > " in head else ""
+            questions = found.setdefault(name, [])
+            if not 3 < len(section) <= 60 or len(questions) >= limit:
+                continue
+            if section.split()[0] not in title.split():
+                section = section[:1].lower() + section[1:]
+            question = section[:1].upper() + section[1:] if section.endswith("?") else f"Tell me about {section}"
+            if question not in questions and answers_question(question, self.search(question, top_k=3)):
+                questions.append(question)
+        return found
 
     def has_documents(self) -> bool:
         return bool(DatabaseRepository.list_documents("document"))
@@ -273,13 +310,10 @@ class DocumentStore:
         path = self.datasets_dir / f"{dataset_name(name)}.csv"
         return path.read_text(encoding="utf-8") if path.exists() else None
 
-    def dataset_catalog(self) -> Dict[str, List[str]]:
-        return {record["name"]: record["meta"].get("columns", []) for record in self.list("dataset")}
-
     def dataset_meta(self, record: Dict[str, Any]) -> Dict[str, Any]:
         """A dataset's metadata, profiling the file for records stored before profiles existed."""
         meta = dict(record.get("meta") or {})
-        if "categories" not in meta or "levels" not in meta:
+        if any(key not in meta for key in ("categories", "levels", "dates")):
             text = self.dataset_text(record["name"])
             if text is not None:
                 rows = list(csv.reader(io.StringIO(text)))[1:]
@@ -295,6 +329,7 @@ def profile_columns(columns: List[str], rows: List[List[str]], numeric: List[str
     """
     categories: Dict[str, List[str]] = {}
     levels: Dict[str, List[float]] = {}
+    dates: Dict[str, str] = {}
     identifier: Optional[str] = None
     for index, column in enumerate(columns):
         if column in numeric:
@@ -305,12 +340,16 @@ def profile_columns(columns: List[str], rows: List[List[str]], numeric: List[str
                 levels[column] = sorted(numbers)
             continue
         values = [row[index].strip() for row in rows if index < len(row) and row[index].strip()]
+        layout = date_layout(values)
+        if layout:  # a date names a day, not a category or a row
+            dates[column] = layout
+            continue
         distinct = sorted(set(values))
         if identifier is None and values and len(distinct) == len(values):
             identifier = column
         if len(distinct) <= MAX_CATEGORY_VALUES:
             categories[column] = distinct
-    return {"categories": categories, "levels": levels, "identifier": identifier}
+    return {"categories": categories, "levels": levels, "dates": dates, "identifier": identifier}
 
 
 def _is_number(value: str) -> bool:

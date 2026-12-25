@@ -1,0 +1,37 @@
+{
+  "features": [
+    "sentence_in_context",
+    "subject_in_passage",
+    "lead_over_next"
+  ],
+  "mean": [
+    0.2585,
+    0.447496,
+    -0.092386
+  ],
+  "scale": [
+    0.170017,
+    0.199487,
+    0.170798
+  ],
+  "weights": [
+    1.181228,
+    0.91113,
+    1.812994
+  ],
+  "bias": -2.435126,
+  "thresholds": {
+    "subject_present": 0.88,
+    "subject_missing": 0.99
+  },
+  "held_out": {
+    "answerable": 145,
+    "unanswerable": 173,
+    "found": 86,
+    "false": 6,
+    "word_rule_found": 43,
+    "word_rule_false": 1,
+    "either_found": 86,
+    "either_false": 6
+  }
+}

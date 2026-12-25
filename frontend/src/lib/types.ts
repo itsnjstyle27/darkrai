@@ -89,6 +89,39 @@ export interface TaskView {
   reward?: number;
   awaiting_approval?: { tool: string; input_args: any } | null;
   awaiting_clarification?: Clarification | null;
+  /** What the person chose when asked, so the thread keeps showing it. */
+  chosen?: string[];
+}
+
+/** One part of an answer: the sentence, and the structured value behind it. */
+export interface AnswerItem {
+  /** number, name, table, list, record, passage, file, text or failure. */
+  kind: string;
+  text: string;
+  task_id?: string;
+  /** The question as it was understood, which differs from what was typed for a follow-up. */
+  question?: string;
+  status?: string;
+  tool?: string | null;
+  reading?: string;
+  notes?: string[];
+  title?: string;
+  headline?: string;
+  detail?: string;
+  unit?: string;
+  rows?: AnswerRow[];
+  items?: string[];
+  fields?: Array<{ label: string; value: unknown }>;
+  source?: { document: string; section?: string; url?: string };
+  passage?: string;
+  closest?: { document: string; text: string };
+}
+
+export interface AnswerRow {
+  label: string;
+  value: unknown;
+  /** Set when each row names a winner, such as the best product of each region. */
+  name?: string;
 }
 
 /** A question the agent asks instead of failing (misspelled column, vague "best", unknown value). */
@@ -98,8 +131,27 @@ export interface Clarification {
   kind: 'column' | 'direction' | 'value' | string;
 }
 
+export interface ConversationSummary {
+  id: string;
+  title: string;
+  questions: number;
+  updated_at: string | null;
+}
+
+export interface ConversationRecord {
+  id: string;
+  turns: Array<{ session_id: string; goal_prompt: string; status: SessionStatus; events: AgentEvent[] }>;
+}
+
+export interface Suggestions {
+  suggestions: string[];
+  datasets: string[];
+  documents: string[];
+}
+
 export interface SessionSummary {
   id: string;
+  conversation_id: string;
   goal_prompt: string;
   status: SessionStatus;
   is_paused: boolean;
@@ -205,8 +257,8 @@ export interface E2ETaskRow {
 }
 
 export interface HandwrittenRun {
-  set: 'set_1' | 'set_2';
-  stage: 'before_fixes' | 'after_fixes' | 'current';
+  set: 'set_1' | 'set_2' | 'set_4' | 'set_5';
+  stage: 'before_fixes' | 'after_fixes' | 'before_redesign' | 'after_redesign' | 'first_run' | 'current';
   blind: boolean;
   generated_at?: string;
   summary: E2ESummary;
@@ -267,6 +319,7 @@ export interface SystemStatus {
     approval_policy: string;
     language_mode?: string;
     language_model?: string | null;
+    math_model?: string | null;
     clarification_policy?: string;
     tools: string[];
   };

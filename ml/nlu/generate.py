@@ -24,12 +24,17 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from backend.agent.text_rules import normalize
+from ml.nlu import short_forms as S
 from ml.nlu import templates as T
 from ml.nlu.schema import FRAMES, format_context, words
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 HANDWRITTEN = DATA_DIR / "handwritten.txt"
-EVAL_TASK_FILES = sorted((Path(__file__).resolve().parents[2] / "experiments" / "tasks").glob("handwritten*.json"))
+_TASKS = Path(__file__).resolve().parents[2] / "experiments" / "tasks"
+EVAL_TASK_FILES = sorted([*_TASKS.glob("handwritten*.json"), *_TASKS.glob("natural*.json")])
+# How many examples each kind of question gets. Tables have an exact reader of their own
+# (backend/agent/understanding), so word problems and routing get the larger share.
+FRAME_SHARE = {"arith": 1.5, "doc": 2.6, "web": 1.8, "oos": 2.6, "list": 0.7, "seq": 0.6, "data": 0.7}
 _MARKER = re.compile(r"<(T|G|V|C)>(.*?)</\1>")
 _SLOT_OF = {"T": "TARGET", "G": "GROUP", "V": "VALUE", "C": "COND"}
 
@@ -159,6 +164,9 @@ def _arith_numbers(frame: str, rng: random.Random) -> Dict[str, float]:
     if frame == "arith.div_rev":
         a = rng.randint(2, 60)
         return {"a": a, "b": a * rng.randint(2, 120)}
+    if frame == "arith.pct_change":
+        a = rng.choice([40, 50, 80, 100, 200, 250, 500, 800, 1000, 2000, 12000, 25000, 60000])
+        return {"a": a, "b": max(1, a + a * rng.choice([-50, -25, -20, -10, 5, 10, 12, 20, 25, 30, 50, 100]) // 100)}
     if frame.startswith("arith.pct"):
         return {
             "p": rng.choice([5, 10, 12, 15, 18, 20, 25, 30, 40, 50, 60, 75]),
@@ -346,11 +354,17 @@ def random_context(rng: random.Random, pool: Sequence[T.Schema], include: Option
 # ── Generation ───────────────────────────────────────────────────────────────
 def _families() -> List[Tuple[str, List[Tuple[str, str]]]]:
     routing = (
-        [("doc.ask", text) for text in T.DOC]
-        + [("web.ask", text) for text in T.WEB]
-        + [("oos", text) for text in T.OOS]
+        [("doc.ask", text) for text in T.DOC + S.DOC]
+        + [("web.ask", text) for text in T.WEB + S.WEB]
+        + [("oos", text) for text in T.OOS + S.OOS]
     )
-    return [("arith", T.ARITH), ("list", T.LIST), ("seq", T.SEQ), ("data", T.DATA), ("route", routing)]
+    return [
+        ("arith", T.ARITH + S.ARITH),
+        ("list", T.LIST + S.LIST),
+        ("seq", T.SEQ + S.SEQ),
+        ("data", T.DATA + S.DATA),
+        ("route", routing),
+    ]
 
 
 def _templates_by_frame() -> Dict[str, List[Tuple[int, str]]]:
@@ -383,7 +397,30 @@ def _factory_for(frame: str, rng: random.Random, schema: Optional[T.Schema]) -> 
         assert schema is not None
         return _data_factory(schema, rng)
     topics = {"doc": T.DOC_TOPICS, "web": T.WEB_TOPICS, "oos": T.OOS_TOPICS}[family]
-    return _topic_factory(topics, rng)
+    extra = S.EXTRA_TOPICS[family]
+    return _topic_factory({key: values + extra.get(key, []) for key, values in topics.items()}, rng)
+
+
+_LEAD = re.compile(r"^(?:what (?:is|are|was)|find|calculate|compute|tell me|give me|show me|show)\s+", re.IGNORECASE)
+
+
+def casual(annotated: str, rng: random.Random) -> str:
+    """The same request typed in a hurry: no lead-in, loose punctuation, now and then a typo."""
+    text = annotated
+    if rng.random() < 0.3:
+        text = _LEAD.sub("", text)
+    if rng.random() < 0.4:
+        text = text.rstrip("?.! ")
+    if rng.random() < 0.3:
+        text = re.sub(r"\. (?=[A-Z])", ", ", text)
+    if rng.random() < 0.12:
+        plain = [m for m in re.finditer(r"(?<![<\w/])[a-z]{5,}(?![\w>])", text) if "<" not in text[: m.start()][-3:]]
+        if plain:
+            word = rng.choice(plain)
+            cut = rng.randrange(word.start() + 1, word.end() - 1)
+            swapped = text[cut + 1] + text[cut] if rng.random() < 0.5 else text[cut + 1]
+            text = text[:cut] + swapped + text[cut + 2 :]
+    return text
 
 
 def generate_examples(seed: int, per_frame: int, split: str) -> List[Example]:
@@ -402,7 +439,8 @@ def generate_examples(seed: int, per_frame: int, split: str) -> List[Example]:
             pool = [e for i, e in enumerate(entries) if is_held_out_template(i, len(entries))] or entries
             schemas = test_schemas if family == "data" else T.SCHEMAS
         made, attempts = 0, 0
-        while made < per_frame and attempts < per_frame * 20:
+        wanted = round(per_frame * FRAME_SHARE[family]) if split == "train" else per_frame
+        while made < wanted and attempts < wanted * 20:
             attempts += 1
             template_id, text = rng.choice(pool)
             if split == "test" and family == "data" and rng.random() < 0.5:
@@ -413,7 +451,7 @@ def generate_examples(seed: int, per_frame: int, split: str) -> List[Example]:
                 annotated = text.format_map(filled)
             except LookupError:
                 continue  # template needs a column this schema lacks
-            parsed = parse_annotated(annotated)
+            parsed = parse_annotated(casual(annotated, rng))
             if parsed is None:
                 continue
             raw, tokens, tags = parsed
@@ -494,7 +532,8 @@ def _content(masked: List[str]) -> set:
 def evaluation_prompts(files: Iterable[Path] = EVAL_TASK_FILES) -> List[str]:
     prompts: List[str] = []
     for path in files:
-        prompts += [task["prompt"] for task in json.loads(path.read_text(encoding="utf-8"))["tasks"]]
+        for task in json.loads(path.read_text(encoding="utf-8"))["tasks"]:
+            prompts += [*task.get("turns", []), task["prompt"]]
     return prompts
 
 

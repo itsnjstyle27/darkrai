@@ -1,8 +1,5 @@
 """
-Section 4: The Single Most Important New Demo.
-
-Demonstrates experimentally visible self-learning:
-Trace:
+Shows self-learning in one run:
   Task 1 -> state encoding -> tool probabilities -> selected tool -> observation
   -> evaluator -> reward -> memory store -> policy update
   -> Task 2 (similar task) -> new tool probabilities with measurable shift!
@@ -29,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 def run_learning_demo():
     print("======================================================================")
-    print("   DARKRAI: SELF-LEARNING PROOF DEMO (Section 4)")
+    print("   DARKRAI: SELF-LEARNING PROOF DEMO")
     print("   Proving Experience-Driven Measurable Policy Improvement")
     print("======================================================================\n")
 

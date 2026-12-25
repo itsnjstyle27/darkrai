@@ -27,14 +27,12 @@ from backend.agent.executor.argument_builder import (
     UNEXPRESSED_OPERATION,
     ArgumentProposal,
     BuildContext,
-    DatasetQuery,
     _bounds,
     _clean,
     _continuation,
     _split_steps,
     build_calculator_expression,
     build_search_query,
-    dataset_program,
     emit_list_program,
     factorial_program,
     fibonacci_program,
@@ -43,11 +41,14 @@ from backend.agent.executor.argument_builder import (
 from backend.agent.executor.clarify import Clarification, ClarificationNeeded, resolve_dataset
 from backend.agent.text_rules import (
     NUMBER_PATTERN,
+    RATE_QUESTION,
     REFERENCE_PATTERN,
     as_number_literal,
+    asks_for_a_total,
     longest_number_list,
     normalize,
 )
+from backend.agent.understanding.table_query import DatasetQuery, dataset_program
 from backend.tools.calculator import safe_arithmetic_eval
 from ml.nlu.schema import Frame, Span, format_context, words
 
@@ -101,6 +102,8 @@ _ARITH_FAMILY = {
     "pct_decrease": "pct",
     "ratio_pct": "pct",
     "ratio_pct_rev": "pct",
+    "pct_change": "pct",
+    "pct_base": "pct",
     "pow": "pow",
     "sqrt": "sqrt",
     "square": "square",
@@ -114,11 +117,9 @@ _ORDER_SYNTAX = [
 ]
 # A question that asks for a rate ("how many km per litre", "how many in each box",
 # "how much does each pay"); "if each costs 12" in a condition does not count.
-_RATE_QUESTION = (
-    r"\b(?:how many|how much|what)\b[^.?!]*"
-    r"\b(?:per\s+[a-z]+|in each|each (?:get|gets|pay|pays|receive|receives|have|has)|for each|apiece|for one)\b"
-)
 # Words that filter numbers; arithmetic frames have no condition slot to hold them.
+# "What percent did it fall by" expects 25, not -25.
+_FALLING = r"\b(?:drop(?:ped|s)?|fell|fall(?:en|s)?|decreas(?:e|ed|es)|declin(?:e|ed)|los[et]|loss|reduc(?:ed|tion)|less|down|off|discount|saved?)\b"
 _CONDITION_WORDS = r"\b(?:odd|even|primes?|greater than|less than|above|below|unique|duplicates?|distinct)\b"
 _LIST_CUES = {
     "sum": r"\b(?:sum|total|add up)\b",
@@ -261,7 +262,14 @@ class FrameCompiler:
                 "pow": f"{a} ** {b}",
                 "ratio_pct": f"{a} / {b} * 100",
             }[base]
-        elif op in ("pct_of", "pct_increase", "pct_decrease"):
+        elif op == "pct_change":
+            need(2)
+            old, new = values
+            if any(is_percent for _, is_percent in numbers) or float(old) == 0:
+                raise FrameDecline("A percentage change needs an old and a new value.")
+            falling = bool(re.search(_FALLING, head))
+            expression = f"({old} - {new}) / {old} * 100" if falling else f"({new} - {old}) / {old} * 100"
+        elif op in ("pct_of", "pct_increase", "pct_decrease", "pct_base"):
             need(2)
             percents = [value for value, is_percent in numbers if is_percent]
             others = [value for value, is_percent in numbers if not is_percent]
@@ -272,6 +280,7 @@ class FrameCompiler:
                 "pct_of": f"{p} / 100 * {b}",
                 "pct_increase": f"{b} * (1 + {p} / 100)",
                 "pct_decrease": f"{b} * (1 - {p} / 100)",
+                "pct_base": f"{b} / ({p} / 100)",
             }[op]
         elif op in ("sqrt", "square"):
             need(1)
@@ -629,14 +638,17 @@ def _check_cues(frame: Frame, head: str) -> None:
                 raise FrameDecline(
                     f"The wording fixes the order of the numbers ({required}), but the language model read {frame.frame}."
                 )
-        if _BETWEEN.search(head) and not re.search(r"\bdifference between\b", head):
+        # "The percent change from 8000 to 9200" names two values; it is not a range.
+        if op != "pct_change" and _BETWEEN.search(head) and not re.search(r"\bdifference between\b", head):
             raise FrameDecline("These numbers describe a range, not two values to combine.")
         if re.search(_CONDITION_WORDS, head):
             raise FrameDecline("The request filters numbers (a condition), which an arithmetic frame cannot express.")
-        if family == "mul" and re.search(_RATE_QUESTION, head):
+        if family == "mul" and re.search(RATE_QUESTION, head):
             raise FrameDecline(
                 "The question asks for an amount per unit or per person, which multiplication cannot give."
             )
+        if family == "div" and asks_for_a_total(head):
+            raise FrameDecline("The question asks for a total, which a division cannot give.")
     elif intent == "list":
         cued = {name for name, pattern in _LIST_CUES.items() if re.search(pattern, head)}
         allowed = _LIST_ALLOWED.get(op, {op})

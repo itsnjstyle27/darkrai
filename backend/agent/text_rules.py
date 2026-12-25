@@ -111,12 +111,21 @@ def words_to_numbers(text: str) -> str:
     return "".join(output)
 
 
-def normalize(text: str) -> str:
-    """Lowercase, convert number words, and strip thousands separators."""
-    value = words_to_numbers(text).lower()
+# 18,50,000: Indian digit grouping (two digits per group, then a final three).
+_INDIAN_GROUPING = re.compile(r"(?<![\d,])\d{1,2}(?:,\d{2})+,\d{3}(?![\d,])")
+
+
+def normalize_cased(text: str) -> str:
+    """Convert number words and strip digit separators, keeping the letters' case."""
+    value = words_to_numbers(text)
+    value = _INDIAN_GROUPING.sub(lambda match: match.group(0).replace(",", ""), value)
     value = re.sub(r"(?<=\d),(?=\d{3}\b)", "", value)
-    value = value.replace("×", " * ").replace("÷", " / ")
-    return value
+    return value.replace("×", " * ").replace("÷", " / ")
+
+
+def normalize(text: str) -> str:
+    """Lowercase, convert number words, and strip digit separators."""
+    return normalize_cased(text).lower()
 
 
 def numbers_in(text: str) -> List[float]:
@@ -134,6 +143,20 @@ def longest_number_list(text: str) -> Optional[List[float]]:
     if len(best) < 2:
         return None
     return [float(item) for item in best]
+
+
+# "How many does each get?", "per night?": an amount for one, which only a division gives.
+RATE_QUESTION = (
+    r"\b(?:how many|how much|what)\b[^.?!]*"
+    r"\b(?:per\s+[a-z]+|in each|each (?:get|gets|pay|pays|receive|receives|have|has)|for each|apiece|for one)\b"
+    r"|[,.;]\s*(?:per|each)(?:\s+[a-z]+)?\s*\??\s*$"
+)
+_TOTAL_QUESTION = re.compile(r"\b(?:in total|altogether|in all)\b[^,.;?!]*[?.!\s]*$")
+
+
+def asks_for_a_total(text: str) -> bool:
+    """ "5 boxes of 12, how many in total": never a division, unless a rate is given ("12 per box, how many boxes")."""
+    return bool(_TOTAL_QUESTION.search(text)) and not re.search(r"\b(?:per|each|every|average)\b", text)
 
 
 def as_number_literal(value: float) -> str:

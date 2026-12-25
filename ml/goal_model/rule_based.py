@@ -16,7 +16,6 @@ class RuleBasedGoalParser:
         self.last_output_repaired = False
         self.last_output_postprocessed = False
         self.last_recovered_fields: List[str] = []
-        self.last_raw_output = ""
 
     def parse_goal(self, text: str) -> Dict[str, Any]:
         s = normalize(text)

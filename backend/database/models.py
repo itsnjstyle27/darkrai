@@ -27,6 +27,8 @@ class DBSessionState(Base):
     __tablename__ = "sessions"
 
     id: Mapped[str] = mapped_column(String, primary_key=True)
+    # The id of the conversation's first session; follow-up questions share it.
+    conversation_id: Mapped[Optional[str]] = mapped_column(String, nullable=True, index=True)
     goal_prompt: Mapped[str] = mapped_column(Text, nullable=False)
     # running, interrupted, completed, paused, cancelled, failed
     status: Mapped[str] = mapped_column(String, default="running", index=True)
@@ -203,7 +205,7 @@ class DBDocument(Base):
 
 
 class DBModelVersion(Base):
-    """3.5 Model Registry schema."""
+    """One registered version of a trained model."""
 
     __tablename__ = "model_versions"
 

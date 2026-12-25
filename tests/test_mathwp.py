@@ -42,7 +42,7 @@ def test_solver_declines_instead_of_guessing():
     assert solve(problem, OTHER, 0.99).value is None
     assert "not confident" in solve(problem, "n1 - n2", 0.3).reason
     assert "negative" in solve(problem, "n2 - n1", 0.95).reason
-    assert "whole number" in solve(problem, "n2 / n1", 0.95, whole_counts=True).reason
+    assert "whole number" in solve(problem, "n1 / n2", 0.95, whole_counts=True).reason
     assert (
         "leaves n3 unused"
         in solve("Ann had 24 cakes, sold 9 and baked 5 pies. How many cakes are left?", "n1 - n2", 0.95).reason
@@ -76,3 +76,21 @@ def test_rate_answers_must_divide_the_right_units():
     mileage = "A car travels 360 km on 30 litres of fuel. How many km does it travel per litre?"
     assert "per litre" in solve(mileage, "n2 / n1", 0.95).reason
     assert solve(mileage, "n1 / n2", 0.95).value == 12
+
+
+def test_impossible_readings_of_short_problems_are_declined():
+    pages = "150 pages in 5 days, how many a day"
+    assert "cannot be" in solve(pages, "n2 / n1", 0.95).reason
+    assert solve(pages, "n1 / n2", 0.95).value == 30
+    assert "asks for a total" in solve("5 boxes of 12, how many in total", "n2 / n1", 0.95).reason
+    assert "amount for one" in solve("1200 for 3 nights, per night?", "n1 * n2", 0.95).reason
+    assert "none is marked" in solve("salary went from 400 to 460", "n1 / 100 * n2", 0.95).reason
+
+
+def test_every_arithmetic_frame_can_be_turned_into_training_problems():
+    # A frame added to the language model without a template here used to stop the training with a KeyError.
+    from ml.mathwp.train import synthetic_problems
+
+    problems = synthetic_problems()
+    assert len(problems) > 1000
+    assert all(problem.template for problem in problems)

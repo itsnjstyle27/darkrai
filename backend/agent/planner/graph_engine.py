@@ -67,9 +67,3 @@ class TaskGraphEngine:
             ]
             for task in self.tasks.values()
         )
-
-    def build_from_dict(self, tasks_data: List[dict]):
-        for t_data in tasks_data:
-            task = Task(**t_data)
-            self.add_task(task)
-        self._evaluate_readiness()

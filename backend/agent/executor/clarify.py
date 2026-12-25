@@ -47,6 +47,8 @@ class Clarification:
         if option not in self.replacements:
             return None
         find, replace = self.replacements[option]
+        if not find:  # the question left something out: the answer is added at the end
+            return f"{text.rstrip(' ?.!')}{replace}"
         rewritten, count = re.subn(rf"\b{re.escape(find)}\b", replace, text, count=1, flags=re.IGNORECASE)
         return rewritten if count else None
 

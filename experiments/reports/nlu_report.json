@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "experiment": "darkrai_nlu",
-  "generated_at": "2026-10-09T19:58:42.682966+00:00",
+  "generated_at": "2026-12-24T19:27:35.796957+00:00",
   "config": {
     "seed": 13,
     "epochs": 4,
@@ -10,16 +10,16 @@
   },
   "corpus": {
     "train": {
-      "examples": 6901,
-      "frames": 49
+      "examples": 7719,
+      "frames": 51
     },
     "dev": {
-      "examples": 748,
-      "frames": 49
+      "examples": 839,
+      "frames": 51
     },
     "test_generated": {
-      "examples": 1470,
-      "frames": 49
+      "examples": 1530,
+      "frames": 51
     },
     "dev_handwritten": {
       "examples": 39,
@@ -29,691 +29,770 @@
   "decontamination": {
     "structure_threshold": 0.85,
     "content_threshold": 0.6,
-    "evaluation_prompts": 130,
-    "dropped": 841,
+    "evaluation_prompts": 348,
+    "dropped": 595,
     "sample": [
       {
-        "example": "What is 20 per cent of 500?",
-        "prompt": "What is 25 percent of 840?",
-        "similarity": 1.0
-      },
-      {
-        "example": "What is the factorial of 4?",
-        "prompt": "What is the factorial of 6?",
-        "similarity": 1.0
-      },
-      {
-        "example": "What is the factorial of six?",
-        "prompt": "What is the factorial of 6?",
-        "similarity": 1.0
-      },
-      {
-        "example": "Find the sum of 83, 47, 73, 57, 1, 62, 63, 7",
-        "prompt": "Find the sum of 345, 655 and 1000",
-        "similarity": 1.0
-      },
-      {
-        "example": "What is the square root of 4624?",
-        "prompt": "What is the square root of 1764?",
-        "similarity": 1.0
-      },
-      {
-        "example": "What is the factorial of 10?",
-        "prompt": "What is the factorial of 6?",
-        "similarity": 1.0
-      },
-      {
-        "example": "What is the range of 32, 60, 98, 28, 53, 81 and 21?",
-        "prompt": "What is the range of 14, 3, 27, 9, 21?",
-        "similarity": 1.0
-      },
-      {
-        "example": "Find the population standard deviation of 65, 59, 23, 63, 17 and 7",
-        "prompt": "Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
-        "similarity": 1.0
-      },
-      {
-        "example": "What percent is 20 of 25?",
-        "prompt": "What is 25 percent of 840?",
+        "example": "Is 440 prime?",
+        "prompt": "is 97 prime",
         "similarity": 0.857
       },
       {
-        "example": "What is the smallest of 32, 40, 98, 8, 1 and 1?",
-        "prompt": "What is the smallest of 44, 17, 93, 8, 61?",
-        "similarity": 1.0
-      },
-      {
-        "example": "Find the sum of 85 32 78 34 81",
+        "example": "the sum of 32, 57, 81, 3, 42, 17",
         "prompt": "Find the sum of 345, 655 and 1000",
+        "similarity": 0.889
+      },
+      {
+        "example": "Sort 84, 37, 41, 23, 69 and 6",
+        "prompt": "sort 9 2 7 4",
         "similarity": 1.0
       },
       {
-        "example": "What is the range of 8, 8, 99, 4, 59, 91, 84, 80?",
-        "prompt": "What is the range of 14, 3, 27, 9, 21?",
-        "similarity": 1.0
-      },
-      {
-        "example": "What is the average of 2, 69, 31, 79, 15, 23, 90?",
+        "example": "What is the average of 2, 13, 81, 91, 73?",
         "prompt": "What is the average of 12, 18, 24 and 30?",
         "similarity": 1.0
       },
       {
-        "example": "What percent is 87 of 120?",
+        "example": "What is the square root of 784",
+        "prompt": "What is the square root of 1764?",
+        "similarity": 0.933
+      },
+      {
+        "example": "20% off 400",
+        "prompt": "15% off 2400",
+        "similarity": 1.0
+      },
+      {
+        "example": "Find 60 percent of 12,000",
+        "prompt": "Find 30 percent of 750",
+        "similarity": 1.0
+      },
+      {
+        "example": "the population standard deviation of 25, 6, 87, 76",
+        "prompt": "Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
+        "similarity": 0.923
+      },
+      {
+        "example": "5% tip on 40000",
+        "prompt": "10% tip on 1240",
+        "similarity": 1.0
+      },
+      {
+        "example": "Tell me if 237 is prime",
+        "prompt": "Tell me if 91 is prime",
+        "similarity": 1.0
+      },
+      {
+        "example": "if 520 is prime",
+        "prompt": "Check if 57 is prime",
+        "similarity": 0.889
+      },
+      {
+        "example": "What percent is 39 of 120?",
         "prompt": "What is 25 percent of 840?",
         "similarity": 0.857
       },
       {
-        "example": "What is the smallest of 91, 48, 51, 13?",
-        "prompt": "What is the smallest of 44, 17, 93, 8, 61?",
+        "example": "What is the average of 31, 1 and 23?",
+        "prompt": "What is the average of 12, 18, 24 and 30?",
         "similarity": 1.0
       },
       {
-        "example": "Add 93 89 13 19 97 93 71",
+        "example": "Add 2 and 5",
         "prompt": "Add 1250, 3400 and 975",
         "similarity": 1.0
       },
       {
-        "example": "What is the square root of 6561?",
-        "prompt": "What is the square root of 1764?",
+        "example": "is 285 a prime",
+        "prompt": "is 97 prime",
+        "similarity": 0.857
+      },
+      {
+        "example": "What do you get when 68 is multiplied by 229",
+        "prompt": "What do you get when 9 is multiplied by 13?",
+        "similarity": 0.952
+      },
+      {
+        "example": "Sort 66, 73, 75, 29, 21, 33, 10",
+        "prompt": "sort 9 2 7 4",
         "similarity": 1.0
       },
       {
-        "example": "What is the smallest of 93 61 70 32 20 22?",
-        "prompt": "What is the smallest of 44, 17, 93, 8, 61?",
+        "example": "is 275 a prime",
+        "prompt": "is 97 prime",
+        "similarity": 0.857
+      },
+      {
+        "example": "Tell me if 173 is prime",
+        "prompt": "Tell me if 91 is prime",
         "similarity": 1.0
       },
       {
-        "example": "Find the population standard deviation of 62, 59, 8, 65, 86, 84, 44",
-        "prompt": "Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9",
-        "similarity": 1.0
-      },
-      {
-        "example": "Find the sum of 15 78 22 93 90 7 43",
-        "prompt": "Find the sum of 345, 655 and 1000",
+        "example": "Subtract 449 from 798",
+        "prompt": "Subtract 389 from 1000",
         "similarity": 1.0
       }
     ]
   },
   "models": {
     "tfidf_logreg": {
-      "train_seconds": 19.9,
+      "train_seconds": 34.5,
       "dev": {
-        "examples": 748,
-        "frame_accuracy": 1.0,
-        "intent_accuracy": 1.0,
-        "slot_precision": 0.9667,
-        "slot_recall": 0.982,
-        "slot_f1": 0.9743,
-        "exact_match": 0.9813,
+        "examples": 839,
+        "frame_accuracy": 0.9857,
+        "intent_accuracy": 0.994,
+        "slot_precision": 0.9527,
+        "slot_recall": 0.9587,
+        "slot_f1": 0.9557,
+        "exact_match": 0.9654,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 1.0
+            "accuracy": 0.9857
           },
           {
             "threshold": 0.5,
-            "coverage": 0.9987,
-            "accuracy": 1.0
+            "coverage": 0.969,
+            "accuracy": 0.9975
           },
           {
             "threshold": 0.7,
-            "coverage": 0.996,
+            "coverage": 0.9333,
             "accuracy": 1.0
           },
           {
             "threshold": 0.9,
-            "coverage": 0.889,
+            "coverage": 0.7652,
             "accuracy": 1.0
-          }
-        ],
-        "frame_errors_sample": []
-      },
-      "test_generated": {
-        "examples": 1470,
-        "frame_accuracy": 0.732,
-        "intent_accuracy": 0.9143,
-        "slot_precision": 0.843,
-        "slot_recall": 0.8493,
-        "slot_f1": 0.8462,
-        "exact_match": 0.6653,
-        "coverage": [
-          {
-            "threshold": 0.0,
-            "coverage": 1.0,
-            "accuracy": 0.732
-          },
-          {
-            "threshold": 0.5,
-            "coverage": 0.6605,
-            "accuracy": 0.8754
-          },
-          {
-            "threshold": 0.7,
-            "coverage": 0.5782,
-            "accuracy": 0.9329
-          },
-          {
-            "threshold": 0.9,
-            "coverage": 0.5129,
-            "accuracy": 0.9788
           }
         ],
         "frame_errors_sample": [
           {
-            "text": "The population of 2500 grows by 18%. What is it now?",
-            "gold": "arith.pct_increase",
-            "predicted": "web.ask",
-            "confidence": 0.491
+            "text": "469 cartons of 323 chairs, how many chairs",
+            "gold": "arith.mul",
+            "predicted": "arith.div_rev",
+            "confidence": 0.463
           },
           {
-            "text": "Weekly sales were 68, 35, 37. What were the total sales?",
-            "gold": "list.sum",
+            "text": "the meian price for each warehouse",
+            "gold": "data.median",
             "predicted": "data.sum",
+            "confidence": 0.311
+          },
+          {
+            "text": "the largst of 91 15 73 10?",
+            "gold": "list.max",
+            "predicted": "web.ask",
+            "confidence": 0.079
+          },
+          {
+            "text": "nine",
+            "gold": "seq.factorial",
+            "predicted": "arith.mul",
+            "confidence": 0.264
+          },
+          {
+            "text": "10 percent of 100?",
+            "gold": "arith.pct_of",
+            "predicted": "arith.ratio_pct",
+            "confidence": 0.59
+          },
+          {
+            "text": "Find the leat enrolment per subject",
+            "gold": "data.min",
+            "predicted": "data.max",
+            "confidence": 0.397
+          },
+          {
+            "text": "Which city brought in the sallest overall footfall",
+            "gold": "data.argmin_total",
+            "predicted": "data.argmax_total",
             "confidence": 0.487
           },
           {
-            "text": "The population of 200 grows by 12 per cent. What is it now?",
-            "gold": "arith.pct_increase",
-            "predicted": "web.ask",
-            "confidence": 0.422
+            "text": "pirmes under 172",
+            "gold": "seq.primes",
+            "predicted": "oos",
+            "confidence": 0.146
           },
           {
-            "text": "For 56 team members, a meal costs 3752 euros in total. What is the cost per person?",
+            "text": "9 classmates, 36 cupcakes, how many each",
             "gold": "arith.div_rev",
-            "predicted": "data.sum",
-            "confidence": 0.231
+            "predicted": "arith.div",
+            "confidence": 0.642
           },
           {
-            "text": "Remove duplicates from 1, 63, 32, 80, 35, 14, 77, 65",
-            "gold": "list.filter",
-            "predicted": "list.sort_asc",
-            "confidence": 0.147
-          },
-          {
-            "text": "A plane goes 1,845 km on 45 litres of diesel. How many km does it go per litre?",
+            "text": "the ratoi of 4,080 to 48?",
             "gold": "arith.div",
-            "predicted": "arith.div_rev",
-            "confidence": 0.458
+            "predicted": "doc.ask",
+            "confidence": 0.095
           },
           {
-            "text": "A shop sold 17 pizzas on Monday and 203 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "arith.sub_rev",
-            "confidence": 0.196
+            "text": "In which depot is the mean fuel cost lowets?",
+            "gold": "data.argmin_mean",
+            "predicted": "data.argmax_mean",
+            "confidence": 0.428
           },
           {
-            "text": "For 6 friends, a meal costs 630 euros in total. What is the cost per person?",
-            "gold": "arith.div_rev",
-            "predicted": "arith.mul",
-            "confidence": 0.235
+            "text": "eleven",
+            "gold": "seq.factorial",
+            "predicted": "oos",
+            "confidence": 0.099
+          }
+        ]
+      },
+      "test_generated": {
+        "examples": 1530,
+        "frame_accuracy": 0.7183,
+        "intent_accuracy": 0.9183,
+        "slot_precision": 0.797,
+        "slot_recall": 0.7204,
+        "slot_f1": 0.7568,
+        "exact_match": 0.6124,
+        "coverage": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy": 0.7183
           },
           {
-            "text": "A shop sold 2 seed packets on Monday and 9 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "data.sum",
-            "confidence": 0.188
+            "threshold": 0.5,
+            "coverage": 0.6288,
+            "accuracy": 0.8399
           },
           {
-            "text": "What is the median of 8, 68, 96?",
-            "gold": "list.median",
-            "predicted": "data.median",
-            "confidence": 0.973
+            "threshold": 0.7,
+            "coverage": 0.451,
+            "accuracy": 0.9188
           },
           {
-            "text": "A shop sold 26 seed packets on Monday and 690 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "data.sum",
-            "confidence": 0.197
+            "threshold": 0.9,
+            "coverage": 0.2863,
+            "accuracy": 1.0
+          }
+        ],
+        "frame_errors_sample": [
+          {
+            "text": "saved 1000 rupees, thats 40 percent of my income, income?",
+            "gold": "arith.pct_base",
+            "predicted": "arith.pct_of",
+            "confidence": 0.609
           },
           {
-            "text": "A shop sold 4 stickers on Monday and 40 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "data.sum",
-            "confidence": 0.19
+            "text": "sqrt 766",
+            "gold": "arith.sqrt",
+            "predicted": "oos",
+            "confidence": 0.175
           },
           {
-            "text": "Dev earned 2016 euros in 28 months. How much is that per month?",
-            "gold": "arith.div",
-            "predicted": "arith.div_rev",
-            "confidence": 0.332
-          },
-          {
-            "text": "A brick was bought for 5 dollars and sold for 25 dollars. What was the profit?",
+            "text": "meter reading from 947 to 1387, units used",
             "gold": "arith.sub_rev",
-            "predicted": "arith.add",
-            "confidence": 0.112
+            "predicted": "arith.sub",
+            "confidence": 0.135
           },
           {
-            "text": "Which hotel recorded the largest rating in the hotels data?",
-            "gold": "data.argmax_row",
-            "predicted": "data.max",
-            "confidence": 0.75
+            "text": "36 hours for 3,024 km, speed",
+            "gold": "arith.div_rev",
+            "predicted": "arith.div",
+            "confidence": 0.546
+          },
+          {
+            "text": "used 14 of 16, how many left",
+            "gold": "arith.sub_rev",
+            "predicted": "arith.sub",
+            "confidence": 0.624
+          },
+          {
+            "text": "50 last year and 25 this year, percentage increase",
+            "gold": "arith.pct_change",
+            "predicted": "arith.sub_rev",
+            "confidence": 0.403
+          },
+          {
+            "text": "What is the combined occupancy of hotels with rooms under 50000",
+            "gold": "data.sum",
+            "predicted": "data.count",
+            "confidence": 0.338
+          },
+          {
+            "text": "98 16 7 in order, small to big",
+            "gold": "list.sort_asc",
+            "predicted": "list.sort_desc",
+            "confidence": 0.236
+          },
+          {
+            "text": "5 percent gst on 5,000, how much tax",
+            "gold": "arith.pct_of",
+            "predicted": "arith.pct_increase",
+            "confidence": 0.476
+          },
+          {
+            "text": "Remove duplicates from 2, 29, 79, 98, 53, 80",
+            "gold": "list.filter",
+            "predicted": "list.top_k",
+            "confidence": 0.138
+          },
+          {
+            "text": "15/50 as a percentage",
+            "gold": "arith.ratio_pct",
+            "predicted": "arith.ratio_pct_rev",
+            "confidence": 0.77
+          },
+          {
+            "text": "87, 2, 26, 71, 13, 63, 46 in order, small to big",
+            "gold": "list.sort_asc",
+            "predicted": "list.sort_desc",
+            "confidence": 0.246
+          },
+          {
+            "text": "pay went 12,000 to 10800, percent raise",
+            "gold": "arith.pct_change",
+            "predicted": "arith.pct_increase",
+            "confidence": 0.37
+          },
+          {
+            "text": "One cupcake costs six rupees. What is the price of 10 cupcakes?",
+            "gold": "arith.mul",
+            "predicted": "arith.div",
+            "confidence": 0.41
+          },
+          {
+            "text": "14/100 as a percentage",
+            "gold": "arith.ratio_pct",
+            "predicted": "arith.ratio_pct_rev",
+            "confidence": 0.761
           }
         ]
       },
       "dev_handwritten": {
         "examples": 39,
-        "frame_accuracy": 0.7436,
+        "frame_accuracy": 0.7179,
         "intent_accuracy": 0.9231,
-        "slot_precision": 0.8095,
-        "slot_recall": 0.8095,
-        "slot_f1": 0.8095,
+        "slot_precision": 0.7619,
+        "slot_recall": 0.7619,
+        "slot_f1": 0.7619,
         "exact_match": 0.6154,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 0.7436
+            "accuracy": 0.7179
           },
           {
             "threshold": 0.5,
-            "coverage": 0.7179,
-            "accuracy": 0.8214
+            "coverage": 0.6923,
+            "accuracy": 0.7778
           },
           {
             "threshold": 0.7,
-            "coverage": 0.5385,
-            "accuracy": 0.8571
+            "coverage": 0.5128,
+            "accuracy": 0.9
           },
           {
             "threshold": 0.9,
             "coverage": 0.2564,
-            "accuracy": 0.9
+            "accuracy": 0.8
           }
         ],
         "frame_errors_sample": [
           {
+            "text": "If a printer prints 30 pages a minute, how many pages does it print in 15 minutes?",
+            "gold": "arith.mul",
+            "predicted": "arith.div",
+            "confidence": 0.534
+          },
+          {
             "text": "Work out 64 lots of 25",
             "gold": "arith.mul",
-            "predicted": "seq.factorial",
-            "confidence": 0.264
+            "predicted": "arith.ratio_pct",
+            "confidence": 0.165
           },
           {
             "text": "What do I get if I add 78 to 156?",
             "gold": "arith.add",
             "predicted": "doc.ask",
-            "confidence": 0.246
+            "confidence": 0.561
           },
           {
             "text": "Deduct 45 from 300",
             "gold": "arith.sub_rev",
-            "predicted": "arith.mul",
-            "confidence": 0.134
-          },
-          {
-            "text": "A ribbon of 150 cm is cut into 6 equal parts. How long is each part?",
-            "gold": "arith.div",
-            "predicted": "arith.div_rev",
-            "confidence": 0.236
+            "predicted": "arith.pct_change",
+            "confidence": 0.161
           },
           {
             "text": "A press printed 1,200 pages in 40 minutes. How many pages per minute is that?",
             "gold": "arith.div",
             "predicted": "arith.div_rev",
-            "confidence": 0.646
+            "confidence": 0.625
           },
           {
             "text": "What percentage of 80 is 20?",
             "gold": "arith.ratio_pct_rev",
             "predicted": "arith.ratio_pct",
-            "confidence": 0.877
+            "confidence": 0.93
           },
           {
             "text": "Which number multiplied by itself gives 2,025?",
             "gold": "arith.sqrt",
             "predicted": "arith.square",
-            "confidence": 0.928
+            "confidence": 0.907
           },
           {
-            "text": "Generate 7 Fibonacci numbers",
-            "gold": "seq.fib_list",
-            "predicted": "seq.fib_sum",
-            "confidence": 0.612
+            "text": "What do 12, 15, 18 and 21 add up to?",
+            "gold": "list.sum",
+            "predicted": "arith.pct_increase",
+            "confidence": 0.363
+          },
+          {
+            "text": "Put 77, 12, 45, 3 from lowest to highest",
+            "gold": "list.sort_asc",
+            "predicted": "list.top_k",
+            "confidence": 0.24
           },
           {
             "text": "Prime numbers less than 40, please",
             "gold": "seq.primes",
             "predicted": "list.filter",
-            "confidence": 0.844
+            "confidence": 0.628
           },
           {
             "text": "In which ward is the average stay longest?",
             "gold": "data.argmax_mean",
             "predicted": "data.argmin_mean",
-            "confidence": 0.368
+            "confidence": 0.465
           }
         ]
       }
     },
     "minilm_frozen": {
-      "train_seconds": 1314.6,
+      "train_seconds": 1977.2,
       "history": [
         {
           "epoch": 1,
-          "loss": 4.0351,
-          "seconds": 332.8,
+          "loss": 4.0085,
+          "seconds": 373.9,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 0.6484,
-            "intent_accuracy": 0.9171,
-            "slot_precision": 0.5767,
-            "slot_recall": 0.3896,
-            "slot_f1": 0.4651,
-            "exact_match": 0.3824
+            "examples": 839,
+            "frame_accuracy": 0.5042,
+            "intent_accuracy": 0.6877,
+            "slot_precision": 0.4248,
+            "slot_recall": 0.1524,
+            "slot_f1": 0.2243,
+            "exact_match": 0.4446
           }
         },
         {
           "epoch": 2,
-          "loss": 2.5611,
-          "seconds": 245.3,
+          "loss": 2.6648,
+          "seconds": 393.8,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 0.7955,
-            "intent_accuracy": 0.9479,
-            "slot_precision": 0.6836,
-            "slot_recall": 0.545,
-            "slot_f1": 0.6065,
-            "exact_match": 0.5588
+            "examples": 839,
+            "frame_accuracy": 0.6377,
+            "intent_accuracy": 0.8153,
+            "slot_precision": 0.6224,
+            "slot_recall": 0.3873,
+            "slot_f1": 0.4775,
+            "exact_match": 0.5304
           }
         },
         {
           "epoch": 3,
-          "loss": 2.1427,
-          "seconds": 342.7,
+          "loss": 2.2936,
+          "seconds": 829.0,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 0.8182,
-            "intent_accuracy": 0.9519,
-            "slot_precision": 0.7224,
-            "slot_recall": 0.6329,
-            "slot_f1": 0.6747,
-            "exact_match": 0.6016
+            "examples": 839,
+            "frame_accuracy": 0.6841,
+            "intent_accuracy": 0.8522,
+            "slot_precision": 0.6728,
+            "slot_recall": 0.4635,
+            "slot_f1": 0.5489,
+            "exact_match": 0.5721
           }
         },
         {
           "epoch": 4,
-          "loss": 1.983,
-          "seconds": 338.0,
+          "loss": 2.1438,
+          "seconds": 263.5,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 0.8342,
-            "intent_accuracy": 0.9505,
-            "slot_precision": 0.7203,
-            "slot_recall": 0.6554,
-            "slot_f1": 0.6863,
-            "exact_match": 0.6243
+            "examples": 839,
+            "frame_accuracy": 0.6961,
+            "intent_accuracy": 0.8641,
+            "slot_precision": 0.6771,
+            "slot_recall": 0.4794,
+            "slot_f1": 0.5613,
+            "exact_match": 0.584
           }
         }
       ],
       "dev": {
-        "examples": 748,
-        "frame_accuracy": 0.8342,
-        "intent_accuracy": 0.9505,
-        "slot_precision": 0.7203,
-        "slot_recall": 0.6554,
-        "slot_f1": 0.6863,
-        "exact_match": 0.6243,
+        "examples": 839,
+        "frame_accuracy": 0.6961,
+        "intent_accuracy": 0.8641,
+        "slot_precision": 0.6771,
+        "slot_recall": 0.4794,
+        "slot_f1": 0.5613,
+        "exact_match": 0.584,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 0.8342
+            "accuracy": 0.6961
           },
           {
             "threshold": 0.5,
-            "coverage": 0.1511,
-            "accuracy": 0.9823
+            "coverage": 0.1359,
+            "accuracy": 1.0
           },
           {
             "threshold": 0.7,
-            "coverage": 0.0842,
+            "coverage": 0.0584,
             "accuracy": 1.0
           },
           {
             "threshold": 0.9,
-            "coverage": 0.0254,
+            "coverage": 0.0131,
             "accuracy": 1.0
           }
         ],
         "frame_errors_sample": [
           {
-            "text": "Order these from low to high: 6, 53, 54",
-            "gold": "list.sort_asc",
-            "predicted": "list.sort_desc",
-            "confidence": 0.196
-          },
-          {
-            "text": "How much weight did the Healthone insurer record?",
+            "text": "Give me the overall profit for Jaipur",
             "gold": "data.sum",
-            "predicted": "data.lookup",
-            "confidence": 0.052
+            "predicted": "arith.pct_increase",
+            "confidence": 0.083
           },
           {
-            "text": "How much less is 201 than 1176?",
-            "gold": "arith.sub_rev",
-            "predicted": "arith.sub",
-            "confidence": 0.048
-          },
-          {
-            "text": "List the values above 11 in 46 15 28",
-            "gold": "list.filter",
-            "predicted": "list.sort_asc",
-            "confidence": 0.131
-          },
-          {
-            "text": "Determine if 208 is prime or not",
-            "gold": "seq.is_prime",
-            "predicted": "seq.primes",
-            "confidence": 0.395
-          },
-          {
-            "text": "What is three plus 8?",
-            "gold": "arith.add",
-            "predicted": "arith.pow",
-            "confidence": 0.244
-          },
-          {
-            "text": "Add up 6, 68, 4, 2 and 90",
-            "gold": "list.sum",
-            "predicted": "list.sort_asc",
-            "confidence": 0.148
-          },
-          {
-            "text": "Take 4966 away from 5,230",
-            "gold": "arith.sub_rev",
-            "predicted": "arith.div_rev",
-            "confidence": 0.06
-          },
-          {
-            "text": "Take 124 away from 636",
-            "gold": "arith.sub_rev",
-            "predicted": "list.sort_asc",
-            "confidence": 0.072
-          },
-          {
-            "text": "Show the delay of SK404",
-            "gold": "data.lookup",
-            "predicted": "oos",
-            "confidence": 0.125
-          },
-          {
-            "text": "Which depot brought in the highest total mileage?",
-            "gold": "data.argmax_total",
-            "predicted": "data.argmax_row",
-            "confidence": 0.112
-          },
-          {
-            "text": "A truck moves at 460 km per hour. How far does it go in 1197 hours?",
+            "text": "72 classmates paying 664 rupees each",
             "gold": "arith.mul",
-            "predicted": "arith.div_rev",
-            "confidence": 0.172
+            "predicted": "arith.sub",
+            "confidence": 0.076
           },
           {
-            "text": "Who has the lowest shipping cost?",
-            "gold": "data.argmin_row",
-            "predicted": "data.argmin_total",
-            "confidence": 0.159
-          },
-          {
-            "text": "Tell me the delay for JS303 in the flights data",
-            "gold": "data.lookup",
+            "text": "target nine, reached 7, gap",
+            "gold": "arith.sub",
             "predicted": "oos",
+            "confidence": 0.079
+          },
+          {
+            "text": "How many numbers are three in 87, 39, 17, 29",
+            "gold": "list.count",
+            "predicted": "list.top_k",
+            "confidence": 0.066
+          },
+          {
+            "text": "need 359, have 36, how much shrt",
+            "gold": "arith.sub",
+            "predicted": "arith.mul",
+            "confidence": 0.096
+          },
+          {
+            "text": "Find the maimum of 39, 3, 53, 16, 71, 68, 27",
+            "gold": "list.max",
+            "predicted": "list.median",
+            "confidence": 0.062
+          },
+          {
+            "text": "Give me the 2 largest numbesr from 73, 80, 73, 72, 75, 97, 70",
+            "gold": "list.top_k",
+            "predicted": "list.max",
             "confidence": 0.081
           },
           {
-            "text": "What are the top 3 values in 5 6 12?",
-            "gold": "list.top_k",
-            "predicted": "data.argmax_mean",
-            "confidence": 0.098
+            "text": "100 less 30%",
+            "gold": "arith.pct_decrease",
+            "predicted": "arith.ratio_pct",
+            "confidence": 0.077
+          },
+          {
+            "text": "avg reorder level Indore",
+            "gold": "data.mean",
+            "predicted": "oos",
+            "confidence": 0.087
+          },
+          {
+            "text": "add 10% to 2,500",
+            "gold": "arith.pct_increase",
+            "predicted": "arith.ratio_pct",
+            "confidence": 0.058
+          },
+          {
+            "text": "What is the total passengers in the flights dataset?",
+            "gold": "data.sum",
+            "predicted": "doc.ask",
+            "confidence": 0.055
+          },
+          {
+            "text": "Which of 64, 17, 99, 71, 39, 59 and 54 are prime?",
+            "gold": "list.filter",
+            "predicted": "seq.primes",
+            "confidence": 0.096
+          },
+          {
+            "text": "Which subject brought in the highset total fee?",
+            "gold": "data.argmax_total",
+            "predicted": "doc.ask",
+            "confidence": 0.072
+          },
+          {
+            "text": "Which city has the fewest employees?",
+            "gold": "data.argmin_total",
+            "predicted": "data.argmin_row",
+            "confidence": 0.084
+          },
+          {
+            "text": "Daily visitors were 83, 73, 15, 11, What was the mean?",
+            "gold": "list.mean",
+            "predicted": "arith.add",
+            "confidence": 0.053
           }
         ]
       },
       "test_generated": {
-        "examples": 1470,
-        "frame_accuracy": 0.634,
-        "intent_accuracy": 0.9211,
-        "slot_precision": 0.666,
-        "slot_recall": 0.4197,
-        "slot_f1": 0.5149,
-        "exact_match": 0.4571,
+        "examples": 1530,
+        "frame_accuracy": 0.5078,
+        "intent_accuracy": 0.7712,
+        "slot_precision": 0.741,
+        "slot_recall": 0.2783,
+        "slot_f1": 0.4047,
+        "exact_match": 0.3758,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 0.634
+            "accuracy": 0.5078
           },
           {
             "threshold": 0.5,
-            "coverage": 0.1177,
-            "accuracy": 0.9075
+            "coverage": 0.0758,
+            "accuracy": 0.9052
           },
           {
             "threshold": 0.7,
-            "coverage": 0.0544,
-            "accuracy": 0.975
+            "coverage": 0.034,
+            "accuracy": 1.0
           },
           {
             "threshold": 0.9,
-            "coverage": 0.0143,
+            "coverage": 0.0072,
             "accuracy": 1.0
           }
         ],
         "frame_errors_sample": [
           {
-            "text": "Which crop accounts for the most rainfall in the farms data?",
-            "gold": "data.argmax_total",
-            "predicted": "data.distinct",
-            "confidence": 0.082
-          },
-          {
-            "text": "Weekly sales were 68, 35, 37. What were the total sales?",
+            "text": "Weekly sales were 35, 73, 40, 52, 85, 51, 45, What were the total sales",
             "gold": "list.sum",
-            "predicted": "list.mean",
-            "confidence": 0.052
+            "predicted": "arith.add",
+            "confidence": 0.075
           },
           {
-            "text": "Which district brought in the smallest overall rainfall?",
-            "gold": "data.argmin_total",
-            "predicted": "data.argmin_row",
+            "text": "saved 1000 rupees, thats 40 percent of my income, income?",
+            "gold": "arith.pct_base",
+            "predicted": "arith.pct_of",
+            "confidence": 0.265
+          },
+          {
+            "text": "30, 77, 30 median",
+            "gold": "list.median",
+            "predicted": "data.median",
+            "confidence": 0.184
+          },
+          {
+            "text": "There are 3 shelves with 3 helmets in each. How many helmets are there?",
+            "gold": "arith.mul",
+            "predicted": "arith.div_rev",
+            "confidence": 0.139
+          },
+          {
+            "text": "Who has the lowest price?",
+            "gold": "data.argmin_row",
+            "predicted": "arith.pct_change",
             "confidence": 0.087
           },
           {
-            "text": "For 56 team members, a meal costs 3752 euros in total. What is the cost per person?",
-            "gold": "arith.div_rev",
-            "predicted": "arith.div",
-            "confidence": 0.144
+            "text": "fibonacci 10 terms",
+            "gold": "seq.fib_list",
+            "predicted": "seq.fib_sum",
+            "confidence": 0.246
           },
           {
-            "text": "A plane goes 1,845 km on 45 litres of diesel. How many km does it go per litre?",
-            "gold": "arith.div",
-            "predicted": "arith.div_rev",
-            "confidence": 0.061
-          },
-          {
-            "text": "A shop sold 17 pizzas on Monday and 203 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "arith.mul",
-            "confidence": 0.119
-          },
-          {
-            "text": "For 6 friends, a meal costs 630 euros in total. What is the cost per person?",
-            "gold": "arith.div_rev",
-            "predicted": "arith.div",
-            "confidence": 0.121
-          },
-          {
-            "text": "A shop sold 2 seed packets on Monday and 9 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "arith.mul",
-            "confidence": 0.063
-          },
-          {
-            "text": "What is the median of 8, 68, 96?",
-            "gold": "list.median",
-            "predicted": "data.median",
-            "confidence": 0.153
-          },
-          {
-            "text": "A machine makes 494 jars of honey every hour. How many does it make in 55 hours?",
-            "gold": "arith.mul",
-            "predicted": "arith.div_rev",
-            "confidence": 0.287
-          },
-          {
-            "text": "A machine makes six bottles every hour. How many does it make in 2 hours?",
-            "gold": "arith.mul",
-            "predicted": "arith.div_rev",
-            "confidence": 0.164
-          },
-          {
-            "text": "Who has the lowest rainfall?",
-            "gold": "data.argmin_row",
-            "predicted": "data.argmin_total",
-            "confidence": 0.11
-          },
-          {
-            "text": "A shop sold 26 seed packets on Monday and 690 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "arith.div_rev",
-            "confidence": 0.092
-          },
-          {
-            "text": "A shop sold 4 stickers on Monday and 40 on Tuesday. How many were sold in total?",
-            "gold": "arith.add",
-            "predicted": "arith.ratio_pct",
-            "confidence": 0.154
-          },
-          {
-            "text": "Show the rainfall of Brookside",
-            "gold": "data.lookup",
+            "text": "meter reading from 947 to 1387, units used",
+            "gold": "arith.sub_rev",
             "predicted": "web.ask",
-            "confidence": 0.067
+            "confidence": 0.086
+          },
+          {
+            "text": "used 14 of 16, how many left",
+            "gold": "arith.sub_rev",
+            "predicted": "arith.div_rev",
+            "confidence": 0.114
+          },
+          {
+            "text": "Which crop accounts for the most rainfall in the farms data",
+            "gold": "data.argmax_total",
+            "predicted": "web.ask",
+            "confidence": 0.065
+          },
+          {
+            "text": "Find the aevrage occupancy by chain",
+            "gold": "data.mean",
+            "predicted": "doc.ask",
+            "confidence": 0.06
+          },
+          {
+            "text": "Give the primes under 72",
+            "gold": "seq.primes",
+            "predicted": "list.count",
+            "confidence": 0.13
+          },
+          {
+            "text": "What is the combined occupancy of hotels with rooms under 50000",
+            "gold": "data.sum",
+            "predicted": "arith.pct_base",
+            "confidence": 0.073
+          },
+          {
+            "text": "Name the hotel with the maximum occupancy",
+            "gold": "data.argmax_row",
+            "predicted": "web.ask",
+            "confidence": 0.064
+          },
+          {
+            "text": "facotrial 4",
+            "gold": "seq.factorial",
+            "predicted": "oos",
+            "confidence": 0.114
+          },
+          {
+            "text": "98 16 7 in order, small to big",
+            "gold": "list.sort_asc",
+            "predicted": "oos",
+            "confidence": 0.052
           }
         ]
       },
       "dev_handwritten": {
         "examples": 39,
-        "frame_accuracy": 0.5128,
-        "intent_accuracy": 0.8462,
-        "slot_precision": 0.619,
-        "slot_recall": 0.619,
-        "slot_f1": 0.619,
-        "exact_match": 0.359,
+        "frame_accuracy": 0.5385,
+        "intent_accuracy": 0.9231,
+        "slot_precision": 0.6875,
+        "slot_recall": 0.5238,
+        "slot_f1": 0.5946,
+        "exact_match": 0.4103,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 0.5128
+            "accuracy": 0.5385
           },
           {
             "threshold": 0.5,
             "coverage": 0.1026,
-            "accuracy": 0.5
+            "accuracy": 0.75
           },
           {
             "threshold": 0.7,
-            "coverage": 0.0256,
+            "coverage": 0.0769,
             "accuracy": 1.0
           },
           {
@@ -727,380 +806,417 @@
             "text": "If a printer prints 30 pages a minute, how many pages does it print in 15 minutes?",
             "gold": "arith.mul",
             "predicted": "arith.div_rev",
-            "confidence": 0.651
-          },
-          {
-            "text": "Work out 64 lots of 25",
-            "gold": "arith.mul",
-            "predicted": "data.count",
-            "confidence": 0.058
+            "confidence": 0.517
           },
           {
             "text": "What do I get if I add 78 to 156?",
             "gold": "arith.add",
-            "predicted": "list.mean",
-            "confidence": 0.074
+            "predicted": "arith.sub_rev",
+            "confidence": 0.099
           },
           {
             "text": "Maya had 500 rupees and spent 135 on lunch. How much money is left?",
             "gold": "arith.sub",
             "predicted": "arith.pct_decrease",
-            "confidence": 0.208
+            "confidence": 0.115
           },
           {
             "text": "Find the difference between 963 and 478",
             "gold": "arith.sub",
-            "predicted": "list.filter",
-            "confidence": 0.075
+            "predicted": "arith.mul",
+            "confidence": 0.052
           },
           {
             "text": "Deduct 45 from 300",
             "gold": "arith.sub_rev",
             "predicted": "arith.mul",
-            "confidence": 0.047
+            "confidence": 0.06
           },
           {
             "text": "A ribbon of 150 cm is cut into 6 equal parts. How long is each part?",
             "gold": "arith.div",
             "predicted": "arith.sqrt",
-            "confidence": 0.08
+            "confidence": 0.1
           },
           {
             "text": "A press printed 1,200 pages in 40 minutes. How many pages per minute is that?",
             "gold": "arith.div",
             "predicted": "arith.div_rev",
-            "confidence": 0.336
+            "confidence": 0.247
+          },
+          {
+            "text": "In 4 hours a boat travels 96 km. What is its speed?",
+            "gold": "arith.div_rev",
+            "predicted": "arith.div",
+            "confidence": 0.059
           },
           {
             "text": "Farhan invests 8% of his 60,000 income. How much does he invest?",
             "gold": "arith.pct_of",
-            "predicted": "arith.pct_increase",
-            "confidence": 0.093
+            "predicted": "arith.pct_base",
+            "confidence": 0.111
           },
           {
             "text": "What percentage of 80 is 20?",
             "gold": "arith.ratio_pct_rev",
             "predicted": "arith.ratio_pct",
-            "confidence": 0.185
+            "confidence": 0.345
           },
           {
             "text": "Which number multiplied by itself gives 2,025?",
             "gold": "arith.sqrt",
-            "predicted": "arith.add",
-            "confidence": 0.081
+            "predicted": "arith.pct_base",
+            "confidence": 0.263
           },
           {
             "text": "What do 12, 15, 18 and 21 add up to?",
             "gold": "list.sum",
-            "predicted": "data.sum",
-            "confidence": 0.054
+            "predicted": "arith.pow",
+            "confidence": 0.044
           },
           {
             "text": "Put 77, 12, 45, 3 from lowest to highest",
             "gold": "list.sort_asc",
             "predicted": "list.top_k",
-            "confidence": 0.22
-          },
-          {
-            "text": "Generate 7 Fibonacci numbers",
-            "gold": "seq.fib_list",
-            "predicted": "seq.fib_sum",
-            "confidence": 0.624
+            "confidence": 0.185
           },
           {
             "text": "On average how long was the delay for Skyline flights?",
             "gold": "data.mean",
             "predicted": "data.median",
-            "confidence": 0.118
+            "confidence": 0.115
+          },
+          {
+            "text": "Highest salary in HR?",
+            "gold": "data.max",
+            "predicted": "data.argmax_mean",
+            "confidence": 0.108
           }
         ]
       }
     },
     "minilm_finetuned": {
-      "train_seconds": 2573.9,
+      "train_seconds": 1295.2,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.9396,
-          "seconds": 640.0,
+          "loss": 2.1228,
+          "seconds": 312.1,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 0.9947,
-            "intent_accuracy": 0.9987,
-            "slot_precision": 0.8822,
-            "slot_recall": 0.9279,
-            "slot_f1": 0.9045,
-            "exact_match": 0.9439
+            "examples": 839,
+            "frame_accuracy": 0.9464,
+            "intent_accuracy": 1.0,
+            "slot_precision": 0.7324,
+            "slot_recall": 0.7905,
+            "slot_f1": 0.7603,
+            "exact_match": 0.8725
           }
         },
         {
           "epoch": 2,
-          "loss": 0.0548,
-          "seconds": 640.6,
+          "loss": 0.1567,
+          "seconds": 306.0,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 1.0,
+            "examples": 839,
+            "frame_accuracy": 0.9917,
             "intent_accuracy": 1.0,
-            "slot_precision": 0.9866,
-            "slot_recall": 0.9932,
-            "slot_f1": 0.9899,
-            "exact_match": 0.9947
+            "slot_precision": 0.9592,
+            "slot_recall": 0.9714,
+            "slot_f1": 0.9653,
+            "exact_match": 0.9797
           }
         },
         {
           "epoch": 3,
-          "loss": 0.0118,
-          "seconds": 615.7,
+          "loss": 0.0372,
+          "seconds": 336.3,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 1.0,
+            "examples": 839,
+            "frame_accuracy": 0.9928,
             "intent_accuracy": 1.0,
-            "slot_precision": 0.9888,
-            "slot_recall": 0.9932,
-            "slot_f1": 0.991,
-            "exact_match": 0.996
+            "slot_precision": 0.9843,
+            "slot_recall": 0.9937,
+            "slot_f1": 0.9889,
+            "exact_match": 0.9881
           }
         },
         {
           "epoch": 4,
-          "loss": 0.0068,
-          "seconds": 625.0,
+          "loss": 0.0162,
+          "seconds": 312.0,
           "dev": {
-            "examples": 748,
-            "frame_accuracy": 1.0,
+            "examples": 839,
+            "frame_accuracy": 0.994,
             "intent_accuracy": 1.0,
-            "slot_precision": 0.9888,
-            "slot_recall": 0.9955,
+            "slot_precision": 0.9874,
+            "slot_recall": 0.9968,
             "slot_f1": 0.9921,
-            "exact_match": 0.996
+            "exact_match": 0.9905
           }
         }
       ],
       "dev": {
-        "examples": 748,
-        "frame_accuracy": 1.0,
+        "examples": 839,
+        "frame_accuracy": 0.994,
         "intent_accuracy": 1.0,
-        "slot_precision": 0.9888,
-        "slot_recall": 0.9955,
+        "slot_precision": 0.9874,
+        "slot_recall": 0.9968,
         "slot_f1": 0.9921,
-        "exact_match": 0.996,
+        "exact_match": 0.9905,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 1.0
+            "accuracy": 0.994
           },
           {
             "threshold": 0.5,
             "coverage": 1.0,
-            "accuracy": 1.0
+            "accuracy": 0.994
           },
           {
             "threshold": 0.7,
-            "coverage": 1.0,
-            "accuracy": 1.0
+            "coverage": 0.994,
+            "accuracy": 0.9964
           },
           {
             "threshold": 0.9,
-            "coverage": 1.0,
+            "coverage": 0.9857,
             "accuracy": 1.0
-          }
-        ],
-        "frame_errors_sample": []
-      },
-      "test_generated": {
-        "examples": 1470,
-        "frame_accuracy": 0.8803,
-        "intent_accuracy": 0.9925,
-        "slot_precision": 0.8653,
-        "slot_recall": 0.8481,
-        "slot_f1": 0.8566,
-        "exact_match": 0.8156,
-        "coverage": [
-          {
-            "threshold": 0.0,
-            "coverage": 1.0,
-            "accuracy": 0.8803
-          },
-          {
-            "threshold": 0.5,
-            "coverage": 0.9272,
-            "accuracy": 0.912
-          },
-          {
-            "threshold": 0.7,
-            "coverage": 0.8565,
-            "accuracy": 0.9373
-          },
-          {
-            "threshold": 0.9,
-            "coverage": 0.8156,
-            "accuracy": 0.9458
           }
         ],
         "frame_errors_sample": [
           {
-            "text": "Weekly sales were 68, 35, 37. What were the total sales?",
-            "gold": "list.sum",
-            "predicted": "arith.add",
-            "confidence": 0.384
+            "text": "Find the maimum of 39, 3, 53, 16, 71, 68, 27",
+            "gold": "list.max",
+            "predicted": "list.min",
+            "confidence": 0.804
           },
           {
-            "text": "The population of 200 grows by 12 per cent. What is it now?",
-            "gold": "arith.pct_increase",
+            "text": "the largst of 91 15 73 10?",
+            "gold": "list.max",
+            "predicted": "list.min",
+            "confidence": 0.872
+          },
+          {
+            "text": "Which city brought in the sallest overall footfall",
+            "gold": "data.argmin_total",
+            "predicted": "data.argmax_total",
+            "confidence": 0.791
+          },
+          {
+            "text": "What is the rnge of 9 25 78 20 3 71 73?",
+            "gold": "list.range",
+            "predicted": "list.variance",
+            "confidence": 0.516
+          },
+          {
+            "text": "57, 88 and 41 which is hgihest",
+            "gold": "list.max",
+            "predicted": "list.min",
+            "confidence": 0.691
+          }
+        ]
+      },
+      "test_generated": {
+        "examples": 1530,
+        "frame_accuracy": 0.8706,
+        "intent_accuracy": 0.9928,
+        "slot_precision": 0.8718,
+        "slot_recall": 0.7956,
+        "slot_f1": 0.8319,
+        "exact_match": 0.781,
+        "coverage": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy": 0.8706
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.9667,
+            "accuracy": 0.8857
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.8935,
+            "accuracy": 0.9086
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.7941,
+            "accuracy": 0.9383
+          }
+        ],
+        "frame_errors_sample": [
+          {
+            "text": "saved 1000 rupees, thats 40 percent of my income, income?",
+            "gold": "arith.pct_base",
             "predicted": "arith.pct_of",
-            "confidence": 0.387
-          },
-          {
-            "text": "For 56 team members, a meal costs 3752 euros in total. What is the cost per person?",
-            "gold": "arith.div_rev",
-            "predicted": "arith.mul",
-            "confidence": 0.845
-          },
-          {
-            "text": "A plane goes 1,845 km on 45 litres of diesel. How many km does it go per litre?",
-            "gold": "arith.div",
-            "predicted": "arith.mul",
-            "confidence": 0.989
-          },
-          {
-            "text": "For 6 friends, a meal costs 630 euros in total. What is the cost per person?",
-            "gold": "arith.div_rev",
-            "predicted": "arith.mul",
-            "confidence": 0.968
-          },
-          {
-            "text": "Dev earned 2016 euros in 28 months. How much is that per month?",
-            "gold": "arith.div",
-            "predicted": "arith.mul",
             "confidence": 0.997
           },
           {
-            "text": "A brick was bought for 5 dollars and sold for 25 dollars. What was the profit?",
-            "gold": "arith.sub_rev",
-            "predicted": "arith.add",
-            "confidence": 0.474
-          },
-          {
-            "text": "One plant costs 9 rupees. What is the price of 3 plants?",
-            "gold": "arith.mul",
+            "text": "36 hours for 3,024 km, speed",
+            "gold": "arith.div_rev",
             "predicted": "arith.div",
-            "confidence": 0.743
+            "confidence": 0.972
           },
           {
-            "text": "Aditya earned 3478 euros in 47 weeks. How much is that per week?",
-            "gold": "arith.div",
+            "text": "used 14 of 16, how many left",
+            "gold": "arith.sub_rev",
+            "predicted": "arith.sub",
+            "confidence": 0.806
+          },
+          {
+            "text": "What is the combined occupancy of hotels with rooms under 50000",
+            "gold": "data.sum",
+            "predicted": "data.count",
+            "confidence": 0.715
+          },
+          {
+            "text": "pay went 12,000 to 10800, percent raise",
+            "gold": "arith.pct_change",
+            "predicted": "arith.pct_increase",
+            "confidence": 0.586
+          },
+          {
+            "text": "sqrt 1764",
+            "gold": "arith.sqrt",
+            "predicted": "arith.square",
+            "confidence": 0.963
+          },
+          {
+            "text": "26 men and 2 women, how many people",
+            "gold": "arith.add",
             "predicted": "arith.div_rev",
-            "confidence": 0.609
+            "confidence": 0.814
           },
           {
-            "text": "A box held 18 lamps. 10 were removed. How many remain?",
-            "gold": "arith.sub",
-            "predicted": "arith.div",
-            "confidence": 0.514
+            "text": "Which chain has the largest overll rating",
+            "gold": "data.argmax_total",
+            "predicted": "data.argmax_row",
+            "confidence": 0.721
           },
           {
-            "text": "Arrange 1, 9, 83, 30 in descending order",
-            "gold": "list.sort_desc",
-            "predicted": "list.sort_asc",
-            "confidence": 0.999
+            "text": "131 pirme or not",
+            "gold": "seq.is_prime",
+            "predicted": "arith.sub",
+            "confidence": 0.818
           },
           {
-            "text": "For 38 friends, a meal costs 836 rupees in total. What is the cost per person?",
-            "gold": "arith.div_rev",
+            "text": "A umbrella was bought for 4 rupees and sold for 8 rupees, What was the profit",
+            "gold": "arith.sub_rev",
             "predicted": "arith.mul",
-            "confidence": 0.812
+            "confidence": 0.849
           },
           {
-            "text": "For 52 classmates, a meal costs 572 rupees in total. What is the cost per person?",
-            "gold": "arith.div_rev",
-            "predicted": "arith.mul",
-            "confidence": 0.984
+            "text": "sqrt 625",
+            "gold": "arith.sqrt",
+            "predicted": "arith.square",
+            "confidence": 0.785
           },
           {
-            "text": "A shelf held 55 bricks. 29 were removed. How many remain?",
-            "gold": "arith.sub",
-            "predicted": "arith.sub_rev",
-            "confidence": 0.492
+            "text": "544 prme or not",
+            "gold": "seq.is_prime",
+            "predicted": "arith.sub",
+            "confidence": 0.575
           },
           {
-            "text": "A pizza was bought for 3,117 euros and sold for 6148 euros. What was the profit?",
+            "text": "A tax of 5% is charged on 40,000 dollars. What is the tax?",
+            "gold": "arith.pct_of",
+            "predicted": "arith.pct_increase",
+            "confidence": 0.479
+          },
+          {
+            "text": "A candle was bought for 2 euros and sold for 58 euros, What was the porfit",
             "gold": "arith.sub_rev",
             "predicted": "arith.add",
-            "confidence": 0.429
+            "confidence": 0.972
+          },
+          {
+            "text": "For 48 friends, a meal costs 528 rupees in total, What is the cost per person?",
+            "gold": "arith.div_rev",
+            "predicted": "arith.mul",
+            "confidence": 0.986
           }
         ]
       },
       "dev_handwritten": {
         "examples": 39,
-        "frame_accuracy": 0.8462,
+        "frame_accuracy": 0.8205,
         "intent_accuracy": 0.9744,
-        "slot_precision": 0.9545,
-        "slot_recall": 1.0,
-        "slot_f1": 0.9767,
-        "exact_match": 0.8205,
+        "slot_precision": 0.8696,
+        "slot_recall": 0.9524,
+        "slot_f1": 0.9091,
+        "exact_match": 0.7949,
         "coverage": [
           {
             "threshold": 0.0,
             "coverage": 1.0,
-            "accuracy": 0.8462
+            "accuracy": 0.8205
           },
           {
             "threshold": 0.5,
-            "coverage": 0.9744,
-            "accuracy": 0.8421
+            "coverage": 1.0,
+            "accuracy": 0.8205
           },
           {
             "threshold": 0.7,
-            "coverage": 0.8974,
-            "accuracy": 0.8857
+            "coverage": 0.8718,
+            "accuracy": 0.9118
           },
           {
             "threshold": 0.9,
             "coverage": 0.7949,
-            "accuracy": 0.9032
+            "accuracy": 0.9355
           }
         ],
         "frame_errors_sample": [
           {
             "text": "Work out 64 lots of 25",
             "gold": "arith.mul",
-            "predicted": "list.count",
-            "confidence": 0.678
+            "predicted": "arith.div_rev",
+            "confidence": 0.89
           },
           {
-            "text": "Deduct 45 from 300",
-            "gold": "arith.sub_rev",
+            "text": "What do I get if I add 78 to 156?",
+            "gold": "arith.add",
             "predicted": "arith.sub",
-            "confidence": 0.896
+            "confidence": 0.563
           },
           {
             "text": "A press printed 1,200 pages in 40 minutes. How many pages per minute is that?",
             "gold": "arith.div",
-            "predicted": "arith.mul",
-            "confidence": 0.636
+            "predicted": "arith.div_rev",
+            "confidence": 0.98
           },
           {
             "text": "What percentage of 80 is 20?",
             "gold": "arith.ratio_pct_rev",
             "predicted": "arith.ratio_pct",
-            "confidence": 0.918
+            "confidence": 0.996
           },
           {
             "text": "Which number multiplied by itself gives 2,025?",
             "gold": "arith.sqrt",
             "predicted": "arith.square",
-            "confidence": 0.976
+            "confidence": 0.628
           },
           {
-            "text": "Put 77, 12, 45, 3 from lowest to highest",
-            "gold": "list.sort_asc",
-            "predicted": "list.max",
-            "confidence": 0.978
+            "text": "What do 12, 15, 18 and 21 add up to?",
+            "gold": "list.sum",
+            "predicted": "arith.add",
+            "confidence": 0.62
+          },
+          {
+            "text": "Which team scored the most runs?",
+            "gold": "data.argmax_total",
+            "predicted": "data.argmax_row",
+            "confidence": 0.642
           }
         ]
       }
     }
   },
-  "total_seconds": 4005.1
+  "total_seconds": 3387.8
 }

@@ -1,3 +1,4 @@
+import time
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
 
@@ -9,6 +10,11 @@ class ToolResult(BaseModel):
     output: Any
     error: Optional[str] = None
     execution_time: float = 0.0
+
+    @classmethod
+    def failure(cls, error: str, started: float) -> "ToolResult":
+        """An error result timed from ``started`` (a ``time.time()`` value)."""
+        return cls(status="error", output=None, error=error, execution_time=time.time() - started)
 
 
 class BaseTool(ABC):
@@ -59,11 +65,6 @@ class BaseTool(ABC):
     def usage_hint(self) -> str:
         """When to use the tool; shown to the planner. Defaults to the description."""
         return self.description
-
-    @property
-    def failure_types(self) -> List[str]:
-        """Known failure modes for the evaluator to anticipate."""
-        return ["timeout", "invalid_input", "execution_error"]
 
     def validate_input(self, **kwargs) -> bool:
         """Override to provide custom validation logic before execution."""

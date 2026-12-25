@@ -32,7 +32,6 @@ def test_database_persistence_and_session_controls():
     assert sess_cancelled["is_cancelled"] is True
     assert sess_cancelled["status"] == "cancelled"
 
-    # Human feedback hook (Section 3.9)
     DatabaseRepository.record_user_feedback(
         task_desc="Research laptops", tool_used="agent_runtime", feedback=1, reward=1.0
     )

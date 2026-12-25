@@ -104,6 +104,9 @@ def span_of(text, phrase, slot):
         ("arith.pct_decrease", "A 1,500 rupee jacket is 30% off. What does it cost?", "1500 * (1 - 30 / 100)"),
         ("arith.ratio_pct", "If 45 out of 60 passed, what percentage passed?", "45 / 60 * 100"),
         ("arith.sub", "Find the difference between 963 and 478", "963 - 478"),  # not a range
+        ("arith.pct_change", "rent went from 8000 to 9200, percent increase?", "(9200 - 8000) / 8000 * 100"),
+        ("arith.pct_change", "What percent did it fall by, from 80 to 60?", "(80 - 60) / 80 * 100"),  # 25, not -25
+        ("arith.pct_base", "45 is 15% of what number?", "45 / (15 / 100)"),
     ],
 )
 def test_arithmetic_frames_compile_numbers_from_the_text(context, name, text, expression):
@@ -144,6 +147,8 @@ def test_frames_decline_when_anything_is_unaccounted_for(context, fr, text, reas
         # Post-hoc, after the blind set-3 run (prompts differ from set 3):
         ("arith.mul", "A van covers 240 km on 20 litres. How many km does it cover per litre?", "per unit"),
         ("arith.div_rev", "900 seeds are sown equally in 30 trays. How many seeds go in each tray?", "How many"),
+        ("arith.mul", "1200 for 3 nights, per night?", "per unit"),
+        ("arith.div", "5 boxes of 12, how many in total", "asks for a total"),
         # Read as 5 + 6 + 6 = 17 and verified; "multiplication of" contradicts a plain sum.
         ("arith.add", "Add 5 to the multiplication of 6 and 6", "language model read"),
         # Read as 5 + 3 + 4 = 12 at 100% confidence and verified (the answer is 17).

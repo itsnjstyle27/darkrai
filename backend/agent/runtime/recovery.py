@@ -23,6 +23,10 @@ def reconcile_latest_action(
     task = state.tasks.get(latest_action["task_id"])
     if task is None:
         return result
+    if task.status == TaskStatus.AWAITING_APPROVAL:
+        # A "running" checkpoint is saved before any tool call, so this one never started.
+        # The runtime asks for approval again.
+        return result
 
     saved_observation = task.observation
     saved_attempt = (

@@ -59,7 +59,9 @@ def test_unsupported_goal_fails_honestly(services):
     assert complete["tasks_succeeded"] == 0
     assert complete["final_outputs"] == {}
     rewards = [event["reward"] for event in events if event["event"] == "experience_recorded"]
-    assert rewards and all(reward < 0 for reward in rewards)
+    assert all(reward < 0 for reward in rewards)
+    # No tool fits, so it says so instead of trying three that do not.
+    assert any(event["event"] == "task_declined" for event in events)
 
 
 def test_run_is_recorded_as_an_episode(services):

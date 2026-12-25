@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import uuid
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
@@ -14,6 +14,7 @@ from backend.agent.runtime.agent_runtime import AgentRuntime
 from backend.agent.runtime.recovery import reconcile_latest_action
 from backend.agent.runtime.services import get_services
 from backend.agent.state.state_encoder import StateEncoder
+from backend.agent.understanding.suggestions import suggest
 from backend.api.deps import limit_runs, websocket_authorized
 from backend.api.schemas import (
     ApprovalRequest,
@@ -29,10 +30,11 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/agent", tags=["agent"])
 
 TERMINAL_STATUSES = ("completed", "cancelled", "failed")
+MAX_TURNS = 50  # the latest questions of a conversation that are sent to the interface
 
 # Live runtimes for pause/resume/cancel/approval; durable state lives in the database.
 _active_runtimes: Dict[str, AgentRuntime] = {}
-_active_states: Dict[str, Any] = {}
+# Pause/cancel requests that arrive after a run is scheduled but before its runtime exists.
 _session_controls: Dict[str, Dict[str, bool]] = {}
 _scheduled_runs: set[str] = set()
 _background_tasks: set[asyncio.Task] = set()  # strong refs so runs are not garbage-collected
@@ -66,16 +68,7 @@ def _checkpoint_callback(session_id: str, failure_injection: bool):
     return persist
 
 
-def _finish_background_run(session_id: str, runtime: AgentRuntime) -> None:
-    if runtime.current_state is not None:
-        _active_states[session_id] = runtime.current_state
-    _active_runtimes.pop(session_id, None)
-    _session_controls.pop(session_id, None)
-    _scheduled_runs.discard(session_id)
-
-
 async def _execute(session_id: str, goal_prompt: str, failure_injection: bool, resume_state=None) -> None:
-    runtime = None
     try:
         services = await asyncio.to_thread(get_services)
         runtime = AgentRuntime(
@@ -90,8 +83,13 @@ async def _execute(session_id: str, goal_prompt: str, failure_injection: bool, r
             runtime.request_pause()
         if controls.get("is_cancelled"):
             runtime.request_cancel()
-        final_state = await runtime.run(goal_prompt, session_id=session_id, resume_state=resume_state)
-        _active_states[session_id] = final_state
+        session = await asyncio.to_thread(DatabaseRepository.get_session, session_id) or {}
+        conversation = await asyncio.to_thread(
+            DatabaseRepository.conversation_context, session.get("conversation_id") or session_id
+        )
+        final_state = await runtime.run(
+            goal_prompt, session_id=session_id, resume_state=resume_state, conversation=conversation
+        )
         DatabaseRepository.create_or_update_session(
             session_id=session_id,
             goal_prompt=goal_prompt,
@@ -104,10 +102,9 @@ async def _execute(session_id: str, goal_prompt: str, failure_injection: bool, r
             session_id=session_id, goal_prompt=goal_prompt, status="interrupted"
         )
     finally:
-        if runtime is not None:
-            _finish_background_run(session_id, runtime)
-        else:
-            _scheduled_runs.discard(session_id)
+        _active_runtimes.pop(session_id, None)
+        _session_controls.pop(session_id, None)
+        _scheduled_runs.discard(session_id)
 
 
 @router.post("/run", response_model=RunResponse, dependencies=[Depends(limit_runs)])
@@ -115,7 +112,12 @@ async def run_agent(request: RunRequest):
     """Start an agent run in the background and return its session id."""
     goal_prompt = request.goal_prompt.strip()
     session_id = str(uuid.uuid4())
-    DatabaseRepository.create_or_update_session(session_id=session_id, goal_prompt=goal_prompt, status="running")
+    if request.conversation_id and not DatabaseRepository.conversation_session_ids(request.conversation_id):
+        return _error(404, "Conversation not found")
+    conversation_id = request.conversation_id or session_id
+    DatabaseRepository.create_or_update_session(
+        session_id=session_id, goal_prompt=goal_prompt, status="running", conversation_id=conversation_id
+    )
     # Record the accepted request before model initialization. If the process stops
     # before planning finishes, resume can safely restart from the original prompt.
     if not DatabaseRepository.save_session_checkpoint(
@@ -127,8 +129,19 @@ async def run_agent(request: RunRequest):
     _scheduled_runs.add(session_id)
     _spawn(_execute(session_id, goal_prompt, request.failure_injection))
     return RunResponse(
-        session_id=session_id, status="started", goal=goal_prompt, failure_injection=request.failure_injection
+        session_id=session_id,
+        conversation_id=conversation_id,
+        status="started",
+        goal=goal_prompt,
+        failure_injection=request.failure_injection,
     )
+
+
+def _events(session_id: str) -> List[Dict[str, Any]]:
+    return [
+        {**record["payload"], "sequence": record["sequence"]}
+        for record in DatabaseRepository.list_session_events(session_id)
+    ]
 
 
 @router.get("/sessions/{session_id}")
@@ -137,11 +150,40 @@ def get_session(session_id: str):
     db_session = DatabaseRepository.get_session(session_id)
     if not db_session:
         return _error(404, "Session not found")
-    events = [
-        {**record["payload"], "sequence": record["sequence"]}
-        for record in DatabaseRepository.list_session_events(session_id)
-    ]
-    return {"session_id": session_id, "database": db_session, "events": events}
+    return {"session_id": session_id, "database": db_session, "events": _events(session_id)}
+
+
+@router.get("/conversations")
+def list_conversations(limit: int = Query(30, ge=1, le=100)):
+    """Past conversations, most recently used first."""
+    return {"conversations": DatabaseRepository.list_conversations(limit=limit)}
+
+
+@router.get("/conversations/{conversation_id}")
+def get_conversation(conversation_id: str):
+    """Every question of a conversation with its events, oldest first."""
+    turns = []
+    for session_id in DatabaseRepository.conversation_session_ids(conversation_id)[-MAX_TURNS:]:
+        session = DatabaseRepository.get_session(session_id) or {}
+        turns.append(
+            {
+                "session_id": session_id,
+                "goal_prompt": session.get("goal_prompt", ""),
+                "status": session.get("status", ""),
+                "events": _events(session_id),
+            }
+        )
+    if not turns:
+        return _error(404, "Conversation not found")
+    return {"id": conversation_id, "turns": turns}
+
+
+@router.get("/suggestions")
+def get_suggestions():
+    """Questions to start with, built from the uploaded files and checked to be answerable."""
+    store = get_services().documents
+    datasets, documents = store.catalog()
+    return {"suggestions": suggest(datasets, store, limit=6), "datasets": list(datasets), "documents": documents}
 
 
 @router.get("/history")
@@ -157,19 +199,21 @@ def pause_session(session_id: str):
         return _error(404, "Session not found")
     if session.get("status") in TERMINAL_STATUSES:
         return _error(409, "Session is no longer active")
-    _session_controls.setdefault(session_id, {})["is_paused"] = True
+    if session_id in _scheduled_runs:
+        _session_controls.setdefault(session_id, {})["is_paused"] = True
     runtime = _active_runtimes.get(session_id)
     if runtime:
         runtime.request_pause()
-    elif session_id in _active_states:
-        _active_states[session_id].is_paused = True
     DatabaseRepository.set_session_control(session_id, is_paused=True)
     return ControlResponse(session_id=session_id, status="paused")
 
 
 @router.post("/resume/{session_id}")
-def resume_session(session_id: str):
-    """Resume a live pause, or restore the latest durable checkpoint after a restart."""
+async def resume_session(session_id: str):
+    """Resume a live pause, or restore the latest durable checkpoint after a restart.
+
+    Async because restoring a checkpoint starts a background task, which needs the event loop.
+    """
     session = DatabaseRepository.get_session(session_id)
     if not session:
         return _error(404, "Session not found")
@@ -207,7 +251,7 @@ def resume_session(session_id: str):
         return _error(409, f"Checkpoint could not be restored: {exc}")
 
     _scheduled_runs.add(session_id)
-    DatabaseRepository.create_or_update_session(session_id, session["goal_prompt"], status="running")
+    DatabaseRepository.set_session_control(session_id, is_paused=False)
     _spawn(_execute(session_id, session["goal_prompt"], bool(checkpoint.get("failure_injection")), resume_state))
     return {
         "session_id": session_id,
@@ -224,12 +268,11 @@ def cancel_session(session_id: str):
         return _error(404, "Session not found")
     if session.get("status") in TERMINAL_STATUSES:
         return _error(409, "Session is no longer active")
-    _session_controls.setdefault(session_id, {})["is_cancelled"] = True
+    if session_id in _scheduled_runs:
+        _session_controls.setdefault(session_id, {})["is_cancelled"] = True
     runtime = _active_runtimes.get(session_id)
     if runtime:
         runtime.request_cancel()
-    elif session_id in _active_states:
-        _active_states[session_id].is_cancelled = True
     DatabaseRepository.set_session_control(session_id, is_cancelled=True)
     return ControlResponse(session_id=session_id, status="cancelled")
 

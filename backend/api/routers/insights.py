@@ -136,7 +136,13 @@ def get_e2e_report():
 
 # (prompt set, stage, report file, blind). A run is blind when the code it
 # measured had not been changed in response to that prompt set.
+# Set 4 (short, everyday questions) measures the whole system; sets 1 and 2 the rules alone.
 HANDWRITTEN_RUNS = [
+    ("set_4", "before_redesign", "e2e_handwritten_v4_before.json", True),
+    ("set_4", "after_redesign", "e2e_handwritten_v4_blind.json", True),
+    ("set_4", "current", "e2e_handwritten_v4_hybrid_math.json", False),
+    ("set_5", "first_run", "e2e_handwritten_v5_blind.json", True),
+    ("set_5", "current", "e2e_handwritten_v5_hybrid_math.json", False),
     ("set_1", "before_fixes", "e2e_handwritten_before_fixes.json", True),
     ("set_1", "current", "e2e_handwritten.json", False),
     ("set_2", "before_fixes", "e2e_handwritten_v2_before_fixes.json", True),

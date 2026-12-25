@@ -1,4 +1,6 @@
 import type {
+  ConversationRecord,
+  ConversationSummary,
   DocumentRecord,
   E2EReport,
   HandwrittenReport,
@@ -8,6 +10,7 @@ import type {
   PolicyState,
   ReliabilityProfile,
   SessionSummary,
+  Suggestions,
   SystemStatus,
   ToolInfo,
 } from './types';
@@ -73,11 +76,14 @@ export function streamUrl(sessionId: string): string {
 }
 
 export const api = {
-  startRun: (goal_prompt: string, failure_injection: boolean) =>
-    request<{ session_id: string }>('/agent/run', {
+  startRun: (goal_prompt: string, failure_injection: boolean, conversation_id: string | null) =>
+    request<{ session_id: string; conversation_id: string }>('/agent/run', {
       method: 'POST',
-      body: JSON.stringify({ goal_prompt, failure_injection }),
+      body: JSON.stringify({ goal_prompt, failure_injection, conversation_id }),
     }),
+  conversations: (limit = 30) => request<{ conversations: ConversationSummary[] }>(`/agent/conversations?limit=${limit}`),
+  conversation: (id: string) => request<ConversationRecord>(`/agent/conversations/${encodeURIComponent(id)}`),
+  suggestions: () => request<Suggestions>('/agent/suggestions'),
   session: (id: string) => request<{ database: any; events: any[] }>(`/agent/sessions/${id}`),
   history: (limit = 30) => request<{ sessions: SessionSummary[] }>(`/agent/history?limit=${limit}`),
   pause: (id: string) => request(`/agent/pause/${id}`, { method: 'POST' }),

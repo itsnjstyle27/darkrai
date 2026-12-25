@@ -1,18 +1,23 @@
 import { useMemo, useState } from 'react';
-import { Area, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Award, Brain, Database, FlaskConical, Scale, Sigma, TrendingUp } from 'lucide-react';
-import { Badge, Card, CardHeader, EmptyState, Meter, PageHeader, Stat } from '../components/ui';
+import { Area, CartesianGrid, ComposedChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { FlaskConical } from 'lucide-react';
+import { Badge, Card, CardHeader, ChartLegend, EmptyState, PageHeader, Skeleton, Stat, StatGrid } from '../components/ui';
 import { cx } from '../lib/style';
 import { usePolling } from '../hooks/usePolling';
 import { api } from '../lib/api';
-import { POLICY_COLORS, chartTheme, tooltipStyle } from '../lib/chart';
+import { POLICY_ORDER, axisStyle, chartTheme, policyColor, seriesColor, tooltipStyle } from '../lib/chart';
 import { pct, relativeTime, titleCase } from '../lib/format';
-import type { LearningCurveReport } from '../lib/types';
+import type { LearningCurveReport, PolicyState } from '../lib/types';
+
+const byPolicyOrder = (a: string, b: string) => POLICY_ORDER.indexOf(a) - POLICY_ORDER.indexOf(b);
 
 function LearningCurveChart({ report }: { report: LearningCurveReport }) {
   const policies = report.results!.policies;
-  const names = Object.keys(policies);
+  const names = useMemo(() => Object.keys(policies).sort(byPolicyOrder), [policies]);
   const [hidden, setHidden] = useState<Set<string>>(new Set(['Bandit prior only']));
+  // One series leads at a time, with its confidence band and end value. Hovering the legend moves it.
+  const [focus, setFocus] = useState<string | null>(null);
+  const active = focus ?? 'Contextual bandit';
   const data = useMemo(() => {
     const steps = policies[names[0]].curve.map((point) => point.n);
     return steps.map((n, index) => {
@@ -26,43 +31,82 @@ function LearningCurveChart({ report }: { report: LearningCurveReport }) {
     });
   }, [policies, names]);
   const theme = chartTheme();
+  const visible = names.filter((name) => !hidden.has(name));
+
+  const toggle = (name: string) =>
+    setHidden((current) => {
+      const next = new Set(current);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
+      return next;
+    });
 
   return (
     <div>
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-            <CartesianGrid stroke={theme.grid} strokeDasharray="3 3" />
-            <XAxis dataKey="n" stroke={theme.axis} fontSize={11} label={{ value: 'training tasks experienced', position: 'insideBottom', offset: -4, fill: theme.axis, fontSize: 11 }} />
-            <YAxis domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} stroke={theme.axis} fontSize={11} width={44} />
+          <ComposedChart data={data} margin={{ top: 8, right: 44, bottom: 16, left: 0 }}>
+            <CartesianGrid stroke={theme.grid} vertical={false} />
+            <XAxis
+              dataKey="n"
+              type="number"
+              domain={['dataMin', 'dataMax']}
+              allowDecimals={false}
+              {...axisStyle()}
+              label={{ value: 'Training tasks experienced', position: 'insideBottom', offset: -8, fill: theme.axis, fontSize: 12 }}
+            />
+            <YAxis domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} {...axisStyle()} axisLine={false} width={44} />
             <Tooltip
               {...tooltipStyle()}
+              itemSorter={(item: any) => -Number(item.value)}
               formatter={(value: any, name: any) => (Array.isArray(value) ? null : [pct(Number(value)), name])}
-              labelFormatter={(n) => `after ${n} training tasks`}
+              labelFormatter={(n) => `After ${n} training tasks`}
             />
-            {names.filter((name) => !hidden.has(name)).map((name) => (
-              <Area key={`${name}-band`} dataKey={`${name} band`} stroke="none" fill={POLICY_COLORS[name] ?? '#888'} fillOpacity={0.12} isAnimationActive={false} legendType="none" tooltipType="none" />
+            {visible.filter((name) => name === active).map((name) => (
+              <Area key={`${name}-band`} dataKey={`${name} band`} stroke="none" fill={policyColor(name)} fillOpacity={0.12} isAnimationActive={false} legendType="none" tooltipType="none" />
             ))}
-            {names.filter((name) => !hidden.has(name)).map((name) => (
-              <Line key={name} dataKey={name} stroke={POLICY_COLORS[name] ?? '#888'} strokeWidth={name === 'Contextual bandit' ? 3 : 2} dot={{ r: 2.5 }} isAnimationActive={false} />
+            {visible.map((name) => (
+              <Line
+                key={name}
+                dataKey={name}
+                stroke={policyColor(name)}
+                strokeWidth={name === active ? 2.5 : 1.5}
+                strokeOpacity={name === active ? 1 : 0.7}
+                dot={false}
+                activeDot={{ r: 4, stroke: theme.surface, strokeWidth: 2 }}
+                isAnimationActive={false}
+                label={
+                  name === active
+                    ? (props: any) =>
+                        props.index === data.length - 1 ? (
+                          <text x={props.x + 8} y={props.y + 4} fontSize={12} fontWeight={600} fill={theme.text}>{pct(props.value, 0)}</text>
+                        ) : (
+                          <g />
+                        )
+                    : undefined
+                }
+              />
             ))}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-x-1 gap-y-1">
         {names.map((name) => (
           <button
             key={name}
-            onClick={() => setHidden((current) => {
-              const next = new Set(current);
-              if (next.has(name)) next.delete(name);
-              else next.add(name);
-              return next;
-            })}
-            className={cx('flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px]', hidden.has(name) ? 'border-line text-ink-3' : 'border-line-strong text-ink')}
+            aria-pressed={!hidden.has(name)}
+            onClick={() => toggle(name)}
+            onMouseEnter={() => setFocus(name)}
+            onMouseLeave={() => setFocus(null)}
+            onFocus={() => setFocus(name)}
+            onBlur={() => setFocus(null)}
             title={policies[name].description}
+            className={cx('inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-xs transition-colors hover:bg-surface-2', hidden.has(name) ? 'text-ink-3' : 'text-ink-2')}
           >
-            <span className="h-2 w-2 rounded-full" style={{ background: POLICY_COLORS[name] ?? '#888', opacity: hidden.has(name) ? 0.35 : 1 }} />
+            <span
+              className="h-2 w-2 rounded-full border-[1.5px]"
+              style={{ background: hidden.has(name) ? 'transparent' : policyColor(name), borderColor: policyColor(name) }}
+            />
             {name}
           </button>
         ))}
@@ -76,26 +120,30 @@ function CategoryTable({ report }: { report: LearningCurveReport }) {
   const categories = report.config!.categories;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-xs">
-        <thead className="text-[10px] uppercase tracking-wider text-ink-3">
+      <table className="data-table">
+        <thead>
           <tr>
-            <th className="py-2 pr-3 font-medium">Policy</th>
-            {categories.map((category) => <th key={category} className="px-2 py-2 font-medium">{titleCase(category)}</th>)}
-            <th className="px-2 py-2 font-medium">Overall</th>
+            <th className="px-4 py-2">Policy</th>
+            {categories.map((category) => <th key={category} className="px-3 py-2 text-right">{titleCase(category)}</th>)}
+            <th className="px-4 py-2 text-right">Overall</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-line">
-          {Object.entries(policies).map(([name, data]) => {
-            const last = data.curve[data.curve.length - 1];
+        <tbody>
+          {Object.keys(policies).sort(byPolicyOrder).map((name) => {
+            const row = policies[name];
+            const last = row.curve[row.curve.length - 1];
             return (
               <tr key={name}>
-                <td className="py-2 pr-3 text-ink"><span className="mr-2 inline-block h-2 w-2 rounded-full" style={{ background: POLICY_COLORS[name] }} />{name}</td>
+                <td className="whitespace-nowrap px-4 py-2 text-ink">
+                  <span className="mr-2 inline-block h-2 w-2 rounded-full" style={{ background: policyColor(name) }} />
+                  {name}
+                </td>
                 {categories.map((category) => (
-                  <td key={category} className={cx('px-2 py-2 tabular-nums', (data.final_by_category[category] ?? 0) >= 0.95 ? 'text-emerald-500' : 'text-ink-2')}>
-                    {pct(data.final_by_category[category], 0)}
-                  </td>
+                  <td key={category} className="px-3 py-2 text-right text-ink-2">{pct(row.final_by_category[category], 0)}</td>
                 ))}
-                <td className="px-2 py-2 font-medium tabular-nums text-ink">{pct(last.mean)} <span className="font-normal text-ink-3">± {pct((last.ci_high - last.ci_low) / 2, 1)}</span></td>
+                <td className="whitespace-nowrap px-4 py-2 text-right font-medium text-ink">
+                  {pct(last.mean)} <span className="font-normal text-ink-3">± {pct((last.ci_high - last.ci_low) / 2, 1)}</span>
+                </td>
               </tr>
             );
           })}
@@ -108,27 +156,110 @@ function CategoryTable({ report }: { report: LearningCurveReport }) {
 function OpeCard({ report }: { report: LearningCurveReport }) {
   const ope = report.results!.ope;
   const rows: Array<[string, string, string]> = [
-    ['ips', 'IPS', 'Unbiased; high variance'],
+    ['ips', 'IPS', 'Unbiased, high variance'],
     ['snips', 'SNIPS', 'Self-normalised IPS'],
     ['dm', 'Direct method', 'Reward model only'],
-    ['dr', 'Doubly robust', 'Model + IPS correction'],
+    ['dr', 'Doubly robust', 'Model plus IPS correction'],
   ];
   return (
-    <Card>
-      <CardHeader icon={Scale} title="Off-policy evaluation" subtitle="Estimating the trained policy's value from uniformly-random logs, without running it, then checking against its true value." />
-      <div className="mb-3 text-xs text-ink-2">True value: <span className="font-semibold text-ink">{ope.truth.mean.toFixed(3)}</span> · effective sample size ≈ {ope.ess.mean.toFixed(1)}</div>
-      <ul className="space-y-2.5">
-        {rows.map(([key, label, note]) => (
-          <li key={key}>
-            <div className="mb-1 flex items-center justify-between text-xs">
-              <span className="text-ink">{label} <span className="text-ink-3">· {note}</span></span>
-              <span className="tabular-nums text-ink-2">{ope[key].mean.toFixed(3)} <span className="text-ink-3">(|err| {ope.abs_error[key].toFixed(3)})</span></span>
-            </div>
-            <Meter value={ope[key].mean} tone={ope.abs_error[key] < 0.05 ? 'success' : ope.abs_error[key] < 0.15 ? 'warning' : 'danger'} />
-          </li>
-        ))}
-      </ul>
+    <Card padded={false} className="overflow-hidden">
+      <CardHeader flush title="Off-policy evaluation" subtitle="Estimating the trained policy's value from random logs, without running it." />
+      <div className="overflow-x-auto">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th className="px-4 py-2">Estimator</th>
+              <th className="px-3 py-2 text-right">Estimate</th>
+              <th className="px-4 py-2 text-right">Abs. error</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([key, label, note]) => (
+              <tr key={key}>
+                <td className="px-4 py-2">
+                  <div className="text-ink">{label}</div>
+                  <div className="text-xs text-ink-3">{note}</div>
+                </td>
+                <td className="px-3 py-2 text-right text-ink">{ope[key].mean.toFixed(3)}</td>
+                <td className="px-4 py-2 text-right text-ink-2">{ope.abs_error[key].toFixed(3)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="border-t border-line px-4 py-2 text-xs text-ink-3">
+        True value {ope.truth.mean.toFixed(3)}, effective sample size about {ope.ess.mean.toFixed(1)}.
+      </p>
     </Card>
+  );
+}
+
+function PolicyTable({ arms }: { arms: PolicyState['arms'] }) {
+  const features = [...new Set(Object.values(arms).flatMap((arm) => Object.keys(arm.feature_weights)))].filter((name) => name !== 'bias');
+  return (
+    <div className="overflow-x-auto">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th className="px-4 py-2">Tool</th>
+            <th className="px-3 py-2 text-right">Updates</th>
+            <th className="px-3 py-2 text-right">Success</th>
+            {features.map((name) => <th key={name} className="px-3 py-2 text-right">{titleCase(name)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(arms).map(([tool, arm]) => (
+            <tr key={tool}>
+              <td className="whitespace-nowrap px-4 py-2 font-mono text-xs text-ink">{tool}</td>
+              <td className="px-3 py-2 text-right text-ink-2">{arm.updates}</td>
+              <td className="px-3 py-2 text-right text-ink-2">{arm.observed_success_rate != null ? pct(arm.observed_success_rate, 0) : '-'}</td>
+              {features.map((name) => (
+                <td key={name} className="px-3 py-2 text-right text-ink-2">{arm.feature_weights[name]?.toFixed(2) ?? '-'}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function DailyRewardChart({ days }: { days: any[] }) {
+  const theme = chartTheme();
+  const series = [
+    { key: 'average_reward', label: 'Average reward', color: seriesColor(0) },
+    { key: 'success_rate', label: 'Success rate', color: seriesColor(1) },
+  ];
+  // A day with no runs has no reward, not a reward of zero, so it stays a gap in the line.
+  const data = days.map((day) => (day.experiences ? day : { ...day, average_reward: null, success_rate: null }));
+  // A line cannot show one isolated day, so sparse history keeps its points.
+  const sparse = days.filter((day) => day.experiences).length <= 7;
+  return (
+    <div>
+      <div className="h-52">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+            <CartesianGrid stroke={theme.grid} vertical={false} />
+            <XAxis dataKey="date" {...axisStyle()} tickFormatter={(d) => d.slice(5)} minTickGap={32} />
+            <YAxis {...axisStyle()} axisLine={false} width={32} domain={[-1, 1]} ticks={[-1, -0.5, 0, 0.5, 1]} />
+            <Tooltip {...tooltipStyle()} formatter={(value: any, name: any) => [value == null ? 'No runs' : Number(value).toFixed(2), name]} />
+            {series.map((item) => (
+              <Line
+                key={item.key}
+                dataKey={item.key}
+                name={item.label}
+                stroke={item.color}
+                strokeWidth={2}
+                dot={sparse ? { r: 3, fill: item.color, stroke: theme.surface, strokeWidth: 1 } : false}
+                activeDot={{ r: 4, stroke: theme.surface, strokeWidth: 2 }}
+                isAnimationActive={false}
+              />
+            ))}
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <ChartLegend items={series} />
+    </div>
   );
 }
 
@@ -139,109 +270,76 @@ export function LearningPage() {
   const history = usePolling(() => api.learningHistory(30), 30000);
   const decisions = usePolling(() => api.decisions(12), 10000);
   const report = curve.data?.status === 'completed' ? curve.data : null;
-  const theme = chartTheme();
   const bandit = report?.results?.policies['Contextual bandit'];
   const semantic = report?.results?.policies['Semantic zero-shot'];
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Learning"
-        description="Darkrai's tool policy is a contextual bandit: a Bayesian ridge-regression model per tool, updated from verified outcomes. This page shows the measured evidence that it improves, and its live state."
-      />
+    <div className="space-y-4">
+      <PageHeader title="Learning" description="The tool policy is a contextual bandit updated from verified outcomes. Measured evidence that it improves, and its live state." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Bandit accuracy after training" value={bandit ? pct(bandit.curve.at(-1)!.mean) : '—'} hint={bandit ? `from ${pct(bandit.curve[0].mean)} at zero experience` : 'run the experiment'} icon={TrendingUp} tone="success" />
-        <Stat label="Semantic zero-shot baseline" value={semantic ? pct(semantic.curve.at(-1)!.mean) : '—'} hint="cosine similarity only" icon={Sigma} tone="neutral" />
-        <Stat label="Runtime experiences" value={metrics.data?.total_experiences ?? '—'} hint={metrics.data ? `${pct(metrics.data.success_rate)} verified success` : undefined} icon={Database} />
-        <Stat label="Policy updates (live)" value={policy.data ? Object.values(policy.data.arms).reduce((sum, arm) => sum + arm.updates, 0) : '—'} hint={policy.data ? `${titleCase(policy.data.policy)} · ${policy.data.exploration}` : undefined} icon={Brain} tone="info" />
-      </div>
+      <StatGrid>
+        <Stat label="Bandit accuracy after training" value={bandit ? pct(bandit.curve.at(-1)!.mean) : '-'} hint={bandit ? `From ${pct(bandit.curve[0].mean)} at zero experience` : 'Run the experiment'} />
+        <Stat label="Semantic zero-shot baseline" value={semantic ? pct(semantic.curve.at(-1)!.mean) : '-'} hint="Cosine similarity only" />
+        <Stat label="Runtime experiences" value={metrics.data?.total_experiences ?? '-'} hint={metrics.data ? `${pct(metrics.data.success_rate)} verified success` : undefined} />
+        <Stat label="Live policy updates" value={policy.data ? Object.values(policy.data.arms).reduce((sum, arm) => sum + arm.updates, 0) : '-'} hint={policy.data ? `${titleCase(policy.data.policy)}, ${policy.data.exploration}` : undefined} />
+      </StatGrid>
 
       <Card>
         <CardHeader
-          icon={FlaskConical}
-          title="Learning curves — first-attempt accuracy on unseen tasks"
-          subtitle={report ? `${report.config!.seeds.length} seeds · ${report.config!.train_size} training / ${report.config!.test_size} disjoint test tasks per seed · shaded bands are 95% confidence intervals · ${relativeTime(report.generated_at)}` : undefined}
-          action={report && <Badge tone="accent">real measurements</Badge>}
+          title="First-attempt accuracy on unseen tasks"
+          subtitle={report ? `${report.config!.seeds.length} seeds, ${report.config!.train_size} training and ${report.config!.test_size} disjoint test tasks per seed. Shaded band is the 95% confidence interval. ${relativeTime(report.generated_at)}.` : undefined}
+          action={report && <Badge>Measured</Badge>}
         />
-        {report ? <LearningCurveChart report={report} /> : <EmptyState icon={FlaskConical} title="No learning-curve report yet">Run <code className="font-mono">python experiments/learning_curve.py</code> to measure it.</EmptyState>}
-        {report && <p className="mt-4 text-[11px] leading-relaxed text-ink-3">{report.config!.setting}</p>}
+        {curve.loading && !curve.data ? <Skeleton className="h-72 w-full" /> : report ? <LearningCurveChart report={report} /> : <EmptyState icon={FlaskConical} title="No learning-curve report yet">Run <code className="font-mono">python experiments/learning_curve.py</code> to measure it.</EmptyState>}
+        {report && <p className="mt-3 border-t border-line pt-2 text-xs text-ink-3">{report.config!.setting}</p>}
       </Card>
 
       {report && (
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
-          <Card>
-            <CardHeader icon={Award} title="Final accuracy by task category" subtitle="After the full training stream; ± is the 95% CI half-width across seeds." />
+        <div className="grid grid-cols-1 items-start gap-4 2xl:grid-cols-[minmax(0,1fr)_380px]">
+          <Card padded={false} className="overflow-hidden">
+            <CardHeader flush title="Final accuracy by task category" subtitle="After the full training stream. ± is the 95% CI half-width across seeds." />
             <CategoryTable report={report} />
           </Card>
           <OpeCard report={report} />
         </div>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
-          <CardHeader icon={Brain} title="Live policy state" subtitle="Learned weights on the arm features (projection weights omitted). Starts from the zero-shot prior." />
-          {policy.data && Object.keys(policy.data.arms).length ? (
-            <div className="space-y-4">
-              {Object.entries(policy.data.arms).map(([tool, arm]) => (
-                <div key={tool}>
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="font-mono font-medium text-ink">{tool}</span>
-                    <span className="text-ink-3">{arm.updates} updates{arm.observed_success_rate != null ? ` · ${pct(arm.observed_success_rate, 0)} success` : ''}</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
-                    {Object.entries(arm.feature_weights).filter(([name]) => name !== 'bias').map(([name, weight]) => (
-                      <div key={name}>
-                        <div className="flex justify-between text-[10px] text-ink-3"><span>{titleCase(name)}</span><span className="tabular-nums">{weight.toFixed(2)}</span></div>
-                        <Meter value={Math.min(1, Math.abs(weight) / 1.5)} tone={weight >= 0 ? 'accent' : 'danger'} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <EmptyState title="No live updates yet">Run a few goals; each verified outcome updates the chosen tool's model.</EmptyState>
-          )}
-        </Card>
-        <Card>
-          <CardHeader icon={TrendingUp} title="Daily reward (runtime)" subtitle="Average reward of persisted experiences over the last 30 days." />
-          {history.data?.days?.some((day: any) => day.experiences) ? (
-            <div className="h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={history.data.days} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-                  <CartesianGrid stroke={theme.grid} strokeDasharray="3 3" />
-                  <XAxis dataKey="date" stroke={theme.axis} fontSize={10} tickFormatter={(d) => d.slice(5)} minTickGap={24} />
-                  <YAxis stroke={theme.axis} fontSize={10} width={36} domain={[-1, 1]} />
-                  <Tooltip {...tooltipStyle()} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line dataKey="average_reward" name="avg reward" stroke="#6d5efc" strokeWidth={2} dot={false} />
-                  <Line dataKey="success_rate" name="success rate" stroke="#10b981" strokeWidth={2} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <EmptyState title="No runtime history yet" />
-          )}
-        </Card>
-      </div>
+      <Card padded={false} className="overflow-hidden">
+        <CardHeader flush title="Live policy state" subtitle="Learned weights on the arm features, starting from the zero-shot prior." />
+        {policy.data && Object.keys(policy.data.arms).length ? (
+          <PolicyTable arms={policy.data.arms} />
+        ) : (
+          <EmptyState title="No live updates yet">Run a few goals. Each verified outcome updates the chosen tool's model.</EmptyState>
+        )}
+      </Card>
 
-      <Card padded={false}>
-        <div className="p-5 pb-0"><CardHeader icon={Scale} title="Decision log" subtitle="Every choice is logged with the probability the policy assigned to it — the raw material for off-policy evaluation." /></div>
+      <Card>
+        <CardHeader title="Daily reward" subtitle="Average reward and success rate of runtime experiences, last 30 days. Gaps are days with no runs." />
+        {history.data?.days?.some((day: any) => day.experiences) ? <DailyRewardChart days={history.data.days} /> : <EmptyState title="No runtime history yet" />}
+      </Card>
+
+      <Card padded={false} className="overflow-hidden">
+        <CardHeader flush title="Decision log" subtitle="Every choice with the probability the policy gave it, the raw material for off-policy evaluation." />
         {decisions.data?.decisions.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-y border-line text-[10px] uppercase tracking-wider text-ink-3">
-                <tr><th className="px-5 py-2 font-medium">Task</th><th className="px-3 py-2 font-medium">Tool</th><th className="px-3 py-2 font-medium">Propensity</th><th className="px-3 py-2 font-medium">Reward</th><th className="px-3 py-2 font-medium">When</th></tr>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th className="px-4 py-2">Task</th>
+                  <th className="px-3 py-2">Tool</th>
+                  <th className="px-3 py-2 text-right">Propensity</th>
+                  <th className="px-3 py-2 text-right">Reward</th>
+                  <th className="px-4 py-2">When</th>
+                </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody>
                 {decisions.data.decisions.map((decision) => (
                   <tr key={decision.runtime_key}>
-                    <td className="max-w-[360px] truncate px-5 py-2 text-ink" title={decision.task_desc}>{decision.task_desc}</td>
-                    <td className="px-3 py-2 font-mono text-ink-2">{decision.chosen_tool}</td>
-                    <td className="px-3 py-2 tabular-nums text-ink-2">{decision.propensity.toFixed(3)}</td>
-                    <td className="px-3 py-2">{decision.reward == null ? <span className="text-ink-3">pending</span> : <Badge tone={decision.reward > 0 ? 'success' : 'danger'}>{decision.reward}</Badge>}</td>
-                    <td className="whitespace-nowrap px-3 py-2 text-ink-3">{relativeTime(decision.created_at)}</td>
+                    <td className="max-w-[420px] truncate px-4 py-2 text-ink" title={decision.task_desc}>{decision.task_desc}</td>
+                    <td className="px-3 py-2 font-mono text-xs text-ink-2">{decision.chosen_tool}</td>
+                    <td className="px-3 py-2 text-right text-ink-2">{decision.propensity.toFixed(3)}</td>
+                    <td className={cx('px-3 py-2 text-right', decision.reward == null ? 'text-ink-3' : decision.reward > 0 ? 'text-ink' : 'text-bad')}>{decision.reward ?? 'Pending'}</td>
+                    <td className="whitespace-nowrap px-4 py-2 text-ink-3">{relativeTime(decision.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

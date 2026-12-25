@@ -115,15 +115,10 @@ class CalculatorTool(BaseTool):
         start_time = time.time()
 
         if not self.validate_input(**kwargs):
-            return ToolResult(
-                status="error",
-                output=None,
-                error="invalid_input: expression contains invalid or unsafe characters",
-                execution_time=time.time() - start_time,
-            )
+            return ToolResult.failure("invalid_input: expression contains invalid or unsafe characters", start_time)
 
         try:
             result = safe_arithmetic_eval(kwargs["expression"])
             return ToolResult(status="success", output={"result": result}, execution_time=time.time() - start_time)
         except Exception as e:
-            return ToolResult(status="error", output=None, error=str(e), execution_time=time.time() - start_time)
+            return ToolResult.failure(str(e), start_time)

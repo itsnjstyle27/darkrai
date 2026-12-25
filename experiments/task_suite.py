@@ -38,6 +38,8 @@ class EvalTask:
     expected_tool: str
     check: Dict[str, Any]
     meta: Dict[str, Any] = field(default_factory=dict)
+    turns: List[str] = field(default_factory=list)  # earlier questions of the same conversation
+    data: Optional[str] = None  # a file in tasks/data that replaces the bundled examples
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -55,6 +57,12 @@ def check_output(task: EvalTask, outputs: List[Any]) -> bool:
     """True when the task's verified outputs contain the expected answer."""
     text = "\n".join(summarize_output(output, limit=20_000) for output in outputs if output is not None)
     kind, value = task.check["type"], task.check["value"]
+    if kind == "only_number":
+        # The answer must be this number and no other: printing the revenue of every
+        # region does not answer "revenue in south".
+        found = _answer_numbers(outputs[-1]) if outputs else []
+        tolerance = float(task.check.get("tolerance", 6e-5))
+        return len(found) == 1 and math.isclose(found[0], float(value), rel_tol=1e-6, abs_tol=tolerance)
     if kind == "number":
         return any(math.isclose(found, float(value), rel_tol=1e-6, abs_tol=6e-5) for found in _numbers(text))
     if kind == "final_number":
@@ -68,10 +76,18 @@ def check_output(task: EvalTask, outputs: List[Any]) -> bool:
         # The answer must name the expected value and none of the alternatives,
         # so printing every group does not count as answering "which one".
         lowered = text.lower()
-        return str(value).lower() in lowered and not any(
+        wanted = value if isinstance(value, list) else [value]
+        return all(str(item).lower() in lowered for item in wanted) and not any(
             str(other).lower() in lowered for other in task.check["exclude"]
         )
     raise ValueError(f"Unknown check type {kind}")
+
+
+def _answer_numbers(output: Any) -> List[float]:
+    """The numbers one tool output reports as its answer (a calculator's result, not its expression)."""
+    if isinstance(output, dict) and isinstance(output.get("result"), (int, float)):
+        return [float(output["result"])]
+    return _numbers(summarize_output(output, limit=20_000)) if output is not None else []
 
 
 HANDWRITTEN_TASKS = Path(__file__).resolve().parent / "tasks" / "handwritten.json"
@@ -81,16 +97,20 @@ def load_handwritten(path: Path = HANDWRITTEN_TASKS) -> List[EvalTask]:
     """Hand-written prompts (see the file's description). ``decline`` tasks expect no claimed success."""
     data = json.loads(path.read_text(encoding="utf-8"))
     return [
-        EvalTask(item["id"], item["category"], item["prompt"], item.get("expected_tool", "any"), item["check"])
+        EvalTask(
+            item["id"],
+            item["category"],
+            item["prompt"],
+            item.get("expected_tool", "any"),
+            item["check"],
+            turns=item.get("turns", []),
+            data=item.get("data"),
+        )
         for item in data["tasks"]
     ]
 
 
 # ── Generators ───────────────────────────────────────────────────────────────
-def _fmt(value: float) -> str:
-    return str(int(value)) if float(value).is_integer() else str(round(value, 6))
-
-
 def _arithmetic(rng: random.Random, index: int) -> EvalTask:
     a, b, c = rng.randint(12, 480), rng.randint(2, 40), rng.randint(5, 300)
     templates = [

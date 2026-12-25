@@ -1,8 +1,8 @@
 export const pct = (value: number | null | undefined, digits = 1) =>
-  value == null || Number.isNaN(value) ? '—' : `${(value * 100).toFixed(digits)}%`;
+  value == null || Number.isNaN(value) ? '-' : `${(value * 100).toFixed(digits)}%`;
 
 export const ms = (value: number | null | undefined) => {
-  if (value == null) return '—';
+  if (value == null) return '-';
   if (value >= 1000) return `${(value / 1000).toFixed(2)} s`;
   return `${value.toFixed(value < 10 ? 1 : 0)} ms`;
 };
@@ -13,10 +13,16 @@ export const bytes = (value: number) => {
   return `${(value / 1024 / 1024).toFixed(1)} MB`;
 };
 
+/** 1234567 -> "1,234,567", 8.2666 -> "8.27", 0.0333 -> "0.0333" (as the backend writes numbers). */
+export const numberText = (value: unknown): string =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? new Intl.NumberFormat('en', { maximumFractionDigits: Math.abs(value) >= 1 ? 2 : 4 }).format(value)
+    : String(value);
+
 export const compact = (value: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(value);
 
 export function relativeTime(iso: string | null | undefined): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const stamp = new Date(iso.endsWith('Z') || iso.includes('+') ? iso : `${iso}Z`).getTime();
   const seconds = Math.round((Date.now() - stamp) / 1000);
   if (seconds < 45) return 'just now';
@@ -52,7 +58,7 @@ export function formatOutput(output: any): string {
   }
   if (Array.isArray(output.matches)) {
     const top = output.matches.slice(0, 2);
-    const passages = top.map((m: any) => `${m.document} — ${m.text}`).join('\n\n');
+    const passages = top.map((m: any) => `${m.document}: ${m.text}`).join('\n\n');
     // Lead with the sentence that best supports the answer, as the backend does.
     const supported = top.filter((m: any) => m.sentence);
     if (!supported.length) return passages;

@@ -1,11 +1,11 @@
 """
-ModelRegistry: Lightweight model registry tracking model versions, checkpoints, hyperparameters, and evaluation metrics (Section 3.5).
+ModelRegistry: Lightweight model registry tracking model versions, checkpoints, hyperparameters, and evaluation metrics.
 """
 
 import json
 import logging
 import os
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -58,7 +58,7 @@ class ModelRegistry:
             "model_name": model_name,
             "version": version,
             "stage": stage,
-            "training_date": datetime.utcnow().isoformat(),
+            "training_date": datetime.now(UTC).isoformat(),
             "dataset_version": dataset_version,
             "hyperparameters": hyperparameters,
             "metrics": metrics,
