@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from backend.llm.provider import LLMError, LLMResult
 
@@ -46,10 +46,3 @@ class FakeLLM:
                 text = value if isinstance(value, str) else json.dumps(value)
                 return LLMResult(text=text, provider=self.name, model=self.model, input_tokens=12, output_tokens=7)
         raise LLMError(f"FakeLLM has no route for system prompt: {system[:60]!r}")
-
-
-def make_router(handler: Callable[[Any], Any]):
-    """Build an httpx MockTransport from a request -> response handler."""
-    import httpx
-
-    return httpx.MockTransport(handler)

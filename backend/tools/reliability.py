@@ -1,5 +1,5 @@
 """
-ToolReliabilityTracker: Maintains empirical performance and reliability profiles for tools (Section 3.7).
+ToolReliabilityTracker: Maintains empirical performance and reliability profiles for tools.
 Tracks success rates, average latency, recent errors, and execution counts.
 """
 
@@ -96,9 +96,3 @@ class ToolReliabilityTracker:
     def get_profiles(self) -> Dict[str, Dict[str, Any]]:
         with self._lock:
             return json.loads(json.dumps(self.profiles))
-
-    def get_tool_profile(self, tool_id: str) -> Dict[str, Any]:
-        return self.profiles.get(
-            tool_id,
-            {"tool_id": tool_id, "total_calls": 0, "success_rate": 1.0, "avg_latency_ms": 0.0, "recent_errors": []},
-        )

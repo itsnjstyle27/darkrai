@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set
 
 from backend.tools.base import BaseTool, ToolResult
+from backend.tools.python_worker import ALLOWED_MODULES, MAX_CODE_CHARS
 
 
 class SecurityViolationError(Exception):
@@ -115,19 +116,6 @@ class _WindowsJobLimits:
 
 
 class SafeASTValidator(ast.NodeVisitor):
-    ALLOWED_MODULES: Set[str] = {
-        "math",
-        "json",
-        "random",
-        "re",
-        "datetime",
-        "collections",
-        "itertools",
-        "functools",
-        "statistics",
-        "string",
-        "decimal",
-    }
     FORBIDDEN_CALLS: Set[str] = {
         "eval",
         "exec",
@@ -146,18 +134,18 @@ class SafeASTValidator(ast.NodeVisitor):
     def visit_Import(self, node: ast.Import):
         for alias in node.names:
             base_module = alias.name.split(".")[0]
-            if base_module not in self.ALLOWED_MODULES:
+            if base_module not in ALLOWED_MODULES:
                 raise SecurityViolationError(
-                    f"Import of module '{alias.name}' is forbidden. Allowed modules: {sorted(self.ALLOWED_MODULES)}"
+                    f"Import of module '{alias.name}' is forbidden. Allowed modules: {sorted(ALLOWED_MODULES)}"
                 )
         self.generic_visit(node)
 
     def visit_ImportFrom(self, node: ast.ImportFrom):
         if node.module:
             base_module = node.module.split(".")[0]
-            if base_module not in self.ALLOWED_MODULES:
+            if base_module not in ALLOWED_MODULES:
                 raise SecurityViolationError(
-                    f"Import from module '{node.module}' is forbidden. Allowed modules: {sorted(self.ALLOWED_MODULES)}"
+                    f"Import from module '{node.module}' is forbidden. Allowed modules: {sorted(ALLOWED_MODULES)}"
                 )
         self.generic_visit(node)
 
@@ -179,7 +167,6 @@ _LOAD_DATASET_CALL = re.compile(r"""load_dataset\(\s*['"]([A-Za-z0-9_\-]+)['"]\s
 
 class PythonExecutorTool(BaseTool):
     TIMEOUT_SECONDS: float = 5.0
-    MAX_CODE_CHARS: int = 20_000
     MAX_MEMORY_BYTES: int = 512 * 1024 * 1024
     MAX_CPU_SECONDS: int = 3
     MAX_DATASET_CHARS: int = 5_000_000
@@ -218,7 +205,7 @@ class PythonExecutorTool(BaseTool):
                 "code": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": self.MAX_CODE_CHARS,
+                    "maxLength": MAX_CODE_CHARS,
                     "description": "Python code to execute",
                 },
                 "datasets": {
@@ -242,9 +229,9 @@ class PythonExecutorTool(BaseTool):
         }
 
     def validate_code_safety(self, code: str):
-        """Static AST analysis before execution to enforce 2.8 Runtime Safety."""
-        if len(code) > self.MAX_CODE_CHARS:
-            raise SecurityViolationError(f"Code exceeds the {self.MAX_CODE_CHARS}-character limit.")
+        """Static AST analysis that rejects unsafe code before it reaches the worker."""
+        if len(code) > MAX_CODE_CHARS:
+            raise SecurityViolationError(f"Code exceeds the {MAX_CODE_CHARS}-character limit.")
         try:
             tree = ast.parse(code)
         except SyntaxError as e:
@@ -273,28 +260,17 @@ class PythonExecutorTool(BaseTool):
         code = kwargs.get("code", "")
 
         if not code or not code.strip():
-            return ToolResult(
-                status="error",
-                output=None,
-                error="Empty code provided for execution.",
-                execution_time=time.time() - start_time,
-            )
+            return ToolResult.failure("Empty code provided for execution.", start_time)
 
-        # 2.8 Runtime Safety: AST static analysis check
         try:
             self.validate_code_safety(code)
         except (SecurityViolationError, SyntaxError) as e:
-            return ToolResult(
-                status="error",
-                output=None,
-                error=f"Security violation / Syntax error: {e}",
-                execution_time=time.time() - start_time,
-            )
+            return ToolResult.failure(f"Security violation / Syntax error: {e}", start_time)
 
         try:
             datasets = self._collect_datasets(code, kwargs.get("datasets"))
         except ValueError as exc:
-            return ToolResult(status="error", output=None, error=str(exc), execution_time=time.time() - start_time)
+            return ToolResult.failure(str(exc), start_time)
         payload = json.dumps({"code": code, "datasets": datasets}, ensure_ascii=False)
 
         worker_path = Path(__file__).with_name("python_worker.py")
@@ -329,11 +305,8 @@ class PythonExecutorTool(BaseTool):
                 if process.poll() is None:
                     process.kill()
                 process.communicate()
-                return ToolResult(
-                    status="error",
-                    output=None,
-                    error=f"Execution timed out after {self.TIMEOUT_SECONDS}s; worker process was terminated.",
-                    execution_time=time.time() - start_time,
+                return ToolResult.failure(
+                    f"Execution timed out after {self.TIMEOUT_SECONDS}s; worker process was terminated.", start_time
                 )
 
             if process.returncode != 0:
@@ -343,29 +316,14 @@ class PythonExecutorTool(BaseTool):
                     reason = f"CPU time limit of {self.MAX_CPU_SECONDS}s exceeded; worker was terminated."
                 else:
                     reason = f"Worker exited with code {process.returncode}: {stderr[-2_000:]}"
-                return ToolResult(
-                    status="error",
-                    output=None,
-                    error=reason,
-                    execution_time=time.time() - start_time,
-                )
+                return ToolResult.failure(reason, start_time)
             try:
                 outcome = json.loads(stdout)
             except json.JSONDecodeError:
-                return ToolResult(
-                    status="error",
-                    output=None,
-                    error="Worker returned malformed output.",
-                    execution_time=time.time() - start_time,
-                )
+                return ToolResult.failure("Worker returned malformed output.", start_time)
 
             if outcome["status"] == "error":
-                return ToolResult(
-                    status="error",
-                    output=None,
-                    error=outcome["error"],
-                    execution_time=time.time() - start_time,
-                )
+                return ToolResult.failure(outcome["error"], start_time)
             return ToolResult(
                 status="success",
                 output={"stdout": outcome["stdout"], "stderr": outcome["stderr"]},
@@ -378,12 +336,7 @@ class PythonExecutorTool(BaseTool):
             if process is not None and process.poll() is None:
                 process.kill()
                 process.communicate()
-            return ToolResult(
-                status="error",
-                output=None,
-                error=f"Could not execute worker process: {exc}",
-                execution_time=time.time() - start_time,
-            )
+            return ToolResult.failure(f"Could not execute worker process: {exc}", start_time)
         finally:
             if job_limits:
                 job_limits.close()

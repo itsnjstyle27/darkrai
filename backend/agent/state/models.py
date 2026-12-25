@@ -37,8 +37,8 @@ class Observation(BaseModel):
 
     @field_validator("output")
     def validate_output(cls, v, info):
-        # 2.3 Robust Observation: Detect empty outputs on success
-        if not v and info.data.get("status") == "success":
+        # 0, False, and [] are real answers; only a missing payload is an error.
+        if v in (None, "", {}) and info.data.get("status") == "success":
             raise ValueError("Output cannot be empty on success")
         return v
 
@@ -79,7 +79,7 @@ class AgentState(BaseModel):
     snapshots: List[Dict[str, Any]] = Field(default_factory=list)
 
     def to_vector_text(self) -> str:
-        """2.2 Explicit State Encoder: State-to-text representation for ML models."""
+        """Text form of the state, used as model input."""
         goal_details = (
             json.dumps(self.goal.model_dump(mode="json", exclude={"id"}), ensure_ascii=False, sort_keys=True)
             if self.goal

@@ -78,17 +78,12 @@ class DocumentSearchTool(BaseTool):
     def execute(self, **kwargs) -> ToolResult:
         start = time.time()
         if not self.store.has_documents():
-            return ToolResult(
-                status="error",
-                output=None,
-                error="No documents have been uploaded yet.",
-                execution_time=time.time() - start,
-            )
+            return ToolResult.failure("No documents have been uploaded yet.", start)
         matches = self.store.search(
             str(kwargs["query"]), top_k=int(kwargs.get("top_k") or 3), document=kwargs.get("document")
         )
         if not matches:
-            return ToolResult(status="error", output=None, error="No matching passages found.", execution_time=0.0)
+            return ToolResult.failure("No matching passages found.", start)
         return ToolResult(status="success", output={"matches": matches}, execution_time=time.time() - start)
 
 
@@ -159,9 +154,7 @@ class ReportWriterTool(BaseTool):
             path = (self.reports_dir / f"{stem}-{counter}.md").resolve()
             counter += 1
         if self.reports_dir not in path.parents:
-            return ToolResult(
-                status="error", output=None, error="Report path escapes the workspace.", execution_time=0.0
-            )
+            return ToolResult.failure("Report path escapes the workspace.", start)
         document = f"# {title}\n\n{str(kwargs['content']).strip()}\n"
         path.write_text(document, encoding="utf-8")
         return ToolResult(

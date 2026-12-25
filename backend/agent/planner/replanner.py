@@ -9,13 +9,12 @@ logger = logging.getLogger(__name__)
 
 class Replanner:
     """
-    2.4 Re-planning Engine
     When evaluation reports failure or incompleteness, generates an alternative strategy
     using failure reason, prior attempts, state, available tools, and relevant memory.
     Prevents endless repetition via strategy diversity and tool exclusion.
     """
 
-    def replan(self, failed_task: Task, state_summary: str, memory_system=None) -> Task:
+    def replan(self, failed_task: Task, memory_system=None) -> Task:
         logger.info(f"Replanning for failed task: {failed_task.task_id} (attempts: {failed_task.attempts})")
 
         # 1. Extract error details

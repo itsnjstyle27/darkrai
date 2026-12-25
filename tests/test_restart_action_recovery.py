@@ -54,6 +54,22 @@ def test_recovery_suppresses_replay_when_action_result_is_unknown():
     assert recorded[0][0] == 11
 
 
+def test_recovery_leaves_an_unapproved_action_for_the_user_to_decide():
+    task = Task(task_id="task-3", description="save report", status=TaskStatus.AWAITING_APPROVAL)
+    state = AgentState(session_id="session-3", tasks={task.task_id: task})
+    recorded = []
+
+    result = reconcile_latest_action(
+        state,
+        {"action_id": 12, "task_id": task.task_id, "tool": "report_writer", "attempt": 1, "observation": None},
+        lambda action_id, observation: recorded.append((action_id, observation)),
+    )
+
+    assert result == {"recovered": False, "uncertain": False}
+    assert task.status == TaskStatus.AWAITING_APPROVAL and task.observation is None
+    assert not recorded
+
+
 def test_database_reopen_recovers_unfinished_action_without_adding_another_action(tmp_path, monkeypatch):
     from sqlalchemy import create_engine
     from sqlalchemy.engine import URL

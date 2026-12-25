@@ -17,7 +17,7 @@ def test_replanner_strategy_diversity_and_tool_exclusion(tmp_path):
     )
 
     # First replan after Python failure
-    replanned_task = replanner.replan(task, state_summary="Task failed with python", memory_system=memory)
+    replanned_task = replanner.replan(task, memory_system=memory)
 
     assert replanned_task.task_id == "t-replan-1"
     assert replanned_task.status == TaskStatus.READY

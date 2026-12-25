@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import uuid
-from typing import Any, Dict
+from typing import Dict
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
@@ -32,7 +32,7 @@ TERMINAL_STATUSES = ("completed", "cancelled", "failed")
 
 # Live runtimes for pause/resume/cancel/approval; durable state lives in the database.
 _active_runtimes: Dict[str, AgentRuntime] = {}
-_active_states: Dict[str, Any] = {}
+# Pause/cancel requests that arrive after a run is scheduled but before its runtime exists.
 _session_controls: Dict[str, Dict[str, bool]] = {}
 _scheduled_runs: set[str] = set()
 _background_tasks: set[asyncio.Task] = set()  # strong refs so runs are not garbage-collected
@@ -66,16 +66,7 @@ def _checkpoint_callback(session_id: str, failure_injection: bool):
     return persist
 
 
-def _finish_background_run(session_id: str, runtime: AgentRuntime) -> None:
-    if runtime.current_state is not None:
-        _active_states[session_id] = runtime.current_state
-    _active_runtimes.pop(session_id, None)
-    _session_controls.pop(session_id, None)
-    _scheduled_runs.discard(session_id)
-
-
 async def _execute(session_id: str, goal_prompt: str, failure_injection: bool, resume_state=None) -> None:
-    runtime = None
     try:
         services = await asyncio.to_thread(get_services)
         runtime = AgentRuntime(
@@ -91,7 +82,6 @@ async def _execute(session_id: str, goal_prompt: str, failure_injection: bool, r
         if controls.get("is_cancelled"):
             runtime.request_cancel()
         final_state = await runtime.run(goal_prompt, session_id=session_id, resume_state=resume_state)
-        _active_states[session_id] = final_state
         DatabaseRepository.create_or_update_session(
             session_id=session_id,
             goal_prompt=goal_prompt,
@@ -104,10 +94,9 @@ async def _execute(session_id: str, goal_prompt: str, failure_injection: bool, r
             session_id=session_id, goal_prompt=goal_prompt, status="interrupted"
         )
     finally:
-        if runtime is not None:
-            _finish_background_run(session_id, runtime)
-        else:
-            _scheduled_runs.discard(session_id)
+        _active_runtimes.pop(session_id, None)
+        _session_controls.pop(session_id, None)
+        _scheduled_runs.discard(session_id)
 
 
 @router.post("/run", response_model=RunResponse, dependencies=[Depends(limit_runs)])
@@ -157,19 +146,21 @@ def pause_session(session_id: str):
         return _error(404, "Session not found")
     if session.get("status") in TERMINAL_STATUSES:
         return _error(409, "Session is no longer active")
-    _session_controls.setdefault(session_id, {})["is_paused"] = True
+    if session_id in _scheduled_runs:
+        _session_controls.setdefault(session_id, {})["is_paused"] = True
     runtime = _active_runtimes.get(session_id)
     if runtime:
         runtime.request_pause()
-    elif session_id in _active_states:
-        _active_states[session_id].is_paused = True
     DatabaseRepository.set_session_control(session_id, is_paused=True)
     return ControlResponse(session_id=session_id, status="paused")
 
 
 @router.post("/resume/{session_id}")
-def resume_session(session_id: str):
-    """Resume a live pause, or restore the latest durable checkpoint after a restart."""
+async def resume_session(session_id: str):
+    """Resume a live pause, or restore the latest durable checkpoint after a restart.
+
+    Async because restoring a checkpoint starts a background task, which needs the event loop.
+    """
     session = DatabaseRepository.get_session(session_id)
     if not session:
         return _error(404, "Session not found")
@@ -207,7 +198,7 @@ def resume_session(session_id: str):
         return _error(409, f"Checkpoint could not be restored: {exc}")
 
     _scheduled_runs.add(session_id)
-    DatabaseRepository.create_or_update_session(session_id, session["goal_prompt"], status="running")
+    DatabaseRepository.set_session_control(session_id, is_paused=False)
     _spawn(_execute(session_id, session["goal_prompt"], bool(checkpoint.get("failure_injection")), resume_state))
     return {
         "session_id": session_id,
@@ -224,12 +215,11 @@ def cancel_session(session_id: str):
         return _error(404, "Session not found")
     if session.get("status") in TERMINAL_STATUSES:
         return _error(409, "Session is no longer active")
-    _session_controls.setdefault(session_id, {})["is_cancelled"] = True
+    if session_id in _scheduled_runs:
+        _session_controls.setdefault(session_id, {})["is_cancelled"] = True
     runtime = _active_runtimes.get(session_id)
     if runtime:
         runtime.request_cancel()
-    elif session_id in _active_states:
-        _active_states[session_id].is_cancelled = True
     DatabaseRepository.set_session_control(session_id, is_cancelled=True)
     return ControlResponse(session_id=session_id, status="cancelled")
 

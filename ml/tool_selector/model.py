@@ -64,7 +64,7 @@ class ToolSelectionModel:
                 if tid in success_rates:
                     historical_boosts[idx] = success_rates[tid] * 0.4
 
-        # 2. Semantic Memory Boost & Retrieval (Section 2.6)
+        # 2. Semantic Memory Boost & Retrieval
         memory_boosts = torch.zeros_like(similarities)
         retrieved_memories = []
         memory_rationale = "No previous memory consulted."
@@ -104,7 +104,7 @@ class ToolSelectionModel:
 
         combined_logits = similarities + historical_boosts + memory_boosts
 
-        # 3. Strategy Diversity / Excluded Tools Masking (Section 2.4)
+        # 3. Strategy Diversity / Excluded Tools Masking
         active_excluded = set(excluded_tools or [])
         if hasattr(task, "excluded_tools") and task.excluded_tools:
             active_excluded.update(task.excluded_tools)
@@ -131,7 +131,7 @@ class ToolSelectionModel:
                 rationale=memory_rationale,
             )
 
-        # Save metadata for Section 3.4 Decision Metadata Panel
+        # Save metadata for the dashboard's decision panel
         self.last_decision_metadata = {
             "task_id": task.task_id,
             "chosen_tool": top_tool,

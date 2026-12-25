@@ -273,9 +273,6 @@ class DocumentStore:
         path = self.datasets_dir / f"{dataset_name(name)}.csv"
         return path.read_text(encoding="utf-8") if path.exists() else None
 
-    def dataset_catalog(self) -> Dict[str, List[str]]:
-        return {record["name"]: record["meta"].get("columns", []) for record in self.list("dataset")}
-
     def dataset_meta(self, record: Dict[str, Any]) -> Dict[str, Any]:
         """A dataset's metadata, profiling the file for records stored before profiles existed."""
         meta = dict(record.get("meta") or {})

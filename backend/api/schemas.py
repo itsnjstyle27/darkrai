@@ -41,8 +41,3 @@ class ClarificationRequest(BaseModel):
 class ControlResponse(BaseModel):
     session_id: str
     status: str
-
-
-class ErrorResponse(BaseModel):
-    error: str
-    detail: Optional[str] = None

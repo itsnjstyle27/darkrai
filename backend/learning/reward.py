@@ -3,7 +3,7 @@ from typing import Any, Dict
 
 def calculate_reward(evaluation: Dict[str, Any], attempts: int, execution_time: float) -> float:
     """
-    Determines the RL reward for a task execution (Section 15).
+    Determines the RL reward for a task execution.
     Optimizes for Success + Quality + Efficiency.
     """
     if evaluation.get("complete", False):

@@ -1,10 +1,5 @@
 """
-StateEncoder: Explicit State Encoder & Persistence (Section 2.2).
-
-Produces:
-1. Machine-readable state snapshots that allow every decision to be reconstructed.
-2. Structured textual encoding for LLM / Seq2Seq prompts.
-3. Dense vector embeddings for similarity matching across historical states.
+StateEncoder: machine-readable state snapshots, and the text encoding used in model prompts.
 """
 
 import json
@@ -12,8 +7,6 @@ import logging
 import os
 import re
 from typing import Any, Dict, Optional
-
-import numpy as np
 
 from backend.agent.state.models import AgentState, Goal, Task
 from backend.config.paths import data_path
@@ -30,14 +23,6 @@ class StateEncoder:
     def __init__(self, snapshot_dir: Optional[str] = None):
         self.snapshot_dir = snapshot_dir or data_path("snapshots")
         os.makedirs(self.snapshot_dir, exist_ok=True)
-        self._encoder_model = None
-
-    def _get_encoder(self):
-        if self._encoder_model is None:
-            from sentence_transformers import SentenceTransformer
-
-            self._encoder_model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
-        return self._encoder_model
 
     def encode_text(self, state: AgentState) -> str:
         """
@@ -47,12 +32,6 @@ class StateEncoder:
         # Keep every decision input in one canonical representation. Individual
         # models may truncate this string, while snapshots retain the full state.
         return state.to_vector_text()
-
-    def encode_vector(self, state: AgentState) -> np.ndarray:
-        """Encodes the full state into a dense vector embedding."""
-        encoder = self._get_encoder()
-        text = self.encode_text(state)
-        return encoder.encode(text)
 
     def persist_snapshot(self, state: AgentState, step_name: str = "") -> str:
         """

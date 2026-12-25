@@ -8,7 +8,7 @@ import pytest
 
 from backend.agent.executor.argument_builder import BuildContext, ToolArgumentBuilder
 from backend.agent.executor.executor import TaskExecutor
-from backend.agent.state.models import Task, TaskStatus
+from backend.agent.state.models import Observation, Task, TaskStatus
 from backend.documents.store import DocumentError, DocumentStore, chunk_text
 from backend.tools.documents import DocumentSearchTool, ReportWriterTool
 from backend.tools.python_executor import PythonExecutorTool
@@ -187,10 +187,31 @@ def test_web_search_uses_tavily_when_configured(monkeypatch):
     }
 
 
-@pytest.mark.parametrize("url", ["http://127.0.0.1:8000/", "http://localhost/admin", "file:///etc/passwd", "ftp://x"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1:8000/",
+        "http://localhost/admin",
+        "http://100.64.0.1/",  # carrier-grade NAT: not "private" to ipaddress, but not public either
+        "http://[::ffff:10.0.0.1]/",
+        "file:///etc/passwd",
+        "ftp://x",
+    ],
+)
 def test_ssrf_guard_blocks_private_and_non_http_targets(url):
     with pytest.raises(UnsafeURLError):
         ensure_public_url(url)
+
+
+@pytest.mark.parametrize("output", [0, False, []])
+def test_falsy_answers_are_valid_observations(output):
+    assert Observation(status="success", output=output).output == output
+
+
+@pytest.mark.parametrize("output", [None, "", {}])
+def test_missing_payload_is_not_a_successful_observation(output):
+    with pytest.raises(ValueError, match="cannot be empty"):
+        Observation(status="success", output=output)
 
 
 def test_web_fetch_extracts_text_and_flags_injection(monkeypatch):

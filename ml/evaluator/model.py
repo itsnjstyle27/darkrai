@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 class EvaluatorModel:
     """
-    ML Evaluator (Section 11).
+    ML Evaluator.
     Responsible for judging the execution result, independent from the actor.
     Outputs a structured JSON evaluation including success probability and failure reasons.
     """

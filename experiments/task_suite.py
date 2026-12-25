@@ -87,10 +87,6 @@ def load_handwritten(path: Path = HANDWRITTEN_TASKS) -> List[EvalTask]:
 
 
 # ── Generators ───────────────────────────────────────────────────────────────
-def _fmt(value: float) -> str:
-    return str(int(value)) if float(value).is_integer() else str(round(value, 6))
-
-
 def _arithmetic(rng: random.Random, index: int) -> EvalTask:
     a, b, c = rng.randint(12, 480), rng.randint(2, 40), rng.randint(5, 300)
     templates = [

@@ -17,7 +17,7 @@ def test_replanner():
     replanner = Replanner()
     obs = Observation(status="error", output=None, error="connection failed")
     task = Task(description="Do something", selected_tool="python", attempts=1, observation=obs)
-    new_task = replanner.replan(task, "state", None)
+    new_task = replanner.replan(task)
 
     assert new_task.status == TaskStatus.READY
     assert new_task.description == "Do something"

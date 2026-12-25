@@ -826,7 +826,7 @@ class AgentRuntime:
                 }
             )
         elif task.attempts < task.max_attempts and not uncertain_side_effect:
-            replanned = await asyncio.to_thread(self.replanner.replan, task, state.to_vector_text(), self.memory)
+            replanned = await asyncio.to_thread(self.replanner.replan, task, self.memory)
             replanned.suggested_tool = None if task.suggested_tool == chosen_tool else task.suggested_tool
             graph.tasks[task.task_id] = replanned
             state.tasks = graph.tasks

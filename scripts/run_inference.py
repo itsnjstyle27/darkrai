@@ -1,5 +1,5 @@
 """
-Inference script to test model inference from versioned checkpoints (Section 2.5).
+Inference script to test model inference from versioned checkpoints.
 """
 
 import json

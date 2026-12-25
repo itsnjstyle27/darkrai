@@ -161,12 +161,6 @@ class LinUCBPolicy:
                 }
             return result
 
-    def reset(self) -> None:
-        with self._lock:
-            self.arms = {}
-            if self.persist:
-                self._save()
-
     def _save(self) -> None:
         os.makedirs(os.path.dirname(self.filepath), exist_ok=True)
         payload = {

@@ -203,7 +203,7 @@ class DBDocument(Base):
 
 
 class DBModelVersion(Base):
-    """3.5 Model Registry schema."""
+    """One registered version of a trained model."""
 
     __tablename__ = "model_versions"
 

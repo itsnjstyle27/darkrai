@@ -86,7 +86,6 @@ NAMES: List[Tuple[str, str]] = [
     ("Nisha", "she"),
     ("Kabeer", "he"),
 ]
-LIQUIDS = ["water", "milk", "juice", "oil", "paint", "diesel"]
 CONTAINERS_LIQUID = ["drum", "barrel", "pool", "cistern", "jug", "reservoir"]
 
 # ── Arithmetic templates (numbers appear as {a}, {b} in textual order) ──────

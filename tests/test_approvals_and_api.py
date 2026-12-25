@@ -1,6 +1,7 @@
 """Human approval gate, document/policy/system endpoints, auth, and rate limiting."""
 
 import asyncio
+import time
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,6 +10,8 @@ from backend.agent.runtime.agent_runtime import AgentRuntime
 from backend.agent.runtime.services import AgentServices
 from backend.api.deps import RateLimiter
 from backend.api.main import app
+from backend.api.routers import agent as agent_router
+from backend.database.db import DatabaseRepository
 from backend.documents.store import DocumentStore
 from backend.learning.experience import ExperienceReplay
 from backend.memory.memory import MemorySystem
@@ -135,3 +138,23 @@ def test_security_headers_present():
     response = client.get("/health")
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["x-frame-options"] == "DENY"
+
+
+def test_resuming_an_interrupted_session_does_not_pause_again(monkeypatch):
+    session_id = "interrupted-then-paused"
+    DatabaseRepository.create_or_update_session(session_id, "Compute 2 plus 2", status="interrupted")
+    DatabaseRepository.save_session_checkpoint(
+        session_id, {"phase": "initializing", "session_id": session_id}, status="interrupted"
+    )
+    pauses = []
+    monkeypatch.setattr(agent_router.AgentRuntime, "request_pause", lambda self: pauses.append(session_id))
+
+    with TestClient(app) as live:
+        assert live.post(f"/api/v1/agent/pause/{session_id}").json()["status"] == "paused"
+        assert live.post(f"/api/v1/agent/resume/{session_id}").json()["status"] == "resuming"
+        deadline = time.monotonic() + 60
+        while DatabaseRepository.get_session(session_id)["status"] == "running" and time.monotonic() < deadline:
+            time.sleep(0.05)
+    assert DatabaseRepository.get_session(session_id)["status"] == "completed"
+    assert pauses == []
+    assert session_id not in agent_router._session_controls

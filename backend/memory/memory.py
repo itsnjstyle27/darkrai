@@ -155,7 +155,7 @@ class VectorStore:
 
 class MemorySystem:
     """
-    Unified episodic, semantic, and strategy memory (Section 2.6).
+    Unified episodic, semantic, and strategy memory.
     Enables retrieval of past experiences by embedding similarity to influence policy decisions.
     """
 
@@ -221,7 +221,7 @@ class MemorySystem:
         return self.semantic.search(task_desc, top_k=top_k)
 
     def record_why_used(self, task_id: str, retrieved_memories: List[Dict[str, Any]], chosen_tool: str, rationale: str):
-        """Section 2.6: Record why a memory was used to influence the decision."""
+        """Record why a memory was used to influence the decision."""
         log_entry = {
             "task_id": task_id,
             "chosen_tool": chosen_tool,

@@ -1,12 +1,12 @@
 """
-Database connection, session management, and persistence layer (Section 2.9).
+Database connection, session management, and persistence layer.
 Uses SQLite by default for seamless local operation, or PostgreSQL if configured.
 """
 
 import logging
 import os
 from datetime import timedelta
-from typing import Any, Dict, Generator, List, Optional
+from typing import Any, Dict, List, Optional
 
 from sqlalchemy import case, create_engine, func, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
@@ -71,15 +71,6 @@ def init_db():
     except Exception as e:
         logger.exception(f"Failed to initialize database at {engine.url}: {e}")
         raise
-
-
-def get_db() -> Generator[Session, None, None]:
-    """Dependency for obtaining DB session."""
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 class DatabaseRepository:
@@ -552,7 +543,7 @@ class DatabaseRepository:
 
     @staticmethod
     def record_user_feedback(task_desc: str, tool_used: str, feedback: int, reward: float):
-        """3.9 Human Feedback Hook: Store user thumbs up/down (+1/-1) and update experience."""
+        """Store a user's thumbs up or down (+1/-1) as an experience."""
         with SessionLocal() as db:
             exp = DBExperience(task_desc=task_desc, tool_used=tool_used, reward=reward, user_feedback=feedback)
             db.add(exp)
@@ -612,22 +603,6 @@ class DatabaseRepository:
             return True
 
     # ── Policy decision log (for off-policy evaluation) ─────────────────
-    @staticmethod
-    def record_policy_decision(record: Dict[str, Any]) -> None:
-        with SessionLocal() as db:
-            if db.query(DBPolicyDecision.id).filter(DBPolicyDecision.runtime_key == record["runtime_key"]).first():
-                return
-            db.add(DBPolicyDecision(**record))
-            db.commit()
-
-    @staticmethod
-    def set_policy_reward(runtime_key: str, reward: float) -> None:
-        with SessionLocal() as db:
-            row = db.query(DBPolicyDecision).filter(DBPolicyDecision.runtime_key == runtime_key).first()
-            if row is not None:
-                row.reward = reward
-                db.commit()
-
     @staticmethod
     def list_policy_decisions(limit: int = 500) -> List[Dict[str, Any]]:
         with SessionLocal() as db:

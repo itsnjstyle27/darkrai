@@ -8,11 +8,7 @@ from backend.tools.schema_validation import validate_json_schema
 
 
 class TaskExecutor:
-    """
-    Executes a task by delegating to its selected tool.
-    Performs Section 2.3 Robust Observation generation & validation,
-    Section 3.3 Failure Injection, and Section 3.7 Tool Reliability Tracking.
-    """
+    """Runs a task's selected tool, checks its input and output, and records tool reliability."""
 
     def __init__(
         self,
@@ -27,22 +23,27 @@ class TaskExecutor:
         # None means "grant everything a registered tool declares" (local development).
         self.granted_permissions = set(granted_permissions) if granted_permissions is not None else None
 
-    def record_unbuildable_input(self, task: Task, reason: str, source: str) -> Task:
-        """Fail an attempt whose tool input could not be derived, without running the tool."""
+    @staticmethod
+    def _fail(task: Task, error: str, evidence: Dict[str, Any], execution_time: float = 0.0) -> Task:
+        """Mark an attempt failed without a tool result."""
         task.status = TaskStatus.FAILED
         task.observation = Observation(
-            status="error",
-            output=None,
-            error=f"Could not construct input for tool '{task.selected_tool}': {reason}",
-            execution_time=0.0,
-            evidence={
+            status="error", output=None, error=error, execution_time=execution_time, evidence=evidence
+        )
+        return task
+
+    def record_unbuildable_input(self, task: Task, reason: str, source: str) -> Task:
+        """Fail an attempt whose tool input could not be derived, without running the tool."""
+        return self._fail(
+            task,
+            f"Could not construct input for tool '{task.selected_tool}': {reason}",
+            {
                 "validation": "argument_construction",
                 "argument_source": source,
                 "tool_id": task.selected_tool,
                 "attempt": task.attempts,
             },
         )
-        return task
 
     def execute_task(
         self,
@@ -64,41 +65,23 @@ class TaskExecutor:
         start_time = time.time()
 
         if not task.selected_tool:
-            task.status = TaskStatus.FAILED
-            task.observation = Observation(
-                status="error",
-                output=None,
-                error="No tool selected",
-                execution_time=0.0,
-                evidence={"validation": "missing_tool"},
-            )
-            return task
+            return self._fail(task, "No tool selected", {"validation": "missing_tool"})
 
         tool = self.tool_registry.get_tool(task.selected_tool)
         if not tool:
-            task.status = TaskStatus.FAILED
-            task.observation = Observation(
-                status="error",
-                output=None,
-                error=f"Tool '{task.selected_tool}' not found in registry",
-                execution_time=0.0,
-                evidence={"validation": "unknown_tool"},
+            return self._fail(
+                task, f"Tool '{task.selected_tool}' not found in registry", {"validation": "unknown_tool"}
             )
-            return task
 
         if self.granted_permissions is not None:
             missing = sorted(set(tool.permissions) - self.granted_permissions)
             if missing:
-                task.status = TaskStatus.FAILED
-                task.observation = Observation(
-                    status="error",
-                    output=None,
-                    error=f"Permission denied: tool '{tool.tool_id}' needs {', '.join(missing)}, "
+                return self._fail(
+                    task,
+                    f"Permission denied: tool '{tool.tool_id}' needs {', '.join(missing)}, "
                     "which this deployment has not granted (DARKRAI_TOOL_PERMISSIONS).",
-                    execution_time=0.0,
-                    evidence={"validation": "permission", "missing_permissions": missing, "attempt": task.attempts},
+                    {"validation": "permission", "missing_permissions": missing, "attempt": task.attempts},
                 )
-                return task
 
         input_errors = validate_json_schema(input_args, tool.input_schema)
         try:
@@ -108,49 +91,37 @@ class TaskExecutor:
             input_errors.append(f"tool-specific validation raised {type(exc).__name__}: {exc}")
         if input_errors or not custom_input_valid:
             message = "; ".join(input_errors) or "Tool-specific input validation failed"
-            task.status = TaskStatus.FAILED
-            task.observation = Observation(
-                status="error",
-                output=None,
-                error=f"Invalid tool input: {message}",
-                execution_time=0.0,
-                evidence={"validation": "input_schema", "errors": input_errors, "attempt": task.attempts},
-            )
+            error = f"Invalid tool input: {message}"
             self.reliability.record_execution(
                 task.selected_tool,
                 success=False,
                 latency_ms=0.0,
-                error=task.observation.error,
+                error=error,
                 task_type=task.description[:30],
             )
-            return task
+            return self._fail(
+                task, error, {"validation": "input_schema", "errors": input_errors, "attempt": task.attempts}
+            )
 
-        # Section 3.3: Failure Injection Mode
-        # Inject intentional failure on first attempt to demonstrate replanning & recovery
+        # Demo mode: fail the first attempt on purpose to show replanning and recovery.
         should_inject = simulate_failure or (
             self.failure_injection_enabled and task.attempts == 1 and task.task_id not in self.injected_failure_tasks
         )
         if should_inject:
             self.injected_failure_tasks.add(task.task_id)
-            exec_time = time.time() - start_time
-            task.status = TaskStatus.FAILED
-            obs = Observation(
-                status="error",
-                output=None,
-                error="Simulated failure: Tool returned connection timeout / malformed output.",
-                execution_time=exec_time,
-                evidence={"failure_injected": True, "task_id": task.task_id, "attempt": task.attempts},
-            )
-            task.observation = obs
             # Injected failures are a demo device, not evidence about the tool, so
             # they are kept out of the empirical reliability profile.
-            return task
+            return self._fail(
+                task,
+                "Simulated failure: Tool returned connection timeout / malformed output.",
+                {"failure_injected": True, "task_id": task.task_id, "attempt": task.attempts},
+                execution_time=time.time() - start_time,
+            )
 
-        # Execute tool
         result = tool.execute(**input_args)
         exec_time = result.execution_time or (time.time() - start_time)
 
-        # Section 2.3 Robust Observation: Schema checks & anomaly detection
+        # A tool can report success with a result nobody can use, so check before trusting it.
         obs_status = result.status
         obs_error = result.error
         evidence: Dict[str, Any] = {
@@ -170,7 +141,6 @@ class TaskExecutor:
             exec_time = max(0.0, time.time() - start_time)
             evidence["anomaly"] = "invalid_execution_time"
 
-        # Check 1: Detect empty output when status claims success
         if obs_status == "success":
             out = result.output
             if out is None or out == "" or out == {}:
@@ -182,7 +152,6 @@ class TaskExecutor:
                 obs_error = "Empty execution: Python code produced no stdout or return value."
                 evidence["anomaly"] = "empty_stdout"
 
-        # Check 2: Contradictory output detection (error message present on success)
         if obs_status == "success" and obs_error:
             obs_status = "error"
             evidence["anomaly"] = "contradictory_status_and_error"
@@ -196,23 +165,15 @@ class TaskExecutor:
         else:
             evidence["output_schema_valid"] = obs_status == "success"
 
-        # Construct normalized typed Observation
-        observation = Observation(
+        task.observation = Observation(
             status=obs_status,
             output=result.output if obs_status == "success" else None,
             error=obs_error,
             execution_time=exec_time,
             evidence=evidence,
         )
-        task.observation = observation
+        task.status = TaskStatus.SUCCESS if obs_status == "success" else TaskStatus.FAILED
 
-        # Update task status
-        if obs_status == "success":
-            task.status = TaskStatus.SUCCESS
-        else:
-            task.status = TaskStatus.FAILED
-
-        # Section 3.7: Update empirical reliability tracker
         self.reliability.record_execution(
             task.selected_tool,
             success=(obs_status == "success"),
